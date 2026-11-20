@@ -1,0 +1,66 @@
+---
+title: Self-Hosting
+description: Run your own Launchpad store with Docker Compose
+---
+
+Launchpad is open source under Apache-2.0. The [`launchpad-stack`](https://github.com/omnidotdev/launchpad-stack) repository runs it as three containers: Postgres, the API (catalog, publishing, and review), and the storefront. Plan limits do not apply when self-hosting.
+
+## Requirements
+
+- Docker with Compose
+- An OpenID Connect provider for sign-in, with a client registered for the redirect URI `<APP_URL>/api/auth/callback/omni`. The browser and the containers both reach the provider at `AUTH_BASE_URL`, so it must resolve to the same issuer from each
+
+## Configure
+
+```bash
+git clone https://github.com/omnidotdev/launchpad-stack
+cd launchpad-stack
+cp .env.local.template .env
+```
+
+Fill in `.env`. Generate each secret with `openssl rand -hex 32`.
+
+| Variable | Purpose |
+| --- | --- |
+| `DB_PASSWORD` | Postgres password |
+| `APP_URL` | Public URL of the storefront (default `http://localhost:3000`) |
+| `API_URL` | Public URL of the API (default `http://localhost:4000`) |
+| `AUTH_BASE_URL` | Issuer URL of your OpenID Connect provider |
+| `AUTH_CLIENT_ID`, `AUTH_CLIENT_SECRET` | The client registered with your provider |
+| `AUTH_SECRET` | Session encryption secret for the storefront |
+
+Optional:
+
+| Variable | Purpose |
+| --- | --- |
+| `REVIEWER_ORGANIZATION_ID` | Workspace whose owners and admins review submitted listings. When unset, submitted listings publish immediately |
+| `AUTH_SCOPES` | Sign-in scopes. Defaults to `openid profile email offline_access`, which suits any provider. Add `organization` when signing in with Omni Identity to use Omni workspaces |
+| `APP_PORT`, `API_PORT` | Host ports (defaults `3000` and `4000`) |
+
+## Run
+
+```bash
+docker compose up -d
+```
+
+Compose pulls `ghcr.io/omnidotdev/launchpad-api` and `ghcr.io/omnidotdev/launchpad-app`, starts Postgres, and runs database migrations on boot. The storefront is served at `APP_URL` and the API at `API_URL`.
+
+A new install starts with an empty catalog. Sign in and publish apps from your workspace, or load the starter catalog (Omni's apps and a set of curated PWAs) into a workspace you choose:
+
+```bash
+docker compose exec -e SEED_ORGANIZATION_ID=<workspace id> api bun run db:seed
+```
+
+A personal workspace's id is `user:` followed by your subject at the provider (the `sub` claim), for example `user:alice@example.com`. Seeding is idempotent, so running it again updates the starter listings in place.
+
+## Workspaces
+
+With a provider that does not issue Omni workspaces, each user gets a personal workspace and publishes into it. With Omni Identity and the `organization` scope, Launchpad uses the user's Omni workspaces and roles.
+
+## Build from source
+
+To build the images instead of pulling them, clone the services (see the repository README) and run:
+
+```bash
+docker compose -f compose.yaml -f compose.dev.yaml up --build
+```
