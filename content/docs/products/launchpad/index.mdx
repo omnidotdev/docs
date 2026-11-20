@@ -1,0 +1,87 @@
+---
+title: 📦 Launchpad
+description: An app store for the open web
+---
+
+import { ProductOverview } from "@/components/docs";
+import app from "@/lib/config/app.config";
+import { PiStorefrontBold, PiGlobeBold, PiCodeBold } from "react-icons/pi";
+
+<ProductOverview
+  tags={[
+    {
+      label: "App Store",
+      icon: <PiStorefrontBold />,
+      className:
+        "bg-sky-100 text-sky-800 dark:bg-sky-900/20 dark:text-sky-300",
+    },
+    {
+      label: "Web Apps & PWAs",
+      icon: <PiGlobeBold />,
+      className:
+        "bg-sky-100 text-sky-800 dark:bg-sky-900/20 dark:text-sky-300",
+    },
+    {
+      label: "Open Source",
+      icon: <PiCodeBold />,
+      className:
+        "bg-sky-100 text-sky-800 dark:bg-sky-900/20 dark:text-sky-300",
+    },
+  ]}
+  links={[
+    {
+      href: "https://launchpad.omni.dev",
+      label: "Visit App",
+      type: "website",
+      className:
+        "bg-sky-100 text-sky-800 dark:bg-sky-900/20 dark:text-sky-300",
+    },
+    {
+      href: `${app.socials.github}/launchpad-stack`,
+      label: "Visit Repository",
+      type: "repository",
+    },
+  ]}
+  alerts={[
+    {
+      title: "💡 Big Idea",
+      description:
+        "Web apps deserve a storefront too: one curated place to find, open, and install apps that run in the browser, with no gatekeeper fee and nothing to download.",
+    },
+  ]}
+/>
+
+**Omni Launchpad** is an app store for the open web. Browse a curated catalog of web apps, progressive web apps (PWAs), and WASM apps, open them instantly, and install the ones you use every day to your home screen or desktop.
+
+Launchpad is free for everyone who browses and installs apps, permanently. You do not need an account to use the store.
+
+## How it fits together
+
+- An **app listing** describes one app: its name, description, category, website, and logo.
+- A listing has one or more **releases**. A web release opens the app in the browser; a download release links to a build for a specific platform.
+- A **workspace** (your Omni workspace) publishes listings. Workspace admins create and edit them; every listing is reviewed before it appears in the store.
+
+<Cards>
+  <Card title="Getting Started" href="/products/launchpad/getting-started">
+    Find, open, and install your first app
+  </Card>
+  <Card title="Installing Apps" href="/products/launchpad/installing">
+    Add a web app to your home screen or desktop
+  </Card>
+  <Card title="Publishing" href="/products/launchpad/publishing">
+    List your app from a workspace
+  </Card>
+  <Card title="Review" href="/products/launchpad/review">
+    What reviewers check and how statuses work
+  </Card>
+  <Card title="Listing Analytics" href="/products/launchpad/analytics">
+    Daily opens and downloads for your listings
+  </Card>
+  <Card title="Pricing" href="/products/launchpad/pricing">
+    Free to browse, with plans for publishers
+  </Card>
+</Cards>
+
+## Self-Hosting
+
+Launchpad is open source under Apache-2.0. The `launchpad-stack` repository ships a Docker Compose stack (Postgres, the API, and the storefront) that runs against any OpenID Connect provider, with no plan limits. See [Self-Hosting](/products/launchpad/self-hosting).
