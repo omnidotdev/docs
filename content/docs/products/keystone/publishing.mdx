@@ -16,7 +16,7 @@ Select **Publish** in the builder to put your site on the web. You choose how:
 | **Who can** | Anyone | A signed-in member of the site's workspace |
 | **Paid by** | Free | Your workspace's [Fractal plan](https://fractal.omni.dev/pricing), only for sites you host |
 | **Address** | A read-only link served by Keystone | Its own address under `fractaldeploy.app` |
-| **Pages** | The home page | Every page, with clean URLs (`/about`) |
+| **Pages** | Every page (`<link>/about`) | Every page, with clean URLs (`/about`) |
 | **Lives in** | Keystone | Your workspace's Fractal project, with its code in a repository your workspace owns |
 | **Custom domain** | No | Yes, within your Fractal plan |
 | **Keystone badge** | Shown on Free, removed on Pro and Team | Shown on Free, removed on Pro and Team |
@@ -27,8 +27,9 @@ gets a preview link.
 
 ## Preview link
 
-A preview link is a free, read-only view of your site's home page that anyone
-with the link can open. It is a still render: page scripts do not run there, so
+A preview link is a free, read-only view of your site that anyone with the
+link can open. It opens on the home page, every other page is below it
+(`<link>/about`), and the site's own links move between them. It is a still render: page scripts do not run there, so
 animation and 3D show their static artwork. Host the site to run them. On the Free plan it carries a small **Made with
 Keystone** badge in the corner, with a **Report** link visitors can use to
 report a site that breaks the rules (see

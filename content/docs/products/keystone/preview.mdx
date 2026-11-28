@@ -35,7 +35,7 @@ navigation link and the preview moves to that page.
 |---------|--------------|
 | **View code** | Swaps the preview for the site's code; select it again to go back |
 | **Reload preview** | Re-renders the current page |
-| **Open preview in a new tab** | Opens the current page full size in a new browser tab |
+| **Open preview in a new tab** | Opens the site full size in a new browser tab, on the current page; its links move between pages there too |
 | **Download as HTML (.zip)** | Downloads the whole site as a `.zip` of HTML files |
 
 ## View the code
@@ -67,8 +67,10 @@ defaults and are left out of the address.
 **Download as HTML (.zip)** saves the whole site as a `.zip` named after the
 site (for example `crumb-bakery.zip`), with every page
 as a standalone HTML file laid out the way a static host serves it: the home
-page at `index.html` and every other page at `<page>/index.html`. The download
-is yours to keep, edit, or host anywhere, and it never spends credits.
+page at `index.html`, every other page at `<page>/index.html`, and the images
+its pages show under `assets/`. Pages link to each other by relative path, so
+the copy also opens straight from the unzipped folder. The download is yours to
+keep, edit, or host anywhere, and it never spends credits.
 
 <Callout type="info">
   [Integration blocks](/products/keystone/integrations) (live products, posts,

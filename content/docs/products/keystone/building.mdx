@@ -21,13 +21,14 @@ If you are not sure where to start, use a finished
 
 ### Attach images and files
 
-To show Keystone what you mean, or give it the content to use, attach files to
-your message: select the paperclip button under the prompt box, or paste a
-screenshot into it. You can attach up to 3 files to one message, in any mix:
+To put your own images on the site, show Keystone what you mean, or give it
+the content to use, attach files to your message: select the paperclip button
+under the prompt box, or paste an image into it. You can attach up to 3 files
+to one message, in any mix:
 
 | File | Use it for | Limit |
 |------|------------|-------|
-| PNG, JPEG, WebP, or GIF image | A screenshot, mockup, or sketch to match | 2 MB each (large images are scaled down in your browser first) |
+| PNG, JPEG, WebP, or GIF image | A logo, photo, or product shot to show on the site, or a screenshot, mockup, or sketch to match | 2 MB each (large images are scaled down in your browser first) |
 | PDF | A menu, brochure, or flyer to build from | 5 MB and 30 pages each |
 | Plain text, Markdown, or CSV | Copy, an About page draft, or a product or price list | 200 KB each |
 
@@ -37,21 +38,38 @@ file by its content, not just its name, so a file that isn't really one of
 these types is refused. Word documents, audio, and video can't be attached;
 copy the text into a text file or the prompt instead.
 
-Keystone uses images as a reference for layout, colors, type, and content, and
-recreates what it needs in the site's own markup and styles. From a PDF or text
-file it reads the text (names, wording, prices, items) and puts it into your
-pages; very long files are cut at about 30,000 characters. A PDF with no
-readable text, such as a scanned page, is refused: attach a screenshot of it
-instead. The files themselves never become part of your site.
+An attached image is kept with your site as one of its images, so a page can
+show it. Say where it goes, for example "Put my logo in the header" or "Add
+this photo under the bio heading", and Keystone places it with alt text and a
+responsive size. Images stay available in later messages too ("Use the photo I
+sent earlier on the About page"). To use an image only as a reference instead,
+say so ("Match the layout of this screenshot"): Keystone then takes the layout,
+colors, type, and content from it and recreates them in the site's own markup
+and styles. A screenshot of a website or design is treated as a reference
+unless you ask for it on a page.
+
+Before an image is kept, the details embedded in the file (such as a photo's
+location, camera, and capture time) are removed. An image is published with
+the site only while one of its pages shows it, so a reference screenshot is
+never published. A site keeps up to 40 images (40 MB in all); past that, new
+images are used as references only and Keystone says so. Images are deleted
+with the site.
+
+From a PDF or text file Keystone reads the text (names, wording, prices,
+items) and puts it into your pages; very long files are cut at about 30,000
+characters. A PDF with no readable text, such as a scanned page, is refused:
+attach a screenshot of it instead. PDFs and text files themselves never become
+part of your site.
 
 Attached images are checked automatically for harmful content before they are
 sent. If an image can't be used, Keystone says so, nothing is sent, and no
 credits are charged; remove the image and send again.
 
-Everything you attach is sent to the AI model with that one message and is not
-stored, so the chat shows how many images and files were attached rather than
-the files. A message with attachments uses more
-[AI credits](/products/keystone/credits) than the same message without them.
+Everything you attach is sent to the AI model with that message. The chat
+shows how many images and files were attached, with a thumbnail of each image
+kept with the site; PDFs and text files are not stored. A message with
+attachments uses more [AI credits](/products/keystone/credits) than the same
+message without them.
 
 ### Enhance a prompt
 
