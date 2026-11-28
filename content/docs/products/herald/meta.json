@@ -15,6 +15,7 @@
     "suppressions",
     "webhooks",
     "deliverability",
+    "billing",
     "api-reference"
   ]
 }

@@ -1,0 +1,44 @@
+---
+title: Plans and Spending Limit
+description: How Herald counts sends against your plan, bills overage, and lets you cap it with a monthly spending limit.
+---
+
+Every Herald plan includes a number of emails each month. What happens past that number depends on the plan.
+
+## Included emails
+
+Each message counts once toward the month's included emails, whatever its recipients. The count resets at the start of each calendar month (UTC). Scheduled emails, broadcasts, and sequence steps count when they send, not when they are scheduled. A message the mail server refused before sending does not count.
+
+- **Free plan:** sending stops at the included emails until the next month. A refused send returns `quota_exceeded` (HTTP 429 over REST, `QUOTA_EXCEEDED` over GraphQL)
+- **Paid plans:** sending continues past the included emails, and each additional 1,000 emails is billed as overage at the end of the billing period
+
+## Spending limit
+
+The spending limit is a monthly cap on overage for the workspace. Paid plans start with a default limit:
+
+| Plan | Default spending limit |
+| --- | --- |
+| Starter | $80 |
+| Growth | $540 |
+| Scale | $1,350 |
+
+When overage reaches 75% and 90% of the limit, the workspace's billing email gets a warning. When it reaches the limit:
+
+- Emails above the plan's included amount pause. Emails within the included amount keep sending
+- A refused send returns `spend_limit_reached` (HTTP 429 over REST, `SPEND_LIMIT_REACHED` over GraphQL)
+- Scheduled emails, broadcasts, and sequence steps that come due while sending is paused are marked failed
+- Overage is never billed above the limit. If the limit changes during a billing period, the highest limit in effect that period applies
+
+Sending resumes when the limit is raised above the overage already owed or when the next billing period starts. A raised limit takes effect within about a minute.
+
+### Change the limit
+
+Go to **Settings** in the dashboard. On a paid plan, the **Spending limit** card shows the overage this billing period, the current limit, and when the period ends. Every workspace member can see it; only workspace owners and admins can change it.
+
+- **Change limit** sets a new limit, from $10 to $100,000. A limit at or below the overage already owed pauses sending above the included emails within about a minute, so the dashboard asks you to confirm it first
+
+API keys cannot read or change the spending limit.
+
+## Send ceiling
+
+Separately from the spending limit, paid plans have a fixed safety ceiling at three times the plan's included emails each month. It protects the shared sending pool from a runaway or compromised key (see [deliverability](/products/herald/deliverability#shared-sending-pool-and-safeguards)). Past it, sends return `overage_ceiling_reached` (HTTP 429 over REST, `OVERAGE_CEILING_REACHED` over GraphQL) until the next month. Upgrading the plan raises the ceiling.
