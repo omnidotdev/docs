@@ -15,7 +15,7 @@ await herald.domains.create({ domain: "mail.yourdomain.com" });
 
 ## Shared sending pool and safeguards
 
-Herald sends from a managed sending pool shared across customers. Your domain reputation is your own, since every message is DKIM-signed with your verified domain. To protect the pool, a new account warms up over its first week, with a daily sending cap that rises each day, and paid plans have a safety ceiling above their monthly allowance so a runaway or compromised key cannot flood it.
+Herald sends from a managed sending pool shared across customers. Your domain reputation is your own, since every message is DKIM-signed with your verified domain. To protect the pool, a new account warms up over its first week, with a daily sending cap that rises each day, and paid plans have a safety ceiling above their monthly allowance so a runaway or compromised key cannot flood it. Your own [spending limit](/products/herald/billing#spending-limit) caps what overage can cost.
 
 Dedicated IPs are coming soon.
 
