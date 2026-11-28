@@ -51,7 +51,7 @@ Pro and Team include a monthly request allowance. Requests above it keep working
 - Overage is the number of requests above the included allowance, at the tier's rate ($0.20 per 1K on Pro, $0.10 per 1K on Team), charged pro rata (one request over Pro costs $0.0002)
 - The charge is added to the subscription's renewal invoice. Any credit balance on the billing account is applied first, and the remainder is charged to the payment method on file
 - The request count resets at the start of each billing period
-- Overage is bounded by the hard spending limit. Paid plans start with a default limit of $100 of overage per month on Pro and $500 on Team. Once the next request would exceed the limit, requests are rejected with `429` until the next billing period, and the invoice never charges more than the limit. Workspace admins can view and change the limit (minimum $10) from the workspace's **Billing** page, and raising it above the current overage resumes requests immediately
+- Overage is bounded by the hard spending limit. Paid plans start with a default limit of $100 of overage per month on Pro and $500 on Team. Once the next request would exceed the limit, requests are rejected with `429` until the next billing period, and the invoice never charges more than the limit (the highest limit in effect that period, if it changed). Workspace members can see the limit on the workspace's **Billing** page, and owners and admins can raise or lower it there ($10 to $100,000) or in [Billing](/help/billing#spending-limits) on your Omni account. Raising it above the current overage resumes requests immediately; the limit cannot be removed
 - The Free tier has no payment method, so requests above its allowance are rejected with `429` instead
 
 ### Usage Alerts

@@ -22,6 +22,7 @@ The page remembers the workspace you last chose on that device. A link from a pr
 - **AI credits**: the workspace's balance for AI features, shared across Omni products. Select **Buy credits** to add more. See [AI Credits](/help/ai-credits).
 - **Account credit**: shown only when the workspace has some (see below).
 - **Products**: every Omni product the workspace has a plan or usage for, with its plan, status, and renewal date.
+- **Spending limits**: the monthly cap on usage billed past each product's plan (see below).
 - **Invoices**: every invoice for the workspace, across all products, newest first. Select **View** (or **Pay** for an unpaid one) to open the invoice, or **PDF** to download it. Select **Load more invoices** to see older ones.
 
 ## Changing or canceling a plan
@@ -31,6 +32,21 @@ The page remembers the workspace you last chose on that device. A link from a pr
 **2. Select Change plan** to pick a different plan in Stripe.
 
 **3. To cancel, select Cancel plan** and confirm. Stripe asks you to confirm once more. The plan keeps working until the end of the current billing period, and you can renew it before then.
+
+## Spending limits
+
+Some paid plans bill usage past the plan's price as overage (for example compute, requests, or emails above what the plan includes). Each of those products has a **spending limit**: a monthly cap on that overage. The section lists every such product the workspace uses, with:
+
+- The overage spent this billing period against the cap, and when the period ends
+- The plan's default cap, which a new paid plan starts with
+- Whether usage is paused because the cap was reached
+- A total across products, so you can see the workspace's full exposure in one place
+
+The workspace's billing email gets a warning at 75% and 90% of a cap. Once a cap is reached, the product pauses usage until the cap is raised or the next billing period starts. What pauses depends on the product: Herald pauses sends above the plan's included emails, Synapse pauses requests above the plan's included allowance, and Fractal pauses the workspace's services.
+
+**To change a cap**, select **Change limit** on the product, enter an amount from $10 to $100,000, and save. Raising a cap above the spend so far resumes paused usage within about a minute. Setting a cap at or below the spend so far pauses usage within about a minute, so you are asked to confirm first. A cap cannot be removed: raising it is the only way to allow more spend.
+
+Each product also shows its own spending limit, which **Open in** links to: on the workspace **Billing** page in Fractal and Synapse, and on the **Settings** page in Herald. Only owners and admins can change a cap; members see the spend and the cap in the product.
 
 ## Account credit and AI credits
 
