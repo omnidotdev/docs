@@ -7,13 +7,13 @@ This page lists the failures we see most often and how to resolve each one. Most
 
 ## Execution limit reached
 
-**Symptom:** New workflow runs return `403` with a message like `Plan limit reached: executions (2500/2500). Upgrade your plan to continue.`
+**Symptom:** Triggering a workflow over the API, a webhook, or a run retry returns `429` with `Monthly execution limit reached`, and invoking a function returns `403` with `Monthly execution limit reached. Upgrade your plan to continue.` Workflows started in the background (cron, polling, streaming and event triggers, queued schedule windows) stop running, and the workflow's run history shows a cancelled run with `Run limit reached: this workspace has used all of its runs for the month.` (recorded at most once per workflow per hour). A subworkflow step fails with the same message.
 
-**Cause:** Each plan has a `max_executions_per_month` quota enforced by the API. Free tier is 2500. The check runs every time a workflow is about to dispatch.
+**Cause:** Each plan includes a monthly execution allowance (`max_executions_per_month`; Free is 2,500, Pro 50,000, Team 250,000). Every workflow run and every function invocation counts against it, whatever started it. The allowance resets at the start of each calendar month (UTC). Usage is tracked separately from run history, so deleting workflows or runs does not give executions back.
 
 **Resolution:**
 
-- Check `/api/v1/billing/usage` to see current consumption and reset window.
+- Check `/api/v1/stats/usage` for current consumption and `/api/v1/stats/tier` for the plan's limits.
 - Disable workflows that are firing more often than needed. Cron expressions like `* * * * *` and unbounded webhook handlers are common culprits.
 - Add a [`debounce`](./step-types) step to coalesce rapid triggers.
 - Add a [`change_detector`](./step-types) step early in the workflow so noop runs do not consume the budget.
