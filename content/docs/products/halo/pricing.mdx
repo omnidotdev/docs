@@ -15,4 +15,6 @@ Plans are billed monthly or yearly, with yearly billing discounted by roughly 20
 
 The **platform fee** is a percentage taken from each storefront sale. It is collected automatically through Stripe as the Connect application fee at checkout, and it drops as you move up plans, so the more you scale the less you pay per order.
 
+A store without a paid plan pays the Free plan rate. If Halo cannot confirm a store's plan when a sale is made (for example during a brief interruption of the billing service), it uses the plan it last confirmed for the store, for both the fee and the plan's caps, or the Free plan if it has none on record.
+
 The platform fee is separate from Stripe's own card-processing fees. Stripe charges its standard processing fee for handling the payment, and that cost settles on your connected account alongside the platform fee. Because you bring your own Stripe, the money reaches your account directly, net of both fees.
