@@ -32,7 +32,7 @@ When you run Beacon for the first time:
 
 ## Set Up Your AI Provider
 
-Beacon includes [Synapse](/products/synapse) as an embedded AI router — no separate service to install or manage. Configure your provider and API key via `beacon setup` or by editing `~/.config/omni/beacon/config.toml` directly.
+Beacon includes [Synapse](/products/synapse) as an embedded AI router, so there is no separate service to install or manage. Configure your provider and API key via `beacon setup` or by editing `~/.config/omni/beacon/config.toml` directly.
 
 ### Bring Your Own Key (BYOK)
 
@@ -64,10 +64,18 @@ You can manage paired devices and revoke access anytime from **Settings → Devi
 
 Type a message in the chat box and press enter. Your assistant responds using whichever AI provider you configured.
 
+### Attach Images and Files
+
+In the web app at [beacon.omni.dev](https://beacon.omni.dev), signed in, you can attach up to three images or files to a message: images (PNG, JPEG, WebP, or GIF), PDFs, and plain text, Markdown, or CSV files. Use the paperclip button, paste a screenshot into the message box, or drop files onto it. A message can carry attachments with no text.
+
+- Images go to your assistant as images, scaled down in the browser when larger than needed. Before sending, each image is checked for harmful content and its embedded details (location, camera, capture time) are removed. If an image can't be used, the message is not sent and stays in the message box to fix
+- PDFs and text files go to your assistant as their text. Each PDF can be up to 5 MB and 30 pages, each text file up to 200 KB, and a PDF with no text (a scan) is refused: attach a screenshot of it instead
+- Attachments are kept with the conversation in your browser and show in its history. Beacon's servers keep only a note naming what was attached. Deleting the conversation, or **Settings → Data → Clear all chats**, deletes them
+
 ## Try Voice
 
 1. Make sure Synapse has an STT and TTS provider configured (e.g. OpenAI for both Whisper and TTS)
-2. Say your persona's wake word — the default is **"Hey Orin"**
+2. Say your persona's wake word (the default is **"Hey Orin"**)
 3. Ask a question
 4. Beacon transcribes your speech, sends it to the AI, and speaks the response back
 
@@ -93,7 +101,7 @@ Clients can discover the gateway automatically via [mDNS](/products/beacon/disco
 
 ## Next Steps
 
-- [Voice](/products/beacon/voice) — Set up wake words and voice providers
-- [Personas](/products/beacon/personas) — Customize your assistant's personality
-- [Channels](/products/beacon/channels) — Connect Discord, Slack, Telegram, and more
+- [Personas](/products/beacon/personas): Customize your assistant's personality
+- [Voice](/products/beacon/voice): Set up wake words and voice providers
+- [Channels](/products/beacon/channels): Connect Discord, Slack, Telegram, and more
 - [Cloud Features](/products/beacon/cloud-features): memory sync, remote access, and AI credits
