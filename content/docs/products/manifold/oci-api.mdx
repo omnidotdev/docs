@@ -131,6 +131,10 @@ curl -X PUT \
   "$UPLOAD_URL&digest=sha256:abc123..."
 ```
 
+#### Storage limits on uploads
+
+Uploads count against the workspace's plan storage (Free 2 GB, Pro 100 GB, Team 1 TB). Manifold refuses a new upload once the workspace is at its limit, refuses a chunk or blob whose `Content-Length` would not fit in the remaining storage before reading it, and stops an upload as soon as the bytes received pass the remaining storage. A refused upload returns `402 Payment Required` with a `BILLING_LIMIT_EXCEEDED` body, and the upload session is discarded, so the client must start a new upload after freeing space or upgrading. A single request body is capped at 10 GiB on any plan.
+
 ### Tags
 
 #### List tags
