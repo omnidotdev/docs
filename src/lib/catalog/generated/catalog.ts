@@ -22,10 +22,35 @@ export interface CatalogPlan {
   transactionFeeBps?: number;
 }
 
+/**
+ * A product's generated logo kit. Every value is an absolute, content-hashed
+ * URL (a changed logo gets new URLs), so the files are safe to cache forever.
+ */
+export interface CatalogProductLogo {
+  /** Content hash of the logo master; changes whenever the logo changes. */
+  version: string;
+  /** Vector mark in the brand color (absent when the master is raster). */
+  svg?: string;
+  /** Single-color vector mark, when one exists. */
+  mono?: string;
+  /** Transparent PNG renders of the mark, keyed by pixel size. */
+  png: Record<"64" | "128" | "256" | "512", string>;
+  /** Multi-size favicon (16, 32, 48). */
+  favicon: string;
+  /** 180px icon on a white tile for iOS home screens. */
+  appleTouchIcon: string;
+  /** PWA manifest icons, keyed by pixel size. */
+  pwa: Record<"192" | "512", string>;
+}
+
 export interface CatalogProduct {
   id: string;
   name: string;
   realm: string | null;
+  /** Catalog emoji, the fallback mark for a product without a logo. */
+  icon?: string;
+  /** Logo kit. Absent until the product has a logo; fall back to `icon`. */
+  logo?: CatalogProductLogo;
   /** Lifecycle status, e.g. "active" or "coming_soon". */
   status?: string;
   /** ISO release date. Absent means the product has not launched yet. */
@@ -44,6 +69,24 @@ export const products: CatalogProduct[] = [
     "id": "arbor",
     "name": "Arbor",
     "realm": "armory",
+    "icon": "🌲",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/favicon.ico",
+      "version": "ee6cba67fa46",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/arbor/ee6cba67fa46/apple-touch-icon.png"
+    },
     "status": "coming_soon",
     "license": "Apache-2.0",
     "plans": [
@@ -57,8 +100,8 @@ export const products: CatalogProduct[] = [
           "1 GB storage",
           "Community support",
           "Per-repository dependency graph",
-          "Unlimited public and private repositories",
-          "Up to 5 collaborators per repository"
+          "Unlimited collaborators",
+          "Unlimited public and private repositories"
         ]
       },
       {
@@ -72,22 +115,20 @@ export const products: CatalogProduct[] = [
           "Email support",
           "Everything in Free",
           "Org-wide polyrepo dependency graph",
-          "Unlimited collaborators",
-          "Weaver dependency detection"
+          "Unlimited collaborators"
         ]
       },
       {
         "tier": "team",
         "name": "Arbor Team",
-        "description": "Dependency intelligence and Weaver orchestration at scale",
+        "description": "Dependency intelligence at scale",
         "monthlyPrice": 2500,
         "yearlyPrice": 22500,
         "features": [
           "100 GB storage",
           "Dependency blast-radius analysis",
           "Everything in Pro",
-          "Multi-repo Weaver orchestration",
-          "Priority support"
+          "Multi-repo Weaver orchestration (coming soon)"
         ]
       }
     ]
@@ -96,6 +137,24 @@ export const products: CatalogProduct[] = [
     "id": "aspen",
     "name": "Aspen",
     "realm": "worlds",
+    "icon": "🎮",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/favicon.ico",
+      "version": "819b455a2fe4",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/aspen/819b455a2fe4/apple-touch-icon.png"
+    },
     "status": "coming_soon",
     "license": "Apache-2.0",
     "plans": [
@@ -106,7 +165,6 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 0,
         "yearlyPrice": 0,
         "features": [
-          "\"Made with Aspen\" badge",
           "3 cloud projects",
           "Community support",
           "Full engine and editor (Apache-2.0)",
@@ -117,13 +175,10 @@ export const products: CatalogProduct[] = [
       {
         "tier": "pro",
         "name": "Aspen Pro",
-        "description": "Unlimited projects, cloud sync, and custom domains",
+        "description": "Unlimited cloud projects",
         "monthlyPrice": 1900,
         "yearlyPrice": 19000,
         "features": [
-          "Badge removed",
-          "Cloud sync across devices",
-          "Custom domains",
           "Everything in Free",
           "Priority builds (coming soon)",
           "Unlimited cloud projects"
@@ -132,14 +187,13 @@ export const products: CatalogProduct[] = [
       {
         "tier": "studio",
         "name": "Aspen Studio",
-        "description": "Collaboration and teams for studios shipping together",
+        "description": "Collaboration and teams for studios shipping together (coming soon)",
         "monthlyPrice": 9900,
         "yearlyPrice": 99000,
         "features": [
           "Everything in Pro",
-          "Priority support",
-          "Real-time collaboration and teams",
-          "Shared workspace projects"
+          "Real-time collaboration and teams (coming soon)",
+          "Shared workspace projects (coming soon)"
         ]
       }
     ]
@@ -148,6 +202,24 @@ export const products: CatalogProduct[] = [
     "id": "backfeed",
     "name": "Backfeed",
     "realm": "core",
+    "icon": "📣",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/favicon.ico",
+      "version": "d457079c5d39",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/backfeed/d457079c5d39/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2025-05-06",
     "license": "Apache-2.0",
@@ -161,8 +233,8 @@ export const products: CatalogProduct[] = [
         "features": [
           "In-app & email feedback capture",
           "Unlimited feedback submissions",
-          "Up to 2 projects",
-          "Up to 5 members"
+          "Unlimited members",
+          "Up to 2 projects"
         ]
       },
       {
@@ -172,7 +244,8 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 500,
         "yearlyPrice": 4800,
         "features": [
-          "AI feedback triage: auto-tag, sentiment & dedupe (coming soon)",
+          "AI auto-tagging and sentiment (coming soon)",
+          "AI duplicate detection",
           "Everything in Free plan",
           "Unlimited feedback",
           "Up to 10 projects"
@@ -202,6 +275,24 @@ export const products: CatalogProduct[] = [
     "id": "beacon",
     "name": "Beacon",
     "realm": "grid",
+    "icon": "🗼",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/favicon.ico",
+      "version": "8e03d0763671",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/beacon/8e03d0763671/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-02-09",
     "license": "Apache-2.0",
@@ -226,7 +317,7 @@ export const products: CatalogProduct[] = [
         "features": [
           "300 AI credits/month",
           "Unlimited conversations",
-          "Voice enabled"
+          "Voice dictation"
         ]
       },
       {
@@ -237,9 +328,8 @@ export const products: CatalogProduct[] = [
         "yearlyPrice": 13500,
         "features": [
           "1,000 AI credits/month",
-          "Priority support",
           "Unlimited conversations",
-          "Voice enabled"
+          "Voice dictation"
         ]
       }
     ]
@@ -248,6 +338,23 @@ export const products: CatalogProduct[] = [
     "id": "charm",
     "name": "Charm",
     "realm": "kindred",
+    "icon": "📿",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/charm/21690338175f/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/charm/21690338175f/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/charm/21690338175f/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/charm/21690338175f/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/charm/21690338175f/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/charm/21690338175f/icon-512.png"
+      },
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/charm/21690338175f/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/charm/21690338175f/favicon.ico",
+      "version": "21690338175f",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/charm/21690338175f/apple-touch-icon.png"
+    },
     "status": "coming_soon",
     "license": "Apache-2.0"
   },
@@ -255,50 +362,40 @@ export const products: CatalogProduct[] = [
     "id": "crystal",
     "name": "Crystal",
     "realm": "core",
-    "status": "coming_soon",
+    "icon": "💎",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/favicon.ico",
+      "version": "cc3e4213cfa9",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/crystal/cc3e4213cfa9/apple-touch-icon.png"
+    },
+    "status": "active",
+    "releaseDate": "2026-11-17",
     "license": "Proprietary",
     "plans": [
       {
         "tier": "free",
         "name": "Crystal Free",
-        "description": "Start monetizing your content",
+        "description": "Everything you need to monetize your content",
         "monthlyPrice": 0,
         "yearlyPrice": 0,
         "features": [
-          "10 posts/month",
-          "2 goals",
-          "3 membership tiers",
-          "Community support"
-        ],
-        "transactionFeeBps": 400
-      },
-      {
-        "tier": "pro",
-        "name": "Crystal Pro",
-        "description": "Creator monetization with full analytics",
-        "monthlyPrice": 1500,
-        "yearlyPrice": 14400,
-        "features": [
-          "10 goals",
-          "10 membership tiers",
           "Analytics dashboard",
-          "Priority support",
-          "Unlimited posts"
-        ],
-        "transactionFeeBps": 400
-      },
-      {
-        "tier": "team",
-        "name": "Crystal Team",
-        "description": "Full-featured creator monetization platform",
-        "monthlyPrice": 3900,
-        "yearlyPrice": 38400,
-        "features": [
-          "Dedicated support",
-          "Full analytics",
+          "Community support",
           "Unlimited goals",
-          "Unlimited posts",
-          "Unlimited tiers"
+          "Unlimited membership tiers",
+          "Unlimited posts"
         ],
         "transactionFeeBps": 400
       }
@@ -308,6 +405,24 @@ export const products: CatalogProduct[] = [
     "id": "eden",
     "name": "Eden",
     "realm": "armory",
+    "icon": "🌿",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/favicon.ico",
+      "version": "ba0666cde0de",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/eden/ba0666cde0de/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-01-01",
     "license": "Apache-2.0"
@@ -316,6 +431,24 @@ export const products: CatalogProduct[] = [
     "id": "facet",
     "name": "Facet",
     "realm": "fabric",
+    "icon": "🔶",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/favicon.ico",
+      "version": "b4b9be2fc88c",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/facet/b4b9be2fc88c/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-09-22",
     "license": "Apache-2.0",
@@ -330,6 +463,7 @@ export const products: CatalogProduct[] = [
           "AI generation with AI credits or your own key",
           "Code-first parametric modeling",
           "Community support",
+          "Conversational refinement",
           "Example models",
           "Self-hostable (Apache-2.0)",
           "Solid-geometry and exact B-rep (OCCT) kernels",
@@ -339,12 +473,10 @@ export const products: CatalogProduct[] = [
       {
         "tier": "pro",
         "name": "Facet Pro",
-        "description": "More AI credits, conversational refinement, and BYOK",
+        "description": "Monthly AI credits for managed generation",
         "monthlyPrice": 1900,
         "yearlyPrice": 19000,
         "features": [
-          "Bring your own LLM key (BYOK)",
-          "Conversational refinement",
           "Everything in Free",
           "More AI generation credits",
           "Priority models (coming soon)"
@@ -356,27 +488,28 @@ export const products: CatalogProduct[] = [
     "id": "fractal",
     "name": "Fractal",
     "realm": "grid",
+    "icon": "🔷",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/favicon.ico",
+      "version": "7c64c363704e",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/fractal/7c64c363704e/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-08-17",
     "license": "Proprietary",
     "plans": [
-      {
-        "tier": "free",
-        "name": "Fractal Free",
-        "description": "Deploy and experiment with cloud infrastructure",
-        "monthlyPrice": 0,
-        "yearlyPrice": 0,
-        "features": [
-          "$1 monthly usage credit",
-          "1 GB bandwidth/month",
-          "1 project",
-          "2 custom domains",
-          "3 services per project",
-          "500 MB storage",
-          "Community support",
-          "Shared compute resources"
-        ]
-      },
       {
         "tier": "hobby",
         "name": "Fractal Hobby",
@@ -384,7 +517,7 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 500,
         "yearlyPrice": 4800,
         "features": [
-          "$5 monthly usage credit",
+          "$5 monthly compute credit (CPU and memory)",
           "10 GB bandwidth/month",
           "10 GB storage",
           "10 services per project",
@@ -393,6 +526,7 @@ export const products: CatalogProduct[] = [
           "Community support",
           "Public buckets + global CDN",
           "Scale-to-zero when idle",
+          "Spending cap and usage alerts",
           "Video transcoding + media CDN"
         ]
       },
@@ -403,14 +537,14 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 2000,
         "yearlyPrice": 19200,
         "features": [
-          "$20 monthly usage credit",
+          "$20 monthly compute credit (CPU and memory)",
           "100 GB storage",
           "25 projects",
           "25 services per project",
           "50 GB bandwidth/month",
           "Auto-scaling",
-          "Priority support",
           "Public buckets + global CDN",
+          "Spending cap and usage alerts",
           "Unlimited custom domains",
           "Video transcoding + media CDN"
         ]
@@ -422,12 +556,12 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 5000,
         "yearlyPrice": 48000,
         "features": [
-          "$50 monthly usage credit",
+          "$50 monthly compute credit (CPU and memory)",
+          "300 GB storage included (up to 500 GB)",
           "500 GB bandwidth/month",
-          "500 GB storage",
           "Auto-scaling",
           "Public buckets + global CDN",
-          "SLA guarantee",
+          "Spending cap and usage alerts",
           "Unlimited custom domains",
           "Unlimited projects",
           "Unlimited services",
@@ -440,6 +574,24 @@ export const products: CatalogProduct[] = [
     "id": "garden",
     "name": "Garden",
     "realm": "codex",
+    "icon": "🌱",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/favicon.ico",
+      "version": "2e9f6a483744",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/garden/2e9f6a483744/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2025-06-20",
     "license": "Apache-2.0"
@@ -448,6 +600,24 @@ export const products: CatalogProduct[] = [
     "id": "halo",
     "name": "Halo",
     "realm": "core",
+    "icon": "😇",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/favicon.ico",
+      "version": "c23370885f29",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/halo/c23370885f29/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-11-12",
     "license": "Proprietary",
@@ -463,8 +633,8 @@ export const products: CatalogProduct[] = [
           "10 GB bandwidth/month",
           "500 MB media storage",
           "Community support",
-          "Custom domain",
           "Unlimited content types and entries",
+          "Unlimited team members",
           "Up to 25 products"
         ],
         "transactionFeeBps": 200
@@ -479,7 +649,6 @@ export const products: CatalogProduct[] = [
           "10 GB media storage",
           "500 GB bandwidth/month",
           "Advanced discounts",
-          "Priority support",
           "Unlimited products",
           "Up to 3 stores",
           "Video media (poster and MP4 transcoding)"
@@ -496,9 +665,8 @@ export const products: CatalogProduct[] = [
           "2 TB bandwidth/month",
           "50 GB media storage",
           "Advanced discounts",
-          "Custom agents",
-          "Dedicated support",
-          "SSO/SAML",
+          "Custom agents (coming soon)",
+          "SSO/SAML (coming soon)",
           "Unlimited products",
           "Up to 10 stores",
           "Video media (poster and MP4 transcoding)"
@@ -511,6 +679,24 @@ export const products: CatalogProduct[] = [
     "id": "harmony",
     "name": "Harmony",
     "realm": "armory",
+    "icon": "🦋",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/favicon.ico",
+      "version": "cf0024a9e687",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/harmony/cf0024a9e687/apple-touch-icon.png"
+    },
     "status": "coming_soon",
     "license": "Apache-2.0"
   },
@@ -518,6 +704,24 @@ export const products: CatalogProduct[] = [
     "id": "herald",
     "name": "Herald",
     "realm": "grid",
+    "icon": "🕊️",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/favicon.ico",
+      "version": "443d6811113b",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/herald/443d6811113b/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-09-18",
     "license": "Proprietary",
@@ -530,9 +734,9 @@ export const products: CatalogProduct[] = [
         "yearlyPrice": 0,
         "features": [
           "1 sending domain",
-          "3,000 emails/month (100/day)",
+          "3,000 emails/month",
           "Community support",
-          "Shared IP pool",
+          "Managed shared IP pool with warm-up",
           "Suppression list with bounce and complaint handling"
         ]
       },
@@ -546,13 +750,14 @@ export const products: CatalogProduct[] = [
           "5 sending domains",
           "50,000 emails/month",
           "Email support",
-          "Shared IP pool with managed reputation"
+          "Managed shared IP pool with warm-up",
+          "Spending cap and usage alerts"
         ]
       },
       {
         "tier": "growth",
         "name": "Herald Growth",
-        "description": "Managed shared IP pool with warm-up for growing senders",
+        "description": "Higher volume and more sending domains for growing senders",
         "monthlyPrice": 14900,
         "yearlyPrice": 134100,
         "features": [
@@ -560,34 +765,33 @@ export const products: CatalogProduct[] = [
           "450,000 emails/month",
           "Audit logs",
           "Managed shared IP pool with warm-up",
-          "Priority support"
+          "Spending cap and usage alerts"
         ]
       },
       {
         "tier": "scale",
         "name": "Herald Scale",
-        "description": "High-volume sending on a managed shared pool with SSO",
+        "description": "High-volume sending with unlimited sending domains",
         "monthlyPrice": 49900,
         "yearlyPrice": 449100,
         "features": [
           "1,500,000 emails/month",
+          "Audit logs",
           "Managed shared IP pool with warm-up",
-          "Priority support",
-          "SSO and audit logs",
+          "Spending cap and usage alerts",
+          "SSO (coming soon)",
           "Unlimited sending domains"
         ]
       },
       {
         "tier": "enterprise",
         "name": "Herald Enterprise",
-        "description": "Unlimited volume with SSO, SLA, and dedicated support",
+        "description": "Unlimited volume and sending domains",
         "monthlyPrice": 0,
         "yearlyPrice": 0,
         "features": [
-          "Dedicated IP available on request",
-          "Dedicated support",
-          "SLA",
-          "SSO and audit logs",
+          "Audit logs",
+          "SSO (coming soon)",
           "Unlimited sending domains",
           "Unlimited volume"
         ]
@@ -598,6 +802,24 @@ export const products: CatalogProduct[] = [
     "id": "keystone",
     "name": "Keystone",
     "realm": "fabric",
+    "icon": "🗝️",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/favicon.ico",
+      "version": "1df653e010b0",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/keystone/1df653e010b0/apple-touch-icon.png"
+    },
     "status": "coming_soon",
     "license": "Proprietary",
     "plans": [
@@ -609,12 +831,15 @@ export const products: CatalogProduct[] = [
         "yearlyPrice": 0,
         "features": [
           "\"Made with Keystone\" badge",
+          "50 AI credits a month when you add a card (Fast model, about 35 edits)",
+          "AI site generation and editing",
           "Community support",
-          "Freeform AI site generation with Omni credits",
           "Host on Fractal in your workspace (billed by your Fractal plan)",
+          "Image and file attachments",
           "Live preview and multi-turn editing",
           "Multi-page sites",
-          "Shareable read-only preview link"
+          "Shareable read-only preview link",
+          "Unlimited members"
         ]
       },
       {
@@ -624,11 +849,11 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 1900,
         "yearlyPrice": 19000,
         "features": [
+          "2,000 AI credits a month (about 30 new sites or 95 edits on Balanced)",
           "Badge removed",
           "Bring your own LLM key (BYOK) (coming soon)",
           "Design-system injection (bring your own tokens and components) (coming soon)",
           "Everything in Free",
-          "Image uploads (coming soon)",
           "Up to 10 sites"
         ]
       },
@@ -639,11 +864,10 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 4900,
         "yearlyPrice": 49000,
         "features": [
+          "6,000 AI credits a month (about 100 new sites or 285 edits on Balanced)",
           "Everything in Pro",
-          "Higher included credits",
           "Priority generation (coming soon)",
-          "Shared component manifests (coming soon)",
-          "Workspace with multiple seats"
+          "Shared component manifests (coming soon)"
         ]
       }
     ]
@@ -652,13 +876,50 @@ export const products: CatalogProduct[] = [
     "id": "kiln",
     "name": "Kiln",
     "realm": "grid",
+    "icon": "🔥",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/favicon.ico",
+      "version": "913d5c93cab6",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/kiln/913d5c93cab6/apple-touch-icon.png"
+    },
     "status": "active",
+    "releaseDate": "2026-09-25",
     "license": "Apache-2.0"
   },
   {
     "id": "lattice",
     "name": "Lattice",
     "realm": "grid",
+    "icon": "🔲",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/favicon.ico",
+      "version": "168a69450530",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/lattice/168a69450530/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-11-08",
     "license": "Apache-2.0"
@@ -667,6 +928,24 @@ export const products: CatalogProduct[] = [
     "id": "life-json",
     "name": "life.json",
     "realm": "codex",
+    "icon": "🧬",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/favicon.ico",
+      "version": "5740a0ea50e9",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/life-json/5740a0ea50e9/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-02-06",
     "license": "Apache-2.0"
@@ -675,6 +954,24 @@ export const products: CatalogProduct[] = [
     "id": "manifold",
     "name": "Manifold",
     "realm": "armory",
+    "icon": "➰",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/favicon.ico",
+      "version": "f2e51a7f3fdd",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/manifold/f2e51a7f3fdd/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-11-04",
     "license": "Apache-2.0",
@@ -700,7 +997,6 @@ export const products: CatalogProduct[] = [
         "features": [
           "100 GB storage",
           "500 GB bandwidth/month",
-          "Priority support",
           "Unlimited private repos",
           "Webhooks"
         ]
@@ -714,7 +1010,6 @@ export const products: CatalogProduct[] = [
         "features": [
           "1 TB storage",
           "2 TB bandwidth/month",
-          "Priority support",
           "Unlimited namespaces",
           "Unlimited private repos",
           "Webhooks"
@@ -723,9 +1018,90 @@ export const products: CatalogProduct[] = [
     ]
   },
   {
+    "id": "mantle",
+    "name": "Mantle",
+    "realm": "core",
+    "icon": "🌋",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/favicon.ico",
+      "version": "d749963f9c63",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/mantle/d749963f9c63/apple-touch-icon.png"
+    },
+    "status": "active",
+    "releaseDate": "2026-11-24",
+    "license": "Apache-2.0",
+    "plans": [
+      {
+        "tier": "free",
+        "name": "Mantle Free",
+        "description": "Run your front office on a budget",
+        "monthlyPrice": 0,
+        "yearlyPrice": 0,
+        "features": [
+          "Quotes, contracts, and inventory",
+          "Unlimited team members",
+          "Up to 10 invoices per month",
+          "Up to 100 contacts"
+        ]
+      },
+      {
+        "tier": "pro",
+        "name": "Mantle Pro",
+        "description": "Unlimited business operations for small teams",
+        "monthlyPrice": 800,
+        "yearlyPrice": 7200,
+        "features": [
+          "Everything in Free",
+          "Unlimited contacts",
+          "Unlimited invoices"
+        ]
+      },
+      {
+        "tier": "team",
+        "name": "Mantle Team",
+        "description": "Unlimited business operations for larger teams",
+        "monthlyPrice": 2000,
+        "yearlyPrice": 18000,
+        "features": [
+          "Everything in Pro"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nectar",
     "name": "Nectar",
     "realm": "armory",
+    "icon": "🍯",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/favicon.ico",
+      "version": "bb91ff58a78e",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/nectar/bb91ff58a78e/apple-touch-icon.png"
+    },
     "status": "coming_soon",
     "license": "Apache-2.0"
   },
@@ -733,6 +1109,24 @@ export const products: CatalogProduct[] = [
     "id": "odk",
     "name": "ODK",
     "realm": "armory",
+    "icon": "🇴",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/favicon.ico",
+      "version": "2cf2970c961b",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/odk/2cf2970c961b/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-11-08",
     "license": "Apache-2.0"
@@ -741,6 +1135,24 @@ export const products: CatalogProduct[] = [
     "id": "omni-cli",
     "name": "Omni CLI",
     "realm": "armory",
+    "icon": "⏣",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/favicon.ico",
+      "version": "78401a32e640",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/78401a32e640/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-01-27",
     "license": "Apache-2.0"
@@ -749,6 +1161,24 @@ export const products: CatalogProduct[] = [
     "id": "omni-terminal",
     "name": "Omni Terminal",
     "realm": "armory",
+    "icon": "⎉",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/favicon.ico",
+      "version": "5a69a3313d56",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/5a69a3313d56/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-02-27",
     "license": "Apache-2.0"
@@ -757,6 +1187,24 @@ export const products: CatalogProduct[] = [
     "id": "orin",
     "name": "Orin",
     "realm": null,
+    "icon": "🦦",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/favicon.ico",
+      "version": "a1b9de180503",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/orin/a1b9de180503/apple-touch-icon.png"
+    },
     "status": "coming_soon",
     "license": "Apache-2.0"
   },
@@ -764,6 +1212,24 @@ export const products: CatalogProduct[] = [
     "id": "persona-json",
     "name": "persona.json",
     "realm": "codex",
+    "icon": "🎭",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/favicon.ico",
+      "version": "f4b776cee434",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/persona-json/f4b776cee434/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-02-06",
     "license": "Apache-2.0"
@@ -772,8 +1238,25 @@ export const products: CatalogProduct[] = [
     "id": "prism",
     "name": "Prism",
     "realm": "core",
+    "icon": "📊",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/favicon.ico",
+      "version": "314913bb2346",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/prism/314913bb2346/apple-touch-icon.png"
+    },
     "status": "coming_soon",
-    "releaseDate": "2026-11-09",
     "license": "Apache-2.0",
     "plans": [
       {
@@ -787,7 +1270,8 @@ export const products: CatalogProduct[] = [
           "10,000 events/month",
           "30-day data retention",
           "Cookieless, privacy-first by default",
-          "Pageviews & custom events"
+          "Pageviews & custom events",
+          "Unlimited members"
         ]
       },
       {
@@ -801,8 +1285,7 @@ export const products: CatalogProduct[] = [
           "500,000 events/month",
           "Everything in Free",
           "GraphQL read API",
-          "Up to 10 products",
-          "Up to 5 members"
+          "Up to 10 products"
         ]
       },
       {
@@ -815,7 +1298,6 @@ export const products: CatalogProduct[] = [
           "5,000,000 events/month",
           "Everything in Pro",
           "GraphQL read API",
-          "Priority support",
           "Unlimited data retention",
           "Unlimited members",
           "Unlimited products"
@@ -827,6 +1309,24 @@ export const products: CatalogProduct[] = [
     "id": "rdk",
     "name": "RDK",
     "realm": "reality",
+    "icon": "⊗",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/favicon.ico",
+      "version": "0d7c00bda391",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/rdk/0d7c00bda391/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2025-10-31",
     "license": "Apache-2.0"
@@ -835,6 +1335,24 @@ export const products: CatalogProduct[] = [
     "id": "run",
     "name": "Run",
     "realm": "grid",
+    "icon": "🏃",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/favicon.ico",
+      "version": "f262baceea1a",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/run/f262baceea1a/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-10-31",
     "license": "Apache-2.0"
@@ -843,6 +1361,24 @@ export const products: CatalogProduct[] = [
     "id": "runa",
     "name": "Runa",
     "realm": "core",
+    "icon": "🌙",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/favicon.ico",
+      "version": "4f8c98077399",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/runa/4f8c98077399/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2025-12-21",
     "license": "Apache-2.0",
@@ -856,7 +1392,7 @@ export const products: CatalogProduct[] = [
         "features": [
           "1 GB file storage",
           "1,500 tasks",
-          "Up to 5 members",
+          "Unlimited members",
           "Up to 5 projects"
         ]
       },
@@ -870,8 +1406,7 @@ export const products: CatalogProduct[] = [
           "25,000 tasks",
           "5 assignees per task",
           "50 GB file storage",
-          "50 projects",
-          "Priority support"
+          "50 projects"
         ]
       },
       {
@@ -881,7 +1416,6 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 1400,
         "yearlyPrice": 13400,
         "features": [
-          "Dedicated support",
           "Unlimited assignees per task",
           "Unlimited file storage",
           "Unlimited projects",
@@ -894,6 +1428,24 @@ export const products: CatalogProduct[] = [
     "id": "sift",
     "name": "Sift",
     "realm": null,
+    "icon": "🧲",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/favicon.ico",
+      "version": "37b803e82699",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/sift/37b803e82699/apple-touch-icon.png"
+    },
     "status": "coming_soon",
     "license": "Apache-2.0"
   },
@@ -901,6 +1453,24 @@ export const products: CatalogProduct[] = [
     "id": "sigil",
     "name": "Sigil",
     "realm": "sigil",
+    "icon": "🖌️",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/favicon.ico",
+      "version": "a19765c1b1f5",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/sigil/a19765c1b1f5/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2023-10-30",
     "license": "Apache-2.0"
@@ -909,6 +1479,24 @@ export const products: CatalogProduct[] = [
     "id": "synapse",
     "name": "Synapse",
     "realm": "grid",
+    "icon": "🧠",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/favicon.ico",
+      "version": "96bbfda84397",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/synapse/96bbfda84397/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-09-20",
     "license": "Apache-2.0",
@@ -940,8 +1528,8 @@ export const products: CatalogProduct[] = [
           "90-day analytics retention",
           "All modalities (STT, TTS, images, embeddings)",
           "Pay-as-you-go managed credits (15% margin)",
-          "Priority support",
-          "Smart routing (cost, quality, latency)"
+          "Smart routing (cost, quality, latency)",
+          "Spending cap and usage alerts"
         ]
       },
       {
@@ -955,10 +1543,10 @@ export const products: CatalogProduct[] = [
           "1M requests/mo, then $0.10 per 1K",
           "All modalities (STT, TTS, images, embeddings)",
           "Pay-as-you-go managed credits (15% margin)",
-          "Priority support",
           "Smart routing (cost, quality, latency)",
-          "Team workspaces with roles",
-          "Unlimited API keys"
+          "Spending cap and usage alerts",
+          "Unlimited API keys",
+          "Unlimited workspaces"
         ]
       }
     ]
@@ -967,6 +1555,24 @@ export const products: CatalogProduct[] = [
     "id": "taproot",
     "name": "Taproot",
     "realm": "armory",
+    "icon": "🫚",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/favicon.ico",
+      "version": "8d19db4ce0ce",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/taproot/8d19db4ce0ce/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-11-03",
     "license": "Apache-2.0"
@@ -975,6 +1581,24 @@ export const products: CatalogProduct[] = [
     "id": "thornberry",
     "name": "Thornberry",
     "realm": "sigil",
+    "icon": "🍓",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/favicon.ico",
+      "version": "89073ef8921a",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/thornberry/89073ef8921a/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-07-06",
     "license": "Apache-2.0"
@@ -983,6 +1607,24 @@ export const products: CatalogProduct[] = [
     "id": "thrivestream",
     "name": "Thrivestream",
     "realm": "kindred",
+    "icon": "📡",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/favicon.ico",
+      "version": "68673bfc102e",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/68673bfc102e/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-06-05",
     "license": "Proprietary"
@@ -991,6 +1633,24 @@ export const products: CatalogProduct[] = [
     "id": "vortex",
     "name": "Vortex",
     "realm": "grid",
+    "icon": "🌪️",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/favicon.ico",
+      "version": "fc4f5bcb04c9",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/vortex/fc4f5bcb04c9/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2026-09-20",
     "license": "Apache-2.0",
@@ -1035,11 +1695,9 @@ export const products: CatalogProduct[] = [
         "features": [
           "250,000 executions/month",
           "All integrations",
-          "Audit logs",
+          "Audit log API",
           "Custom plugins",
-          "Priority support",
-          "SLA guarantee",
-          "SSO/SAML",
+          "SSO/SAML (coming soon)",
           "Unlimited connected accounts",
           "Unlimited users",
           "Unlimited workflows"
@@ -1051,6 +1709,24 @@ export const products: CatalogProduct[] = [
     "id": "zenpetal",
     "name": "Zenpetal",
     "realm": "sigil",
+    "icon": "🌺",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/mark-mono.svg",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/favicon.ico",
+      "version": "8fcf9aea4cb8",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/8fcf9aea4cb8/apple-touch-icon.png"
+    },
     "status": "active",
     "releaseDate": "2023-10-30",
     "license": "Apache-2.0"

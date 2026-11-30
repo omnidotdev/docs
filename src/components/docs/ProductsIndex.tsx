@@ -5,6 +5,9 @@ import { products as catalog } from "@/lib/catalog/generated/catalog";
 import { PRODUCT_REALMS } from "@/lib/productRealms";
 import { cn } from "@/lib/utils";
 import realmsData from "../../../realms.json";
+import ProductMark from "./ProductMark";
+
+import type { CatalogProduct } from "@/lib/catalog/generated/catalog";
 
 interface ProductEntry {
   /** Product id (URL slug). */
@@ -15,6 +18,8 @@ interface ProductEntry {
   realm: string;
   /** Canonical docs URL. */
   url: string;
+  /** Catalog product, for its logo or emoji. Absent if not in the catalog. */
+  product?: CatalogProduct;
 }
 
 /** Title case a product id as a display-name fallback. */
@@ -26,12 +31,17 @@ const titleCase = (id: string): string =>
 
 /** Every public product that has docs, enriched from the omni-api catalog. */
 const ENTRIES: ProductEntry[] = Object.entries(PRODUCT_REALMS)
-  .map(([id, realm]) => ({
-    id,
-    realm,
-    name: catalog.find((product) => product.id === id)?.name ?? titleCase(id),
-    url: `/products/${id}`,
-  }))
+  .map(([id, realm]) => {
+    const product = catalog.find((candidate) => candidate.id === id);
+
+    return {
+      id,
+      realm,
+      name: product?.name ?? titleCase(id),
+      url: `/products/${id}`,
+      product,
+    };
+  })
   .sort((a, b) => a.name.localeCompare(b.name));
 
 /** Realms that actually have at least one product, in realms.json order. */
@@ -110,12 +120,21 @@ const ProductsIndex: React.FC = () => {
           <a
             key={entry.id}
             href={entry.url}
-            className="flex flex-col gap-2 rounded-xl border p-4 transition-colors hover:bg-accent"
+            className="flex items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-accent"
           >
-            <span className="font-medium">{entry.name}</span>
-            <Badge variant="secondary" className="self-start uppercase">
-              {entry.realm}
-            </Badge>
+            {entry.product && (
+              <ProductMark
+                product={entry.product}
+                className="size-10 text-3xl"
+              />
+            )}
+
+            <span className="flex min-w-0 flex-col gap-2">
+              <span className="font-medium">{entry.name}</span>
+              <Badge variant="secondary" className="self-start uppercase">
+                {entry.realm}
+              </Badge>
+            </span>
           </a>
         ))}
       </div>

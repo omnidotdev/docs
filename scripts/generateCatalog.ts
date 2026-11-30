@@ -8,10 +8,10 @@
  * build against, so a build without egress (CI, or an omni-api outage) still
  * ships the last good catalog; it re-runs on every build to keep it fresh.
  *
- * Two things are vendored: the fields the sidebar badges need (name, status,
- * releaseDate) and, per product, its pricing plans (tier, price, marketing
- * features, platform fee) so pricing tables in the docs render from the SSOT
- * instead of hardcoded numbers. Plans come from a second query since the
+ * Two things are vendored: the fields the sidebar badges and product marks need
+ * (name, status, releaseDate, emoji icon, logo kit) and, per product, its
+ * pricing plans (tier, price, marketing features, platform fee) so pricing
+ * tables in the docs render from the SSOT instead of hardcoded numbers. Plans come from a second query since the
  * providers client does not fetch them. Never hand-edit `catalog.ts`.
  */
 
@@ -148,6 +148,9 @@ const products = [...catalog.products]
     id: p.id,
     name: p.name,
     realm: p.realm,
+    icon: p.icon,
+    // absolute, content-hashed URLs; absent until the product has a logo
+    logo: p.logo,
     status: p.status,
     releaseDate: p.releaseDate,
     license: p.license,
@@ -180,10 +183,35 @@ export interface CatalogPlan {
   transactionFeeBps?: number;
 }
 
+/**
+ * A product's generated logo kit. Every value is an absolute, content-hashed
+ * URL (a changed logo gets new URLs), so the files are safe to cache forever.
+ */
+export interface CatalogProductLogo {
+  /** Content hash of the logo master; changes whenever the logo changes. */
+  version: string;
+  /** Vector mark in the brand color (absent when the master is raster). */
+  svg?: string;
+  /** Single-color vector mark, when one exists. */
+  mono?: string;
+  /** Transparent PNG renders of the mark, keyed by pixel size. */
+  png: Record<"64" | "128" | "256" | "512", string>;
+  /** Multi-size favicon (16, 32, 48). */
+  favicon: string;
+  /** 180px icon on a white tile for iOS home screens. */
+  appleTouchIcon: string;
+  /** PWA manifest icons, keyed by pixel size. */
+  pwa: Record<"192" | "512", string>;
+}
+
 export interface CatalogProduct {
   id: string;
   name: string;
   realm: string | null;
+  /** Catalog emoji, the fallback mark for a product without a logo. */
+  icon?: string;
+  /** Logo kit. Absent until the product has a logo; fall back to \`icon\`. */
+  logo?: CatalogProductLogo;
   /** Lifecycle status, e.g. "active" or "coming_soon". */
   status?: string;
   /** ISO release date. Absent means the product has not launched yet. */
