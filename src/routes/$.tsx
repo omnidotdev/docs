@@ -25,7 +25,7 @@ import {
 } from "react";
 
 import browserCollections from "fumadocs-mdx:collections/browser";
-import { RealmTOC } from "@/components/docs";
+import { ProductMark, RealmTOC } from "@/components/docs";
 import {
   RotatingBanner,
   SidebarDrawerReveal,
@@ -35,6 +35,11 @@ import {
   SidebarSeparator,
 } from "@/components/layout";
 import { LLMCopyButton, ViewOptions } from "@/components/llm";
+import {
+  productForUrl,
+  productLogoSrc,
+  stripLeadingIcon,
+} from "@/lib/catalog/productMark";
 import { app } from "@/lib/config";
 import { useSidebarEscClose } from "@/lib/hooks/useSidebarEscClose";
 import { useSidebarScrollPersistence } from "@/lib/hooks/useSidebarScrollPersistence";
@@ -320,9 +325,22 @@ const clientLoader = browserCollections.docs.createClientLoader<
       frontmatter.sourceUrl ??
       `${GITHUB_REPO_URL}/blob/${GITHUB_BRANCH}/${CONTENT_PATH}/${path}.mdx`;
 
+    // a product's own page leads with its logo in place of the title emoji
+    const product = productForUrl(pathname);
+    const hasLogo = !!productLogoSrc(product);
+
     return (
       <DocsPage toc={toc}>
-        <DocsTitle>{frontmatter.title}</DocsTitle>
+        <DocsTitle>
+          {product && hasLogo ? (
+            <span className="flex items-center gap-3">
+              <ProductMark product={product} className="size-9" />
+              {stripLeadingIcon(frontmatter.title)}
+            </span>
+          ) : (
+            frontmatter.title
+          )}
+        </DocsTitle>
 
         <DocsDescription>{frontmatter.description}</DocsDescription>
 
