@@ -39,7 +39,7 @@ after publishing appear there without publishing again.
 
 ## Host on Fractal
 
-Select **Host on Fractal** to deploy your site as a live site on
+Select **Publish live** to deploy your site as a live site on
 [Fractal](/products/fractal), Omni's cloud. The site belongs to your
 **workspace**, not to Keystone:
 
@@ -63,12 +63,19 @@ and every page is served (the home page at `/`, other pages at `/<page>`).
 Hosted sites **scale to zero** when idle, so an unvisited site uses no compute;
 the first visit after a quiet spell can take a moment while it wakes up.
 
-A newly hosted site is built first, which usually takes under a minute. Until it
-is live, its address shows a short page saying the site is almost ready; the
-page refreshes on its own and shows the site as soon as it is up.
+Your site's address shows in the publish dialog as soon as you publish, with
+**Copy link** and **Visit** buttons and its status:
 
-After further changes, select **Republish on Fractal** to update the same site at
-the same address. Republishing keeps any custom domain you attached.
+- **Building**: a newly hosted site is built first, which usually takes under a
+  minute. Until it is live, its address shows a short page saying the site is
+  almost ready; the page refreshes on its own and shows the site as soon as it
+  is up.
+- **Live**: the site is served at its address.
+- **Failed**: the site could not be built this time. Select **Try again** to
+  publish it again.
+
+After further changes, select **Republish** to update the same site at the same
+address. Republishing keeps your custom domain, and the site stays on it.
 
 If a hosted deploy cannot run for another reason, Keystone gives you a preview
 link so you always leave with a working URL. Try hosting again later.
@@ -130,15 +137,74 @@ stays in the workspace's repository on Arbor. See
 
 ## Custom domains
 
-For a site hosted on Fractal, enter a domain such as `www.example.com` in the
-**Custom domain** field before you select **Host on Fractal**.
+Once your site is hosted, you can serve it on a domain you own, such as
+`example.com` or `shop.example.com`. Your site keeps working at its
+`fractaldeploy.app` address the whole time you set the domain up.
 
-1. Enter the domain and select **Host on Fractal** (or **Republish on Fractal**).
-2. Keystone shows the DNS records to add, as a table of **Type**, **Name**, and
-   **Value**.
-3. Add those records at your domain registrar or DNS provider.
-4. Once DNS has propagated, your site is served on your domain, with HTTPS handled
-   for you.
+1. Open **Publish** and, under **Custom domain**, enter your domain and select
+   **Connect domain**. You can paste a full address; Keystone keeps only the
+   domain.
+2. Keystone shows the DNS records to add. Each record has a **Name** and a
+   **Value**, each with a copy button, and a note on what it is for. Sign in
+   where your domain's DNS is managed (usually where you bought the domain),
+   open its DNS settings, and add each record exactly as shown. Names are given
+   the way most DNS settings ask for them: `@` means the root domain itself.
+3. Keystone checks your records automatically and marks each one **Found** as
+   soon as public DNS shows it. Select **Check now** to check straight away.
+
+The domain moves through four steps, shown in the dialog:
+
+| Step | What happens |
+|---|---|
+| **Add DNS records** | First a TXT record that proves you own the domain. Once it is found, Keystone asks for the records that point the domain at your site and let its SSL certificate be issued |
+| **Verify** | Your records are in and are being confirmed, which usually takes a few minutes |
+| **Secure with SSL** | A certificate is issued for your domain, so it serves over HTTPS |
+| **Live** | Your site serves on your domain, marked **Primary**, with **Copy link** and **Open** |
+
+DNS changes usually show up within minutes, and can take up to 48 hours,
+depending on your DNS provider. You can close the dialog meanwhile; the setup
+carries on, and the dialog shows where it stands when you open it again.
+
+Once the domain is live, it becomes your site's address everywhere in Keystone,
+and the `fractaldeploy.app` address redirects to it, so links you shared
+before keep working.
+
+### Root domains and www
+
+Your site answers on both the root domain and its `www`, whichever you connect:
+
+- **Connect the root domain** (`example.com`): `www.example.com` redirects to
+  it.
+- **Connect `www`** (`www.example.com`): `example.com` redirects to it.
+
+Once you have confirmed you own the domain, Keystone lists the records for the
+other host too; add them like the rest, and the redirect is secured with SSL.
+Another subdomain (`shop.example.com`) stands alone.
+
+Some DNS providers accept a CNAME record on the root domain; others call the
+same record ALIAS or ANAME. Keystone reads your domain's DNS provider and shows
+the record type to use. If your provider cannot point a root domain at a site
+at all, Keystone says so and offers **Use www.example.com instead**; then skip
+the root domain's records and forward `example.com` to `www.example.com` in
+your provider's domain forwarding settings.
+
+If your DNS provider can proxy traffic for a record, turn that off and set
+each record to **DNS only**, or the domain cannot be verified.
+
+### Domain problems
+
+| What you see | What to do |
+|---|---|
+| **Upgrade needed** | The workspace's Fractal plan has no custom domain left. Select **Upgrade your Fractal plan**; your site keeps working at its `fractaldeploy.app` address meanwhile |
+| **In use elsewhere** | The domain is connected to another site or service. Remove it there first, or use a different domain |
+| **Action needed** | The ownership record holds a different value, or was missing for a week and the domain was released. Update or add the record exactly as shown |
+
+### Remove a domain
+
+Select **Remove domain** and confirm. Your site stops serving on the domain
+right away and goes back to its `fractaldeploy.app` address. To use the domain
+again, connect and verify it from the start. The DNS records stay at your DNS
+provider until you delete them there.
 
 Custom domains count toward your workspace's Fractal plan; the site's own
 `fractaldeploy.app` address does not. To add more custom domains than the plan
