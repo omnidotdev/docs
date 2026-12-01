@@ -202,6 +202,10 @@ export interface CatalogProductLogo {
   appleTouchIcon: string;
   /** PWA manifest icons, keyed by pixel size. */
   pwa: Record<"192" | "512", string>;
+  /** Opaque 1024px native app icon: the mark on the \`adaptive.background\` tile. */
+  appIcon?: string;
+  /** Android adaptive icon layers, 1024px each. */
+  adaptive?: { foreground: string; monochrome?: string; background: string };
 }
 
 export interface CatalogProduct {
