@@ -58,6 +58,11 @@ is live, it replaces that address. Changing the domain starts a new
 verification for the new one, and removing it brings the `*.fractaldeploy.app`
 address back.
 
+Only an address the service already had is kept. A service that had no
+`*.fractaldeploy.app` address when the custom domain was added (for example,
+one created with the custom domain) has no public address until the custom
+domain is verified and pointed at Fractal.
+
 The code in the record is tied to your project, so the same domain needs a new
 record if you move it to a service in another project. A domain verified for
 one project cannot be connected to a service in a different project until it is
@@ -139,7 +144,8 @@ restarts it automatically, so a domain recovers on its own once the DNS records
 are correct.
 
 Your existing `*.fractaldeploy.app` URL keeps serving until the custom domain is
-live, so there is never a gap while it finishes setting up.
+live, so there is no gap while it finishes setting up (unless the service had
+no such address, as described in [Verify ownership](#verify-ownership)).
 
 ## Plan limits
 
