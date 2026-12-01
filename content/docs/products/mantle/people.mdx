@@ -43,6 +43,10 @@ newsroom tips desk.
   on Internal team member for people inside your own business, so they can be
   told apart from clients and partners.
 - **Email addresses**: add as many as needed. Press **Enter** after each one.
+  Turn on **Email consent** when the contact agreed to receive marketing email.
+  [Herald audiences built from Mantle](/products/mantle/workspace-settings#herald-audiences)
+  only include contacts with consent, and Mantle turns it off when the contact
+  unsubscribes from one.
 - **Tags**: toggle the suggested tags (employee, client, prospect, active,
   inactive, design, engineering, research, leadership, contractor) or type your
   own and press **Enter** or **,** to add it. Tags are saved in lowercase.
@@ -152,7 +156,7 @@ fields such as emails and tags are joined with a semicolon (`;`).
 
 | Importing | Columns |
 | --- | --- |
-| Contacts | `firstName`, `lastName`, `emails`, `phone`, `avatarUrl`, `tags`, `internal`, `notes` |
+| Contacts | `firstName`, `lastName`, `emails`, `phone`, `avatarUrl`, `tags`, `internal`, `emailConsent`, `notes` |
 | Companies | `name`, `website`, `industry`, `phone`, `email`, `addressLine1`, `addressLine2`, `city`, `state`, `postalCode`, `country`, `notes` |
 
 Exports include each custom field as its own column, named after the field,
@@ -160,7 +164,8 @@ with the values as shown in Mantle. Import does not read custom fields; fill
 them in on each record after importing.
 
 Separate multiple emails or tags in one cell with a semicolon, and write
-`true` in `internal` for internal team members. A file exported from Mantle can
+`true` in `internal` for internal team members and in `emailConsent` for
+contacts who agreed to marketing email. A file exported from Mantle can
 be imported again as is. Import always adds new records; it does not update or
 merge existing ones, so importing the same file twice creates duplicates.
 
