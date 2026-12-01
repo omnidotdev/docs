@@ -241,7 +241,7 @@ curl http://localhost:6000/v1/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer your-api-key" \
   -d '{
-    "model": "dall-e-3",
+    "model": "gpt-image-2.6-flare",
     "prompt": "A sunset over mountains",
     "n": 1,
     "size": "1024x1024"
@@ -255,38 +255,54 @@ Response:
   "created": 1700000000,
   "data": [
     {
-      "url": "https://..."
+      "b64_json": "iVBORw0KGgo..."
     }
   ]
 }
 ```
 
+Only the parameters you set are sent, translated for the model. The GPT Image models (`gpt-image-2`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2.6-flare`, and `gpt-image-2.6-sunburst`) accept:
+
+| Parameter | Accepted values |
+|-----------|-----------------|
+| `n` | 1 to 10 |
+| `size` | `1024x1024`, `1536x1024`, `1024x1536`, or `auto` |
+| `quality` | `low`, `medium`, `high`, or `auto` |
+| `background` | `auto`, `transparent`, or `opaque` |
+| `output_format` | `png`, `jpeg`, or `webp` |
+| `output_compression` | 0 to 100, with `jpeg` or `webp` only |
+| `moderation` | `auto` or `low` |
+| `response_format` | `b64_json` (the default) or `url` |
+
+GPT Image models always return base64. Ask for `response_format: "url"` to get the image as a `data:` URL in `url` instead. Values carried over from the retired DALL-E models are mapped: `hd` quality is `high`, `standard` is `medium`, and the `1792x1024` and `1024x1792` sizes become `1536x1024` and `1024x1536`. A value the model cannot take, such as `256x256`, a custom size, or `style`, returns `400` before any provider call or charge. So does a model its provider has retired (`dall-e-2`, `dall-e-3`, `gpt-image-1`, and from December 1, 2026, `gpt-image-1.5` and `gpt-image-1-mini`), with the recommended replacement named in the error.
+
+Image edits are translated the same way.
+
 ## POST /v1/images/edits
 
-Generate images from 1 to 16 reference images and a prompt. Requires an [image generation provider](/products/synapse/providers#image-generation-providers) configured. Accepts multipart form data (up to 64 MiB); every field is forwarded to the provider unchanged.
+Generate images from 1 to 16 reference images and a prompt. Requires an [image generation provider](/products/synapse/providers#image-generation-providers) configured. Accepts multipart form data (up to 64 MiB). Fields are checked and translated as for [generations](#post-v1imagesgenerations); the rest of the form is forwarded unchanged.
 
 ```bash
 curl http://localhost:6000/v1/images/edits \
   -H "Authorization: Bearer your-api-key" \
-  -F "model=openai/gpt-image-1.5" \
+  -F "model=openai/gpt-image-2.6-flare" \
   -F "prompt=A sticker of a fox in the style of the references" \
   -F "image[]=@style-one.png" \
   -F "image[]=@style-two.png" \
   -F "quality=medium" \
-  -F "size=1024x1024" \
-  -F "input_fidelity=high"
+  -F "size=1024x1024"
 ```
 
 | Field | Description |
 |-------|-------------|
-| `model` | Required. Managed keys support `gpt-image-1.5` and `gpt-image-1-mini` |
+| `model` | Required. Managed keys support the GPT Image models listed under [generations](#post-v1imagesgenerations) |
 | `prompt` | Required |
 | `image[]` | Required, 1 to 16 files |
 | `mask` | Optional mask image |
 | `quality` | `low`, `medium`, `high`, or `auto` |
 | `size` | `1024x1024`, `1024x1536`, `1536x1024`, or `auto` |
 | `n` | 1 to 10 (default 1) |
-| `input_fidelity` | `high` or `low` |
+| `input_fidelity` | `high` or `low`. Only `gpt-image-1.5` takes it, so it is dropped for every other model |
 
 Response:
 
@@ -342,6 +358,8 @@ curl http://localhost:6000/v1/audio/speech \
   }' \
   --output speech.mp3
 ```
+
+Speech is billed per input character at the model's price, and the response carries the same [cost headers](#per-call-cost) and [charge id](#charge-ids) as other billed requests.
 
 ## POST /mcp/tools/list
 
@@ -457,7 +475,7 @@ ok
 
 ## Per-call cost
 
-Every billed LLM request reports what it cost. Non-streamed `/v1/chat/completions` and `/v1/messages` responses carry three headers:
+Every billed request reports what it cost. Non-streamed `/v1/chat/completions` and `/v1/messages` responses, image generations and edits, and speech carry three headers:
 
 | Header | Meaning |
 |--------|---------|
@@ -477,6 +495,22 @@ The same figures appear as a `synapse_cost` object on the response `usage`. Stre
 ```
 
 The cost covers every billed attempt of the request: a cached response is costed like a served one, a failed-over request reports the model that served it, and an escalated cascade reports both attempts. BYOK requests report zero (you pay your provider directly). Requests without a billing identity report no cost.
+
+A stream the provider fails partway is charged only what it delivered: the usage the provider reported, or otherwise the output streamed to you. The estimated prompt is not charged unless the provider reported it.
+
+## Charge ids
+
+Every request that spends your credit wallet names its charge in the `x-synapse-charge-id` header: comma-separated ids, each the key of one wallet debit. Pass an id to the billing charge reversal to refund a call your product could not use.
+
+| Endpoint | Where the charge id appears |
+|----------|-----------------------------|
+| `/v1/chat/completions`, `/v1/messages` (non-streamed) | Header, plus a top-level `charge_ids` array in the JSON body |
+| `/v1/chat/completions` (streamed) | Header on the initial response, plus an SSE comment line `: x-synapse-charge-id: <ids>` just before `data: [DONE]` |
+| `/v1/messages` (streamed) | Header on the initial response, plus a `synapse_charge` event (`{"type":"synapse_charge","charge_ids":[...]}`) just before `message_stop` |
+| `/v1/images/generations`, `/v1/images/edits` | Header, plus a top-level `charge_ids` array |
+| `/v1/audio/speech` | Header only (the body is audio) |
+
+Standard OpenAI and Anthropic SDKs skip the end-of-stream marker. A stream is settled before its end is sent, so a reversal made right after the stream finishes normally finds the debit. A reversal can still answer not found, because a settlement is retried in the background or a request cost nothing: retry it a few times over about 10 seconds before giving up. BYOK requests and products billed from an included allowance have no wallet debit, so they carry no charge id.
 
 ## SDK Compatibility
 
