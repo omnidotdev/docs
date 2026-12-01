@@ -91,6 +91,37 @@ kept with the site; PDFs and text files are not stored. A message with
 attachments uses more [AI credits](/products/keystone/credits) than the same
 message without them.
 
+### Paste links to pages and images
+
+You can also point Keystone at something on the web by pasting its link into
+your message, for example "Put the logo from
+https://commons.wikimedia.org/wiki/File:Example.svg in the header" or "Write
+an About page using the details on https://example.com/about". Links work with
+or without `https://`. Keystone reads up to 5 links per message:
+
+- **A link to an image** (PNG, JPEG, WebP, GIF, or SVG) is saved to your site
+  as one of its images, the same as an attached image, so a page can show it.
+  An SVG is saved as a PNG
+- **A link to a file page on Wikimedia Commons or Wikipedia** saves the file
+  itself rather than the page around it
+- **A link to a web page** gives Keystone the page's title, description, and
+  text to work from, such as facts to quote or a layout to describe. When your
+  message asks for a logo or an image from that page, Keystone also saves the
+  page's logo or main image to your site
+
+Images saved from links are checked for harmful content like attached images,
+have their embedded details removed, appear in **Site images**, and count
+toward the site's 40-image limit. Page text is used for that message only and
+is not stored.
+
+Keystone opens only public web addresses. A link that needs a sign-in, points
+to a private or internal address, is too large, or isn't a page or image
+can't be read; the message still goes through, and the reply and a notice
+under the chat say which link couldn't be used and why. To use something
+Keystone can't open, attach the file or paste its text instead. A message with
+links uses more [AI credits](/products/keystone/credits), since what Keystone
+reads is sent to the AI model.
+
 ### Enhance a prompt
 
 Open **Options** (the sliders button beside send) and select **Enhance
