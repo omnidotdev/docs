@@ -1,0 +1,30 @@
+---
+title: 🙉 Hear Less
+description: Audio moderation that screens speech like text
+---
+
+import { ProductOverview } from "@/components/docs";
+import { PiWaveformFill, PiShieldCheckFill } from "react-icons/pi";
+
+<ProductOverview
+  tags={[
+    {
+      label: "Audio Moderation",
+      icon: <PiWaveformFill />,
+      className: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-300",
+    },
+    {
+      label: "Moderation Suite",
+      icon: <PiShieldCheckFill />,
+      className: "bg-stone-100 text-stone-800 dark:bg-stone-900/20 dark:text-stone-300",
+    },
+  ]}
+/>
+
+**Omni Hear Less** is an audio moderation service written in Rust. It transcribes speech with a self-hosted speech recognition model and screens the transcript through [Say Less](/products/say-less), so voice content gets the same moderation as text.
+
+Hear Less is part of Omni's moderation suite with [Say Less](/products/say-less) and [See Less](/products/see-less). Each one is its own product, and the suite will be offered together with one key, one policy and one bill.
+
+## Documentation coming soon
+
+Hear Less is not yet generally available. Documentation will be published here at launch.
