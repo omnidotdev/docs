@@ -143,6 +143,10 @@ Attach persistent storage with a mount path, size, and optional storage class:
 | `size` | `10Gi` |
 | `storageClass` | cluster default if omitted |
 
+Sizes use `Ki`, `Mi`, `Gi`, `M`, or `G` (for example `500Mi` or `10Gi`). A
+project's volumes together must fit within your plan's storage, so a new or
+larger volume that would take them past it is refused.
+
 Volume size can be increased but not shrunk. The dashboard shows live disk usage
 per volume so you can see how full each one is.
 
