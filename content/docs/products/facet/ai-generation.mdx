@@ -32,6 +32,10 @@ and tries to repair it a couple of times before showing you a message. Because
 generation opens its own tab, the model you were working on is always left
 untouched, whether or not generation produces a working result.
 
+If the AI answers with no code, code that cannot run, or a change that leaves the
+part as it was, Facet asks it once more before showing a message. A generation
+or change that still fails offers **Try again**.
+
 ## Access and credits
 
 Local modeling and export never require an account and always run on your
@@ -56,6 +60,12 @@ month, or once your workspace has bought a credit pack. On Free, the panel links
 to your Omni account to buy credits or upgrade, and you can always generate with
 your own Synapse key instead. When your balance runs out, generation stops before
 anything is charged. Purchased credits do not expire at the end of the month.
+
+Managed generation refunds the credits for answers you could not use: an answer
+with no usable code, an attempt that still did not build after its repairs, and a
+result that never reached you. Refunds are limited to 10 failed generations and a
+set amount of AI usage per workspace each day. A request the AI declines, or one
+too large to finish in one answer, is still charged.
 
 <Callout type="warn">
 With Pro or purchased credits, you generate on your workspace's credit balance.
