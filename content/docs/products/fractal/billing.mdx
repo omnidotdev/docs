@@ -17,9 +17,12 @@ plans and prices.
 Fractal has no free plan: Hobby is the entry plan, and Pro includes a
 **14-day free trial**. A workspace needs a plan before it can deploy, and its
 **Billing** settings show **No plan** until you choose one.
-When the trial ends, add a payment method to continue. If you do not, your
-services are paused (scaled to zero) and your data is retained for a grace period
-so you can pick up where you left off by adding a card.
+Starting the trial asks for a payment method, and you are not charged until the
+trial ends. When it ends, Pro continues on that payment method unless you cancel
+first. If no payment method is on file when the trial ends, your services are
+paused (scaled to zero) right away, and your data is kept for 30 days so you
+can pick up where you left off by choosing a plan (see
+[If a workspace has no plan](#if-a-workspace-has-no-plan)).
 
 ## How usage-based billing works
 
@@ -35,6 +38,9 @@ rates:
   included storage.
 - **Object storage** (buckets and backups) is billed per GB-month past your plan's
   included object storage, at a lower rate than volume storage.
+
+Each running container's compute is metered on the greater of its reserved
+resources (its CPU and memory requests) and what it actually uses.
 
 Projects, services, custom domains, and team seats are plan features, not metered
 usage. Public object-storage buckets and their CDN are included on every plan (see
@@ -64,8 +70,39 @@ Open your workspace **Billing** settings to see your plan and usage. Changing pl
 updating payment methods, and invoices are handled in [Billing](/help/billing) on your
 Omni account, which **Manage Subscription** and **Invoices** link to. Any account
 credit the workspace has is shown here too and applies to your next invoice.
-Upgrades are prorated immediately; downgrades apply a credit to your next cycle. If you cancel, your data is retained unless you request
-deletion, and you are warned before any deletion.
+Upgrades are prorated immediately; downgrades apply a credit to your next cycle.
+If you cancel and no other plan covers the workspace, it pauses when the
+subscription ends, as described below.
+
+## If a workspace has no plan
+
+A workspace has no plan when its trial ends with no payment method on file, or
+when its subscription ends unpaid or is canceled. Its services are paused right
+away (scaled to zero), and everything is kept for a while before it is deleted:
+
+1. **Day 0:** the workspace pauses. Its projects, apps, and data are kept.
+2. **7 days before deletion** (day 23): the workspace's billing contact gets an
+   email that the workspace will be deleted in 7 days.
+3. **1 day before deletion** (day 29): a final email that it will be deleted
+   tomorrow.
+4. **Day 30:** the workspace's projects, apps, and data are deleted.
+5. **For 7 more days**, [support@omni.dev](mailto:support@omni.dev) can still
+   restore them. After that, Fractal takes a final backup of each database and
+   storage volume and permanently deletes the workspace. All of its backups,
+   including the final ones, are deleted no later than 90 days after they were
+   made.
+
+Choose a plan at any point before then, by adding a card for Pro or switching
+to Hobby on the workspace's plan page in [Billing](/help/billing), and the
+deletion is canceled: everything comes back as it was, and the clock starts
+over if the workspace pauses again later.
+
+To keep a copy of your data, download your database backups from the
+**Backups** tab of each database (see [Backups](/products/fractal/backups)),
+which works while the workspace is paused. For anything else, write to
+[support@omni.dev](mailto:support@omni.dev) before it is deleted.
+
+This applies to workspaces paused on or after November 29, 2026.
 
 ## Running on your own cluster
 
