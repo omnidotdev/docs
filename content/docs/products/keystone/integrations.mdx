@@ -10,8 +10,9 @@ your design. Blocks show live data in the builder's preview, on preview links,
 and on hosted sites (the shopper sign-in and orders blocks appear on hosted sites
 only).
 
-Keystone only adds a block when you supply the matching identifier. Without one,
-it builds tasteful placeholder content and tells you what to connect. Contact,
+Keystone only adds a block when you supply the matching identifier, or, for
+Halo, when the site's workspace owns a store. Without one, it builds tasteful
+placeholder content and tells you what to connect. Contact,
 booking, and RSVP forms need no identifier: see [Forms](/products/keystone/forms).
 
 | Block | Product | Status |
@@ -25,10 +26,23 @@ booking, and RSVP forms need no identifier: see [Forms](/products/keystone/forms
 
 ## Halo store blocks
 
-Connect a [Halo](/products/halo) store by giving Keystone your store's domain,
-the address your storefront is served from, for example:
+Keystone knows the [Halo](/products/halo) stores your site's workspace owns, so
+you can ask for a shop without giving a domain:
+
+> Add a shop section that shows my products
+
+With one store, Keystone connects it. With several, name the one you want
+("show products from my Ceramics store"); otherwise Keystone uses the first and
+says which it connected. A store needs a domain in Halo, the address its
+storefront is served from, before a block can show it.
+
+To use a store by its domain instead, give the domain in your request:
 
 > Add a shop section that shows my products from shop.example.com
+
+You can also add a store block without the AI from
+[Point and edit](/products/keystone/point-and-edit#add-a-block), where you pick
+the store from a list.
 
 ### Product grid
 
