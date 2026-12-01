@@ -1,0 +1,37 @@
+---
+title: 💓 Heartbeat
+description: Self-hostable uptime monitoring with alerts and a public status page
+---
+
+import { ProductOverview } from "@/components/docs";
+import { PiHeartbeatFill, PiBellRingingFill } from "react-icons/pi";
+
+<ProductOverview
+  tags={[
+    {
+      label: "Uptime Monitoring",
+      icon: <PiHeartbeatFill />,
+      className: "bg-pink-100 text-pink-800 dark:bg-pink-900/20 dark:text-pink-300",
+    },
+    {
+      label: "Alerts",
+      icon: <PiBellRingingFill />,
+      className: "bg-rose-100 text-rose-800 dark:bg-rose-900/20 dark:text-rose-300",
+    },
+  ]}
+  links={[
+    {
+      href: "https://heartbeat.omni.dev",
+      label: "Visit Website",
+      type: "website",
+    },
+  ]}
+/>
+
+**Omni Heartbeat** is a self-hostable uptime monitor. It checks your services over HTTP, TCP, DNS, and ping, records uptime and incidents, alerts you when something goes down, and serves a public status page.
+
+## Documentation coming soon
+
+Heartbeat is not yet generally available. In the meantime:
+
+- Visit [heartbeat.omni.dev](https://heartbeat.omni.dev) for an overview
