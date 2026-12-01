@@ -197,3 +197,7 @@ Beacon supports multiple AI providers for LLM, voice, and transcription:
 | Deepgram | STT | `DEEPGRAM_API_KEY` |
 
 Requests are automatically routed to the correct provider based on the model name.
+
+## Default Model
+
+Chats do not ask which model to use. Beacon runs every conversation on your default model, set once in the app under **Settings → Chat → Default model**. The list shows the models from the providers you have connected, with the recommended one marked; it stays selected until you choose another. With AI credits, the recommended model follows your plan, so picking it again returns you to the plan default.
