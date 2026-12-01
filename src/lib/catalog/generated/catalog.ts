@@ -1230,6 +1230,14 @@ export const products: CatalogProduct[] = [
     ]
   },
   {
+    "id": "mimic",
+    "name": "Mimic",
+    "realm": "worlds",
+    "icon": "🪎",
+    "status": "coming_soon",
+    "license": "Apache-2.0"
+  },
+  {
     "id": "nectar",
     "name": "Nectar",
     "realm": "armory",
@@ -1495,6 +1503,14 @@ export const products: CatalogProduct[] = [
         ]
       }
     ]
+  },
+  {
+    "id": "quilt",
+    "name": "Quilt",
+    "realm": "worlds",
+    "icon": "🧶",
+    "status": "coming_soon",
+    "license": "Apache-2.0"
   },
   {
     "id": "rdk",
