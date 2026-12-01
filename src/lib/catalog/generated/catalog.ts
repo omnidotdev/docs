@@ -777,6 +777,14 @@ export const products: CatalogProduct[] = [
     "license": "Apache-2.0"
   },
   {
+    "id": "hear-less",
+    "name": "Hear Less",
+    "realm": "armory",
+    "icon": "🙉",
+    "status": "coming_soon",
+    "license": "Apache-2.0"
+  },
+  {
     "id": "heartbeat",
     "name": "Heartbeat",
     "realm": "grid",
@@ -1645,6 +1653,119 @@ export const products: CatalogProduct[] = [
           "Unlimited file storage",
           "Unlimited projects",
           "Unlimited tasks"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "say-less",
+    "name": "Say Less",
+    "realm": "armory",
+    "icon": "🙊",
+    "status": "coming_soon",
+    "license": "Apache-2.0",
+    "plans": [
+      {
+        "tier": "free",
+        "name": "Say-Less Free",
+        "description": "Get started with text content moderation",
+        "monthlyPrice": 0,
+        "yearlyPrice": 0,
+        "features": [
+          "5,000 text checks / month",
+          "All categories: profanity, toxicity, spam, hate, threats, insults",
+          "Community support"
+        ]
+      },
+      {
+        "tier": "starter",
+        "name": "Say-Less Starter",
+        "description": "Text moderation for growing applications",
+        "monthlyPrice": 1900,
+        "yearlyPrice": 19000,
+        "features": [
+          "50,000 text checks / month",
+          "Email support"
+        ]
+      },
+      {
+        "tier": "pro",
+        "name": "Say-Less Pro",
+        "description": "High-volume text moderation",
+        "monthlyPrice": 7900,
+        "yearlyPrice": 79000,
+        "features": [
+          "750,000 text checks / month"
+        ]
+      },
+      {
+        "tier": "enterprise",
+        "name": "Say-Less Enterprise",
+        "description": "Unlimited text moderation with self-hosting support",
+        "monthlyPrice": 0,
+        "yearlyPrice": 0,
+        "features": [
+          "Self-hosting support",
+          "Unlimited volume"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "see-less",
+    "name": "See Less",
+    "realm": "armory",
+    "icon": "🙈",
+    "status": "coming_soon",
+    "license": "Apache-2.0",
+    "plans": [
+      {
+        "tier": "free",
+        "name": "See-Less Free",
+        "description": "Get started with visual content moderation",
+        "monthlyPrice": 0,
+        "yearlyPrice": 0,
+        "features": [
+          "1,000 images / month",
+          "10 video-minutes / month",
+          "All harm categories (nsfw, violence, hate, weapons)",
+          "Community support",
+          "CSAM hash gate (always on)"
+        ]
+      },
+      {
+        "tier": "starter",
+        "name": "See-Less Starter",
+        "description": "Visual moderation for growing applications",
+        "monthlyPrice": 2900,
+        "yearlyPrice": 29000,
+        "features": [
+          "30,000 images / month",
+          "300 video-minutes / month",
+          "Email support"
+        ]
+      },
+      {
+        "tier": "pro",
+        "name": "See-Less Pro",
+        "description": "High-volume visual moderation",
+        "monthlyPrice": 9900,
+        "yearlyPrice": 99000,
+        "features": [
+          "2,500 video-minutes / month",
+          "250,000 images / month"
+        ]
+      },
+      {
+        "tier": "enterprise",
+        "name": "See-Less Enterprise",
+        "description": "Unlimited visual moderation with self-hosting support",
+        "monthlyPrice": 0,
+        "yearlyPrice": 0,
+        "features": [
+          "Custom categories / thresholds (coming soon)",
+          "Self-hosting support",
+          "Unlimited volume"
         ]
       }
     ]
