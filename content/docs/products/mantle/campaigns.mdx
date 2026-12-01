@@ -1,0 +1,114 @@
+---
+title: Campaigns
+description: Email a group of contacts with a personalized message, and track deliveries, opens, and replies
+---
+
+**Campaigns** emails a group of contacts, such as a press list, with a message
+personalized for each of them. Deliveries, opens, and replies are tracked per
+recipient. Open **Campaigns** from the sidebar.
+
+Campaigns send through Herald, Omni's email service. Before the first send, a
+workspace owner or admin connects a Herald API key in
+[Settings](/products/mantle/workspace-settings#email). Until then, a campaign
+can be written and saved, but not sent.
+
+## Write a campaign
+
+Select **New campaign**, fill in the message, and select **Save draft**.
+
+| Field | What it holds |
+| --- | --- |
+| Campaign name | A name for your own reference, such as `Fall launch press release` |
+| From | The sender, such as `Press <press@yourdomain.com>`. The address must use a domain verified in Herald |
+| Reply-to | Optional. Where replies go, when not to the from address |
+| Subject | The subject line |
+| HTML body | The message as HTML |
+| Plain-text body | The message for mail apps that do not display HTML |
+
+A live preview shows the message as HTML or plain text. Before any recipients
+are added, it fills in sample values; after, it uses the first recipient's
+details.
+
+### Merge tags
+
+Merge tags fill in each recipient's details. They work in the subject and in
+both bodies.
+
+| Tag | Fills in |
+| --- | --- |
+| `{{firstName}}` | First name |
+| `{{lastName}}` | Last name |
+| `{{fullName}}` | First and last name |
+| `{{company}}` | The contact's primary company |
+| `{{agency}}` | The same value as `{{company}}` |
+
+A tag that is misspelled stays in the message as written, so it shows up in the
+preview.
+
+## Add recipients
+
+On a draft campaign, select **Add contacts** and choose a
+[saved view](/products/mantle/people#saved-views) of contacts, or all contacts.
+The dialog shows how many of them have an email address.
+
+- Contacts without an email are skipped.
+- Each contact is added at their first email address.
+- Contacts already on the campaign are not added again.
+
+To take a pending recipient off before sending, select **Remove** on their row
+and confirm.
+
+## Send a test
+
+Select **Send test** to send one copy to an address you choose (yours by
+default). The test is filled in with the first recipient's details. Nobody on
+the campaign receives it, and it is not counted on the campaign; it appears in
+Herald's message log.
+
+## Send the campaign
+
+Select **Send to N recipients** and confirm. A campaign sends once: it is then
+marked **Sent**, and recipients can no longer be added. A recipient Herald
+refuses is marked **Failed**, with the reason.
+
+## Tracking
+
+Each recipient has a status: **Pending** (not sent yet), **Sent**,
+**Delivered**, **Opened**, **Replied**, **Bounced**, **Marked as spam**, or
+**Failed**. Opened recipients show when they first opened the email and how
+many times. To filter the recipient table by status, select the funnel in the
+**Status** column header.
+
+Summary cards above the message show totals and rates:
+
+| Card | Rate |
+| --- | --- |
+| Recipients | Everyone on the campaign |
+| Sent | Emails sent |
+| Delivered | Share of sent emails |
+| Opened | Share of delivered emails |
+| Replied | Share of delivered emails |
+| Bounced | Share of sent emails |
+
+Replies are tracked automatically when a
+[reply mailbox](/products/mantle/workspace-settings#reply-tracking) is
+connected; Mantle checks it every 10 minutes. On a sent campaign, select
+**Check replies** to check it now. To record a reply by hand, select **Mark
+replied** on a sent recipient's row. To reverse it, select **Undo** next to the
+reply time.
+
+Each contact's page has an **Email activity** section listing the campaigns sent
+to them. See [Contacts](/products/mantle/people#contacts).
+
+<Callout type="info">
+  **What the numbers mean.** Delivered and bounced come from the receiving mail
+  server. Opened counts when the email's images load, so it is approximate:
+  some mail apps load images automatically and others block them. Replies go to
+  your own mailbox and are tracked only when a reply mailbox is connected, or
+  when marked by hand. Location and device are not tracked.
+</Callout>
+
+## Delete a draft
+
+On a draft campaign, select **Delete** and confirm. This permanently deletes the
+draft and its recipient list. A sent campaign cannot be deleted.

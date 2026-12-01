@@ -1,6 +1,6 @@
 ---
 title: People
-description: Companies, contacts, tags, custom fields, memberships, import and export, and the network view
+description: Companies, contacts, tags, custom fields, filters, saved views, import and export, and the network view
 ---
 
 **People** holds the companies and contacts you work with. Quotes and invoices
@@ -22,7 +22,8 @@ Only the name is required.
 | Notes | Free-form notes |
 
 The companies list shows name, industry, email, and phone. Search matches the
-name, industry, email, phone, or website. Select a company to open it.
+name, industry, email, phone, or website. Select a company to open it. See
+[Finding records](#finding-records) for filters and saved views.
 
 A company's page also has:
 
@@ -34,7 +35,9 @@ A company's page also has:
 
 ## Contacts
 
-Select **Add contact**. First and last name are required.
+Select **Add contact**. Only the first name is required. The last name is
+optional, for people who go by one name and for shared inboxes such as a
+newsroom tips desk.
 
 - **Details**: first name, last name, phone, and **Internal team member**. Turn
   on Internal team member for people inside your own business, so they can be
@@ -48,11 +51,17 @@ Select **Add contact**. First and last name are required.
 - **Notes**: free-form notes.
 
 The contacts list has its own filter for **All**, **Internal**, and
-**External** contacts, with counts, and searches by name, email, and phone.
+**External** contacts, with counts. Its **Company** column shows the contact's
+company, with **+N** when they belong to more than one. Search matches name,
+email, phone, tags, and notes.
 
-A contact's page also has **Companies**: the companies the contact belongs to,
-with a title for each and an optional **Primary company**. Removing a company
-there only removes the link; the company stays in People.
+A contact's page also has:
+
+- **Companies**: the companies the contact belongs to, with a title for each and
+  an optional **Primary company**. Removing a company there only removes the
+  link; the company stays in People.
+- **Email activity**: the [campaigns](/products/mantle/campaigns) sent to the
+  contact, newest first, with each one's status.
 
 ## Custom fields
 
@@ -74,14 +83,52 @@ Select **Add field**, give the field a name, and choose its type:
 
 A field's values appear in a **Custom fields** section on each contact's or
 company's page. Select and multi-select fields also show as a column on the
-Contacts or Companies list, with a filter beside the search box that narrows the
-list to one choice. The first two such fields get a column and a filter.
+Contacts or Companies list. Every select field also gets a filter in the toolbar
+that narrows the list to one choice. See [Finding records](#finding-records).
 
 You can rename a field and add, rename, or remove its choices later. A field's
 type is set when it is created; to change it, delete the field and add a new
 one. Removing a choice clears it from the records that had it, and deleting a
 field removes its values from every record. Mantle asks for confirmation before
 deleting a field, and it cannot be undone.
+
+## Finding records
+
+The Companies and Contacts lists show 50 rows at a time; page through longer
+lists. Search starts after a short pause in typing.
+
+### Column filters
+
+Select the funnel in a column header to filter by that column:
+
+- **By value**: **Company**, **Tags**, and any select custom field column.
+  Pick a value; each option shows how many records match, and long option
+  lists have a search box.
+- **By text**: the column contains the text you type. On contacts: **Name**,
+  **Email**, and **Phone**. On companies: **Name**, **Industry**, **Email**,
+  and **Phone**.
+
+Above the list, a count shows how many records match, such as "37 of 466
+contacts". When nothing matches, select **Clear filters** to reset the search
+and every filter. Select **All contacts** (or **All companies**) in the
+[saved views](#saved-views) bar to return to the full list.
+
+### Saved views
+
+A bar above each list shows **All contacts** (or **All companies**) and the
+workspace's saved views as chips. Select a chip to open the view.
+
+- **Create a view**: select **New view** and name it. The view keeps the list's
+  current search, filters, and sort. A view created from an unfiltered list
+  starts empty: filter the list, then select **Save changes**.
+- **Update a view**: when the open view's filters change, select **Save
+  changes**.
+- **Delete a view**: select the **x** on the open view's chip and confirm. The
+  records in it are not deleted.
+
+Everyone in the workspace sees saved views. A view is a filter, not a copy, so
+a record appears in every view it matches. Campaigns can
+[add recipients from a saved view](/products/mantle/campaigns#add-recipients).
 
 ## Deleting
 
@@ -93,9 +140,10 @@ confirmation, and deleting cannot be undone.
 Select **Import or export** on the Companies or Contacts tab. The dialog works
 on whichever tab is open.
 
-**Export** downloads every company or contact in the workspace as **JSON** or
-**CSV**. In CSV, list fields such as emails and tags are joined with a
-semicolon (`;`).
+**Export** downloads exactly the rows the list shows, filters and search
+included, as **JSON** or **CSV**. When the list is filtered, the dialog says the
+file is a filtered subset; clear the filters to export everything. In CSV, list
+fields such as emails and tags are joined with a semicolon (`;`).
 
 **Import** reads a `.json` or `.csv` file and creates one record per row:
 
@@ -118,11 +166,13 @@ merge existing ones, so importing the same file twice creates duplicates.
 
 ## Network view
 
-The **Network** tab draws your contacts as a graph. Each contact is a dot, and
-two contacts are connected when they share at least one tag. A contact's color
-comes from its first tag with a known color, shown in the legend (employee,
-client, prospect, active, contractor, leadership, and other). Drag to move
-around and scroll to zoom.
+The **Network** tab draws your contacts as a graph. Contacts cluster around a
+hub for each group, and each hub is sized by how many contacts it has. Choose
+how to group them with **Group by**: company (the default), tag, or any select
+custom field. Drag to move around and scroll to zoom.
 
-Contacts without tags appear as unconnected dots. Tag contacts to see how they
-connect.
+Contacts in no group are not drawn; a line below the graph counts them.
+
+- Select a contact to open it.
+- Select a company hub to open the company.
+- Select a tag or option hub to open the contacts list filtered to it.

@@ -12,6 +12,14 @@ send the file yourself. See
 [printing quotes](/products/mantle/quotes-and-contracts#print-or-save-as-pdf) and
 [printing invoices](/products/mantle/invoices#print-or-save-as-pdf).
 
+### Can Mantle send email to my contacts?
+
+Yes, as [campaigns](/products/mantle/campaigns): one personalized message sent
+to a group of contacts through Herald, Omni's email service, with deliveries,
+opens, and replies tracked per recipient. An owner or admin connects Herald in
+[Settings](/products/mantle/workspace-settings#email) first. Campaigns do not
+attach or send quotes, contracts, or invoices.
+
 ### Can clients sign contracts in Mantle?
 
 No. The contract view prints a signature block for both parties. Sign the
@@ -50,8 +58,9 @@ the address, so links always open the right workspace.
 ### What happens to my data if a workspace is deleted?
 
 When a workspace is deleted from your Omni account, Mantle deletes everything it
-keeps for that workspace: people, quotes, invoices and their payments, credit,
-products and their history, numbering, and settings. Export your companies and
+keeps for that workspace: people, saved views, campaigns and their recipients,
+quotes, invoices and their payments, credit, products and their history,
+numbering, and settings. Export your companies and
 contacts first if you want to keep them. See
 [Import and export](/products/mantle/people#import-and-export).
 
@@ -103,6 +112,22 @@ Use a `.json` file containing a list of records, or a `.csv` file with a header
 row using the column names in
 [Import and export](/products/mantle/people#import-and-export). When a CSV row
 cannot be read, the message names the row near the problem.
+
+### A campaign cannot be sent
+
+When email sending is not connected for the workspace, the campaign says so. An
+owner or admin connects a Herald API key in
+[Settings](/products/mantle/workspace-settings#email). The send button also
+needs at least one pending recipient. If recipients are marked **Failed**,
+check the reason on each, and check that the **From** address uses a domain
+verified in Herald.
+
+### Replies are not marked on a campaign
+
+Replies are marked automatically only when a reply mailbox is connected in
+[Settings](/products/mantle/workspace-settings#reply-tracking), and Mantle
+checks it every 10 minutes. Select **Check replies** on the campaign to check
+now, or select **Mark replied** on a recipient's row.
 
 ### Creating a record fails without a clear reason
 

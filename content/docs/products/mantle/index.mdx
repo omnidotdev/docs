@@ -1,11 +1,16 @@
 ---
 title: 🌋 Mantle
-description: Run the business side of your work, from contacts and quotes to invoices and inventory
+description: Run the business side of your work, from contacts and email campaigns to quotes, invoices, and inventory
 ---
 
 import { ProductOverview } from "@/components/docs";
 import app from "@/lib/config/app.config";
-import { PiAddressBookBold, PiPackageBold, PiReceiptBold } from "react-icons/pi";
+import {
+  PiAddressBookBold,
+  PiEnvelopeSimpleBold,
+  PiPackageBold,
+  PiReceiptBold,
+} from "react-icons/pi";
 
 <ProductOverview
   productId="mantle"
@@ -13,6 +18,11 @@ import { PiAddressBookBold, PiPackageBold, PiReceiptBold } from "react-icons/pi"
     {
       label: "People",
       icon: <PiAddressBookBold />,
+      className: "bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
+    },
+    {
+      label: "Campaigns",
+      icon: <PiEnvelopeSimpleBold />,
       className: "bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
     },
     {
@@ -55,7 +65,8 @@ import { PiAddressBookBold, PiPackageBold, PiReceiptBold } from "react-icons/pi"
 
 ## Modules
 
-- **People**: companies and contacts, tags, custom fields, company memberships, import and export, and a network view of how contacts connect
+- **People**: companies and contacts, tags, custom fields, company memberships, column filters, saved views, import and export, and a network view of how contacts connect
+- **Campaigns**: personalized email to a saved view of contacts, sent through Herald, with deliveries, opens, and replies tracked per recipient
 - **Quotes & Contracts**: quotes with fixed, hourly, royalty, complimentary, and included line items, each printable as a quote or as a service agreement with a signature block, and turned into a draft invoice in one click
 - **Invoices**: branded invoices with a live preview, payment links, multiple payments per invoice, workspace credit from overpayments, and per-client numbering
 - **Inventory**: products with SKUs and prices, stock levels, low-stock thresholds, and a history of stock adjustments
@@ -68,6 +79,7 @@ A dashboard ties them together with outstanding and overdue balances, payments r
 - Your **workspace profile** (shared by every member: business name, contact details, address, logo, and accent color) fills in the "from" side of every quote, contract, and invoice.
 - **Document numbering** is set per workspace for quotes and invoices, and a client can have its own invoice sequence.
 - Quotes and invoices are printed, or saved as PDF, from the browser. Mantle does not email documents for you.
+- **Campaigns** send email to your contacts through Herald, Omni's email service, once an owner or admin connects it in Settings.
 
 ## Explore the docs
 
@@ -76,10 +88,13 @@ A dashboard ties them together with outstanding and overdue balances, payments r
     Sign in, open your workspace, and add your first records
   </Card>
   <Card title="Workspace settings" href="/products/mantle/workspace-settings">
-    Business details, branding, your plan, custom fields, and document numbering
+    Business details, branding, your plan, fields, document numbering, and email
   </Card>
   <Card title="People" href="/products/mantle/people">
-    Companies, contacts, tags, custom fields, import and export, and the network view
+    Companies, contacts, tags, custom fields, filters, saved views, import and export, and the network view
+  </Card>
+  <Card title="Campaigns" href="/products/mantle/campaigns">
+    Personalized email to your contacts, with delivery, open, and reply tracking
   </Card>
   <Card title="Quotes and contracts" href="/products/mantle/quotes-and-contracts">
     Line items, pricing types, invoicing a quote, the contract view, and printing
