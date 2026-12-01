@@ -29,9 +29,19 @@ The page remembers the workspace you last chose on that device. A link from a pr
 
 **1. Select a product** in the Products list. Its page shows the plan, status, and usage against your plan's limits.
 
-**2. Select Change plan** to pick a different plan in Stripe.
+**2. Select Change plan** to see every plan the product sells, monthly or yearly, with your current plan marked. Pick one and confirm.
 
-**3. To cancel, select Cancel plan** and confirm. Stripe asks you to confirm once more. The plan keeps working until the end of the current billing period, and you can renew it before then.
+- **Moving to a lower plan** (for example Pro to Hobby) takes effect right away, with the new plan's features and limits. Credit for unused time on the old plan goes toward your next invoice.
+- **Moving to a higher plan** takes effect right away. The difference for the rest of the billing period is added to your next invoice.
+- **During a free trial**, the trial continues on the new plan, and you pay the new plan's price when it ends.
+
+**3. To stop paying, select Cancel plan** and confirm. The plan keeps working until the end of the current billing period (or trial), then ends. For a product with a free plan, the workspace goes back to it.
+
+### When a trial has ended without a card
+
+If a trial ends before a payment method is added, the product is **paused**. Its page shows **Add payment method**: add a card and the plan starts again. You can also switch to another plan first (it starts once a card is on file) or cancel, which ends a paused plan right away.
+
+A product's **Manage billing** link opens Stripe, where you can update the payment method, see invoices, switch between the product's plans, or cancel.
 
 ## Spending limits
 
