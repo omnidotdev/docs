@@ -1,8 +1,12 @@
 /**
  * Sidebar status badges ("New", "Coming soon"), derived from the omni-api
- * catalog (SSOT). Pure so the same rules apply to the live catalog fetched at
- * request time and to the vendored snapshot it falls back to.
+ * catalog (SSOT) with the shared `productLifecycleBadge` rule, so the docs
+ * badge products the same way as every other surface. Pure so the same rules
+ * apply to the live catalog fetched at request time and to the vendored
+ * snapshot it falls back to.
  */
+
+import { productLifecycleBadge } from "@omnidotdev/providers/catalog";
 
 /** The catalog fields the badges depend on. */
 export interface BadgeSourceProduct {
@@ -18,29 +22,10 @@ export interface ProductBadges {
   comingSoonProducts: string[];
 }
 
-/**
- * A product is badged "New" for this many days after its release, so it ages
- * out of the badge on its own.
- */
-export const NEW_WINDOW_DAYS = 90;
-
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 // Escape hatch to badge a product "coming soon" in the docs sidebar even when
 // the catalog does not mark it so (docs-only, does not touch the SSOT or the
 // website). Add a name here only for a product the catalog does not yet reflect
 const DOCS_COMING_SOON_OVERRIDES: string[] = [];
-
-const isRecentlyReleased = (releaseDate: string | undefined, now: number) => {
-  if (!releaseDate) return false;
-
-  const released = new Date(releaseDate).getTime();
-
-  if (Number.isNaN(released)) return false;
-
-  // a future release date has not shipped yet, so it is not "new" either
-  return released <= now && now - released <= NEW_WINDOW_DAYS * DAY_MS;
-};
 
 /**
  * Derive the badge lists from catalog products. A product is either "coming
@@ -53,7 +38,9 @@ export const deriveBadges = (
 ): ProductBadges => {
   const comingSoonProducts = [
     ...products
-      .filter((product) => product.status === "coming_soon")
+      .filter(
+        (product) => productLifecycleBadge(product, now) === "coming_soon",
+      )
       .map((product) => product.name),
     ...DOCS_COMING_SOON_OVERRIDES,
   ];
@@ -62,7 +49,7 @@ export const deriveBadges = (
     .filter(
       (product) =>
         !comingSoonProducts.includes(product.name) &&
-        isRecentlyReleased(product.releaseDate, now),
+        productLifecycleBadge(product, now) === "new",
     )
     .map((product) => product.name);
 
