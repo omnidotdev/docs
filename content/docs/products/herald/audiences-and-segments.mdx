@@ -45,6 +45,28 @@ To stop using it, open the team audience and select **Turn off team audience** (
 
 Send to your team with a normal [broadcast](/products/herald/broadcasts): pick the **Team** audience in the broadcast's audience picker. It goes through the same request and approval steps as any broadcast, and carries the usual unsubscribe footer.
 
+## Mantle audiences
+
+If your workspace keeps its people in [Mantle](/products/mantle), an audience can read them from Mantle instead of holding its own contacts. You keep one list of people, in Mantle, and Herald reads it each time it sends, so nothing is copied and nothing drifts.
+
+### Create one
+
+First connect Herald in Mantle under **Settings**, **Email** (see [Herald audiences](/products/mantle/workspace-settings#herald-audiences)). Then, in Herald, create an audience and choose **From Mantle**. Pick a Mantle saved view, or **All Mantle contacts**. Until the workspace is connected, Herald links to Mantle Settings instead.
+
+### What it contains
+
+The audience shows a **Mantle** badge and the note **Synced live from Mantle**, and lists its people as Herald would send to them now. Only Mantle contacts with **Email consent** who are not internal team members are included, and anyone held back by a suppression is marked.
+
+A Mantle audience has no contacts of its own, so adding or importing contacts, sign-up forms, and sequences are not available for it. Add or edit people in Mantle instead.
+
+### Unsubscribes
+
+An unsubscribe from a Mantle audience's email is suppressed in Herald like any other, and Mantle turns that person's email consent off, so no Mantle audience emails them again.
+
+### If a send fails
+
+Herald explains why a broadcast to a Mantle audience could not go out: the workspace is no longer connected (reconnect Herald in Mantle Settings), the saved view was deleted (create the audience again from another view), the audience is too large to send at once (use a smaller saved view), or Mantle could not be reached (try again in a moment).
+
 ## Segments
 
 A segment filters an audience by contact attributes. In **Segments**, choose an audience, set the match mode (**all** or **any** conditions), and add conditions:
