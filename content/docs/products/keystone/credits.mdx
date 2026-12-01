@@ -51,6 +51,23 @@ credits. Buy more credits to keep generating.** and a **Buy credits** link.
 There is no automatic overage charge on any plan: buy more credits to keep
 generating, or, on a paid plan, wait for its included credits to renew.
 
+## Failed turns
+
+A turn that fails for a technical reason and saves nothing gives back the
+credits it spent. So does an answer Keystone discarded and asked for again
+inside a turn because it came back malformed. Two kinds of failure keep their
+credits spent, because the request caused them: the AI declining the request,
+and a change too large to finish in one turn (the answer runs past the model's
+output limit, even when asked again more briefly). Try a smaller or reworded request instead
+of sending the same one again. Credits for a turn you stop are not given back
+either (see [Stop a turn](/products/keystone/building#stop-a-turn)).
+
+Giving credits back also has daily limits per workspace, on every plan: once a
+workspace has been refunded for 10 failed turns, or for $5 of AI work, in a UTC
+day, further failed turns that day keep their credits spent.
+
+A request can be up to 20,000 characters. Attach longer material as a file.
+
 ## Daily limit without a paid plan
 
 A workspace that is not on a paid plan, including one spending credits it
