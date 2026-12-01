@@ -187,7 +187,7 @@ See [Events](./events) for routing semantics.
 
 **Resolution:**
 
-- Inspect the `error` and `httpStatus` columns on the DLQ rows.
+- Inspect the `errorClass`, `error`, and `httpStatus` fields on the DLQ rows, which describe the last attempt. `errorClass` is `http_4xx`, `http_5xx`, `http_other`, `timeout`, `network`, `blocked`, `payload`, or `unavailable`. A `blocked` or `payload` failure is permanent, so that delivery goes to the DLQ without further retries.
 - Fix the receiver, then replay the DLQ entries through the events replay API or by sending fresh test deliveries.
 - Increase `maxRetries`, `initialBackoffMs`, or `backoffMultiplier` on the subscription if transient errors are common.
 
