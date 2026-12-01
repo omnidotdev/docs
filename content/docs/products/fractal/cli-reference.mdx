@@ -172,8 +172,12 @@ confirm which account the CLI will act as (or sign in first if you are not
 signed in). After you approve, the CLI receives the result on a temporary
 `127.0.0.1` listener and saves an access token and a refresh token in the
 [config file](#config-file). The access token is refreshed silently before it
-expires, so you stay logged in. If the sign-in doesn't finish within 5 minutes,
-the login times out; run `fractal login` again.
+expires, so you stay logged in. The login lasts as long as the Omni sign-in in
+the browser you approved it from: using the CLI keeps it going, it ends after 30
+days without using the CLI or Omni in that browser, and 90 days after you signed
+in at the latest. Signing out of Omni in that browser logs the CLI out too. If
+the sign-in doesn't finish within 5 minutes, the login times out; run
+`fractal login` again.
 
 Choosing **Deny** on that page cancels the login: the tab shows "Login
 canceled" and the terminal prints `login canceled`.
