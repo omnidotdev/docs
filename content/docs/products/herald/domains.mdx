@@ -27,6 +27,26 @@ Add these records at your DNS host:
 
 Click **Verify** in the dashboard once the records have propagated. Herald checks the DKIM record live and flips the domain to **verified**. Sending from an unverified domain is rejected.
 
+## Bounce handling (return path)
+
+Some mail servers accept a message and only report later that it could not be delivered, for example when a mailbox was deleted after the server checked it. That report goes to the message's return path. By default the return path is your From address, so these reports land in your own inbox: Herald never sees them, the message stays **delivered**, and the address is never suppressed.
+
+Give a verified domain its own return path to route these reports to Herald. Add these records at your DNS host, on the `herald-bounces` subdomain of your sending domain:
+
+- `herald-bounces.<domain>` **MX** `10 mail.omni.dev`
+- `herald-bounces.<domain>` **MX** `20 mail2.omni.dev`
+- `herald-bounces.<domain>` **TXT** `v=spf1 include:_spf.herald.omni.dev -all`
+
+Then click **Verify** under **Bounce handling** in the dashboard, or via the SDK:
+
+```ts
+await herald.domains.verifyReturnPath(domainId);
+```
+
+Once the return path is **active**, Herald sends each message from its own address on `herald-bounces.<domain>`, so a later report names the exact message. Herald marks it **bounced**, suppresses the address, and sends the `bounced` event to your webhooks, the same as a bounce reported during delivery. A report that blames a policy or spam block rather than a bad address is never suppressed. Your From address, and the reply address recipients see, do not change, and SPF and DKIM still align with your domain.
+
+Until the records verify, Herald keeps sending from your From address exactly as before. If you remove the records, verify again to switch back.
+
 ## Branded tracking subdomain
 
 By default, open, click, and one-click unsubscribe links are served from Herald's shared tracking host. Pointing them at a subdomain of your own brand (for example `track.yourbrand.com`) improves deliverability and keeps every link on your domain.

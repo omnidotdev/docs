@@ -7,7 +7,7 @@ The suppression list is the set of addresses Herald refuses to send to for a wor
 
 ## How addresses get suppressed
 
-- **Hard bounces and spam complaints** are added automatically from delivery events. Soft/transient failures (a temporary block on a warming IP) are **not** suppressed, so a blip never nukes valid recipients.
+- **Hard bounces and spam complaints** are added automatically from delivery events. Soft/transient failures (a temporary block on a warming IP) are **not** suppressed, so a blip never nukes valid recipients. Bounces that a mail server reports after it accepted a message are added too once the domain has a [return path](/products/herald/domains#bounce-handling-return-path).
 - **Unsubscribes** from the one-click link in marketing mail add the address automatically.
 - **Manually**, via the dashboard or the SDK:
 
