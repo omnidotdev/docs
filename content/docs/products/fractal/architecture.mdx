@@ -39,14 +39,16 @@ repository or a prebuilt container image, and can be one of:
 
 Every deploy is a versioned **revision**. Rollouts are zero-downtime, and you can
 roll back to any previous revision at any time. Each service tracks its own status
-(building, deploying, running) and its public URL.
+(queued, building, deploying, running) and its public URL.
 
 ## How a deploy works
 
 1. **Connect a source**: link a GitHub repository (and branch) or point at a
    container image.
 2. **Build**: on each push to the tracked branch, Fractal builds your app
-   automatically (from your Dockerfile, or with zero configuration).
+   automatically (from your Dockerfile, or with zero configuration). Builds run
+   on dedicated build capacity; when it is busy, a build waits its turn and
+   shows as **Queued** until it starts.
 3. **Roll out**: the new version is deployed with zero downtime and served
    over HTTPS. Certificates are provisioned and renewed automatically, including
    for [custom domains](/products/fractal/custom-domains).
