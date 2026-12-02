@@ -143,7 +143,10 @@ server**, **Port**, **Username**, and **Password**, then select **Connect
 mailbox**.
 
 Mantle checks the mailbox every 10 minutes and marks a recipient as replied when
-they wrote back after their email went out. It only reads the mailbox: it never
-changes messages or marks anything as read. Without a reply mailbox, mark
+they wrote back after their email went out. Automatic replies, such as
+out-of-office notices, are not counted. A bounce notice in the mailbox (a
+receiving server reporting, after first accepting the email, that it could not
+be delivered) marks that recipient as bounced. It only reads the mailbox: it
+never changes messages or marks anything as read. Without a reply mailbox, mark
 replies by hand on the campaign. See
 [Tracking](/products/mantle/campaigns#tracking).
