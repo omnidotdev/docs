@@ -52,7 +52,7 @@ The API handles GraphQL/REST requests, cron scheduling, event routing, and workf
 | `TEMPORAL_ADDRESS` | - | Temporal server address (when using Temporal backend) |
 | `TEMPORAL_NAMESPACE` | - | Temporal namespace |
 | `TEMPORAL_TASK_QUEUE` | - | Temporal task queue |
-| `GRAPHQL_MAX_COMPLEXITY_COST` | `5000` | Maximum GraphQL query cost |
+| `GRAPHQL_MAX_COMPLEXITY_COST` | `120000` | Maximum GraphQL query cost (each list priced at the rows it reads) |
 | `PROTECT_ROUTES` | `true` | Enable auth middleware on API routes |
 | `AUTH_DEBUG` | - | Enable Better Auth debug logging |
 | `LOG_LEVEL` | - | Log level override |
@@ -224,4 +224,4 @@ openssl rand -hex 16
 
 ## Rate limiting
 
-The API enforces a default rate limit of **100 requests per minute per IP**. GraphQL queries are cost-limited to a configurable maximum (`GRAPHQL_MAX_COMPLEXITY_COST`, default 5000).
+The API enforces a default rate limit of **100 requests per minute per IP**. GraphQL queries are cost-limited to a configurable maximum (`GRAPHQL_MAX_COMPLEXITY_COST`, default 120000), and every list returns at most 100 rows per request.
