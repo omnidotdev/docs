@@ -44,6 +44,8 @@ import { app } from "@/lib/config";
 import { useSidebarEscClose } from "@/lib/hooks/useSidebarEscClose";
 import { useSidebarScrollPersistence } from "@/lib/hooks/useSidebarScrollPersistence";
 import baseLayoutOptions from "@/lib/layout.base";
+import { getOgCardProps } from "@/lib/og/cardProps";
+import { OG_RENDERER_FINGERPRINT, ogCardVersion } from "@/lib/og/cardVersion";
 import transformPageTree, {
   getSectionIdForPath,
 } from "@/lib/pageTreeTransform";
@@ -284,6 +286,7 @@ export const Route = createFileRoute("/$")({
         description: data?.description,
         url: canonical,
         slug,
+        ogVersion: data?.ogVersion,
       }),
       links: [{ rel: "canonical", href: canonical }],
     };
@@ -304,6 +307,12 @@ const serverLoader = createServerFn({ method: "GET" })
       // mirrored product docs carry a canonical pointing at the product's own
       // docs domain; absent for first-party pages
       canonical: page.data.canonical ?? null,
+      // the share card's content version, for its `og:image` URL (the same
+      // path `seo` builds: the slug, or "index" for the homepage)
+      ogVersion: ogCardVersion(
+        getOgCardProps(`${slugs.filter(Boolean).join("/") || "index"}.png`),
+        OG_RENDERER_FINGERPRINT,
+      ),
       pageTree: await source.serializePageTree(source.getPageTree()),
     };
   });

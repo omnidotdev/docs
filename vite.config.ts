@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
@@ -14,10 +16,28 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import * as mdxConfig from "./source.config";
 
 /**
+ * Short sha256 of source files, so a share card's URL changes whenever the
+ * code that draws it does (see `src/lib/og/cardVersion.ts`)
+ */
+const fingerprint = (...paths: string[]) =>
+  paths
+    .reduce(
+      (hash, path) => hash.update(readFileSync(new URL(path, import.meta.url))),
+      createHash("sha256"),
+    )
+    .digest("hex")
+    .slice(0, 12);
+
+/**
  * Vite configuration.
  * @see https://vite.dev/config
  */
 const viteConfig = defineConfig({
+  define: {
+    "import.meta.env.OG_RENDERER_FINGERPRINT": JSON.stringify(
+      fingerprint("./src/components/og/OgImage.tsx", "./src/routes/og/$.tsx"),
+    ),
+  },
   server: {
     port: 3000,
     host: "0.0.0.0",

@@ -9,16 +9,19 @@ interface Params {
   url?: string;
   /** Page slug for dynamic OG image generation. */
   slug?: string;
+  /** Content version of the page's card, so its URL changes with the card */
+  ogVersion?: string | null;
 }
 
 /**
  * Generate dynamic OG image URL from slug.
  */
-const getOgImageUrl = (slug?: string): string => {
+const getOgImageUrl = (slug?: string, version?: string | null): string => {
   // Use "index" for homepage, otherwise use the slug
   const path = slug || "index";
+  const url = `${app.appUrl}/og/${path}.png`;
 
-  return `${app.appUrl}/og/${path}.png`;
+  return version ? `${url}?v=${version}` : url;
 };
 
 /**
@@ -31,6 +34,7 @@ const createMetaTags = ({
   keywords,
   url,
   slug,
+  ogVersion,
 }: Params = {}) => {
   const cleanTitle = title ? stripEmojis(title) : null;
   // Page title includes app name suffix, OG title does not
@@ -40,7 +44,7 @@ const createMetaTags = ({
   const ogTitle = cleanTitle ?? app.name.long;
   const displayedDescription = description ?? app.description;
   const displayedUrl = url ?? app.appUrl;
-  const ogImage = image ?? getOgImageUrl(slug);
+  const ogImage = image ?? getOgImageUrl(slug, ogVersion);
 
   const tags = [
     { title: pageTitle },
