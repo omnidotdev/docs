@@ -1,17 +1,17 @@
 ---
 title: Account Security
-description: Protect your Omni account with two-factor authentication
+description: Protect your Omni account with two-factor authentication, and see how sign-ins and support access work
 icon: ShieldCheck
 ---
 
-Your Omni account is the key to everything you do across the ecosystem, so it is worth protecting. This page explains **two-factor authentication (2FA)**: what it is, how to turn it on, and what to do if you lose access to your device.
+Your Omni account is the key to everything you do across the ecosystem, so it is worth protecting. This page explains **two-factor authentication (2FA)**: what it is, how to turn it on, and what to do if you lose access to your device. It also covers confirming it's you before sensitive changes, how long you stay signed in, and how to see when Omni support has accessed your account.
 
 ## What is two-factor authentication?
 
 Two-factor authentication adds a second step when you sign in. After you enter your password, you also enter a short code from an app on your phone. The code changes every 30 seconds, so even if someone learns your password, they cannot sign in without your phone.
 
 <Callout type="info">
-  We strongly recommend turning on two-factor authentication. It is one of the single most effective things you can do to keep your account safe.
+  Turn on two-factor authentication. It is one of the most effective things you can do to keep your account safe.
 </Callout>
 
 ## Before you start
@@ -56,7 +56,30 @@ If you lose the phone with your authenticator app, or you no longer have the cod
   Do not delete the Omni entry from your authenticator app until you have finished setting up a new one, or you may lock yourself out.
 </Callout>
 
-Reach out to [support](/help/support) and our team will help you verify your identity and regain access. If your account is managed by a workspace, an administrator can also reset your two-factor authentication for you.
+Reach out to [support](/help/support), and the support team will help you verify your identity and regain access. If your account is managed by a workspace, an administrator can also reset your two-factor authentication for you.
+
+## Confirming it's you
+
+Some actions on your account need a recent sign-in, such as reviewing or signing out your devices, adding a passkey, or removing a sign-in method. If you signed in more than a day ago, Omni asks you to **Confirm it's you** first instead of making you sign out and back in.
+
+Confirm with whatever your account uses: a passkey, or your password or a 6-digit code emailed to you. If two-factor authentication is on, you also enter a code from your authenticator app (a passkey alone is enough). You stay signed in, both on account.omni.dev and in every Omni app you have open.
+
+## How long you stay signed in
+
+Your Omni sign-in keeps every Omni app you open signed in, and using any of them keeps it going. A sign-in ends:
+
+- **After 30 days without use** of Omni or any app you opened with it
+- **90 days after you signed in**, however active you are, so your password and two-factor authentication are checked again at least every few months
+
+**Remember me** on the sign-in page only decides whether you stay signed in on identity.omni.dev after you close your browser. Apps you open stay signed in either way while you keep using them.
+
+Signing out of your Omni account signs out every app you opened with that sign-in, not just the page you signed out from. To sign out another device, open the **Security** section of your account settings at [account.omni.dev](https://account.omni.dev/settings/security) and sign that device out from **Active sessions**. If your account is suspended, every app is signed out as well.
+
+## Support access
+
+To investigate a problem with your account, an Omni administrator can sign in to your account and use Omni as you. Each time, they must give a reason, and the access ends after at most one hour. While they have access, they cannot change your password, sign-in methods, or security settings, or delete your account.
+
+Every time this happens, it is listed under **Support access** in the **Security** section of your account settings, with when it happened and the reason given. Access still in progress is marked **In progress**. To learn more, see the [privacy policy](https://omni.dev/legal/privacy).
 
 ## Related
 
