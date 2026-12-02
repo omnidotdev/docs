@@ -35,7 +35,11 @@ const fingerprint = (...paths: string[]) =>
 const viteConfig = defineConfig({
   define: {
     "import.meta.env.OG_RENDERER_FINGERPRINT": JSON.stringify(
-      fingerprint("./src/components/og/OgImage.tsx", "./src/routes/og/$.tsx"),
+      fingerprint(
+        "./src/components/og/OgImage.tsx",
+        "./src/routes/og/$.tsx",
+        "./src/assets/og/fonts/Roboto-Regular.ttf",
+      ),
     ),
   },
   server: {

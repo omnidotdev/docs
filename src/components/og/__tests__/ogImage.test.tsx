@@ -26,10 +26,10 @@ import OgImage from "../OgImage";
 
 type Realm = (typeof realmsData.realms)[number];
 
-// Vendored copy of the same Roboto face the route fetches at runtime, so the
-// render is hermetic (no network) and deterministic.
+// The same Roboto file the route renders with, so the render is hermetic (no
+// network) and matches production
 const fontData = readFileSync(
-  new URL("./fixtures/Roboto-Regular.ttf", import.meta.url),
+  new URL("../../../assets/og/fonts/Roboto-Regular.ttf", import.meta.url),
 );
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
