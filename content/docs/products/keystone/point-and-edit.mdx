@@ -10,9 +10,9 @@ credits spent.
 ## Turn it on
 
 Select **Point and edit** above the preview. A bar appears over the preview
-with your unsaved changes, **Undo** and **Redo**, **Site styles**, and **Save
-changes**. While Point and edit is on, links and buttons in your site select
-instead of navigating, so you can click anything.
+showing whether your changes are saved, with **Undo** and **Redo**, **Site
+styles**, and **Done**. While Point and edit is on, links and buttons in your
+site select instead of navigating, so you can click anything.
 
 Point and edit needs a saved site and a signed-in account. It pauses while a
 turn is generating.
@@ -83,22 +83,28 @@ Blocks pick up your site's fonts and colors. To restyle one, select it and ask
 in chat. See [Integrations](/products/keystone/integrations) for how each
 block works once published.
 
-## Save, undo, and discard
+## Saving, undo, and undo all
 
-Every change shows in the preview at once. **Undo** and **Redo** step through
-your changes, and **Save changes** keeps them as a new version in
-[version history](/products/keystone/building#version-history-and-undo), so a saved
-change can be undone later too. **Discard** drops your unsaved changes after
-you confirm.
+Every change shows in the preview at once and saves on its own a moment after
+you stop, with no button to press. The bar shows **Saving...** and then **All
+changes saved**. Saving never publishes: visitors see your changes once you
+[publish](/products/keystone/publishing).
 
-Unsaved changes are kept while you move between pages of the site. Keystone
-asks before you leave the builder or open another site with changes unsaved,
-and saves them first when you send a chat message.
+One editing session, from turning Point and edit on until **Done**, is one
+version in
+[version history](/products/keystone/building#version-history-and-undo), however
+many changes it holds, so the whole session can be undone later in one step.
+
+**Undo** and **Redo** step through the session's changes, before or after they
+save. **Undo all** takes the site back to how it was when the session started,
+after you confirm. If a save fails, the bar says **Not saved**; select
+**Retry** to try again. Keystone saves any last changes before you leave the
+builder, open another site, open version history, or send a chat message.
 
 <Callout type="info">
   If the site changed somewhere else while you were editing (a turn in another
-  tab, for example), saving is refused so nothing is overwritten. Discard your
-  changes to load the latest version, then make them again.
+  tab, for example), saving is refused so nothing is overwritten. Select
+  **Discard** to load the latest version, then make your latest changes again.
 </Callout>
 
 ## Ask AI about the selected element
