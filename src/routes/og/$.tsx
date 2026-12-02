@@ -5,23 +5,7 @@ import satori from "satori";
 import OgImage from "@/components/og/OgImage";
 import { getOgCardProps } from "@/lib/og/cardProps";
 import { OG_RENDERER_FINGERPRINT, ogCardVersion } from "@/lib/og/cardVersion";
-
-/** Roboto font URL. */
-const ROBOTO_URL =
-  "https://github.com/googlefonts/roboto/raw/main/src/hinted/Roboto-Regular.ttf";
-
-/** Cached font data. */
-let fontCache: ArrayBuffer | null = null;
-
-/** Fetch Roboto font for Satori (cached). */
-const fetchFont = async (): Promise<ArrayBuffer> => {
-  if (fontCache) return fontCache;
-
-  const data = await fetch(ROBOTO_URL).then((r) => r.arrayBuffer());
-  fontCache = data;
-
-  return data;
-};
+import { getOgFont } from "@/lib/og/font";
 
 // TODO: Add emoji support once Satori supports COLR font format.
 
@@ -55,7 +39,7 @@ export const Route = createFileRoute("/og/$")({
         const props = getOgCardProps(path);
 
         try {
-          const fontData = await fetchFont();
+          const fontData = getOgFont();
 
           const svg = await satori(<OgImage {...props} />, {
             width: 1200,
