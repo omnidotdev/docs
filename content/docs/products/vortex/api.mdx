@@ -199,9 +199,11 @@ Content-Type: application/json
 
 An interactive GraphQL playground is available at `/graphql` in the browser when running locally.
 
-### Query cost limiting
+### Page size and query cost limits
 
-GraphQL queries are subject to cost analysis. The maximum cost per query defaults to 5000 and is configurable via `GRAPHQL_MAX_COMPLEXITY_COST`.
+Every list returns at most 100 rows per request. A `first` or `last` over 100 is refused with a `PAGE_SIZE_LIMIT` error, and a list queried with neither returns its first 100 rows. Read more a page at a time: pass `pageInfo.endCursor` as `after` while `pageInfo.hasNextPage` is true.
+
+GraphQL queries are also subject to cost analysis, which prices each list at the rows it reads (the `first` or `last` you send, including through a variable, or 100 when you send neither). A query over the limit is refused with a `QUERY_COST_LIMIT` error. The maximum cost per query defaults to 120000 and is configurable via `GRAPHQL_MAX_COMPLEXITY_COST`.
 
 ## Rate limits
 
