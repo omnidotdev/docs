@@ -2,7 +2,7 @@ import { products } from "@/lib/catalog/generated/catalog";
 import { PRODUCT_REALMS } from "@/lib/productRealms";
 import source from "@/lib/source";
 import capitalizeFirstLetter from "@/lib/util/capitalizeFirstLetter";
-import stripEmojis from "@/lib/util/stripEmojis";
+import stripEmojis, { stripEmojiOnly } from "@/lib/util/stripEmojis";
 import realmsData from "../../../realms.json";
 
 type Realm = (typeof realmsData.realms)[number];
@@ -130,7 +130,7 @@ export const getOgCardProps = (path: string): OgCardProps => {
 
   return {
     title: stripEmojis(title),
-    description,
+    description: stripEmojiOnly(description),
     realm,
     label: productName ? stripEmojis(productName) : undefined,
     logo: productLogo,
