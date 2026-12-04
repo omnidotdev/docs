@@ -26,12 +26,13 @@ const getProductName = (id: string): string | undefined => {
 };
 
 /**
- * Share-card mark for a product id: its 128px transparent PNG render (the card
- * draws it at 28px, and a raster keeps satori from parsing arbitrary SVG).
- * The URL is content-hashed, so it changes whenever the logo does
+ * Share-card mark for a product id: its 512px transparent PNG render. The card
+ * draws it as a 560px watermark (so smaller renders would blur) and as a 28px
+ * footer mark; a raster keeps satori from parsing arbitrary SVG. The URL is
+ * content-hashed, so it changes whenever the logo does
  */
 const getProductLogo = (id: string): string | undefined => {
-  return products.find((product) => product.id === id)?.logo?.png["128"];
+  return products.find((product) => product.id === id)?.logo?.png["512"];
 };
 
 interface OgMetadata {
