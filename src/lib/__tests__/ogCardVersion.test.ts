@@ -31,6 +31,18 @@ describe("ogCardVersion", () => {
     );
   });
 
+  it("changes when the product logo changes", () => {
+    const withLogo = { ...props, logo: "https://cdn.test/logos/a1/mark.png" };
+
+    expect(ogCardVersion(withLogo, "r1")).not.toBe(ogCardVersion(props, "r1"));
+    expect(
+      ogCardVersion(
+        { ...withLogo, logo: "https://cdn.test/logos/b2/mark.png" },
+        "r1",
+      ),
+    ).not.toBe(ogCardVersion(withLogo, "r1"));
+  });
+
   it("changes when the renderer changes", () => {
     expect(ogCardVersion(props, "r2")).not.toBe(ogCardVersion(props, "r1"));
   });

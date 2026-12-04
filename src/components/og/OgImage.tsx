@@ -193,7 +193,36 @@ interface OgImageProps {
    * product while still showing its realm icon and color.
    */
   label?: string;
+  /**
+   * Product logo as a data URI. Drawn in the footer in place of the realm
+   * icon and again as a faint oversized watermark, so a product card carries
+   * the product's own mark
+   */
+  logoSrc?: string;
 }
+
+/** Footer mark size, in px. */
+const FOOTER_MARK_SIZE = 28;
+
+/** Watermark logo size, in px. Larger than the card height on purpose */
+const WATERMARK_SIZE = 560;
+
+/**
+ * Text column width when a watermark is drawn, so the title and description
+ * stay clear of the logo on the right
+ */
+const WATERMARKED_CONTENT_WIDTH = 860;
+
+/**
+ * Faint product logo bleeding off the card's right edge. Absolutely
+ * positioned, so it sits behind the layout without affecting it
+ */
+const watermarkStyle: CSSProperties = {
+  position: "absolute",
+  right: -120,
+  top: 35,
+  opacity: 0.09,
+};
 
 /**
  * OG image component for Satori rendering.
@@ -204,11 +233,21 @@ const OgImage = ({
   description,
   realm,
   label,
+  logoSrc,
 }: OgImageProps): ReactNode => {
   const colors = realm?.ogColors ?? DEFAULT_GRADIENT;
   const realmId = realm?.id ?? "welcome";
   const footerLabel = label ?? realm?.name ?? "DOCS";
-  const realmIcon = REALM_ICONS[realmId] ?? null;
+  const footerMark = logoSrc ? (
+    <img
+      src={logoSrc}
+      alt=""
+      width={FOOTER_MARK_SIZE}
+      height={FOOTER_MARK_SIZE}
+    />
+  ) : (
+    (REALM_ICONS[realmId] ?? null)
+  );
 
   const containerStyle: CSSProperties = {
     width: "100%",
@@ -217,6 +256,8 @@ const OgImage = ({
     flexDirection: "column",
     justifyContent: "space-between",
     padding: "60px",
+    position: "relative",
+    overflow: "hidden",
     background: `linear-gradient(135deg, ${colors.from} 0%, ${colors.via} 50%, ${colors.to} 100%)`,
     fontFamily: "Roboto",
   };
@@ -239,6 +280,7 @@ const OgImage = ({
     gap: "24px",
     flex: 1,
     justifyContent: "center",
+    ...(logoSrc ? { maxWidth: WATERMARKED_CONTENT_WIDTH } : {}),
   };
 
   const titleStyle: CSSProperties = {
@@ -282,6 +324,17 @@ const OgImage = ({
 
   return (
     <div style={containerStyle}>
+      {/* Product watermark, drawn first so everything paints over it */}
+      {logoSrc && (
+        <img
+          src={logoSrc}
+          alt=""
+          width={WATERMARK_SIZE}
+          height={WATERMARK_SIZE}
+          style={watermarkStyle}
+        />
+      )}
+
       {/* Header with logo */}
       <div style={headerStyle}>
         <OmniLogo />
@@ -298,8 +351,8 @@ const OgImage = ({
 
       {/* Footer */}
       <div style={footerStyle}>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          {realmIcon}
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          {footerMark}
           <span style={realmLabelStyle}>{footerLabel}</span>
         </div>
         <span style={domainStyle}>docs.omni.dev</span>

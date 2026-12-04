@@ -27,6 +27,7 @@ export const ogCardVersion = (props: OgCardProps, renderer: string): string =>
         props.description,
         props.realm,
         props.label ?? null,
+        props.logo ?? null,
       ]),
     )
     .digest("hex")
