@@ -21,6 +21,42 @@ const CACHE_VERSIONED = "public, max-age=31536000, immutable";
  */
 const CACHE_UNVERSIONED = "public, max-age=86400, s-maxage=86400";
 
+/** How long a card waits on its product logo before drawing the realm icon. */
+const LOGO_FETCH_TIMEOUT_MS = 3000;
+
+/**
+ * Product logos as data URIs, per server process. Logo URLs are
+ * content-hashed, so a cached entry can never go stale
+ */
+const logoCache = new Map<string, string>();
+
+/**
+ * Fetch a product logo into a data URI for satori. Resolves `undefined` on any
+ * failure, so a logo outage degrades the card to its realm icon instead of
+ * failing the render
+ * @param url - Logo PNG URL.
+ */
+const loadLogo = async (url: string): Promise<string | undefined> => {
+  const cached = logoCache.get(url);
+
+  if (cached) return cached;
+
+  try {
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(LOGO_FETCH_TIMEOUT_MS),
+    });
+
+    if (!res.ok) return undefined;
+
+    const dataUri = `data:image/png;base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
+    logoCache.set(url, dataUri);
+
+    return dataUri;
+  } catch {
+    return undefined;
+  }
+};
+
 /**
  * OG image route handler.
  * Generates dynamic PNG images for OpenGraph previews.
@@ -40,8 +76,13 @@ export const Route = createFileRoute("/og/$")({
 
         try {
           const fontData = getOgFont();
+          const logoSrc = props.logo ? await loadLogo(props.logo) : undefined;
 
-          const svg = await satori(<OgImage {...props} />, {
+          // A card that fell back to its realm icon is not the card its
+          // version names, so it must not be cached as immutable
+          const isComplete = !props.logo || logoSrc !== undefined;
+
+          const svg = await satori(<OgImage {...props} logoSrc={logoSrc} />, {
             width: 1200,
             height: 630,
             fonts: [
@@ -72,8 +113,9 @@ export const Route = createFileRoute("/og/$")({
             headers: {
               "Content-Type": "image/png",
               "Cache-Control":
+                isComplete &&
                 new URL(request.url).searchParams.get("v") ===
-                ogCardVersion(props, OG_RENDERER_FINGERPRINT)
+                  ogCardVersion(props, OG_RENDERER_FINGERPRINT)
                   ? CACHE_VERSIONED
                   : CACHE_UNVERSIONED,
             },

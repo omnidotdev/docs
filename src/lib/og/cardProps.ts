@@ -25,12 +25,23 @@ const getProductName = (id: string): string | undefined => {
   return products.find((product) => product.id === id)?.name;
 };
 
+/**
+ * Share-card mark for a product id: its 128px transparent PNG render (the card
+ * draws it at 28px, and a raster keeps satori from parsing arbitrary SVG).
+ * The URL is content-hashed, so it changes whenever the logo does
+ */
+const getProductLogo = (id: string): string | undefined => {
+  return products.find((product) => product.id === id)?.logo?.png["128"];
+};
+
 interface OgMetadata {
   realm: Realm | null;
   title: string;
   description: string;
   /** Footer product label, when the page belongs to a product. */
   productName?: string;
+  /** Product logo URL, when the page belongs to a product that has one. */
+  productLogo?: string;
 }
 
 /**
@@ -44,7 +55,7 @@ interface OgMetadata {
  */
 const resolveRealmAndProduct = (
   segments: string[],
-): { realm: Realm | null; productName?: string } => {
+): { realm: Realm | null; productName?: string; productLogo?: string } => {
   if (segments[0] === "products" && segments[1]) {
     const id = segments[1];
     const realmId =
@@ -54,6 +65,7 @@ const resolveRealmAndProduct = (
     return {
       realm: (realmId ? getRealmById(realmId) : undefined) ?? null,
       productName: getProductName(id) ?? formatSlugToTitle(id),
+      productLogo: getProductLogo(id),
     };
   }
 
@@ -82,12 +94,13 @@ const getOgMetadata = (path: string): OgMetadata => {
     };
   }
 
-  const { realm, productName } = resolveRealmAndProduct(segments);
+  const { realm, productName, productLogo } = resolveRealmAndProduct(segments);
   const page = source.getPage(segments);
 
   return {
     realm,
     productName,
+    productLogo,
     title: page?.data.title ?? formatSlugToTitle(segments.at(-1) ?? ""),
     description:
       page?.data.description ?? realm?.tagline ?? "Omni Documentation",
@@ -100,6 +113,11 @@ export interface OgCardProps {
   description: string;
   realm: Realm | null;
   label?: string;
+  /**
+   * Product logo URL for the footer mark, in place of the realm icon. The
+   * route fetches it into a data URI before rendering
+   */
+  logo?: string;
 }
 
 /**
@@ -107,12 +125,14 @@ export interface OgCardProps {
  * @param path - Card path under `/og/`.
  */
 export const getOgCardProps = (path: string): OgCardProps => {
-  const { realm, title, description, productName } = getOgMetadata(path);
+  const { realm, title, description, productName, productLogo } =
+    getOgMetadata(path);
 
   return {
     title: stripEmojis(title),
     description,
     realm,
     label: productName ? stripEmojis(productName) : undefined,
+    logo: productLogo,
   };
 };

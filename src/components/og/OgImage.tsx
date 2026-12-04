@@ -193,7 +193,15 @@ interface OgImageProps {
    * product while still showing its realm icon and color.
    */
   label?: string;
+  /**
+   * Product logo as a data URI. Drawn in the footer in place of the realm
+   * icon, so a product card carries the product's own mark
+   */
+  logoSrc?: string;
 }
+
+/** Footer mark size, in px. */
+const FOOTER_MARK_SIZE = 28;
 
 /**
  * OG image component for Satori rendering.
@@ -204,11 +212,21 @@ const OgImage = ({
   description,
   realm,
   label,
+  logoSrc,
 }: OgImageProps): ReactNode => {
   const colors = realm?.ogColors ?? DEFAULT_GRADIENT;
   const realmId = realm?.id ?? "welcome";
   const footerLabel = label ?? realm?.name ?? "DOCS";
-  const realmIcon = REALM_ICONS[realmId] ?? null;
+  const footerMark = logoSrc ? (
+    <img
+      src={logoSrc}
+      alt=""
+      width={FOOTER_MARK_SIZE}
+      height={FOOTER_MARK_SIZE}
+    />
+  ) : (
+    (REALM_ICONS[realmId] ?? null)
+  );
 
   const containerStyle: CSSProperties = {
     width: "100%",
@@ -298,8 +316,8 @@ const OgImage = ({
 
       {/* Footer */}
       <div style={footerStyle}>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          {realmIcon}
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          {footerMark}
           <span style={realmLabelStyle}>{footerLabel}</span>
         </div>
         <span style={domainStyle}>docs.omni.dev</span>
