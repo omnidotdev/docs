@@ -45,16 +45,19 @@ if (!catalog) process.exit(0);
 
 // Plans are public (skipAuth) and filtered to public products server-side, but
 // the providers client does not query them, so fetch them here keyed by slug.
-const PLANS_QUERY = `{
-  products(first: 200) {
+// omni-api caps page sizes at 100 rows and prices each query by the rows it
+// reads (rows x nested rows), so plans are read from the top-level list a page
+// at a time; a nested products -> plans -> features query exceeds the cost
+// limit and would leave every pricing table frozen on the committed catalog
+const PLAN_PAGE_SIZE = 20;
+
+const PLANS_QUERY = `query CatalogPlans($after: Cursor) {
+  plans(first: ${PLAN_PAGE_SIZE}, after: $after) {
+    pageInfo { hasNextPage endCursor }
     nodes {
-      slug
-      plans {
-        nodes {
-          name tier description monthlyPrice yearlyPrice
-          planFeatures { nodes { kind featureKey value } }
-        }
-      }
+      product { slug }
+      name tier description monthlyPrice yearlyPrice
+      planFeatures(first: 100) { nodes { kind featureKey value } }
     }
   }
 }`;
@@ -72,39 +75,55 @@ interface RawPlan {
   yearlyPrice: number;
   planFeatures: { nodes: RawPlanFeature[] };
 }
+interface PlansPage {
+  pageInfo: { hasNextPage: boolean; endCursor: string | null };
+  nodes: (RawPlan & { product: { slug: string } | null })[];
+}
 
-const plansBySlug = await fetch(graphqlUrl, {
-  method: "POST",
-  headers: { "content-type": "application/json" },
-  body: JSON.stringify({ query: PLANS_QUERY }),
-})
-  .then((res) => {
+/** Every plan, keyed by product slug, read a page at a time */
+const fetchPlansBySlug = async (): Promise<Map<string, RawPlan[]>> => {
+  const map = new Map<string, RawPlan[]>();
+  let after: string | null = null;
+
+  // Bounded so a cursor that never advances cannot loop forever
+  for (let page = 0; page < 100; page++) {
+    const res = await fetch(graphqlUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ query: PLANS_QUERY, variables: { after } }),
+    });
     if (!res.ok)
       throw new Error(`omni-api ${graphqlUrl} returned ${res.status}`);
-    return res.json() as Promise<{
-      data?: {
-        products: { nodes: { slug: string; plans: { nodes: RawPlan[] } }[] };
-      };
-      errors?: unknown;
-    }>;
-  })
-  .then((body) => {
-    if (body.errors || !body.data)
-      throw new Error("plans query returned errors");
 
-    const map = new Map<string, RawPlan[]>();
-    for (const node of body.data.products.nodes) {
-      map.set(node.slug, node.plans.nodes);
+    const body = (await res.json()) as {
+      data?: { plans: PlansPage };
+      errors?: { message?: string }[];
+    };
+    if (body.errors || !body.data)
+      throw new Error(
+        `plans query returned errors: ${body.errors?.[0]?.message ?? "no data"}`,
+      );
+
+    for (const { product, ...plan } of body.data.plans.nodes) {
+      if (!product) continue;
+      map.set(product.slug, [...(map.get(product.slug) ?? []), plan]);
     }
-    return map;
-  })
-  .catch((error) => {
-    // biome-ignore lint/suspicious/noConsole: build script output
-    console.warn(
-      `[catalog] could not fetch plans (${error}); keeping committed generated.ts`,
-    );
-    return null;
-  });
+
+    const { hasNextPage, endCursor } = body.data.plans.pageInfo;
+    if (!hasNextPage) return map;
+    after = endCursor;
+  }
+
+  throw new Error("plans query did not finish paging");
+};
+
+const plansBySlug = await fetchPlansBySlug().catch((error) => {
+  // biome-ignore lint/suspicious/noConsole: build script output
+  console.warn(
+    `[catalog] could not fetch plans (${error}); keeping committed generated.ts`,
+  );
+  return null;
+});
 
 // Same rationale as above: without a full plans payload, keep the committed
 // catalog rather than emitting products with their pricing stripped out.
