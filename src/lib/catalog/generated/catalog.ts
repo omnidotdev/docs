@@ -573,7 +573,7 @@ export const products: CatalogProduct[] = [
         "name": "Fractal Hobby",
         "description": "For solo developers and side projects",
         "monthlyPrice": 500,
-        "yearlyPrice": 4800,
+        "yearlyPrice": 0,
         "features": [
           "$5 monthly compute credit (CPU and memory)",
           "10 GB bandwidth/month",
@@ -593,7 +593,7 @@ export const products: CatalogProduct[] = [
         "name": "Fractal Pro",
         "description": "Production-ready deployments for growing teams",
         "monthlyPrice": 2000,
-        "yearlyPrice": 19200,
+        "yearlyPrice": 0,
         "features": [
           "$20 monthly compute credit (CPU and memory)",
           "100 GB storage",
@@ -612,7 +612,7 @@ export const products: CatalogProduct[] = [
         "name": "Fractal Team",
         "description": "Scale infrastructure across your organization",
         "monthlyPrice": 5000,
-        "yearlyPrice": 48000,
+        "yearlyPrice": 0,
         "features": [
           "$50 monthly compute credit (CPU and memory)",
           "300 GB storage included (up to 500 GB)",
