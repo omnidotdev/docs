@@ -4,6 +4,7 @@
   "description": "Get help in the Omni ecosystem",
   "pages": [
     "account-security",
+    "your-data",
     "workspaces",
     "billing",
     "ai-credits",
