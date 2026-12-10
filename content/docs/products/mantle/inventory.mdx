@@ -176,7 +176,7 @@ it reaches every listing that uses it on the next sync. A template has:
 - Tags, which can use the same placeholders (`{{sign}} keychain`)
 - Optional materials
 - Defaults per channel, such as the Etsy category, shipping profile, return
-  policy, and shop section (by name)
+  policy, shop section (by name), and package weight and size
 
 A templated product supplies only what is unique to it: its intro, its
 template fields, and its own tags. When it syncs, Mantle writes the rendered
@@ -185,6 +185,13 @@ the sync names any it drops), and the template's materials, and moves the
 listing into the template's shop section. A product that leaves a placeholder
 empty fails on its own and is not pushed, so no listing ships with a gap.
 Importing from Etsy never overwrites a templated product's description.
+
+A shop that uses calculated shipping needs each new draft's package weight
+and size. Set them in the template's Etsy defaults (`itemWeight` with
+`itemWeightUnit`, and `itemLength`, `itemWidth`, `itemHeight` with
+`itemDimensionsUnit`), for example a 2 oz charm in a 6 x 4 x 1 in mailer.
+Mantle never copies them from other listings, since each design ships in its
+own package.
 
 Creating a missing Etsy shop section needs the `shops_w` scope. Connections
 made before Mantle asked for it need `bun channel:connect` once more.
