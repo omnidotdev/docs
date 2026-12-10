@@ -1,6 +1,6 @@
 ---
 title: Inventory
-description: Track products, stock levels, low-stock thresholds, and stock adjustments
+description: Track products, variants, stock levels, low-stock thresholds, and stock adjustments, and sync the catalog to Etsy
 ---
 
 **Inventory** keeps a list of the products you sell, how many are in stock, and
@@ -62,6 +62,108 @@ history explains how the count got where it is:
 An adjustment cannot be edited after it is recorded. To correct a mistake,
 record another adjustment for the difference. If an adjustment is deleted, its
 change to the stock count is reversed.
+
+## Variants
+
+A product can have variants, one for each combination of its options, such as
+color and size. Each variant has its own SKU, price, cost, quantity, and
+**Active** state. A variant without its own price or cost uses the product's,
+so changing the product's unit price moves every variant that follows it while
+a variant priced on its own keeps its price. Variant SKUs do not have to be
+unique: a sales channel often uses one SKU for every color of a size.
+
+Variants are part of the Mantle API (`productVariants` on each product). The
+Inventory screens show the product-level fields.
+
+## Print files
+
+<Callout type="info">
+  Print files in Mantle are temporary. [Foundry](/products/foundry) will become
+  the home for model files: once it can hold them, the files move there and
+  each variant points at its Foundry model instead.
+</Callout>
+
+A variant can carry the print file (STL) it is manufactured from. Files are
+stored privately per workspace, and Mantle records each file's name, size,
+SHA-256 checksum, and upload time on the variant, along with the
+manufacturing supplier's id for its copy of the file (such as a Slant 3D file
+id).
+
+Upload files with a command in the `mantle-api` repository, with
+`DATABASE_URL` and the `PRINT_FILES_S3_*` bucket settings set:
+
+```bash
+bun print-files:upload <workspaceId> <directory> [<directory>...] --apply
+```
+
+The command finds every file named `<SKU>.stl` in each directory (and its
+subfolders) and gives it to every variant with that SKU, so variants that
+share a SKU share the file. When the same SKU appears in more than one
+directory, the last directory wins: list the originals first and a folder of
+revised files after them. Without `--apply` it only prints the plan. Running
+it again skips files that have not changed and replaces the ones that have.
+Add `--supplier-file-ids <file>` to record supplier file ids from JSON lines
+(`{"sku": "...", "fileId": "..."}`); a changed file without one clears the
+old id, because the supplier holds the previous file under it.
+
+Print files are part of the Mantle API: the `printFile*` and `supplierFileId`
+fields on each variant, and `GET /print-files/<variantId>`, which downloads the
+file for members of the variant's workspace. Send the same
+`Authorization: Bearer` access token as for the GraphQL API. Deleting a
+workspace deletes its print files.
+
+## Fulfillment
+
+Each product has a fulfillment type:
+
+- **Stocked**: shipped from stock on hand
+- **Dropship**: shipped by the supplier
+- **Made to order**: produced after the order is placed. The quantity is how
+  many orders the product can take, not stock on hand
+
+## Sell on Etsy
+
+Mantle keeps the Etsy catalog: products, variants, prices, SKUs, and
+quantities are edited in Mantle and pushed to Etsy. Etsy-only listing fields
+(the long search title, tags, materials, category, shipping and processing
+profiles) are stored with the product's Etsy link, so the product name in
+Mantle can stay short.
+
+The sync runs as commands in the `mantle-api` repository, with `DATABASE_URL`
+and `ETSY_API_KEY` (the Etsy app's `keystring:shared_secret`) set in
+`.env.local`:
+
+1. Connect the shop once. The command prints an Etsy authorization link and
+   saves the connection when you approve it:
+
+   ```bash
+   bun channel:connect <workspaceId> etsy
+   ```
+
+2. Import the shop's active listings. Each listing becomes a product (or
+   updates the product already linked to it) with a variant for every option
+   combination and its real SKU. A product name changed in Mantle and every
+   cost are kept:
+
+   ```bash
+   bun import:etsy <workspaceId>
+   ```
+
+3. Push Mantle's changes to Etsy. Price, SKU, and quantity are written per
+   variant; title, description, tags, and materials per listing. Active
+   products with `etsy` in their channels and no Etsy listing yet are created
+   as drafts, with their images and variants. Drafts are never published:
+   publish them in Etsy, which charges the listing fee:
+
+   ```bash
+   bun sync:channels <workspaceId> --channel etsy
+   ```
+
+Both `import:etsy` and `sync:channels` only print the planned changes, as a
+table per listing. Add `--apply` to write them. A new draft takes its category,
+shipping profile, and processing profile from the connection's
+`listingDefaults`, else from the values most existing listings share; the
+command lists any it still needs.
 
 ## Delete a product
 
