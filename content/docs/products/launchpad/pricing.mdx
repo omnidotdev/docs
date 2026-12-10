@@ -3,27 +3,35 @@ title: Pricing
 description: Launchpad is free to browse and install, with plans for publishers
 ---
 
-import { Pricing } from "@/components/docs";
+<Callout type="warn">
+  Launchpad is **coming soon**. Plans, prices, and limits can change before
+  launch.
+</Callout>
 
-Launchpad is free for everyone who browses and installs apps, permanently. Plans apply only to workspaces that publish listings. Live pricing is always shown at [launchpad.omni.dev/pricing](https://launchpad.omni.dev/pricing).
+Launchpad is free for everyone who browses and installs apps, permanently. Plans apply only to workspaces that publish listings. Current pricing is shown at [launchpad.omni.dev/pricing](https://launchpad.omni.dev/pricing).
 
-<Pricing productId="launchpad" features />
+| Plan | Monthly | Annual | Features |
+| --- | --- | --- | --- |
+| Launchpad Free | $0 | $0 | Up to 10 app listings; web, PWA, and downloadable releases; listing analytics (30-day history); editorial review before going live |
+| Launchpad Pro | $9 | $90/yr | Everything in Free; up to 50 app listings; listing analytics (1-year history) |
+
+Plans are per workspace. Workspace owners and admins upgrade, downgrade, or cancel from the workspace's **Billing** page.
 
 ## How limits are enforced
 
 ### Listings
 
-Each plan allows a number of listings per workspace. Drafts, listings in review, and published listings all count; rejected listings do not. Creating a listing beyond the limit is refused with a prompt to upgrade.
+Each plan allows a number of listings per workspace: 10 on Free, 50 with Pro. Drafts, listings in review, and published listings all count; listings with changes requested do not. Creating a listing beyond the limit, or submitting a listing with changes requested again while at the limit, is refused with a prompt to upgrade.
 
 Moving to a smaller plan never removes or hides anything: every existing listing stays live, and only new listings are blocked until the workspace is back under its limit.
 
 ### Listing analytics
 
-[Listing analytics](/products/launchpad/analytics) are available on every plan. The plan sets how far back the history reaches: 30 days on Free and one year on Pro. Opens and downloads are always counted, so upgrading reveals history that was already collected.
+[Listing analytics](/products/launchpad/analytics) are available on every plan. The plan sets how far back the history reaches: 30 days on Free, one year with Pro. Opens and downloads are always counted, so upgrading reveals history that was already collected.
 
 ### If billing is unavailable
 
-If Launchpad cannot reach the billing service, publishing keeps working: plan limits are not enforced until the service is back, and nothing is ever unpublished because of a billing problem.
+If Launchpad cannot reach the billing service, publishing keeps working: listing limits are not enforced and analytics show up to a year of history until the service is back, and nothing is ever unpublished because of a billing problem.
 
 ## Self-hosting
 

@@ -4,7 +4,6 @@ description: An app store for the open web
 ---
 
 import { ProductOverview } from "@/components/docs";
-import app from "@/lib/config/app.config";
 import { PiStorefrontBold, PiGlobeBold, PiCodeBold } from "react-icons/pi";
 
 <ProductOverview
@@ -36,11 +35,6 @@ import { PiStorefrontBold, PiGlobeBold, PiCodeBold } from "react-icons/pi";
       className:
         "bg-sky-100 text-sky-800 dark:bg-sky-900/20 dark:text-sky-300",
     },
-    {
-      href: `${app.socials.github}/launchpad-stack`,
-      label: "Visit Repository",
-      type: "repository",
-    },
   ]}
   alerts={[
     {
@@ -51,6 +45,12 @@ import { PiStorefrontBold, PiGlobeBold, PiCodeBold } from "react-icons/pi";
   ]}
 />
 
+<Callout type="warn">
+  Launchpad is **coming soon**. The store already runs at
+  [launchpad.omni.dev](https://launchpad.omni.dev) ahead of its public launch,
+  so features, limits, and plans can change before launch.
+</Callout>
+
 **Omni Launchpad** is an app store for the open web. Browse a curated catalog of web apps, progressive web apps (PWAs), and WASM apps, open them instantly, and install the ones you use every day to your home screen or desktop.
 
 Launchpad is free for everyone who browses and installs apps, permanently. You do not need an account to use the store.
@@ -59,7 +59,7 @@ Launchpad is free for everyone who browses and installs apps, permanently. You d
 
 - An **app listing** describes one app: its name, description, category, website, and logo.
 - A listing has one or more **releases**. A web release opens the app in the browser; a download release links to a build for a specific platform.
-- A **workspace** (your Omni workspace) publishes listings. Workspace admins create and edit them; every listing is reviewed before it appears in the store.
+- A **workspace** (your Omni workspace) publishes listings. Workspace owners and admins create and edit them; every listing is reviewed before it appears in the store.
 
 <Cards>
   <Card title="Getting Started" href="/products/launchpad/getting-started">
@@ -84,4 +84,4 @@ Launchpad is free for everyone who browses and installs apps, permanently. You d
 
 ## Self-Hosting
 
-Launchpad is open source under Apache-2.0. The `launchpad-stack` repository ships a Docker Compose stack (Postgres, the API, and the storefront) that runs against any OpenID Connect provider, with no plan limits. See [Self-Hosting](/products/launchpad/self-hosting).
+Launchpad is licensed under Apache-2.0 and is built to be self-hosted with Docker Compose (Postgres, the API, and the storefront) against any OpenID Connect provider, with no plan limits. The source repositories and container images are not public yet; they open with the public launch. See [Self-Hosting](/products/launchpad/self-hosting).

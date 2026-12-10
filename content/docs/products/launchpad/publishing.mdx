@@ -3,6 +3,11 @@ title: Publishing
 description: List your app on Launchpad from a workspace
 ---
 
+<Callout type="warn">
+  Launchpad is **coming soon**. Publishing flows, labels, and limits can change
+  before launch.
+</Callout>
+
 Any Omni workspace can publish apps to Launchpad. Listings are owned by the workspace, not by an individual, so a team can manage them together.
 
 ## Who can publish
@@ -19,40 +24,48 @@ Sign in at [launchpad.omni.dev](https://launchpad.omni.dev), open your workspace
 
    | Field | Notes |
    | --- | --- |
-   | Name | Shown on the store |
-   | Address | The listing's slug, for example `my-app` in `launchpad.omni.dev/apps/my-app`. Lowercase letters, numbers, and hyphens, starting with a letter or number. Unique across Launchpad |
-   | Tagline and description | A one-line pitch and a longer description |
-   | Website | Your app's home, `https://` only. Required |
-   | Repository | Optional. A GitHub repository (`https://github.com/<owner>/<repo>`) whose releases host your downloads |
-   | Category and tags | Help people find the app |
-   | Logo | An `https://` image URL. A square image of at least 256 by 256 pixels works best |
-   | Screenshots | Up to 8 `https://` image URLs, shown in a gallery on the app page |
-   | Developer | The name shown as the app's developer |
+   | Name | Shown on the store. Required, up to 80 characters |
+   | Link | The listing's slug, for example `my-app` in `launchpad.omni.dev/apps/my-app`. 2 to 63 lowercase letters, numbers, and hyphens, starting with a letter or number, and unique across Launchpad. Required. It is suggested from the name, and it cannot change once the listing has been published |
+   | Tagline | One line shown on cards and in search results, up to 120 characters |
+   | Description | What the app does and who it is for, up to 5,000 characters |
+   | Developer | The name people see as the app's maker, such as your studio |
+   | Category | Pick a suggestion or enter your own |
+   | Website | Your app's home, `https://` only. Required. Release links must be on this domain or one of its subdomains, and it must be a site of your own, not a shared hosting domain |
+   | GitHub repository | Optional. A repository (`https://github.com/<owner>/<repo>`) whose GitHub releases host your downloads |
+   | Documentation and License | Optional. A documentation `https://` URL and a license such as `MIT` |
+   | Self-hostable | Check **People can host this app themselves** when they can |
+   | Logo URL | An `https://` image URL |
+   | Emoji | Shown when there is no logo |
+   | Brand color | A hex color such as `#1a2b3c` |
+   | Banner image URL | Optional. An `https://` image URL for the wide banner on the app page, 1920 by 1080 pixels or 21:9. Leave it blank to get a generated banner in your brand color with your logo |
+   | Preview video URL | Optional. An `https://` link to a short `.mp4` or `.webm` clip, shown first in your gallery |
+   | Screenshots | Up to 8 `https://` image URLs, one per line, shown in a gallery on the app page |
+   | Tags | Up to 10, one per line, each up to 32 characters |
 
-3. Save. New listings start as a **draft**, visible only to your workspace.
+3. Select **Create draft**. New listings start as a **draft**, visible only to your workspace.
 
 The number of listings a workspace can hold depends on its [plan](/products/launchpad/pricing).
 
 ## Add releases
 
-A listing needs at least one release before it is useful. Open the listing and add a release:
+A listing needs at least one release before it is useful. Open the listing, fill in **Add a release**, and select **Add release**:
 
-- **Web** or **WASM**: a launch URL that opens the app in the browser.
-- **Android, Linux, macOS, or Windows**: a download URL for a build, with an optional size and SHA-256 hash.
+- **Web app** or **WebAssembly**: a launch URL that opens the app in the browser. **Open app** on the store page launches the latest **Web app** release, so add one for people to open the app from Launchpad.
+- **Android, Linux, macOS, or Windows**: a download URL for a build, with an optional size in bytes and SHA-256 checksum. The app page offers the latest release for each platform.
 
-Each release has a version (for example `1.4.0` or `latest`) and optional release notes. A version can exist once per platform.
+Each release has a version (for example `1.4.0` or `latest`: up to 64 letters, numbers, dots, hyphens, underscores, or plus signs) and optional notes under **What's new**. A version can exist once per platform.
 
-Release URLs must use `https://` and point to your app's own website domain (or one of its subdomains). Downloads may also come from the GitHub releases of the listing's repository (`https://github.com/<owner>/<repo>/releases/download/...`). Launchpad links to your files; it does not host them. A listing holds up to 50 releases, and releases cannot be added or removed while the listing is in review.
+Release URLs must use `https://` and point to your app's website domain (or one of its subdomains). Downloads may also come from the GitHub releases of the listing's repository (`https://github.com/<owner>/<repo>/releases/download/...`). Launchpad links to your files; it does not host them. A listing holds up to 50 releases, and releases cannot be added or deleted while the listing is in review.
 
 ## Submit for review
 
-When the listing and its releases are ready, select **Submit for review**. A reviewer checks the listing against the [review guidelines](/products/launchpad/review) and either publishes it or returns it with a note.
+When the listing and its releases are ready, select **Submit for review**. Every release must still point at the listing's website or repository. While the listing is in review, editing is paused. A reviewer checks the listing against the [review guidelines](/products/launchpad/review) and either publishes it or requests changes with a note. Fix the listing and submit it again.
 
 After a listing is published:
 
 - New releases go live immediately, as long as they follow the URL rules above.
-- Edits to the listing itself (name, description, images, website, repository, and the rest) are saved as **pending changes**. The store keeps showing the approved version while you work. Select **Submit changes** to send them to review; once approved they go live. You can discard pending changes at any time.
+- Edits to the listing itself (name, description, images, website, repository, and the rest) are saved as **pending changes** with **Save as pending changes**. The store keeps showing the approved version while you work. Select **Submit changes for review** to send them to review; once approved they go live. Until they are in review, you can discard them with **Discard changes**.
 
 ## Remove a listing
 
-Delete a listing from its page. Deleting removes the listing and all of its releases from the store and cannot be undone.
+Select **Delete listing** on the listing's page and confirm. Deleting removes the listing, its releases, and its analytics from Launchpad and cannot be undone.
