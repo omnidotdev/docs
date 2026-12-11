@@ -32,6 +32,10 @@ A repository or image service is either **Web** (accepts HTTP traffic) or
 **Worker** (background process, no port). To run a service on a cron schedule
 instead, create a [scheduled job](/products/fractal/scheduled-jobs).
 
+To move an existing app, [import its repository](/products/fractal/importing)
+instead: Fractal reads its Compose file or hosting config, Dockerfile, and env
+template, sets up its databases, and deploys every service in one step.
+
 One-click templates deploy a prebuilt app (WordPress, n8n, Metabase, Ghost, and
 more) from the template's **Deploy** link into the workspace you pick. Apps that
 need a database get a companion database provisioned and wired in
