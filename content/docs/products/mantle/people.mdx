@@ -214,29 +214,49 @@ merge existing ones, so importing the same file twice creates duplicates.
 
 ## Network view
 
-The **Network** tab draws your contacts as a graph. Contacts cluster around a
-hub for each group. Choose how to group them with **Group by**: company (the
-default), tag, referrer, or any select custom field. Drag to move around and
-scroll to zoom. Hover over a circle to light up its links and see the names
-around it.
+The **Network** tab maps your contacts. Each group is a circle with its
+contacts inside as dots. Choose the groups with **Group by**: company (the
+default), tag, referrer, or any select custom field. A contact in two groups,
+such as someone who works with two companies, appears in both.
 
+Each dot is colored by how that contact has answered your
+[campaigns](./campaigns):
+
+- **Replied**: replied to a campaign email.
+- **Opened, no reply**: opened or clicked one, without replying.
+- **Hasn't opened**: received campaign email but has not opened any.
+- **Bounced**: the email could not be delivered.
+- **Not emailed in 90 days**: no campaign email in the last 90 days.
+
+A contact shows their strongest response from campaigns sent in the last 90
+days. To see one campaign instead, pick it under **Color by**; contacts who
+were not on it read **Not on this campaign**. Some mail apps open every email
+automatically, so opens can run high. Replies are the surer sign.
+
+The panel beside the map counts contacts by color. Select a color to fade out
+the rest and list who is in it, for example everyone who opened without
+replying.
+
+- **Dot size**: **Same size** draws every contact the same. **Revenue** sizes
+  each contact by what their paid invoices add up to. Revenue counts the
+  currency most of your paid invoices use; a line below the map counts any
+  invoices left out.
 - **Referrals**: turn it on to draw an arrow from each contact to the people
-  they referred, across the groups. Set who referred a contact on the
-  contact's page, under **Referred by**.
-- **Group by referrer**: each contact who referred someone becomes a hub,
-  linked to the people they sent your way. A referrer who was referred in turn
-  hangs off their own referrer, so a chain reads as one branch.
-- **Size**: **Contacts** sizes each hub by how many contacts it has.
-  **Revenue** sizes it by paid invoices: a company by its own invoices, a
-  referrer by the invoices of the people they referred, and a tag or option by
-  its contacts' invoices. Revenue counts the currency most of your paid
-  invoices use; a line below the graph counts any invoices left out.
+  they referred. Set who referred a contact on the contact's page, under
+  **Referred by**.
+- **Group by referrer**: each contact who referred someone becomes a circle
+  holding the people they sent your way.
 
-A contact linked to two hubs, such as someone who works with two companies,
-gets a ring so it stands out. Contacts in no group are not drawn; a line below
-the graph counts them.
+Contacts in no group are left off the map; a line below it counts them.
 
-- Select a contact to open their page.
-- Select a company hub to open the company's page.
-- Select a referrer hub to open that contact.
-- Select a tag or option hub to open the contacts list filtered to it.
+- Hover over a dot or a circle to see its name, response, and what it has
+  paid.
+- Select a circle or its name to zoom in. The panel then shows that group's
+  counts and a link to its company, contact, or filtered contacts list. Select
+  **Everyone**, the empty space around the circles, or press Escape to zoom
+  back out.
+- Select a contact to see their response, what they have paid, who
+  referred them, and who they referred, with arrows drawn to each. Select a
+  name in the panel to jump to that contact, or **Open contact** to open their
+  page.
+
