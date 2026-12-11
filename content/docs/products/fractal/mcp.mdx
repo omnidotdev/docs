@@ -1,14 +1,15 @@
 ---
 title: MCP Server
-description: Connect an AI assistant to Fractal at https://mcp.fractal.omni.dev/mcp (Streamable HTTP) by signing in through the browser, or with an ftk_ API token for CI and headless agents, then list services, deploy, read logs, set env vars, and create, run, pause, and inspect scheduled jobs
+description: Connect an AI assistant to Fractal at https://mcp.fractal.omni.dev/mcp (Streamable HTTP) by signing in through the browser, or with an ftk_ API token for CI and headless agents, then deploy a Git repository end to end, create projects, services, and databases, list services, deploy, read logs, set env vars, and create, run, pause, and inspect scheduled jobs
 ---
 
 The Fractal MCP server exposes Fractal's deploy and operations surface to AI
 assistants that speak the [Model Context Protocol](https://modelcontextprotocol.io).
 Connect an MCP client (for example a coding assistant or agent) and the
-assistant can list and inspect services, trigger deploys, read logs, manage
-environment variables, and create, run, pause, and inspect scheduled jobs on
-your workspace through typed tools.
+assistant can deploy a Git repository to a live URL, create projects,
+services, and managed databases, list and inspect services, trigger deploys,
+read logs, manage environment variables, and create, run, pause, and inspect
+scheduled jobs on your workspace through typed tools.
 
 ## How it works
 
@@ -98,6 +99,37 @@ slug or id) to the other tools to choose where to act:
 A token is bound to the workspaces it was created for, so `workspace` does not
 apply to it and is ignored.
 
+## Deploy from an assistant
+
+Ask the assistant to deploy a repository, for example "Deploy
+github.com/acme/store to Fractal with a Postgres database". It calls
+`deploy_repo`, which in one step:
+
+1. Creates a project named after the app, or uses an existing `project`.
+2. With `withDatabase`, creates a managed PostgreSQL database and passes its
+   connection URL to the app as `DATABASE_URL` (or the name in
+   `databaseEnvVar`).
+3. Creates a web service that detects the repository's language, builds it,
+   and gives it a free public HTTPS URL on `fractaldeploy.app`.
+
+The URL is returned right away; the first build takes a few minutes. The tool
+tells the assistant to check `get_service` until the service is `Running`, and
+to read `get_logs` if the build or start fails. Database credentials never
+pass through the assistant: the app receives the connection URL directly.
+
+A private repository needs the Fractal GitHub app connected to your workspace
+in the dashboard first. To build a project step by step instead, the assistant
+uses `create_project`, `create_database`, `create_service`, and
+`connect_database`. To build with the repository's own Dockerfile rather than
+language detection, it creates the service with `create_service` and
+`dockerfilePath`.
+
+With an API token, `deploy_repo` and `create_project` create the project in
+the one workspace the token's existing projects belong to. A token that sees
+no projects yet, or projects in more than one workspace, cannot create one:
+connect with browser sign-in instead, or create the first project in the
+dashboard.
+
 ## Tools
 
 Tools take the project's **name** (`project`) and the service's name
@@ -115,6 +147,11 @@ except `list_workspaces` also takes an optional `workspace` (see
 | `list_cron_runs` | Read | `project`, `service`, optional `limit` (1 to 100, default 20), `namespace` | List a scheduled job's recent runs, newest first: each run's name, whether it was manual or scheduled, status (`Running`, `Succeeded`, or `Failed`), start and completion times, and duration in seconds. Any project role |
 | `get_env` | Read | `project`, `service` | Read a service's environment variables. Secret-backed values are masked |
 | `get_logs` | Read | `project`, `service`, optional `tailLines` (1 to 5000, default 200), `sinceSeconds`, `job` | Read a snapshot of recent logs per pod, newest pod first. Any project role can read logs. Returns no pods when the service is asleep or scaled to zero. For a scheduled job, `job` (a run's name from `run_cron_job` or `list_cron_runs`) reads that run's output |
+| `deploy_repo` | Write | `repoUrl`, optional `branch` (default `main`), `name`, `project`, `port` (default 3000), `withDatabase`, `databaseEnvVar`, `rootDir`, `env` | Deploy a Git repository in one call: a project (new, or `project`), an optional managed PostgreSQL database, and a web service with a public URL. Returns the project, service, database, and URL |
+| `create_project` | Write | `name`, optional `description` | Create a project. Its slug comes from `name` and is made unique in the workspace. Returns `project`, the name the other tools take |
+| `create_database` | Write | `project`, `name`, optional `version` (`14`, `15`, or `16`, default `16`), `storageSize` (default `10Gi`) | Create a managed PostgreSQL database with automated backups. Services in the project reach it at `<name>-rw` on port 5432 |
+| `create_service` | Write | `project`, `name`, `source` (`git: { url, branch }` or `image: { repository, tag }`), optional `type` (`web` or `worker`), `port`, `public`, `rootDir`, `watchPaths`, `dockerfilePath`, `env`, `requiredEnv`, `database`, `databaseEnvVar` | Create a web or worker service. A Git source is built by detecting its language, or with the given `dockerfilePath`. A web service gets a public URL unless `public` is `false`. `database` passes a managed database's connection URL in as `databaseEnvVar` (default `DATABASE_URL`) |
+| `connect_database` | Write | `project`, `service`, `database`, optional `envVar` | Give an existing service a managed database's connection URL as `envVar` (default `DATABASE_URL`), keeping its other variables. Triggers a rolling update |
 | `deploy_service` | Write | `project`, `service`, optional `environment`, `namespace` | Rebuild and redeploy a service (the same as `fractal deploy`). Needs the `developer` role or higher. Omit `environment` to redeploy every environment |
 | `set_env` | Write | `project`, `service`, `env` (list of `{ name, value }` or `{ name, secret }`), optional `replace` | Set or update environment variables. Merges with existing variables unless `replace` is `true`. A `secret` value is stored write-only in a managed secret. Triggers a rolling update |
 | `create_cron_service` | Write | `project`, `name`, `schedule`, `source` (`git: { url, branch }` or `image: { repository, tag }`), optional `buildMode`, `dockerfilePath`, `rootDir`, `watchPaths`, `command`, `args`, `env`, `environment`, `cron` | Create a scheduled job from a Git repository or image. `cron` sets the [scheduling controls](/products/fractal/scheduled-jobs#controls): `concurrencyPolicy` (`allow`, `forbid`, or `replace`), `timeZone`, `suspend`, `startingDeadlineSeconds`, `successfulJobsHistoryLimit`, `failedJobsHistoryLimit`, `backoffLimit` |
