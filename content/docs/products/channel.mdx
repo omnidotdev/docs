@@ -79,6 +79,7 @@ For platforms Channel does not publish to yet, add the account by hand with **Ad
 - Only the channels your workspace has connected appear. Use **Add channel** to connect another.
 - Each channel gets its own version, with the platform's limits and notes alongside it. Edit any version without touching the others.
 - **Announces** records the product and features a post covers, so the **Announced** page can show what has already gone out.
+- **Add images** attaches pictures to a version. Each platform has its own limits: X up to 4, Instagram up to 10 (JPEG only, at least 1), Threads and LinkedIn up to 20.
 - **Fan out** copies the source message into every channel that does not have its own version yet.
 - **Save draft** sends the versions to the Review board, or pick a date and time and **Schedule** them.
 
@@ -100,10 +101,7 @@ The **Review** board moves each version through its lifecycle: **Draft**, **Pend
 
 The **Calendar** shows scheduled versions by day, in week or month view. Select a day to list its posts beside the grid. On a phone, the calendar shows an agenda list instead.
 
-{/*
-  TODO(merge): scheduled auto-publishing ships on a parallel branch. Once it is live, add here:
-  "When a scheduled post's time arrives, Channel publishes it automatically on platforms it posts to."
-*/}
+When a scheduled post's time arrives, Channel publishes it automatically on platforms it posts to. If publishing fails, the card moves to **Failed** with the reason.
 
 ## Announced
 
@@ -115,13 +113,6 @@ The **Calendar** shows scheduled versions by day, in week or month view. Select 
 
 ## Limitations
 
-{/*
-  TODO(merge): image uploads in Compose ship on a parallel branch. Once they are live, delete the
-  "Adding images" bullet below and add a Compose bullet describing how to attach images (X up to 4, Threads up to 20,
-  Instagram at least 1)
-*/}
-
 - **LinkedIn**: access lasts 60 days and cannot renew automatically, so reconnect the account when Channel asks. Posts go to your personal profile, and post stats are not available.
 - **Instagram**: every post needs at least one image. Text-only posts are not possible on Instagram.
-- Adding images in Channel is not available yet, so Instagram posts cannot be published from Channel yet.
 - **Engage**, for replies and mentions, is coming soon.
