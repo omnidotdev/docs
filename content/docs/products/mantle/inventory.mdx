@@ -69,8 +69,13 @@ A product can have variants, one for each combination of its options, such as
 color and size. Each variant has its own SKU, price, cost, quantity, and
 **Active** state. A variant without its own price or cost uses the product's,
 so changing the product's unit price moves every variant that follows it while
-a variant priced on its own keeps its price. Variant SKUs do not have to be
-unique: a sales channel often uses one SKU for every color of a size.
+a variant priced on its own keeps its price.
+
+Give each variant its own SKU: the design's parent SKU plus a code for each
+option, such as `3DP-WALL-BEE-BLK` and `3DP-WALL-BEE-WHT`. Fulfillment services
+match orders by SKU, so a SKU shared across colors cannot tell them apart.
+Variant SKUs do not have to be unique, and a channel import keeps the
+product's parent SKU (`3DP-WALL-BEE`) as the part every variant SKU shares.
 
 Variants are part of the Mantle API (`productVariants` on each product). The
 Inventory screens show the product-level fields.
@@ -97,8 +102,9 @@ bun print-files:upload <workspaceId> <directory> [<directory>...] --apply
 ```
 
 The command finds every file named `<SKU>.stl` in each directory (and its
-subfolders) and gives it to every variant with that SKU, so variants that
-share a SKU share the file. When the same SKU appears in more than one
+subfolders) and gives it to every variant whose SKU is that SKU or starts with
+it followed by `-`, using the most specific file: `3DP-FIG-FOX-S.stl` goes to
+`3DP-FIG-FOX-S-RED` and every other color of the small fox. When the same SKU appears in more than one
 directory, the last directory wins: list the originals first and a folder of
 revised files after them. Without `--apply` it only prints the plan. Running
 it again skips files that have not changed and replaces the ones that have.
