@@ -21,11 +21,26 @@ Only the name is required.
 | Custom fields | Your workspace's [custom fields](#custom-fields) for companies, if any |
 | Notes | Free-form notes |
 
-The companies list shows name, industry, email, and phone. Search matches the
-name, industry, email, phone, or website. Select a company to open it. See
+The companies list shows each company's name and website, how many people
+belong to it, and its industry, location, email, and phone. Search matches the
+name, industry, email, phone, website, or location. See
 [Finding records](#finding-records) for filters and saved views.
 
-A company's page also has:
+Select a company to open its page:
+
+- **Header**: the name, industry, and location, with **Website** and **Edit**.
+- **People**, **Paid**, and **Outstanding**: how many people belong to the
+  company, what its paid invoices add up to, and what its sent, viewed,
+  overdue, and partly paid invoices still owe.
+- **People**: everyone at the company with their title; the primary contact is
+  marked **Main contact**. **View in list** opens the contacts list filtered to
+  the company.
+- **How they found you**: who referred the company's people, when anyone did.
+- **Invoices**: the company's latest invoices, each opening the invoice.
+- **Details**: website, industry, email, phone, address, custom fields that
+  have a value, and when the company was added.
+
+Select **Edit** to change the fields above. The edit page also has:
 
 - **Members**: the contacts who belong to the company, each with an optional
   title. Mark one as the **Primary contact**. Removing a member only removes
@@ -39,37 +54,55 @@ Select **Add contact**. Only the first name is required. The last name is
 optional, for people who go by one name and for shared inboxes such as a
 newsroom tips desk.
 
-- **Details**: first name, last name, phone, and **Internal team member**. Turn
-  on Internal team member for people inside your own business, so they can be
-  told apart from clients and partners.
-- **Email addresses**: add as many as needed. Press **Enter** after each one.
-  Turn on **Email consent** when the contact agreed to receive marketing email.
+- **Details**: first name, last name, email addresses, phone, **Internal team
+  member**, and **Email consent**. Add as many email addresses as needed,
+  pressing **Enter** after each one. Turn on Internal team member for people
+  inside your own business, so they can be told apart from clients and
+  partners. Turn on Email consent when the contact agreed to receive marketing
+  email.
   [Herald audiences built from Mantle](/products/mantle/workspace-settings#herald-audiences)
   only include contacts with consent, and Mantle turns it off when the contact
   unsubscribes from one.
-- **Tags**: toggle the suggested tags (employee, client, prospect, active,
-  inactive, design, engineering, research, leadership, contractor) or type your
-  own and press **Enter** or **,** to add it. Tags are saved in lowercase.
-- **Referred by**: the contact who sent this one your way. Referrals show on
-  the [network view](#network-view), so you can see where your clients come
-  from.
+- **Organize**: tags and who referred the contact.
+  - **Tags**: type a tag and press **Enter** or **,** to add it; **Backspace**
+    in the empty field removes the last one. Under the field, **Your tags**
+    lists the tags your workspace already uses, most used first, so one click
+    adds one. Before your workspace has any tags, starter suggestions show
+    instead. Tags are saved in lowercase.
+  - **Referred by**: the contact who sent this one your way. Referrals show on
+    the [network view](#network-view), so you can see where your clients come
+    from.
 - **Custom fields**: your workspace's [custom fields](#custom-fields) for
   contacts, if any.
 - **Notes**: free-form notes.
 
-The contacts list has its own filter for **All**, **Internal**, and
+The contacts list marks internal team members with an **Internal** badge, and
+once any contact is internal it adds a filter for **All**, **Internal**, and
 **External** contacts, with counts. Its **Company** column shows the contact's
 company, with **+N** when they belong to more than one. Search matches name,
 email, phone, tags, and notes.
 
-A contact's page also has:
+Select a contact to open their page:
 
-- **Companies**: the companies the contact belongs to, with a title for each and
-  an optional **Primary company**. Removing a company there only removes the
-  link; the company stays in People.
+- **Header**: the name, their title at their main company, and their tags, with
+  **Email** and **Edit**.
+- **Paid**, **People referred**, and **Referral revenue**: what the contact's
+  own paid invoices add up to, how many people they referred, and what those
+  people have paid. Each shows only when it is above zero.
+- **Companies**: the companies the contact belongs to, with their title at
+  each, each opening the company.
+- **Referred**: the people this contact sent your way, with what each has paid.
+- **Invoices**: the latest invoices billed to the contact.
 - **Email activity**: the [campaigns](/products/mantle/campaigns) sent to the
   contact, newest first, with each one's status.
-- **Referred**: the contacts this one referred, when there are any.
+- **Details**: email addresses, phone, who referred them, email consent,
+  whether they are internal or external, custom fields that have a value, and
+  when they were added.
+
+Select **Edit** to change the fields above. The edit page also has
+**Companies**: the companies the contact belongs to, with a title for each and
+an optional **Primary company**. Removing a company there only removes the
+link; the company stays in People.
 
 ## Custom fields
 
@@ -144,8 +177,8 @@ be built from a saved view too, such as press contacts filtered to
 
 ## Deleting
 
-Delete a company or contact from its row menu or from its page. Mantle asks for
-confirmation, and deleting cannot be undone.
+Delete a company or contact from its row menu, or from the **...** menu on its
+page. Mantle asks for confirmation, and deleting cannot be undone.
 
 ## Import and export
 
@@ -203,7 +236,7 @@ A contact linked to two hubs, such as someone who works with two companies,
 gets a ring so it stands out. Contacts in no group are not drawn; a line below
 the graph counts them.
 
-- Select a contact to open it.
-- Select a company hub to open the company.
+- Select a contact to open their page.
+- Select a company hub to open the company's page.
 - Select a referrer hub to open that contact.
 - Select a tag or option hub to open the contacts list filtered to it.
