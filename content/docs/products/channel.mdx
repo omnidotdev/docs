@@ -1,0 +1,118 @@
+---
+title: 🐝 Channel
+description: Write once, tailor every post per platform, review it, and publish everywhere
+---
+
+import { ProductOverview } from "@/components/docs";
+import app from "@/lib/config/app.config";
+import { FaChartBar, FaBullhorn, FaRocket } from "react-icons/fa";
+
+<ProductOverview
+  productId="channel"
+  tags={[
+    {
+      label: "Marketing",
+      icon: <FaBullhorn />,
+      className: "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300",
+    },
+    {
+      label: "Analytics",
+      icon: <FaChartBar />,
+      className: "bg-purple-100 text-purple-800 dark:bg-purple-900/20 dark:text-purple-300",
+    },
+    {
+      label: "Automation",
+      icon: <FaRocket />,
+      className: "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300",
+    },
+  ]}
+  links={[
+    {
+      href: "https://channel.omni.dev",
+      label: "Visit Website",
+      type: "website",
+    },
+    {
+      href: `${app.socials.github}/channel`,
+      label: "Visit Repository",
+      type: "repository",
+    },
+  ]}
+  alerts={[
+    {
+      title: "🚧 Early Access",
+      description:
+        "Channel is in early access. Features and supported platforms are still growing.",
+    },
+    {
+      title: "💡 Big Idea",
+      description:
+        "Write a post once, tailor it for every platform, get it reviewed, and publish it everywhere from one place.",
+    },
+  ]}
+/>
+
+**Omni Channel** is a social publishing workspace. Write one message, turn it into a version for each platform, move each version through review, and publish it to your connected accounts or track the ones you post by hand.
+
+## Getting Started
+
+1. Sign in at [channel.omni.dev](https://channel.omni.dev) with your Omni account and pick a workspace.
+2. Open **Connect** and connect the accounts Channel should post to. Connecting opens the platform's own sign-in, so Channel never sees your password. Remove an account at any time from the same page.
+3. Follow the **Get set up** checklist on the Dashboard: connect a channel, write your first post, then schedule or post it.
+
+### Platforms
+
+| Platform | How it posts |
+| --- | --- |
+| X | Channel publishes for you |
+| Threads | Channel publishes for you |
+| Instagram | Channel publishes for you (Business or Creator accounts) |
+| LinkedIn | Channel publishes to your personal profile |
+| Bluesky, Facebook, TikTok, YouTube, Pinterest, Discord, Product Hunt | Draft and review in Channel, post yourself, then mark it posted |
+
+For platforms Channel does not publish to yet, add the account by hand with **Add account** on the **Connect** page so it shows up in Compose and Review. Email, powered by [Omni Herald](/products/herald), is coming soon.
+
+## Compose
+
+**Compose** turns one source message into a version per channel.
+
+- Only the channels your workspace has connected appear. Use **Add channel** to connect another.
+- Each channel gets its own version, with the platform's limits and notes alongside it. Edit any version without touching the others.
+- **Announces** records the product and features a post covers, so the **Announced** page can show what has already gone out.
+- **Add images** attaches pictures to a version. Each platform has its own limits: X up to 4, Instagram up to 10 (JPEG only, at least 1), Threads and LinkedIn up to 20.
+- **Fan out** copies the source message into every channel that does not have its own version yet.
+- **Save draft** sends the versions to the Review board, or pick a date and time and **Schedule** them.
+
+### Mentions
+
+`@mentions` tag accounts on X, Threads, and Instagram. On LinkedIn they post as plain text, because LinkedIn only lets approved partner apps tag people and pages.
+
+## Review
+
+The **Review** board moves each version through its lifecycle: **Draft**, **Pending**, **Approved**, **Scheduled**, **Posted**, and **Failed**.
+
+- Move a card forward with its main action: **Submit for review**, **Approve**, then **Schedule**.
+- **Post now** publishes an approved version right away on platforms Channel posts to. On other platforms, **Mark posted** records that you posted it yourself.
+- Moving a card back a step asks for confirmation first.
+- **Posted** is final. A live post cannot be moved back, so it is never published twice.
+- A **Failed** card offers **Retry**, and the Dashboard shows an alert while any post has failed.
+
+## Calendar
+
+The **Calendar** shows scheduled versions by day, in week or month view. Select a day to list its posts beside the grid. On a phone, the calendar shows an agenda list instead.
+
+When a scheduled post's time arrives, Channel publishes it automatically on platforms it posts to. If publishing fails, the card moves to **Failed** with the reason.
+
+## Announced
+
+**Announced** lists every product feature your posts have covered and where each post went out. Check it before announcing something again.
+
+## Analytics
+
+**Analytics** summarizes publishing activity across your channels: how many versions sit in each status and how they split by channel.
+
+## Limitations
+
+- **LinkedIn**: access lasts 60 days and cannot renew automatically, so reconnect the account when Channel asks. Posts go to your personal profile, and post stats are not available.
+- **Instagram**: every post needs at least one image. Text-only posts are not possible on Instagram.
+- **Engage**, for replies and mentions, is coming soon.
