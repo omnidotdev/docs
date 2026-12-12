@@ -35,6 +35,7 @@ Reads run right away:
 - Scheduled jobs and their recent runs
 - The names of a service's environment variables (never their values)
 - A service's recent logs
+- The templates it can deploy, such as a Minecraft server
 
 ## Changes and approvals
 
@@ -43,6 +44,10 @@ The assistant can:
 - Deploy a Git repository end to end: it creates a project, optionally a
   managed PostgreSQL database passed to the app as `DATABASE_URL`, and a web
   service with a free public HTTPS address
+- Deploy a [Minecraft: Java Edition server](/products/fractal/game-servers).
+  Its card names the Minecraft End User License Agreement and links it;
+  approving the card with **Accept and deploy** accepts the agreement, and the
+  assistant never accepts it on its own
 - Create a project, database, service, or
   [scheduled job](/products/fractal/scheduled-jobs)
 - Connect a database to a service
@@ -74,10 +79,10 @@ first.
 ## What it can't do yet
 
 - **Delete anything**: deleting projects and services stays in the dashboard.
-- **Deploy app templates**: templates (for example a blog) are not available
-  from chat. The assistant says so and points you to the template gallery:
-  select **New Project** in your workspace, then open the gallery under **Or
-  deploy a template**. Game servers are coming.
+- **Deploy other app templates**: apart from the Minecraft server, templates
+  (for example a blog) are not available from chat. The assistant says so and
+  points you to the template gallery: select **New Project** in your
+  workspace, then open the gallery under **Or deploy a template**.
 
 ## Credits
 
