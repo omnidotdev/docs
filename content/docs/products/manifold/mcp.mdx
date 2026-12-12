@@ -1,0 +1,117 @@
+---
+title: MCP Registry
+description: Discover MCP servers through the standard MCP Registry API, starting with Omni's own servers at https://api.manifold.omni.dev/mcp/omni
+---
+
+Manifold serves [Model Context Protocol](https://modelcontextprotocol.io) servers through the standard [MCP Registry API](https://github.com/modelcontextprotocol/registry), so any MCP client or tool that browses a registry can list servers, read how to connect to each one, and install it. Each namespace is its own registry.
+
+## Base URL
+
+A namespace's registry lives under `/mcp/<namespace>`:
+
+```
+https://api.manifold.omni.dev/mcp/<namespace>
+```
+
+The `omni` namespace lists Omni's public MCP servers (Fractal, Runa, and Halo today), kept in step with the Omni product catalog:
+
+```
+https://api.manifold.omni.dev/mcp/omni
+```
+
+To browse it from an MCP client that supports custom registries, add that URL as the registry.
+
+## Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/mcp/<namespace>/v0.1/servers` | List servers |
+| `GET` | `/mcp/<namespace>/v0.1/servers/{serverName}/versions` | List a server's versions |
+| `GET` | `/mcp/<namespace>/v0.1/servers/{serverName}/versions/{version}` | Read one version; use `latest` for the current one |
+
+The same endpoints are also served under `v0`. Reads need no token.
+
+Server names use reverse-DNS form with one slash, for example `dev.omni/fractal`. Send the slash URL-encoded (`dev.omni%2Ffractal`) or as is.
+
+### List parameters
+
+| Parameter | Description |
+|-----------|-------------|
+| `limit` | Results per page (default 30, at most 100) |
+| `cursor` | The `metadata.nextCursor` value from the previous page |
+| `search` | Case-insensitive substring of the server name |
+| `updated_since` | Only servers changed after this RFC 3339 timestamp |
+| `version` | `latest`, or an exact version such as `1.2.3` |
+
+Results are ordered by server name. Treat cursors as opaque, and keep the same filters while paging. When `metadata.nextCursor` is absent, there are no more results.
+
+## Example
+
+```bash
+curl -s 'https://api.manifold.omni.dev/mcp/omni/v0.1/servers/dev.omni%2Fruna/versions/latest'
+```
+
+```json
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "dev.omni/runa",
+    "title": "Runa",
+    "description": "Plan work in Runa: list projects and tasks, then create, update, move, and comment on tasks",
+    "version": "0.1.1",
+    "websiteUrl": "https://docs.omni.dev/products/runa/mcp",
+    "repository": { "url": "https://github.com/omnidotdev/runa-mcp", "source": "github" },
+    "icons": [
+      {
+        "src": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/mark.svg",
+        "mimeType": "image/svg+xml",
+        "sizes": ["any"]
+      }
+    ],
+    "remotes": [{ "type": "streamable-http", "url": "https://mcp.runa.omni.dev/mcp" }],
+    "packages": [
+      {
+        "registryType": "npm",
+        "registryBaseUrl": "https://registry.npmjs.org",
+        "identifier": "@omnidotdev/runa-mcp",
+        "version": "0.1.1",
+        "transport": { "type": "stdio" },
+        "environmentVariables": [
+          {
+            "name": "RUNA_API_TOKEN",
+            "description": "Runa workspace API token (runa_...)",
+            "isRequired": true,
+            "isSecret": true
+          }
+        ]
+      }
+    ]
+  },
+  "_meta": {
+    "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "publishedAt": "2026-12-12T01:22:11.765Z",
+      "updatedAt": "2026-12-12T01:22:11.765Z",
+      "isLatest": true
+    },
+    "dev.omni/catalog": { "product": "runa", "auth": "oauth" }
+  }
+}
+```
+
+Each entry is a standard `server.json` (the example shows one of its icons): `remotes` lists hosted endpoints to connect to by URL, and `packages` lists installable versions to run locally, with the exact published version and the environment variables they need.
+
+## Signing in
+
+`_meta["dev.omni/catalog"].auth` says how a client authenticates to a server's hosted endpoint:
+
+- **`oauth`:** the client signs in through the browser with an Omni account, discovering the sign-in from the server itself, so the remote declares no credential header. Fractal and Runa also accept their own API tokens as a bearer for headless use.
+- **`token`:** the remote declares a required `Authorization: Bearer {token}` header, plus any other header the server needs (Halo, for example, also needs `X-Store-Slug` to pick the store).
+
+## Freshness
+
+A server added, updated, or retired in the Omni catalog shows up in the `omni` registry within a few minutes. Use `updated_since` to sync only what changed since the last read.
+
+## Self-hosting
+
+A self-hosted instance serves the same `omni` registry from the public Omni catalog by default. Set `MCP_CATALOG_URL` to an empty value to turn it off, or point it at another catalog. `MCP_CATALOG_NAMESPACE` changes the namespace it is served under, and `MCP_CATALOG_TTL_MS` how long a snapshot is kept (default 5 minutes).
