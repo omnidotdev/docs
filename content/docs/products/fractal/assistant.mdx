@@ -50,10 +50,14 @@ The assistant can:
 - Run a scheduled job now, or pause or resume its schedule
 
 Every change waits for your approval. The assistant shows it as a card with
-exactly what will happen: the target and each detail. Nothing changes until you
-select **Approve**. Select **Decline** to tell the assistant not to do it. It
-proposes one change at a time, and an approval expires after 5 minutes; after
-that, ask again.
+exactly what will happen: the target and each detail, such as the variables a
+change adds or overwrites (secret values stay hidden). Nothing changes until
+you approve the card with its button, which names the action (for example
+**Deploy** or **Update**). Select **Decline** to tell the assistant not to do
+it. It proposes one change at a time, and an approval expires after 5 minutes;
+after that, ask again. If what a card would change moves on before you approve
+it (for example, someone sets the same variable in the dashboard), the change
+does not run and the assistant asks again with the new effect.
 
 A change that overwrites or removes existing environment variables asks a
 second time, in a confirmation dialog that names the service and the variables
@@ -86,10 +90,10 @@ includes a monthly allowance:
 | Pro | 300 |
 | Team | 1,000 |
 
-The Pro trial includes none. A conversation that deploys a repository uses
-roughly 25 credits. When the balance runs out, the assistant stops and links to
+The Pro trial includes none. A short conversation, such as asking what is running or
+deploying a repository, uses about 10 credits. When the balance runs out, the assistant stops and links to
 buy more credits. It never adds charges beyond the credits, and AI credits are
-separate from your plan's compute credit (see
+separate from your plan's usage credit for compute (see
 [Pricing and billing](/products/fractal/billing)).
 
 ## Privacy
@@ -111,8 +115,10 @@ credits charged) against your workspace, with no message text. See the
 [Privacy Policy](https://omni.dev/legal/privacy) and the
 [Sub-processors](https://omni.dev/legal/subprocessors) page.
 
-## Use the same actions from your own AI tools
+## Use Fractal from your own AI tools
 
-The same actions are available to your own AI tools, such as a coding
-assistant, through the [MCP server](/products/fractal/mcp). Use them in the
-dashboard through the assistant, or from your own assistant over MCP.
+The assistant is built on the same tools as the Fractal
+[MCP server](/products/fractal/mcp), which connects your own AI tools, such as
+a coding assistant, to your workspace. Over MCP, your tool's own approval
+settings decide when a change runs, and reading a service's variables returns
+plain values (secrets stay masked).
