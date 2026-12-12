@@ -1,0 +1,125 @@
+---
+title: Assistant
+description: Ask the Fractal assistant in plain words to check on your projects and services, explain why a service is failing, and deploy a Git repository, with every change waiting for your approval
+---
+
+The assistant is a chat panel in the Fractal dashboard. Ask it in plain words
+what is running, why a service is failing, or to put a repository online. It
+answers with what was set up, where to open it, and what to do next, so it
+works for people who have never deployed anything as well as for developers.
+
+<Callout type="info">
+The assistant is in **Beta**. Every paid Fractal plan (Hobby, Pro, and Team)
+includes it, for every member of the workspace. It is not part of the dashboard
+demo.
+</Callout>
+
+## Open the assistant
+
+Inside a workspace, select **Assistant** (the chat-bubble button marked
+**Beta**) in the dashboard header. You can also press **⌘ K** on a Mac or
+**Ctrl K** on Windows and Linux to open the command palette, then choose **Ask
+the assistant**. It opens as a side panel.
+
+The assistant acts only in the workspace you have open, and it acts as you:
+your project role and your plan's limits apply exactly as they do in the
+dashboard and the [CLI](/products/fractal/cli-reference). It knows which project
+or service page you are on, so on a service page you can ask "why is this
+failing?" without naming the service.
+
+## What it can read
+
+Reads run right away:
+
+- Your projects and services, with their status
+- Scheduled jobs and their recent runs
+- The names of a service's environment variables (never their values)
+- A service's recent logs
+
+## Changes and approvals
+
+The assistant can:
+
+- Deploy a Git repository end to end: it creates a project, optionally a
+  managed PostgreSQL database passed to the app as `DATABASE_URL`, and a web
+  service with a free public HTTPS address
+- Create a project, database, service, or
+  [scheduled job](/products/fractal/scheduled-jobs)
+- Connect a database to a service
+- Set environment variables
+- Rebuild and redeploy a service
+- Run a scheduled job now, or pause or resume its schedule
+
+Every change waits for your approval. The assistant shows it as a card with
+exactly what will happen: the target and each detail, such as the variables a
+change adds or overwrites (secret values stay hidden). Nothing changes until
+you approve the card with its button, which names the action (for example
+**Deploy** or **Update**). Select **Decline** to tell the assistant not to do
+it. It proposes one change at a time, and an approval expires after 5 minutes;
+after that, ask again. If what a card would change moves on before you approve
+it (for example, someone sets the same variable in the dashboard), the change
+does not run and the assistant asks again with the new effect.
+
+A change that overwrites or removes existing environment variables asks a
+second time, in a confirmation dialog that names the service and the variables
+and states that the change cannot be undone. This applies when the assistant:
+
+- Replaces all of a service's variables
+- Changes a variable that already exists
+- Connects a database to a variable name that is already in use
+
+To deploy a private repository, connect the Fractal GitHub app to the workspace
+first.
+
+## What it can't do yet
+
+- **Delete anything**: deleting projects and services stays in the dashboard.
+- **Deploy app templates**: templates (for example a blog) are not available
+  from chat. The assistant says so and points you to the template gallery:
+  select **New Project** in your workspace, then open the gallery under **Or
+  deploy a template**. Game servers are coming.
+
+## Credits
+
+The assistant spends [AI credits](/help/ai-credits) from your workspace's
+balance, shared across Omni products. During the beta, each paid Fractal plan
+includes a monthly allowance:
+
+| Plan | AI credits a month |
+|---|---|
+| Hobby | 100 |
+| Pro | 300 |
+| Team | 1,000 |
+
+The Pro trial includes none. A short conversation, such as asking what is running or
+deploying a repository, uses about 10 credits. When the balance runs out, the assistant stops and links to
+buy more credits. It never adds charges beyond the credits, and AI credits are
+separate from your plan's usage credit for compute (see
+[Pricing and billing](/products/fractal/billing)).
+
+## Privacy
+
+Conversations are not stored. A conversation lives only in the open browser tab
+and is cleared when you reload the page or switch workspaces.
+
+To answer, the assistant sends the AI model:
+
+- Your messages
+- The names and status of the projects, services, and databases it reads
+- Environment variable names (never their values)
+- Excerpts of the logs it reads, which can include anything your app writes to
+  its logs
+
+The model provider is Anthropic, and the assistant's requests are never sent to
+another provider. For billing, each request records usage (model, tokens, and
+credits charged) against your workspace, with no message text. See the
+[Privacy Policy](https://omni.dev/legal/privacy) and the
+[Sub-processors](https://omni.dev/legal/subprocessors) page.
+
+## Use Fractal from your own AI tools
+
+The assistant is built on the same tools as the Fractal
+[MCP server](/products/fractal/mcp), which connects your own AI tools, such as
+a coding assistant, to your workspace. Over MCP, your tool's own approval
+settings decide when a change runs, and reading a service's variables returns
+plain values (secrets stay masked).
