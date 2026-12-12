@@ -124,6 +124,16 @@ The **Review** board moves each version through its lifecycle: **Draft**, **Pend
 - **Posted** is final. A live post cannot be moved back, so it is never published twice.
 - A **Failed** card offers **Retry**, and the Dashboard shows an alert while any post has failed.
 
+### Delete a published post
+
+A **Posted** card links to the live post with **View post**. To take a post down, select **Delete from** the platform on its card and confirm. Channel deletes the post from the platform as the account that posted it. This cannot be undone.
+
+- Deleting works for posts Channel published to X, Threads, Instagram, Facebook Pages, LinkedIn, and Bluesky. Deleting an X post does not give back one of the workspace's monthly X posts, and it does not use one either.
+- The card stays in **Posted**, marked **Deleted from** the platform, without a live link. The post drops out of Analytics.
+- Posts marked posted by hand, and posts on platforms Channel does not publish to, are deleted on the platform itself; the card says where. A sent email cannot be recalled.
+- Threads, Instagram, and Bluesky accounts connected before deleting was available need to be reconnected once on **Connect** to allow it. Until then, deleting asks you to reconnect.
+- If the account that posted is no longer connected, connect it again or delete the post on the platform.
+
 ## Calendar
 
 The **Calendar** shows scheduled versions by day, in week or month view. Select a day to list its posts beside the grid. On a phone, the calendar shows an agenda list instead.
@@ -151,7 +161,7 @@ For posts Channel published to Threads, Instagram, and Facebook, Analytics also 
 
 **Activity**, powered by [Omni Chronicle](https://chronicle.omni.dev), is the workspace's log of what happened and who did it, newest first and grouped by day. Included with Team.
 
-- It records posts being created, edited, and deleted, each version published to a platform, and each one that failed to publish.
+- It records posts being created, edited, and deleted, each version published to a platform, each one that failed to publish, and each one deleted from its platform.
 - Each entry shows the member who did it, or **Channel** for scheduled posts it published on its own, plus the post's title, the platform, and a **View post** link once a post is live.
 - **Load more** reads further back.
 
