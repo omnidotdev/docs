@@ -98,11 +98,11 @@ Connect the inbox replies land in, and Herald marks who replied in each broadcas
 1. Go to **Settings** and find **Reply tracking**. Connecting is limited to owners and admins, marked **Admin**.
 2. Select **Connect mailbox** and enter the inbox's IMAP server (such as `imap.example.com`), port (993, or 143 for STARTTLS), username, and password. Use an app password if your provider offers one. Herald signs in before saving, and the password is never shown again.
 
-Herald then checks the inbox every 10 minutes, or right away with **Check now**:
+Herald then checks the inbox every 10 minutes, or right away with **Check now**, for replies to broadcasts and to [sequence](/products/herald/sequences) steps:
 
-- A message from a recipient after their copy went out counts as a reply. Automatic replies such as out-of-office notices don't.
+- A message from a recipient after their copy went out counts as a reply. Automatic replies such as out-of-office notices don't. A reply to a sequence step also ends that contact's sequence, unless the sequence keeps going after replies.
 - A bounce notice that arrives after delivery marks that copy **Bounced** and adds the address to your [suppression list](/products/herald/suppressions).
-- Herald looks at broadcasts sent in the last 60 days and only reads the inbox; it never sends, moves, or deletes mail.
+- Herald looks at email sent in the last 60 days and only reads the inbox; it never sends, moves, or deletes mail.
 
 If a check fails, Settings shows why, such as a rejected password. Each reply also goes to your [webhooks](/products/herald/webhooks) as a `replied` event. **Disconnect** stops the checks and removes the saved password; replies already recorded stay.
 

@@ -30,6 +30,7 @@ While the sequence is active, every new contact added to that audience is automa
 - Each enrolled contact moves step by step until the sequence completes.
 - If a contact **unsubscribes** or is **suppressed**, their enrollment exits immediately and no further steps are sent.
 - A contact awaiting [sign-up confirmation](/products/herald/signup-forms#email-confirmation-double-opt-in) is not enrolled until they confirm.
+- If a contact **replies** to any step, their enrollment exits with reason `replied`, so a lead you are already talking to gets no more automated steps. This needs [reply tracking](/products/herald/broadcasts#reply-tracking). To keep sending after a reply, turn off **Stop when a contact replies** on the sequence (or set `stopOnReply: false`).
 - If a contact **converts** (see below), their enrollment exits with reason `converted`, so a lead who has already booked or bought stops receiving the nurture.
 - Pausing a sequence holds existing enrollments; reactivating resumes them.
 
