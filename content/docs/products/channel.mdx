@@ -69,8 +69,11 @@ import { FaChartBar, FaBullhorn, FaRocket } from "react-icons/fa";
 | Instagram | Channel publishes for you (Business or Creator accounts) |
 | LinkedIn | Channel publishes to your personal profile |
 | Bluesky | Channel publishes for you. **Connect** opens Bluesky's sign-in; for an account on another server, connect with your handle instead |
-| Facebook, TikTok, YouTube, Pinterest, Discord, Product Hunt | Draft and review in Channel, post yourself, then mark it posted |
+| Facebook | Channel publishes to Facebook Pages you manage |
+| TikTok, YouTube, Pinterest, Discord, Product Hunt | Draft and review in Channel, post yourself, then mark it posted |
 | Email | Channel sends a newsletter on Team (see [Email newsletters](#email-newsletters)) |
+
+Connecting Facebook signs you in with Facebook, which asks which of your Pages Channel may use. If you pick more than one, Channel then asks which of them to connect. Each Page becomes its own account in Compose.
 
 For platforms Channel does not publish to yet, add the account by hand with **Add account** on the **Connect** page so it shows up in Compose and Review.
 
@@ -81,14 +84,14 @@ For platforms Channel does not publish to yet, add the account by hand with **Ad
 - Only the channels your workspace has connected appear. Use **Add channel** to connect another.
 - Each channel gets its own version, with the platform's limits and notes alongside it. Edit any version without touching the others.
 - **Announces** records the product and features a post covers, so the **Announced** page can show what has already gone out.
-- **Add images** attaches pictures to a version. Each platform has its own limits: X up to 4, Bluesky up to 4 (JPEG, PNG, or WebP, 2 MB each), Instagram up to 10 (JPEG only, at least 1), Threads and LinkedIn up to 20.
+- **Add images** attaches pictures to a version. Each platform has its own limits: X up to 4, Bluesky up to 4 (JPEG, PNG, or WebP, 2 MB each), Instagram up to 10 (JPEG only, at least 1), Facebook up to 10 (JPEG, PNG, or GIF), Threads and LinkedIn up to 20. A Facebook post without images shows a preview of its first link.
 - **Tailor with AI**, powered by [Omni Synapse](/products/synapse), rewrites a version for its platform's length and conventions while keeping mentions, links, and facts. **Undo** restores the previous text. Included with Pro and Team.
 - **Fan out** copies the source message into every channel that does not have its own version yet.
 - **Save draft** sends the versions to the Review board, or pick a date and time and **Schedule** them.
 
 ### Mentions
 
-`@mentions` tag accounts on X, Threads, Instagram, and Bluesky. On Bluesky, use the full handle, such as `@name.bsky.social`; links and `#hashtags` become clickable too. On LinkedIn they post as plain text, because LinkedIn only lets approved partner apps tag people and pages.
+`@mentions` tag accounts on X, Threads, Instagram, and Bluesky. On Bluesky, use the full handle, such as `@name.bsky.social`; links and `#hashtags` become clickable too. On LinkedIn and Facebook they post as plain text, because both only let approved partner apps tag people and pages.
 
 ## Contacts
 
@@ -168,7 +171,7 @@ A chat webhook gets a short message, such as "Posted to Threads" with a link to 
 
 ## Plans
 
-Every plan includes Compose with images, the Review board, the Calendar, automatic publishing to Threads, Instagram, LinkedIn, and Bluesky, and unlimited members. Billing runs through Omni Aether.
+Every plan includes Compose with images, the Review board, the Calendar, automatic publishing to Threads, Instagram, LinkedIn, Bluesky, and Facebook Pages, and unlimited members. Billing runs through Omni Aether.
 
 | Plan | Price | Adds |
 | --- | --- | --- |
@@ -183,4 +186,5 @@ On Free, X posts can still be drafted, reviewed, and marked posted after you pos
 - **LinkedIn**: access lasts 60 days and cannot renew automatically, so reconnect the account when Channel asks. Posts go to your personal profile, and post stats are not available.
 - **Instagram**: every post needs at least one image. Text-only posts are not possible on Instagram.
 - **Bluesky**: posts hold up to 300 characters, and images go out without alt text. Post stats show likes, replies, and reposts; Bluesky does not share views.
+- **Facebook**: posts go to Pages you manage, not personal profiles or groups. Reconnect a Page if you lose access to it, change your Facebook password, or remove Channel in your Facebook settings.
 - **Engage**, for replies and mentions, is coming soon.
