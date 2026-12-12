@@ -8,6 +8,7 @@
     "quotes-and-contracts",
     "invoices",
     "inventory",
+    "channel-orders",
     "dashboard",
     "keyboard-shortcuts",
     "self-hosting",
