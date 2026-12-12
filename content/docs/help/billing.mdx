@@ -25,6 +25,16 @@ The page remembers the workspace you last chose on that device. A link from a pr
 - **Spending limits**: the monthly cap on usage billed past each product's plan (see below).
 - **Invoices**: every invoice for the workspace, across all products, newest first. Select **View** (or **Pay** for an unpaid one) to open the invoice, or **PDF** to download it. Select **Load more invoices** to see older ones.
 
+## Free trials
+
+Some paid plans start with a free trial, such as the 14 days that come with Fractal Pro. Checkout shows the trial's length and the price that follows it.
+
+- **A trial needs a card to start.** Checkout asks for a card and saves it with Stripe. You are not charged during the trial.
+- **When the trial ends**, the plan continues on that card at the price shown at checkout. To stop before then, cancel the plan (see below) before the trial ends, and you are not charged.
+- **One trial per product.** You can start one free trial of each product, and each card can start one free trial of each product every 24 months, whichever account or workspace it is added to. A workspace that already had a plan for a product checks out without a trial. If the card you add was already used to start a trial of that product, the new trial is canceled right away without a charge; you can then choose the plan without a trial.
+
+Paid plans of products that use AI credits start without a trial. See [AI Credits](/help/ai-credits).
+
 ## Changing or canceling a plan
 
 **1. Select a product** in the Products list. Its page shows the plan, status, and usage against your plan's limits.
@@ -39,7 +49,10 @@ The page remembers the workspace you last chose on that device. A link from a pr
 
 ### When a trial has ended without a card
 
-If a trial ends before a payment method is added, the product is **paused**. Its page shows **Add payment method**: add a card and the plan starts again. You can also switch to another plan first (it starts once a card is on file) or cancel, which ends a paused plan right away.
+A trial ends with no card on file when its card was removed during the trial. What happens then depends on the product:
+
+- **Fractal** pauses the plan. Its page shows **Add payment method**: add a card and the plan starts again. You can also switch to another plan first (it starts once a card is on file) or cancel, which ends a paused plan right away.
+- **Other products** end the trial without a charge, and the workspace goes back to the product's free plan, if it has one. Choose the plan again to subscribe.
 
 A product's **Manage billing** link opens Stripe, where you can update the payment method, see invoices, switch between the product's plans, or cancel.
 
