@@ -6,6 +6,7 @@
     "cargo",
     "schema",
     "wasm",
+    "mcp",
     "graphql-api",
     "authentication",
     "oidc",
