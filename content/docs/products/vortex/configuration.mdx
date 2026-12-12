@@ -24,7 +24,7 @@ The API handles GraphQL/REST requests, cron scheduling, event routing, and workf
 | `DATABASE_URL` | PostgreSQL connection string |
 | `AUTH_BASE_URL` | OIDC identity provider URL |
 | `CORS_ALLOWED_ORIGINS` | Comma-separated allowed origins |
-| `ENCRYPTION_KEY` | Base64-encoded 32-byte key for encrypting stored integration credentials |
+| `ENCRYPTION_KEY` | Base64-encoded 32-byte key for encrypting stored integration credentials and subscription target URLs. The worker must use the same key |
 | `HATCHET_CLIENT_TOKEN` | Token for the Hatchet workflow engine (required when using the default Hatchet executor) |
 | `INTERNAL_API_SECRET` | Shared secret for internal service-to-service calls |
 | `IGGY_USERNAME` | Iggy authentication username |
@@ -141,7 +141,7 @@ The worker executes workflow DSL definitions, manages trigger adapters, and runs
 | `IGGY_USERNAME` | - | Iggy authentication username |
 | `IGGY_PASSWORD` | - | Iggy authentication password |
 | `HATCHET_CLIENT_TLS_STRATEGY` | `none` | TLS mode for Hatchet connection |
-| `ENCRYPTION_KEY` | - | Base64-encoded 32-byte key for credential decryption |
+| `ENCRYPTION_KEY` | - | Base64-encoded 32-byte key for credential and subscription target URL decryption. Must match the API's key; without it, deliveries to encrypted subscription targets fail |
 | `TEMPORAL_ADDRESS` | - | Temporal server address (when using Temporal backend) |
 | `TEMPORAL_NAMESPACE` | - | Temporal namespace |
 | `TEMPORAL_TASK_QUEUE` | - | Temporal task queue |
