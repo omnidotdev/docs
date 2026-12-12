@@ -1,0 +1,144 @@
+---
+title: Game servers
+description: Run a Minecraft Java Edition server on Fractal that sleeps when nobody is online, wakes when a player joins, and backs up its world every day
+---
+
+Fractal can run a Minecraft: Java Edition server for you and your friends. Each
+server gets its own address that players add in Minecraft. It sleeps when
+nobody is online, so you pay for compute only while people play, and wakes when
+a player joins. The world is kept on its own 5 GB disk and backed up every
+day.
+
+<Callout type="info">
+Game servers support Minecraft: Java Edition only. Bedrock Edition (phones,
+consoles, and the Windows Bedrock version), modpacks, and a web console are not
+available yet.
+</Callout>
+
+## Before you start
+
+- The workspace needs a Fractal plan (Hobby, Pro, or Team). Without one, the
+  deploy form says so and links to **View plans** instead of deploying.
+- Running a Minecraft server means accepting the
+  [Minecraft End User License Agreement](https://www.minecraft.net/eula). The
+  deploy form asks you to accept it, and nothing is deployed until you do.
+
+## Deploy a server
+
+A Minecraft server is deployed into a new project.
+
+1. In your workspace, select **New Project**.
+2. Under **Or deploy a template**, open the template gallery and choose
+   **Minecraft Java server** under **Games**.
+3. Choose the server's settings:
+   - **Server type**: **Vanilla** is the official server, exactly as the game
+     ships it. **Paper** is a faster server that vanilla players join as usual.
+   - **Minecraft version**: the newest version is selected, and versions from
+     1.20.5 onward are offered. Players need the same version in their game to
+     join.
+   - **Memory (RAM)**: 2, 4, or 6 GB. More memory keeps the game smooth with
+     more players, bigger worlds, and farther view distances.
+   - **Whitelist**: the player names allowed to join. Leave it empty to let
+     anyone with the address join.
+   - **Operators**: players who can run server commands in game, such as
+     changing the time or banning players.
+   - **Sleep when nobody is online**: on by default. See
+     [Sleeping and waking](#sleeping-and-waking).
+   - **Message of the day**: optional text players see under the server's name
+     in their server list, up to 59 characters.
+4. Check the **Estimated monthly cost**. The form shows what the server would
+   cost if it sleeps when nobody is online (assuming about 60 hours of play a
+   month) and if it is always on, at list prices.
+5. Check **I accept the Minecraft End User License Agreement**, then select
+   **Deploy server**.
+
+The first start takes a few minutes while the server creates its world. The
+version is pinned when the server is deployed, so waking the server never
+upgrades the world on its own.
+
+## Connect
+
+The server's page shows its **Server address**, which ends in
+`.fractaldeploy.app`, with a **Copy address** button. In Minecraft: Java
+Edition, open **Multiplayer**, select **Add Server**, and paste the address as
+the **Server Address**. No port is needed.
+
+Each server's address reaches only that server. Custom domains are not available
+for game servers yet. If players can't reach the server, the page says why
+below the address.
+
+The page also shows the server's **State** (Awake, Starting, Asleep, or Not
+running), how many **Players** are online, the **Version** it runs, and what it
+does **When idle**.
+
+## Sleeping and waking
+
+With **Sleep when nobody is online** on (the default):
+
+- The server goes to sleep after 15 minutes with nobody online. A sleeping
+  server uses no compute, so it costs only its storage.
+- In the Minecraft server list, a sleeping server shows "This server is asleep.
+  Join to wake it up."
+- Joining wakes it. On Minecraft 1.13 and newer, your join waits while the
+  server starts, which takes about a minute, and then you are in. Older game
+  versions are told the server is starting and to join again in about a minute.
+
+Turn sleeping off to keep the server running all the time, for example for a
+server that should stay up for players in other time zones. An always-on server
+is billed for every hour it runs.
+
+## What it costs
+
+A game server is billed like any other Fractal service:
+
+- **While awake**, for the memory it reserves (the size you chose) and the CPU
+  it uses. Asleep, nothing for compute.
+- **Its world disk** counts toward your plan's included storage. Only storage
+  past what your plan includes is billed.
+- **Its backups** count toward your plan's included object storage.
+
+Compute draws from your plan's monthly usage credit first. The deploy form's
+estimate uses the list prices from the
+[pricing page](https://fractal.omni.dev/pricing); what you're actually billed is
+on the workspace's **Billing** page. See
+[Pricing and billing](/products/fractal/billing) for how usage is billed.
+
+## Change settings
+
+Open the server, then its **Settings**. The **Minecraft** section changes the
+server type, version, memory, whitelist, operators, sleeping, and message of
+the day.
+
+- Every change except sleeping restarts the server, which disconnects anyone
+  playing, so the dashboard asks you to confirm it first. A sleeping server
+  picks up the change the next time it wakes. Turning sleeping on or off saves
+  without a restart.
+- A world opened in a newer version cannot move back to an older one, so the
+  dashboard warns you before an upgrade, and versions older than the world are
+  shown but can't be chosen.
+- Switching from Paper back to Vanilla does not carry over the Nether and the
+  End: Paper keeps them in its own folders, which Vanilla does not read.
+
+To restart the server without changing anything, select **Restart** on its
+page. Anyone playing is disconnected for about a minute.
+
+## Backups
+
+Fractal backs up the world automatically once a day and keeps the last 7 days
+of backups. A running server pauses saving for a moment so each backup is a
+consistent copy, and a sleeping server is backed up straight from its disk.
+
+To restore a world from a backup, email
+[support@omni.dev](mailto:support@omni.dev) with the project and server name.
+Restoring a world from the dashboard is not available yet.
+
+## Set one up from chat
+
+The [assistant](/products/fractal/assistant) can deploy a Minecraft server: ask
+something like "Set up a Minecraft server for me and my friends." Its approval
+card shows the server's settings, the monthly estimate, and the license
+agreement with its link. Approving the card with **Accept and deploy** accepts
+the agreement and deploys the server; the assistant cannot accept it for you.
+
+Assistants connected over [MCP](/products/fractal/mcp) use `list_templates` and
+`deploy_template`.

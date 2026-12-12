@@ -10,6 +10,7 @@
     "moving-services",
     "monorepos",
     "scheduled-jobs",
+    "game-servers",
     "backups",
     "shell",
     "pr-previews",
