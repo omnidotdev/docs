@@ -14,11 +14,12 @@ send the file yourself. See
 
 ### Can Mantle send email to my contacts?
 
-Yes, as [campaigns](/products/mantle/campaigns): one personalized message sent
-to a group of contacts through Herald, Omni's email service, with deliveries,
-opens, and replies tracked per recipient. An owner or admin connects Herald in
-[Settings](/products/mantle/workspace-settings#email) first. Campaigns do not
-attach or send quotes, contracts, or invoices.
+Yes, through Herald, Omni's email service. Open a saved view of contacts and
+select **Email this view**, and Herald opens an outreach email to them, with
+deliveries, opens, and replies tracked per recipient and listed in
+[Campaigns](/products/mantle/campaigns). An owner or admin connects Herald in
+[Settings](/products/mantle/workspace-settings#email) first. Quotes, contracts,
+and invoices are not sent by email.
 
 ### Can clients sign contracts in Mantle?
 
@@ -113,21 +114,22 @@ row using the column names in
 [Import and export](/products/mantle/people#import-and-export). When a CSV row
 cannot be read, the message names the row near the problem.
 
-### A campaign cannot be sent
+### Email this view is missing
 
-When email sending is not connected for the workspace, the campaign says so. An
-owner or admin connects a Herald API key in
-[Settings](/products/mantle/workspace-settings#email). The send button also
-needs at least one pending recipient. If recipients are marked **Failed**,
-check the reason on each, and check that the **From** address uses a domain
-verified in Herald.
+The button shows once Herald is connected for the workspace. An owner or admin
+connects a Herald API key in
+[Settings](/products/mantle/workspace-settings#email). It is turned off while
+a view has unsaved changes, since Herald reads the view as saved.
 
 ### Replies are not marked on a campaign
 
-Replies are marked automatically only when a reply mailbox is connected in
-[Settings](/products/mantle/workspace-settings#reply-tracking), and Mantle
-checks it every 10 minutes. Select **Check replies** on the campaign to check
-now, or select **Mark replied** on a recipient's row.
+For email sent from Herald, replies are tracked by the
+[reply mailbox connected in Herald](/products/herald/broadcasts#reply-tracking).
+For a campaign sent from Mantle, replies are marked automatically only when a
+reply mailbox is connected in
+[Settings](/products/mantle/workspace-settings#reply-tracking). Select **Check
+replies** on the campaign to check now, or select **Mark replied** on a
+recipient's row.
 
 ### Creating a record fails without a clear reason
 

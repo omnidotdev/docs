@@ -114,12 +114,12 @@ within a workspace. To give one client its own invoice sequence, see
 
 ## Email
 
-Connect email sending to send [campaigns](/products/mantle/campaigns).
-Campaigns send through Herald, Omni's email service. Owners and admins paste a
-Herald API key and select **Connect**. The card then shows **Connected** and
-lists the sending domains verified in your Herald account. A campaign's from
-address must use one of them. To use a different key, enter it under **Replace
-Herald API key**.
+Connect Herald, Omni's email service, to email your contacts. Email is written
+and sent in Herald, and what each contact received shows in
+[Campaigns](/products/mantle/campaigns) and on their page. Owners and admins
+paste a Herald API key and select **Connect**. The card then shows
+**Connected** and lists the sending domains verified in your Herald account. To
+use a different key, enter it under **Replace Herald API key**.
 
 ### Herald audiences
 
@@ -137,10 +137,11 @@ them again.
 
 ### Reply tracking
 
-Replies to a campaign go to your own mailbox. To mark them on the campaign
-automatically, connect the IMAP mailbox replies land in: enter the **IMAP
-server**, **Port**, **Username**, and **Password**, then select **Connect
-mailbox**.
+Replies to email sent from Herald are tracked by the
+[reply mailbox connected in Herald](/products/herald/broadcasts#reply-tracking).
+This section only shows for a workspace that connected a reply mailbox in Mantle
+for campaigns sent from Mantle, and it keeps marking replies to those sent in
+the last 60 days.
 
 Mantle checks the mailbox every 10 minutes and marks a recipient as replied when
 they wrote back after their email went out. Automatic replies, such as
