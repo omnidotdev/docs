@@ -1,6 +1,6 @@
 ---
 title: Webhooks
-description: Receive delivery, bounce, open, and click events at your own endpoint.
+description: Receive delivery, bounce, open, click, and reply events at your own endpoint.
 ---
 
 Webhooks push Herald's message events to your application in real time, so you can react to what happens after a send.
@@ -24,6 +24,7 @@ A **signing secret** is returned once at creation. Store it to verify incoming p
 - `bounced`: the message hard-bounced.
 - `opened`: the recipient opened the message (requires open tracking).
 - `clicked`: the recipient clicked a tracked link (requires click tracking).
+- `replied`: the recipient replied to a broadcast (requires [reply tracking](/products/herald/broadcasts#reply-tracking)).
 
 ## Verifying and replaying
 

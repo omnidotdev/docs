@@ -85,6 +85,27 @@ The review approves exactly the version it shows, brand included. If the broadca
 
 Rejecting sends the broadcast back to draft with an optional reason the requester sees. An approved broadcast can be unscheduled until it starts sending, and a broadcast that is going out can be stopped (copies already being delivered finish).
 
+## Results
+
+Once a broadcast starts going out, open **Results** on it to see how it did: totals for sent, delivered, opened, replied, and bounced, and every recipient with their latest state. Filter the list by state, for example to see only who replied.
+
+Each recipient shows one state, the most telling one: a reply beats everything, then a delivery problem (bounced, marked as spam, or failed), then an open, then delivered. Opens show only when the broadcast tracks them. Results cover broadcasts sent from December 2026 on.
+
+## Reply tracking
+
+Connect the inbox replies land in, and Herald marks who replied in each broadcast's results. Use the inbox your **Reply-to** address (or from address) delivers to.
+
+1. Go to **Settings** and find **Reply tracking**. Connecting is limited to owners and admins, marked **Admin**.
+2. Select **Connect mailbox** and enter the inbox's IMAP server (such as `imap.example.com`), port (993, or 143 for STARTTLS), username, and password. Use an app password if your provider offers one. Herald signs in before saving, and the password is never shown again.
+
+Herald then checks the inbox every 10 minutes, or right away with **Check now**:
+
+- A message from a recipient after their copy went out counts as a reply. Automatic replies such as out-of-office notices don't.
+- A bounce notice that arrives after delivery marks that copy **Bounced** and adds the address to your [suppression list](/products/herald/suppressions).
+- Herald looks at broadcasts sent in the last 60 days and only reads the inbox; it never sends, moves, or deletes mail.
+
+If a check fails, Settings shows why, such as a rejected password. Each reply also goes to your [webhooks](/products/herald/webhooks) as a `replied` event. **Disconnect** stops the checks and removes the saved password; replies already recorded stay.
+
 ## What is excluded
 
 - Contacts who unsubscribed, and any address on your [suppression list](/products/herald/suppressions), are automatically skipped.
