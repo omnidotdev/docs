@@ -93,7 +93,9 @@ slug or id) to the other tools to choose where to act:
   assistant to call `list_workspaces` and pick one.
 
 A token is bound to the workspace it was created in, so `workspace` does not
-apply to it and is ignored.
+apply to it and is ignored. It acts as the admin who created it, only inside
+that workspace, and stops working when that admin leaves the workspace or
+deletes their account, or when the workspace is deleted.
 
 ## Tools
 
