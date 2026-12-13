@@ -75,6 +75,60 @@ unique: a sales channel often uses one SKU for every color of a size.
 Variants are part of the Mantle API (`productVariants` on each product). The
 Inventory screens show the product-level fields.
 
+## Import products from a file
+
+To add or update many products at once, describe them in a JSON manifest and
+import it with a command in the `mantle-api` repository, with `DATABASE_URL`
+set:
+
+```bash
+bun import:products <workspaceId> products.json
+```
+
+```json
+{
+  "defaults": {
+    "fulfillmentType": "made_to_order",
+    "channels": ["etsy"],
+    "unitPrice": 14,
+    "listingTemplate": "Zodiac Keychains",
+    "variants": [
+      { "options": { "color": "Black" }, "quantity": 10 },
+      { "options": { "color": "White" }, "quantity": 10 }
+    ]
+  },
+  "skuCodes": { "color": { "Black": "BLK", "White": "WHT" } },
+  "products": [
+    {
+      "sku": "3DP-KEY-ZOD-LEO",
+      "name": "Leo Keychain",
+      "description": "Bold and bright.",
+      "templateFields": { "sign": "Leo" }
+    }
+  ]
+}
+```
+
+- Each product uses the field names of the Mantle API (`unitPrice`,
+  `costPrice`, `weight`, `fulfillmentType`, `channels`, `templateFields`,
+  `tags`, `isActive`), and each variant its `options`, `sku`, `price`,
+  `costPrice`, `quantity`, and `isActive`. `listingTemplate` names one of the
+  workspace's listing templates. A misspelled field is an error
+- `defaults` applies to every product; a product's own fields win
+- `skuCodes` builds each variant's SKU: the product's SKU plus the code of each
+  of its options, in the order `skuCodes` lists them, so `size` before `color`
+  gives `3DP-FIG-FOX-S-BLK`. A variant can also set its own `sku`
+- Products are matched by SKU and variants by their options. Only the fields
+  in the manifest are written, so changes made in Mantle to other fields stay.
+  Nothing is deleted: a variant missing from the manifest is listed and kept
+
+Without `--apply` the command only prints the plan: what it creates, what it
+changes, and warnings such as a variant with no price, no quantity, or a SKU
+longer than Etsy's 32 characters. A product that leaves a listing template
+placeholder empty is an error, and any error stops the import before anything
+is written. Add `--apply` to write the whole file at once, then push new
+products to Etsy with `bun sync:channels`.
+
 ## Print files
 
 <Callout type="info">
