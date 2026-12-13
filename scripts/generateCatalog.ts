@@ -173,6 +173,7 @@ const products = [...catalog.products]
     status: p.status,
     releaseDate: p.releaseDate,
     license: p.license,
+    websiteUrl: p.websiteUrl,
     plans: shapePlans(p.id),
   }));
 
@@ -241,6 +242,8 @@ export interface CatalogProduct {
   releaseDate?: string;
   /** SPDX license identifier, e.g. "Apache-2.0". */
   license?: string;
+  /** Product website, e.g. "https://arbor.omni.dev". */
+  websiteUrl?: string;
   /**
    * Pricing plans, ordered cheapest first with any $0 contact-sales tier last.
    * Absent for products without any.
