@@ -34,7 +34,12 @@ digits, and hyphens, with no leading or trailing hyphen (for example
   included on every plan.
 
 Writes always require the bucket's credentials, whether the bucket is public or
-private. Public only affects read access.
+private. Public only affects read access, and only for objects whose key is
+known: anyone can fetch `https://<bucket>.fractalusercontent.com/<key>`, but
+listing a bucket's contents always requires its credentials, so nobody can
+enumerate the objects in a public bucket. Give objects that should only reach people
+you share the link with an unguessable key (for example a content hash or a
+random ID), and list objects from your backend with the bucket's credentials.
 
 You can switch a bucket between private and public later, and its public URL
 starts or stops serving accordingly.
