@@ -28,10 +28,15 @@ full history.
 
 ## When a backup fails
 
-A backup that fails shows as **Failed** in the history and can't be downloaded
-or restored. A failed scheduled backup is tried again about a minute later,
-with the wait doubling after each failure in a row, up to an hour between
-attempts.
+A backup that fails shows as **Failed** in the history, with a short note on
+why it failed (for example, that it took longer than its time limit), and can't
+be downloaded or restored. A failed scheduled backup is tried again about a
+minute later, with the wait doubling after each failure in a row, up to an hour
+between attempts.
+
+When the most recent backup failed, the **Last backup** line on the Backups
+tab says so: it shows when it failed and why, and when the last successful
+backup finished.
 
 Every backup has a time limit: an hour, plus time for the size of the
 database's storage. A backup that hasn't finished by then, for example because
