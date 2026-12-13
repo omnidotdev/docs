@@ -61,6 +61,8 @@ export interface CatalogProduct {
   releaseDate?: string;
   /** SPDX license identifier, e.g. "Apache-2.0". */
   license?: string;
+  /** Product website, e.g. "https://arbor.omni.dev". */
+  websiteUrl?: string;
   /**
    * Pricing plans, ordered cheapest first with any $0 contact-sales tier last.
    * Absent for products without any.
@@ -99,6 +101,7 @@ export const products: CatalogProduct[] = [
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
+    "websiteUrl": "https://arbor.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -119,7 +122,7 @@ export const products: CatalogProduct[] = [
         "name": "Arbor Pro",
         "description": "Org-wide polyrepo graph for growing teams",
         "monthlyPrice": 1000,
-        "yearlyPrice": 9000,
+        "yearlyPrice": 10000,
         "features": [
           "25 GB storage",
           "Email support",
@@ -133,7 +136,7 @@ export const products: CatalogProduct[] = [
         "name": "Arbor Team",
         "description": "Dependency intelligence at scale",
         "monthlyPrice": 2500,
-        "yearlyPrice": 22500,
+        "yearlyPrice": 25000,
         "features": [
           "100 GB storage",
           "Dependency blast-radius analysis",
@@ -173,6 +176,7 @@ export const products: CatalogProduct[] = [
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
+    "websiteUrl": "https://aspen.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -245,6 +249,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2025-05-06",
     "license": "Apache-2.0",
+    "websiteUrl": "https://backfeed.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -264,7 +269,7 @@ export const products: CatalogProduct[] = [
         "name": "Backfeed Pro",
         "description": "For small teams",
         "monthlyPrice": 500,
-        "yearlyPrice": 4800,
+        "yearlyPrice": 5000,
         "features": [
           "AI auto-tagging and sentiment (coming soon)",
           "AI duplicate detection",
@@ -278,7 +283,7 @@ export const products: CatalogProduct[] = [
         "name": "Backfeed Team",
         "description": "For growing businesses",
         "monthlyPrice": 1000,
-        "yearlyPrice": 9600,
+        "yearlyPrice": 10000,
         "features": [
           "API access (coming soon)",
           "Custom branding (coming soon)",
@@ -324,6 +329,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-02-09",
     "license": "Apache-2.0",
+    "websiteUrl": "https://beacon.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -341,7 +347,7 @@ export const products: CatalogProduct[] = [
         "name": "Beacon Pro",
         "description": "Full-featured AI assistant",
         "monthlyPrice": 500,
-        "yearlyPrice": 4500,
+        "yearlyPrice": 5000,
         "features": [
           "300 AI credits/month",
           "Unlimited conversations",
@@ -353,7 +359,7 @@ export const products: CatalogProduct[] = [
         "name": "Beacon Team",
         "description": "AI assistants for your workspace",
         "monthlyPrice": 1500,
-        "yearlyPrice": 13500,
+        "yearlyPrice": 15000,
         "features": [
           "1,000 AI credits/month",
           "Unlimited conversations",
@@ -390,7 +396,8 @@ export const products: CatalogProduct[] = [
       "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/apple-touch-icon.png"
     },
     "status": "coming_soon",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://charm.omni.dev"
   },
   {
     "id": "crystal",
@@ -423,6 +430,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-11-17",
     "license": "Proprietary",
+    "websiteUrl": "https://crystal.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -471,7 +479,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-01-01",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://eden.omni.dev"
   },
   {
     "id": "facet",
@@ -504,6 +513,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-09-22",
     "license": "Apache-2.0",
+    "websiteUrl": "https://facet.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -567,6 +577,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-08-17",
     "license": "Proprietary",
+    "websiteUrl": "https://fractal.omni.dev",
     "plans": [
       {
         "tier": "hobby",
@@ -658,7 +669,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2025-06-20",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://garden.omni.dev"
   },
   {
     "id": "halo",
@@ -691,6 +703,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-11-12",
     "license": "Proprietary",
+    "websiteUrl": "https://halo.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -714,7 +727,7 @@ export const products: CatalogProduct[] = [
         "name": "Halo Pro",
         "description": "Grow your business with advanced commerce tools",
         "monthlyPrice": 2900,
-        "yearlyPrice": 27800,
+        "yearlyPrice": 29000,
         "features": [
           "10 GB media storage",
           "500 GB bandwidth/month",
@@ -730,7 +743,7 @@ export const products: CatalogProduct[] = [
         "name": "Halo Team",
         "description": "Scale your commerce operation",
         "monthlyPrice": 7900,
-        "yearlyPrice": 75800,
+        "yearlyPrice": 79000,
         "features": [
           "2 TB bandwidth/month",
           "50 GB media storage",
@@ -774,7 +787,8 @@ export const products: CatalogProduct[] = [
       "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/apple-touch-icon.png"
     },
     "status": "coming_soon",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://harmony.omni.dev"
   },
   {
     "id": "hear-less",
@@ -813,7 +827,8 @@ export const products: CatalogProduct[] = [
       "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/apple-touch-icon.png"
     },
     "status": "coming_soon",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://heartbeat.omni.dev"
   },
   {
     "id": "herald",
@@ -846,6 +861,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-09-18",
     "license": "Proprietary",
+    "websiteUrl": "https://herald.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -866,7 +882,7 @@ export const products: CatalogProduct[] = [
         "name": "Herald Starter",
         "description": "Transactional and marketing email for growing apps",
         "monthlyPrice": 1800,
-        "yearlyPrice": 16200,
+        "yearlyPrice": 0,
         "features": [
           "5 sending domains",
           "50,000 emails/month",
@@ -880,7 +896,7 @@ export const products: CatalogProduct[] = [
         "name": "Herald Growth",
         "description": "Higher volume and more sending domains for growing senders",
         "monthlyPrice": 14900,
-        "yearlyPrice": 134100,
+        "yearlyPrice": 0,
         "features": [
           "25 sending domains",
           "450,000 emails/month",
@@ -894,7 +910,7 @@ export const products: CatalogProduct[] = [
         "name": "Herald Scale",
         "description": "High-volume sending with unlimited sending domains",
         "monthlyPrice": 49900,
-        "yearlyPrice": 449100,
+        "yearlyPrice": 0,
         "features": [
           "1,500,000 emails/month",
           "Audit logs",
@@ -949,6 +965,7 @@ export const products: CatalogProduct[] = [
     },
     "status": "coming_soon",
     "license": "Proprietary",
+    "websiteUrl": "https://keystone.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -1029,7 +1046,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-09-25",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://kiln.omni.dev"
   },
   {
     "id": "lattice",
@@ -1061,7 +1079,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-11-08",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://lattice.omni.dev"
   },
   {
     "id": "life-json",
@@ -1093,7 +1112,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-02-06",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://life.omni.dev"
   },
   {
     "id": "manifold",
@@ -1126,6 +1146,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-11-04",
     "license": "Apache-2.0",
+    "websiteUrl": "https://manifold.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -1144,7 +1165,7 @@ export const products: CatalogProduct[] = [
         "name": "Manifold Pro",
         "description": "A production hub for a shipping team",
         "monthlyPrice": 1200,
-        "yearlyPrice": 11500,
+        "yearlyPrice": 12000,
         "features": [
           "100 GB storage",
           "500 GB bandwidth/month",
@@ -1157,7 +1178,7 @@ export const products: CatalogProduct[] = [
         "name": "Manifold Team",
         "description": "One connected hub for your whole organization",
         "monthlyPrice": 4900,
-        "yearlyPrice": 47000,
+        "yearlyPrice": 49000,
         "features": [
           "1 TB storage",
           "2 TB bandwidth/month",
@@ -1199,6 +1220,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-11-24",
     "license": "Apache-2.0",
+    "websiteUrl": "https://mantle.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -1218,7 +1240,7 @@ export const products: CatalogProduct[] = [
         "name": "Mantle Pro",
         "description": "Unlimited business operations for small teams",
         "monthlyPrice": 800,
-        "yearlyPrice": 7200,
+        "yearlyPrice": 8000,
         "features": [
           "Everything in Free",
           "Unlimited contacts",
@@ -1230,7 +1252,7 @@ export const products: CatalogProduct[] = [
         "name": "Mantle Team",
         "description": "Unlimited business operations for larger teams",
         "monthlyPrice": 2000,
-        "yearlyPrice": 18000,
+        "yearlyPrice": 20000,
         "features": [
           "Everything in Pro"
         ]
@@ -1274,7 +1296,8 @@ export const products: CatalogProduct[] = [
       "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/apple-touch-icon.png"
     },
     "status": "coming_soon",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://nectar.omni.dev"
   },
   {
     "id": "odk",
@@ -1306,7 +1329,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-11-08",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://odk.omni.dev"
   },
   {
     "id": "omni-cli",
@@ -1338,7 +1362,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-01-27",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://cli.omni.dev"
   },
   {
     "id": "omni-terminal",
@@ -1370,7 +1395,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-02-27",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://terminal.omni.dev"
   },
   {
     "id": "orin",
@@ -1401,7 +1427,8 @@ export const products: CatalogProduct[] = [
       "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/apple-touch-icon.png"
     },
     "status": "coming_soon",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://orin.omni.dev"
   },
   {
     "id": "persona-json",
@@ -1433,7 +1460,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-02-06",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://persona.omni.dev"
   },
   {
     "id": "prism",
@@ -1465,6 +1493,7 @@ export const products: CatalogProduct[] = [
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
+    "websiteUrl": "https://prism.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -1582,7 +1611,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-10-31",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://run.omni.dev"
   },
   {
     "id": "runa",
@@ -1615,6 +1645,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2025-12-21",
     "license": "Apache-2.0",
+    "websiteUrl": "https://runa.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -1634,7 +1665,7 @@ export const products: CatalogProduct[] = [
         "name": "Runa Pro",
         "description": "For growing teams",
         "monthlyPrice": 800,
-        "yearlyPrice": 7700,
+        "yearlyPrice": 8000,
         "features": [
           "25,000 tasks",
           "5 assignees per task",
@@ -1647,7 +1678,7 @@ export const products: CatalogProduct[] = [
         "name": "Runa Team",
         "description": "For scaling organizations",
         "monthlyPrice": 1400,
-        "yearlyPrice": 13400,
+        "yearlyPrice": 14000,
         "features": [
           "Unlimited assignees per task",
           "Unlimited file storage",
@@ -1799,7 +1830,8 @@ export const products: CatalogProduct[] = [
       "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/apple-touch-icon.png"
     },
     "status": "coming_soon",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://sift.omni.dev"
   },
   {
     "id": "sigil",
@@ -1831,7 +1863,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2023-10-30",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://sigil.omni.dev"
   },
   {
     "id": "synapse",
@@ -1864,6 +1897,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-09-20",
     "license": "Apache-2.0",
+    "websiteUrl": "https://synapse.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -1884,7 +1918,7 @@ export const products: CatalogProduct[] = [
         "name": "Synapse Pro",
         "description": "Full-featured AI gateway with smart routing",
         "monthlyPrice": 2900,
-        "yearlyPrice": 27800,
+        "yearlyPrice": 0,
         "features": [
           "$0.20 per 1K requests overage",
           "100,000 requests per month",
@@ -1901,7 +1935,7 @@ export const products: CatalogProduct[] = [
         "name": "Synapse Team",
         "description": "AI gateway for teams with collaboration",
         "monthlyPrice": 7900,
-        "yearlyPrice": 75800,
+        "yearlyPrice": 0,
         "features": [
           "1-year analytics retention",
           "1M requests/mo, then $0.10 per 1K",
@@ -1945,7 +1979,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-11-03",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://taproot.omni.dev"
   },
   {
     "id": "thornberry",
@@ -1977,7 +2012,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-07-06",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://thornberry.omni.dev"
   },
   {
     "id": "thrivestream",
@@ -2009,7 +2045,8 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2026-06-05",
-    "license": "Proprietary"
+    "license": "Proprietary",
+    "websiteUrl": "https://thrivestream.live"
   },
   {
     "id": "vortex",
@@ -2042,6 +2079,7 @@ export const products: CatalogProduct[] = [
     "status": "active",
     "releaseDate": "2026-09-20",
     "license": "Apache-2.0",
+    "websiteUrl": "https://vortex.omni.dev",
     "plans": [
       {
         "tier": "free",
@@ -2063,7 +2101,7 @@ export const products: CatalogProduct[] = [
         "name": "Vortex Pro",
         "description": "Workflow automation with full platform access",
         "monthlyPrice": 2900,
-        "yearlyPrice": 27800,
+        "yearlyPrice": 29000,
         "features": [
           "50,000 executions/month",
           "All integrations",
@@ -2079,7 +2117,7 @@ export const products: CatalogProduct[] = [
         "name": "Vortex Team",
         "description": "Workflow automation at scale for organizations",
         "monthlyPrice": 7900,
-        "yearlyPrice": 75800,
+        "yearlyPrice": 79000,
         "features": [
           "250,000 executions/month",
           "All integrations",
@@ -2123,6 +2161,7 @@ export const products: CatalogProduct[] = [
     },
     "status": "active",
     "releaseDate": "2023-10-30",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "websiteUrl": "https://zenpetal.omni.dev"
   }
 ];

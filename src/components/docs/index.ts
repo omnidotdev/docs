@@ -1,3 +1,4 @@
+export { default as ClosedBeta } from "./ClosedBeta";
 export { default as LinkButton } from "./LinkButton";
 export { default as PlatformFee } from "./PlatformFee";
 export { default as Pricing } from "./Pricing";
