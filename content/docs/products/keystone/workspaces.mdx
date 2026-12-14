@@ -43,15 +43,18 @@ exists, **Building in** shows its workspace and links to the workspace's page.
 
 To move a site to another workspace you belong to, select **Move to workspace**
 in its card's menu under **Your sites**. A site that is not hosted yet can
-also move when you pick another workspace while publishing it. The site moves
+also move when you pick another workspace while publishing it; if Fractal then
+refuses to host it there (for example, that workspace has no Fractal plan), the
+site stays in the new workspace and the publish dialog says so. The site moves
 with its chat, versions, and form submissions; its preview link stops working,
 so make a new one after the move. The new workspace must have room under its site limit; the site
 then counts toward its limit, and its turns
 spend that workspace's credits. Form notifications go to the member who moved
 it. A [GitHub Sync](/products/keystone/github-sync) link made through the old
 workspace's GitHub connection is removed, so link the repository again from the
-new workspace. In a team workspace, only owners and admins can move its sites
-out.
+new workspace. Any empty Fractal project Keystone made for the site in the old
+workspace is removed. In a team workspace, only owners and admins can move its
+sites out.
 
 #### Move a live site
 
