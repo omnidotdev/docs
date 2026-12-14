@@ -61,9 +61,10 @@ whole time. The move dialog names the workspace it moves to and what changes:
 - The site keeps its address and any [custom domain](/products/keystone/publishing#custom-domains).
   A custom domain stays verified: the TXT record you added keeps working, so
   there is nothing to change in your DNS
-- Its service moves to a **Keystone sites** project in the new workspace on
-  [Fractal](https://fractal.omni.dev), and hosting is billed by that
-  workspace's Fractal plan from the move on
+- It moves into a project of its own in the new workspace on
+  [Fractal](https://fractal.omni.dev), named after the site, and hosting is
+  billed by that workspace's Fractal plan from the move on. Its old project is
+  removed, unless you added services of your own to it
 - Its code repository moves to the new workspace on
   [Arbor](https://arbor.omni.dev) with its full history, and you become its
   owner there. Its old clone URL keeps working
@@ -75,16 +76,16 @@ while the site is set up in the new workspace; the dialog shows each step.
 While it runs, the site can't be published, edited with a prompt, or deleted.
 
 If the new workspace can't take the site (no Fractal plan, no room, no owner
-or admin role for you there, or its Keystone sites project is in its trash on
+or admin role for you there, or the site's project there is in its trash on
 Fractal), the move is undone and the site stays exactly where it was. If a move stops partway for any other reason, the site stays live
 at its address; select **Move to workspace** and the same workspace again to
 finish it.
 
 ### Your workspace on Fractal and Arbor
 
-A site you host is your workspace's, on the Omni platform: it runs in the
-workspace's own Fractal project (**Keystone sites**) and its code lives in a
-repository the workspace owns on Arbor. Every member sees the site in the
+A site you host is your workspace's, on the Omni platform: it runs in a Fractal
+project of its own in the workspace, named after the site, and its code lives
+in a repository the workspace owns on Arbor. Every member sees the site in the
 [Fractal dashboard](https://fractal.omni.dev) with Fractal's usual roles, and
 hosting is billed by the workspace's Fractal plan, only for sites it hosts.
 Building stays on the workspace's Keystone plan. See
