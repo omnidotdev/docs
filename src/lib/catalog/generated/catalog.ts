@@ -369,6 +369,79 @@ export const products: CatalogProduct[] = [
     ]
   },
   {
+    "id": "blink",
+    "name": "Blink",
+    "realm": "kindred",
+    "icon": "🔗",
+    "logo": {
+      "png": {
+        "64": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-512.png"
+      },
+      "pwa": {
+        "192": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/icon-512.png"
+      },
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/favicon.ico",
+      "version": "fc3dff483c03",
+      "adaptive": {
+        "background": "#ffffff",
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/adaptive-monochrome-1024.png"
+      },
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/apple-touch-icon.png"
+    },
+    "status": "coming_soon",
+    "license": "Proprietary",
+    "websiteUrl": "https://blink.omni.dev",
+    "plans": [
+      {
+        "tier": "free",
+        "name": "Blink Free",
+        "description": "Your digital identity hub",
+        "monthlyPrice": 0,
+        "yearlyPrice": 0,
+        "features": [
+          "10 short links/month",
+          "7 themes",
+          "Email signups",
+          "QR codes",
+          "Unlimited links"
+        ]
+      },
+      {
+        "tier": "pro",
+        "name": "Blink Pro",
+        "description": "Centralize your digital identity",
+        "monthlyPrice": 300,
+        "yearlyPrice": 3000,
+        "features": [
+          "100 short links/month",
+          "Analytics",
+          "Custom themes",
+          "Everything in Free"
+        ]
+      },
+      {
+        "tier": "team",
+        "name": "Blink Team",
+        "description": "Professional digital presence for creators",
+        "monthlyPrice": 800,
+        "yearlyPrice": 8000,
+        "features": [
+          "Everything in Pro",
+          "Remove Blink branding",
+          "Unlimited short links"
+        ]
+      }
+    ]
+  },
+  {
     "id": "charm",
     "name": "Charm",
     "realm": "kindred",
@@ -586,7 +659,7 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 500,
         "yearlyPrice": 0,
         "features": [
-          "$5 monthly compute credit (CPU and memory)",
+          "$5 monthly compute credit, shared across processor and memory",
           "10 GB bandwidth/month",
           "10 GB storage",
           "10 services per project",
@@ -606,7 +679,7 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 2000,
         "yearlyPrice": 0,
         "features": [
-          "$20 monthly compute credit (CPU and memory)",
+          "$20 monthly compute credit, shared across processor and memory",
           "100 GB storage",
           "25 projects",
           "25 services per project",
@@ -625,7 +698,7 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 5000,
         "yearlyPrice": 0,
         "features": [
-          "$50 monthly compute credit (CPU and memory)",
+          "$50 monthly compute credit, shared across processor and memory",
           "300 GB storage included (up to 500 GB)",
           "500 GB bandwidth/month",
           "Auto-scaling",
