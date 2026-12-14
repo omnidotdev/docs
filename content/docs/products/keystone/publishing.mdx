@@ -20,7 +20,7 @@ before it goes live, never a substitute for hosting:
 | **Lasts** | Until you take it offline | 7 days, and a new link replaces the old one |
 | **Address** | Its own address under `fractaldeploy.app`, or your own domain | A Keystone address that changes with each new link |
 | **Pages** | Every page, with clean URLs (`/about`) | Every page (`<link>/about`) |
-| **Lives in** | Your workspace's Fractal project, with its code in a repository your workspace owns | Keystone |
+| **Lives in** | Its own Fractal project in your workspace, with its code in a repository your workspace owns | Keystone |
 | **Search engines** | Indexed like any site | Kept out of search results, and marked as a preview |
 | **Keystone badge** | Shown on Free, removed on Pro and Team | Shown on Free, removed on Pro and Team |
 | **Integration blocks** | Live | Live |
@@ -31,23 +31,30 @@ Select **Publish live** to deploy your site as a live site on
 [Fractal](/products/fractal), Omni's cloud. The site belongs to your
 **workspace**, not to Keystone:
 
-- **Fractal project**: the site is a static site in your workspace's own Fractal
-  project, **Keystone sites**, created the first time anyone in the workspace
-  hosts a site. When that project is full under your Fractal plan, Keystone
-  opens another (**Keystone sites 2**, and so on) as the plan allows, so a
-  workspace hosts as many sites as its plan has room for. Every member of the workspace sees it in the
-  [Fractal dashboard](https://fractal.omni.dev), with Fractal's usual roles, and
-  can open its logs and usage there. After publishing, the publish dialog's
-  **Connected apps** list opens the site's hosting on Fractal and its code on
-  Arbor.
+- **Fractal project**: each hosted site gets its own project in your workspace
+  on Fractal, named after the site (a site called Northbound Coffee is the
+  **Northbound Coffee** project, at `/@your-workspace/northbound-coffee`).
+  Every member of the workspace sees it in the
+  [Fractal dashboard](https://fractal.omni.dev), with Fractal's usual roles,
+  and can open its logs and usage there. The project links back to the site
+  in Keystone. You can add your own services to it, such as an API or a
+  database, and they stay put when you republish. Renaming the site renames
+  its project, while the project's URL and the site's address stay the same.
+  See [Connected projects](/products/fractal/connected-projects) for what you
+  can change on Fractal.
+  After publishing, the publish dialog's **Connected apps** list opens the
+  site's hosting on Fractal and its code on Arbor.
 - **Code repository**: the site's code lives in a repository your workspace owns
   on [Arbor](/products/arbor), Omni's code host, so your team can find and clone
   it. Keystone can update only that one repository, and a workspace admin can
   remove its access. Arbor is in private beta, so members need Arbor access to
   open the repository; to keep a copy on GitHub instead, see
-  [Sync to GitHub](#sync-to-github).
+  [Sync to GitHub](#sync-to-github). Each publish writes the site's files to
+  the repository, so a change made there directly is replaced the next time
+  you publish; make changes in Keystone.
 - **Your permissions**: Keystone deploys only while you publish, acting with your
-  own access in that workspace, and only on the Keystone sites project.
+  own access in that workspace, and only on the projects and services it made
+  for your sites.
 
 Each hosted site runs in isolation on its own address under `fractaldeploy.app`,
 named after the site the first time you publish it (like
@@ -79,8 +86,9 @@ serving its last publish. Try again once the reason is fixed.
 Hosting is billed by your workspace's Fractal plan, not by Keystone, and only
 for the sites your workspace hosts. Your Keystone plan covers building (credits
 and sites); your Fractal plan covers hosting. Fractal's own limits decide
-what the workspace can host, such as how many projects and services it can run
-and how many custom domains it can use; see
+what the workspace can host. Each hosted site is one project: Fractal Hobby
+includes 50 projects, and Pro and Team include unlimited projects. The plan
+also sets how many custom domains the workspace can use; see
 [Fractal plans](https://fractal.omni.dev/pricing).
 
 Fractal has no free plan, so a workspace hosts sites once it has a Fractal
@@ -96,18 +104,19 @@ Changing your Keystone plan never takes a hosted site down.
 ### Take a site offline
 
 To stop hosting a site, open **Publish** and select **Take offline**, then
-confirm. Its service is removed from the workspace's Fractal project, so its
-address stops working, its custom domain is disconnected, and it stops counting
-toward your Fractal plan; its preview link is turned off too. Its code stays in
-the workspace's repository, and **Publish live** puts it back online at the same
+confirm. Its project is removed from the workspace on Fractal, so its address
+stops working, its custom domain is disconnected, and it stops counting toward
+your Fractal plan; its preview link is turned off too. If you added services of
+your own to the project, only the site's service is removed, and the project
+stays in the workspace with yours. Its code stays in the workspace's
+repository, and **Publish live** puts it back online at the same
 `fractaldeploy.app` address.
 
 If a site's service is deleted in the Fractal dashboard instead, Keystone stops
-showing the site as live. If the workspace's **Keystone sites** project is moved
-to the trash, its sites are offline: the publish dialog says so and links to the
-workspace's trash on Fractal, where a workspace admin can restore the project.
-Publishing in that workspace waits until the project is restored or the trash
-is emptied.
+showing the site as live. If the site's project is moved to the trash, the site
+is offline: the publish dialog says so and links to the workspace's trash on
+Fractal, where a workspace admin can restore the project. Publishing the site
+waits until the project is restored or the trash is emptied.
 
 ## Preview link
 
