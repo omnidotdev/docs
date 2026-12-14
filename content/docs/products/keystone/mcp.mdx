@@ -42,6 +42,8 @@ a sign-in your own agent started.
 | `save_site_edits` | Editor | Changes those parts |
 | `read_site_chat` | Viewer | Reads the site's recent builder chat |
 | `list_versions` | Viewer | Lists the site's saved versions |
+| `list_site_images` | Viewer | Lists the site's images and how much image storage it uses |
+| `add_site_image` | Editor | Adds an image from a link or a file and gives the path to show it on a page |
 
 A save works like [Point and edit](/products/keystone/point-and-edit):
 
@@ -53,9 +55,17 @@ A save works like [Point and edit](/products/keystone/point-and-edit):
 - It is refused while the site is generating
 - It never publishes. Publish from the builder when the changes are ready
 
-Adding pages, page scripts, and images stays in the builder chat.
+An added image is checked and screened the same way as one added in the
+builder, and it counts toward the site's
+[image storage](/products/keystone/building#manage-site-images). A link can point to an image or
+to a page, whose logo is taken. Nothing on a page changes until your agent
+shows the image with `save_site_edits`, as `<img src="/assets/...">` or
+`url(/assets/...)` in CSS.
+
+Adding pages and page scripts stays in the builder chat.
 
 ## Limits
 
-Each account can make 120 requests a minute and 60 saves every 10 minutes.
-Saving needs a verified email.
+Each account can make 120 requests a minute, 60 saves every 10 minutes, and
+40 image adds every 10 minutes. Saving and adding images need a verified
+email.
