@@ -64,18 +64,25 @@ Hosted sites **scale to zero** when idle, so an unvisited site uses no compute;
 the first visit after a quiet spell can take a moment while it wakes up.
 
 Your site's address shows in the publish dialog as soon as you publish, with
-**Copy link** and **Visit** buttons and its status:
+its status:
 
-- **Building**: a newly hosted site is built first, which usually takes under a
-  minute. Until it is live, its address shows a short page saying the site is
-  almost ready; the page refreshes on its own and shows the site as soon as it
-  is up.
+- **Building**: a newly hosted site is built first, which usually takes a few
+  minutes. The dialog keeps checking, even if you close it or reload the page,
+  and shows **Copy link** and **Visit** once the site is live. Until then, its
+  address shows a short page saying the site is almost ready; that page
+  refreshes on its own and shows the site as soon as it is up. If a build takes
+  longer than usual, the dialog says so; select **Check again** to look again.
 - **Live**: the site is served at its address.
 - **Failed**: the site could not be built this time. Select **Try again** to
   publish it again.
 
 After further changes, select **Republish** to update the same site at the same
 address. Republishing keeps your custom domain, and the site stays on it.
+
+A site publishes one change at a time. While a publish is running, publishing
+it again, taking it offline, deleting it, changing its domain, or moving it
+waits: Keystone says the site is already publishing, so try again when it is
+done.
 
 If Fractal refuses to host the site, or hosting cannot run just now, nothing is
 published: the publish dialog says why, and a site that was already live keeps
@@ -94,10 +101,12 @@ also sets how many custom domains the workspace can use; see
 Fractal has no free plan, so a workspace hosts sites once it has a Fractal
 plan. If the workspace has no Fractal plan, or its plan has no room for another
 site, the publish dialog says so and links to **Choose a Fractal plan**, which
-opens checkout for that workspace's Fractal plan on your Omni account and brings
-you back to the site with the publish dialog open; select **Publish live**
-again. If you cannot deploy in the workspace on Fractal at all, ask a workspace
-owner for access.
+opens checkout for that workspace's Fractal plan on your Omni account. Once
+you pay, you come back to the site and it publishes on its own: the dialog
+says your plan is activating, which can take up to a minute. If it takes longer,
+the dialog says so; select **Publish live** again in a minute. If you cancel
+checkout, the dialog says so and you can choose a plan again. If you cannot
+deploy in the workspace on Fractal at all, ask a workspace owner for access.
 
 Changing your Keystone plan never takes a hosted site down.
 
