@@ -41,6 +41,8 @@ description: Common Keystone messages and what to do about them
 | **This site is moving to another workspace** | A live site's move is running | Wait for the move to finish, then try again |
 | **That workspace has reached its plan's site limit.** | The workspace you are moving a site into has no room for another site | Pick another workspace, or upgrade that workspace's plan. See [Sites](/products/keystone/workspaces#sites) |
 | **This site's hosting couldn't be removed right now, so it wasn't deleted.** | Fractal could not take the hosted site offline just then | Try deleting again in a moment |
+| **Only members of this site's workspace can delete it while it's live.** | The site is shared with you, and it is live on Fractal in its workspace | Ask a workspace member to take it offline or delete it |
+| **You can view this site, but not change it.** | The site is shared with you as a viewer, so the builder is read-only | Ask one of the site's admins for edit access |
 | **You can't remove this site's hosting in its workspace on Fractal, so it wasn't deleted.** | Your access on Fractal does not let you remove the hosted site's service | Ask a workspace admin to delete it |
 | **Only this workspace's owners and admins can delete its sites** (or **move its sites to another workspace**) | Deleting and moving a team workspace's sites needs an owner or admin | Ask a workspace owner or admin |
 | **That workspace isn't available to you.** | Keystone could not confirm you are a member of the workspace the builder was opened for | Pick another workspace under **Building in**, or ask a workspace owner to add you |

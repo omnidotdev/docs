@@ -170,9 +170,13 @@ access ends (in 7 days, in 30 days, or on a date):
 
 | Role | Can |
 |------|-----|
-| Viewer | Open the site, see its pages, and see whether it is live |
-| Editor | Also change and build it, and share a preview link (only workspace members publish the live site) |
-| Admin | Also share it, delete it, and manage its domain |
+| Viewer | Open the site, see its pages and version history, and see whether it is live and at what address. The builder is read-only for them |
+| Editor | Also change and build it, and share a preview link |
+| Admin | Also share it, and delete it while it isn't live |
+
+Whatever their role, only members of the site's workspace publish it live,
+take it offline, delete it while it's live, and manage its domain, since its
+hosting runs in that workspace's Fractal project.
 
 Sharing by email answers the same way whether or not the address belongs to an
 Omni account: if it does, they can open the site right away and get an email
