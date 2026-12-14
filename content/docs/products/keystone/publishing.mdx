@@ -1,6 +1,6 @@
 ---
 title: Publishing
-description: Share a preview link, or host your site on Fractal in your own workspace
+description: Host your site on Fractal in your own workspace, or share a 7-day preview link
 ---
 
 <Callout type="info">
@@ -9,33 +9,21 @@ description: Share a preview link, or host your site on Fractal in your own work
   describe how hosting works.
 </Callout>
 
-Select **Publish** in the builder to put your site on the web. You choose how:
+Select **Publish** in the builder to put your site on the web. Publishing means
+hosting it on Fractal; a preview link is a short-lived way to show your work
+before it goes live, never a substitute for hosting:
 
-| | Preview link | Hosted on Fractal |
+| | Hosted on Fractal | Preview link |
 |---|---|---|
-| **Who can** | Anyone | A signed-in member of the site's workspace |
-| **Paid by** | Free | Your workspace's [Fractal plan](https://fractal.omni.dev/pricing), only for sites you host |
-| **Address** | A read-only link served by Keystone | Its own address under `fractaldeploy.app` |
-| **Pages** | Every page (`<link>/about`) | Every page, with clean URLs (`/about`) |
-| **Lives in** | Keystone | Your workspace's Fractal project, with its code in a repository your workspace owns |
-| **Custom domain** | No | Yes, within your Fractal plan |
+| **Who can** | A signed-in member of the site's workspace | Anyone who can edit the site |
+| **Paid by** | Your workspace's [Fractal plan](https://fractal.omni.dev/pricing), only for sites you host | Free |
+| **Lasts** | Until you take it offline | 7 days, and a new link replaces the old one |
+| **Address** | Its own address under `fractaldeploy.app`, or your own domain | A Keystone address that changes with each new link |
+| **Pages** | Every page, with clean URLs (`/about`) | Every page (`<link>/about`) |
+| **Lives in** | Your workspace's Fractal project, with its code in a repository your workspace owns | Keystone |
+| **Search engines** | Indexed like any site | Kept out of search results, and marked as a preview |
 | **Keystone badge** | Shown on Free, removed on Pro and Team | Shown on Free, removed on Pro and Team |
 | **Integration blocks** | Live | Live |
-
-Publishing never fails for lack of hosting: if a site cannot be hosted, it still
-gets a preview link.
-
-## Preview link
-
-A preview link is a free, read-only view of your site that anyone with the
-link can open. It opens on the home page, every other page is below it
-(`<link>/about`), and the site's own links move between them. It is a still render: page scripts do not run there, so
-animation and 3D show their static artwork. Host the site to run them. On the Free plan it carries a small **Made with
-Keystone** badge in the corner, with a **Report** link visitors can use to
-report a site that breaks the rules (see
-[How do I report a site](/products/keystone/faq#how-do-i-report-a-site-built-with-keystone)).
-The link always shows the latest version of your site, so changes you make
-after publishing appear there without publishing again.
 
 ## Host on Fractal
 
@@ -77,8 +65,9 @@ Your site's address shows in the publish dialog as soon as you publish, with
 After further changes, select **Republish** to update the same site at the same
 address. Republishing keeps your custom domain, and the site stays on it.
 
-If a hosted deploy cannot run for another reason, Keystone gives you a preview
-link so you always leave with a working URL. Try hosting again later.
+If Fractal refuses to host the site, or hosting cannot run just now, nothing is
+published: the publish dialog says why, and a site that was already live keeps
+serving its last publish. Try again once the reason is fixed.
 
 ### Hosting and your Fractal plan
 
@@ -89,14 +78,60 @@ what the workspace can host, such as how many projects and services it can run
 and how many custom domains it can use; see
 [Fractal plans](https://fractal.omni.dev/pricing).
 
-If the workspace's Fractal plan has no room for another site, the publish
-dialog says so, gives you the preview link, and links to **Upgrade on Fractal**,
-which upgrades that workspace's Fractal plan on your Omni account and brings you
-back to the site. If you cannot deploy in the workspace on Fractal at all, ask a
-workspace owner for access.
+Fractal has no free plan, so a workspace hosts sites once it has a Fractal
+plan. If the workspace has no Fractal plan, or its plan has no room for another
+site, the publish dialog says so and links to **Choose a Fractal plan**, which
+opens checkout for that workspace's Fractal plan on your Omni account and brings
+you back to the site with the publish dialog open; select **Publish live**
+again. If you cannot deploy in the workspace on Fractal at all, ask a workspace
+owner for access.
 
-Changing your Keystone plan never takes a hosted site down. To stop hosting a
-site, delete its service in the Fractal dashboard.
+Changing your Keystone plan never takes a hosted site down.
+
+### Take a site offline
+
+To stop hosting a site, open **Publish** and select **Take offline**, then
+confirm. Its service is removed from the workspace's Fractal project, so its
+address stops working, its custom domain is disconnected, and it stops counting
+toward your Fractal plan; its preview link is turned off too. Its code stays in
+the workspace's repository, and **Publish live** puts it back online at the same
+`fractaldeploy.app` address.
+
+If a site's service is deleted in the Fractal dashboard instead, Keystone stops
+showing the site as live. If the workspace's **Keystone sites** project is moved
+to the trash, its sites are offline: the publish dialog says so and links to the
+workspace's trash on Fractal, where a workspace admin can restore the project.
+Publishing in that workspace waits until the project is restored or the trash
+is emptied.
+
+## Preview link
+
+A preview link shows your site's latest changes to anyone you send it to, for
+**7 days**. Use it to get feedback before the site goes live. Open **Publish**
+and select **Share a preview link**; the dialog shows the link, **Copy**, and
+the day it stops working.
+
+- It always shows your latest changes, including ones you have not published.
+- It opens on the home page, every other page is below it (`<link>/about`), and
+  the site's own links move between them.
+- It is a still render: page scripts do not run there, so animation and 3D show
+  their static artwork. Host the site to run them.
+- Every page carries a **Preview, not the published site** label and is kept
+  out of search engines. On the Free plan it also carries a small **Made with
+  Keystone** badge with a **Report** link visitors can use to report a site that
+  breaks the rules (see
+  [How do I report a site](/products/keystone/faq#how-do-i-report-a-site-built-with-keystone)).
+- **New link** replaces the link: the old address stops working for everyone
+  you sent it to. **Turn off** stops it at once. Both ask you to confirm.
+- Anyone who can edit the site can make or turn off its link; people who can
+  only view it do not see the link. A link made by someone the site is shared
+  with stops working when their share ends or changes, and a site's link stops
+  working when it moves to another workspace.
+- After 7 days the link shows a page saying it has expired. Make a new link to
+  share again, or publish the site live to keep it online.
+
+Preview links made before December 14, 2026 kept their old
+`/published/<site>` address and work until December 21, 2026.
 
 ## Scripts on hosted sites
 
