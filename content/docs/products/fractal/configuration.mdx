@@ -215,6 +215,24 @@ Backups are enabled by default and managed from the **Backups** tab. See
 [Backups](/products/fractal/backups) for scheduled backups, on-demand backups, and
 restores.
 
+## When Fractal can't add one right now
+
+Before it adds a new database, a new volume, or a game server, Fractal checks
+that it has room to place it. When it doesn't, the request is refused straight
+away, nothing is created, and the message says what could not be added:
+
+- "Fractal can't add new databases right now. Your running services aren't
+  affected. Try again later."
+- "Fractal can't add new volumes right now. Your running services aren't
+  affected. Try again later."
+- "Fractal can't add a game server of this size right now. Try a smaller size,
+  or try again later."
+
+Services that are already running are not affected, and edits that add no
+database, volume, or game server memory go through as usual. Room is added
+over time, so try again later. For a game server, a smaller memory size may
+fit now.
+
 ## fractal.yaml
 
 A `fractal.yaml` describes a project's services in one file. To use one, open

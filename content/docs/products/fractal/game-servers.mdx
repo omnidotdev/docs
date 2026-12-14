@@ -52,6 +52,12 @@ A Minecraft server is deployed into a new project.
 5. Check **I accept the Minecraft End User License Agreement**, then select
    **Deploy server**.
 
+If Fractal has no room for a server of the chosen memory right now, the deploy
+is refused with a message saying so and nothing is created: choose a smaller
+size or try again later (see
+[When Fractal can't add one right now](/products/fractal/configuration#when-fractal-cant-add-one-right-now)).
+Raising a server's memory later is checked the same way.
+
 The first start takes a few minutes while the server creates its world. The
 version is pinned when the server is deployed, so waking the server never
 upgrades the world on its own.
