@@ -1,0 +1,49 @@
+---
+title: Connected Projects
+description: Projects another Omni product manages in your workspace, and what you can change from Fractal
+---
+
+Some Omni products host what you make with them on Fractal, in your own
+workspace. [Keystone](/products/keystone/publishing#host-on-fractal) does this
+for the sites you publish: it creates a **Keystone sites** project and adds each
+site to it as a service. Such a project is **connected** to the product, and
+the dashboard says so with **Connected to Keystone** on the project, on its
+card in your workspace, and on each of its services.
+
+The product keeps its own record of the project and its services and sends
+their settings again every time you publish. So the settings it owns are
+changed from the product, and Fractal points you back to it. Select **Open in
+Keystone** on a connected service to go straight to that site in Keystone.
+
+## What the product manages
+
+These are shown read-only in Fractal and changed from the product:
+
+- **Source and build**: the repository, branch, and build settings
+- **Domains**: the service's address and its custom domains (see
+  [Custom domains in Keystone](/products/keystone/publishing#custom-domains))
+- **Deploy on push and storage**: webhooks and volumes
+- **Adding services**: the project takes new services only from the product,
+  so **Add Service**, **Import**, and **Scheduled jobs** are hidden there
+- **Moving**: services can't be moved into or out of the project from Fractal,
+  and the project can't be transferred to another workspace or change its slug.
+  To move a Keystone site to another workspace, see
+  [Move a site to another workspace](/products/keystone/workspaces#move-a-site-to-another-workspace)
+
+## What you can still change
+
+- **Env vars and scaling**: environment variables, replicas, resources, and
+  sleep stay editable in Fractal
+- **Display names**: rename the project or a service for display
+- **Logs, usage, and redeploys** work as for any other service
+
+## Deleting
+
+You can still delete a connected service or the whole project, behind a
+confirmation:
+
+- **A service**: this takes the site offline in Keystone. Publish it again from
+  Keystone to bring it back
+- **The project**: this takes every site in it offline in Keystone and moves the
+  project to the Trash. Restore the project from the Trash to bring the sites
+  back. Once it is deleted for good, publish the sites again from Keystone
