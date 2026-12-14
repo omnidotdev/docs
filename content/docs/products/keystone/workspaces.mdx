@@ -61,7 +61,7 @@ whole time. The move dialog names the workspace it moves to and what changes:
 - The site keeps its address and any [custom domain](/products/keystone/publishing#custom-domains).
   A custom domain stays verified: the TXT record you added keeps working, so
   there is nothing to change in your DNS
-- Its service moves to the new workspace's **Keystone sites** project on
+- Its service moves to a **Keystone sites** project in the new workspace on
   [Fractal](https://fractal.omni.dev), and hosting is billed by that
   workspace's Fractal plan from the move on
 - Its code repository moves to the new workspace on
@@ -74,9 +74,9 @@ domain, under the plan's custom domain limit). The move takes a few minutes
 while the site is set up in the new workspace; the dialog shows each step.
 While it runs, the site can't be published, edited with a prompt, or deleted.
 
-If the new workspace can't take the site (no Fractal plan, no room, or no owner
-or admin role for you there), the move is undone and the site stays exactly
-where it was. If a move stops partway for any other reason, the site stays live
+If the new workspace can't take the site (no Fractal plan, no room, no owner
+or admin role for you there, or its Keystone sites project is in its trash on
+Fractal), the move is undone and the site stays exactly where it was. If a move stops partway for any other reason, the site stays live
 at its address; select **Move to workspace** and the same workspace again to
 finish it.
 
@@ -110,8 +110,8 @@ in one tap. Below it, **Your sites** lists every
 site you have built across your workspaces, each card topped with a live
 thumbnail of its home page, its status (**Draft** or **Live**),
 and when it was last edited. Select a site's card to keep working on it in the
-builder. A live site's card also links to its address with **Visit**, and
-to **Manage in Fractal**. Describe a new site in the prompt, or
+builder. A live site's card also links to its address with **Visit**, and,
+for members of its workspace, to **Hosting on Fractal**. Describe a new site in the prompt, or
 select **Browse templates** to open the
 [template gallery](/products/keystone/templates). **Your sites** is also in the
 header, in the builder's header, and in the account menu, and you can

@@ -33,10 +33,13 @@ Select **Publish live** to deploy your site as a live site on
 
 - **Fractal project**: the site is a static site in your workspace's own Fractal
   project, **Keystone sites**, created the first time anyone in the workspace
-  hosts a site. Every member of the workspace sees it in the
+  hosts a site. When that project is full under your Fractal plan, Keystone
+  opens another (**Keystone sites 2**, and so on) as the plan allows, so a
+  workspace hosts as many sites as its plan has room for. Every member of the workspace sees it in the
   [Fractal dashboard](https://fractal.omni.dev), with Fractal's usual roles, and
-  can open its logs, domains, and settings there. After publishing, select
-  **Manage in Fractal** to go straight to it.
+  can open its logs and usage there. After publishing, the publish dialog's
+  **Connected apps** list opens the site's hosting on Fractal and its code on
+  Arbor.
 - **Code repository**: the site's code lives in a repository your workspace owns
   on [Arbor](/products/arbor), Omni's code host, so your team can find and clone
   it. Keystone can update only that one repository, and a workspace admin can
@@ -47,7 +50,9 @@ Select **Publish live** to deploy your site as a live site on
   own access in that workspace, and only on the Keystone sites project.
 
 Each hosted site runs in isolation on its own address under `fractaldeploy.app`,
-and every page is served (the home page at `/`, other pages at `/<page>`).
+named after the site the first time you publish it (like
+`northbound-coffee-8bd4de55.fractaldeploy.app`). Renaming the site later keeps
+its address. Every page is served (the home page at `/`, other pages at `/<page>`).
 Hosted sites **scale to zero** when idle, so an unvisited site uses no compute;
 the first visit after a quiet spell can take a moment while it wakes up.
 
