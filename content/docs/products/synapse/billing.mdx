@@ -42,6 +42,7 @@ A Synapse subscription belongs to a workspace, and so does every API key. A key'
 
 - Keys created from your own dashboard belong to your personal workspace
 - Keys created in a team workspace belong to that team. Any member can see the team's keys; creating keys and revoking another member's key require the admin role
+- A team key stops working when the person who created it leaves the workspace or is no longer an admin, so the team's requests are never sent on behalf of someone who has lost access. Create a replacement from a current admin before changing someone's role
 
 ## Request Overage
 
