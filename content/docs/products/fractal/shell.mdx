@@ -26,15 +26,27 @@ cluster access and is available only on a [BYOC cluster](/products/fractal/self-
 ## Who can use it
 
 Opening a shell requires **deploy-level access** to the project (owner, admin,
-or developer). Project viewers cannot open a shell. Every session is recorded in
-the project's audit trail (who connected, to which service, and when).
+or developer) or membership of the workspace that owns it. Project viewers who
+are not workspace members cannot open a shell. Every session is recorded in the
+project's audit trail (who connected, to which service, and when).
+
+Access is checked every time the terminal connects or reconnects, and again
+about once a minute while a shell is open. If you lose access, for example
+because you were removed from the workspace, any shell you have open closes at
+the next check, within a few minutes at most.
 
 ## Good to know
 
 - **Sessions are temporary.** The connection is not recorded, and anything you
   change on the container's filesystem is lost on the next deploy. Make lasting
   changes through your repository or configuration, not the shell.
-- **Idle sessions close automatically** after a period of inactivity, and each
-  connection is scoped to a single running instance.
+- **Sessions close automatically.** A shell closes after 15 minutes without
+  activity, and after 8 hours at most, however busy it is. When a shell closes
+  for one of these reasons, or because your access changed, the Shell tab says
+  why. Select **Reconnect** to start a new session.
+- **Dropped connections reconnect on their own.** If your connection drops
+  briefly, the terminal reconnects automatically. The new connection starts a
+  fresh shell, so anything running in the old one has stopped.
+- Each connection is scoped to a single running instance.
 - The terminal needs a **WebGPU-capable browser**. On an unsupported browser the
   tab shows a note instead of a terminal.
