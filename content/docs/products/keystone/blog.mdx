@@ -1,6 +1,6 @@
 ---
 title: Blog
-description: Write posts for your site and publish them as pages with their own addresses and an RSS feed
+description: Write posts for your site, publish them as pages with an RSS feed, and email them to subscribers
 ---
 
 Every Keystone site can have a blog. You write posts in the builder's **Blog**
@@ -75,12 +75,67 @@ A hosted site with published posts also serves:
 - Each post's title, excerpt, cover image, and date in the page's search and
   social preview tags
 
+## Newsletter
+
+Visitors can subscribe to your posts by email, and you can email a published
+post to everyone who subscribed. [Herald](/products/herald), Omni's email
+product, keeps the subscriber list and sends the emails.
+
+### Set up the newsletter
+
+1. In the Blog panel, select **Set up newsletter**. Keystone creates a
+   subscriber list named "Keystone signups" for your workspace in Herald. The
+   sites in a workspace share this one list.
+2. Make sure your site has a newsletter sign-up form. If it doesn't, ask in
+   chat, for example:
+
+   > Add a newsletter sign-up to the footer
+
+3. Publish your site. From then on, its newsletter forms add people to the
+   list. Each new subscriber confirms their address by email before they're
+   added.
+
+Until you set up the newsletter, newsletter forms send sign-ups to the site's
+[inbox](/products/keystone/forms), so a form never stops working. The Blog
+panel shows how many people subscribed and how many are waiting to confirm,
+with a link to manage the list in Herald.
+
+### Email a post
+
+Before the first email, set up sending in Herald:
+
+- Add a sender name and postal address in Herald's **Settings**. Every email
+  shows them at the bottom, as the law requires
+- Verify a [sending domain](/products/herald/domains), so emails go out from
+  your own address
+
+The Blog panel says what's missing and links to the right place in Herald.
+Then:
+
+1. Publish the post and your site, so the email can link to the post's page.
+2. Open the post in the Blog panel and select **Email to subscribers**.
+3. Select **Send email** to confirm.
+
+The email has the post's title, cover image, and text, with a button to read
+it on your site. It goes out from an address on your verified domain, and
+Herald adds an unsubscribe link to every email. A post can be emailed once:
+after that, the Blog panel shows when it went out and to how many people.
+
+If you change a post after publishing your site, publish again before emailing
+it, so the email links to the current version.
+
+Emails count toward your workspace's [Herald plan](/products/herald/billing):
+3,000 a month free, more with a paid plan.
+
 ## Who can write posts
 
 Anyone who can edit the site can write, publish, and delete its posts. People
 the site is shared with as viewers see the post list but can't change it.
 Publishing the site itself follows the usual
 [publishing rules](/products/keystone/publishing).
+
+Workspace members who can edit the site can set up the newsletter. Only the
+workspace's owners and admins can email a post to subscribers.
 
 ## Limits
 
