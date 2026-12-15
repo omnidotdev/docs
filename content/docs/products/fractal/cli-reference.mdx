@@ -304,7 +304,7 @@ fractal deploy --service <service> [--project <project>] [--env <environment>] [
 |------|-------------|
 | `--service <service>` | Service name (required) |
 | `--project <project>` | Project that owns the service. Looked up from the service name when omitted |
-| `--env <environment>` | Rebuild only this environment (optional). Without it, every environment of the service redeploys |
+| `--env <environment>` | Rebuild only this environment (optional). It must name one of the project's environments. Without it, every environment of the service redeploys |
 | `--namespace <ns>` | Namespace the service lives in. Read from the API when omitted |
 
 Passing both `--project` and `--namespace` skips every lookup, which suits CI.
