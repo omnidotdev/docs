@@ -1,3 +1,4 @@
+import { jsonLdScript, webSiteJsonLd } from "@omnidotdev/providers/seo";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import {
   HeadContent,
@@ -9,6 +10,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { RootProvider } from "fumadocs-ui/provider/tanstack";
 import { useEffect, useState } from "react";
 
+import app from "@/lib/config/app.config";
 import createMetaTags from "@/lib/util/seo";
 
 // Import the global stylesheet as a side effect (not `?url` + a manual <link>).
@@ -94,6 +96,15 @@ export const Route = createRootRoute({
         sizes: "180x180",
         href: "/apple-touch-icon.png",
       },
+    ],
+    scripts: [
+      jsonLdScript(
+        webSiteJsonLd({
+          name: app.name.long,
+          url: app.appUrl,
+          description: app.description,
+        }),
+      ),
     ],
   }),
   component: RootComponent,
