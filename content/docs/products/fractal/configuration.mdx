@@ -113,6 +113,14 @@ fractal env set my-api NODE_ENV=production
 fractal env set-secret my-api DATABASE_URL --secret main-db-app --key uri
 ```
 
+A project's **Secrets** page lists the secrets made in the dashboard, and only
+those can be deleted there. Names Fractal uses for its own credentials are
+reserved, so a secret can't be created under one: for example
+`fractal-registry-credentials`, `fractal-backup-s3`, and names ending in
+`-git-credentials`, `-build-secrets`, `-registry-push`, `-object-storage`,
+`-media-creds`, or `-initdb`. A database's secret names are reserved too while
+the database exists (see [Databases](#databases)).
+
 #### Required environment variables
 
 List the env vars your service cannot run without in `requiredEnv`, from the
@@ -205,6 +213,14 @@ another service (here for a database named `main-db`):
 ```bash
 fractal env set-secret api DATABASE_URL --secret main-db-app --key uri
 ```
+
+Fractal keeps the database's other credentials and certificates in secrets
+named after it as well: `<database>-superuser`, `<database>-ca`,
+`<database>-server`, `<database>-replication`, `<database>-pooler`, and
+`<database>-initdb`. While the database exists, a secret of your own can't be
+created under any of these names or `<database>-app`. A database also can't be
+created, or a service turned into one, while a secret of your own already uses
+one of its names: delete that secret or choose another name for the database.
 
 The dashboard's **Database** option also offers Valkey, Redis, MySQL, and
 MongoDB. These run as image-based worker services on a persistent volume,
