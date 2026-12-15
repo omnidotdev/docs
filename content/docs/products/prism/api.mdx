@@ -11,7 +11,7 @@ Prism serves the same numbers the dashboard shows over GraphQL at `POST https://
 
 ## Authenticate
 
-Create an API key for your workspace in the Omni account hub at [account.omni.dev](https://account.omni.dev), then send it as a bearer token:
+An owner or admin of the workspace creates an API key at [account.omni.dev](https://account.omni.dev): open **Workspaces**, open the workspace, and use **API keys** (see [API keys](/help/workspaces#api-keys)). The full key is shown once, so copy it when it appears. Send it as a bearer token:
 
 ```bash
 curl https://api.prism.omni.dev/graphql \
@@ -21,7 +21,7 @@ curl https://api.prism.omni.dev/graphql \
 ```
 
 - A key is bound to one workspace and reads only that workspace's products
-- Only a workspace owner or admin can create a key for it. A key works only while the person who created it is still an owner or admin of the workspace: it stops working within a few minutes of them leaving or being changed to a member, so create a new key from someone who still manages the workspace
+- Only a workspace owner or admin can create a key for it. A key stops working when it expires, is revoked, or within a few minutes of its creator leaving the workspace or being changed to a member, so create a new key from someone who still manages the workspace
 - Keys are read-only: creating, editing, rotating, and deleting products is not possible with a key
 - On the Free plan, requests with a key return `403` with a message to upgrade
 
