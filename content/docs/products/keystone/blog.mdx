@@ -1,0 +1,89 @@
+---
+title: Blog
+description: Write posts for your site and publish them as pages with their own addresses and an RSS feed
+---
+
+Every Keystone site can have a blog. You write posts in the builder's **Blog**
+panel, and each published post goes live as its own page at `/blog/<post>` when
+you publish your site. The blog is part of your Keystone plan and uses no AI
+credits.
+
+## Write a post
+
+1. Open your site in the builder and select **Blog** in the header (on a phone,
+   **Blog** under the chat).
+2. Select **New post** and give it a title.
+3. Write the post. The toolbar adds headings, lists, quotes, links, images, and
+   buttons. Every image needs a short description (alt text) for people who use
+   screen readers.
+4. Optionally add an **Excerpt** (the short summary shown in post lists and
+   search results), a **Cover image**, a **Date**, and the **Post address**.
+5. Select **Save draft** to keep working on it later, or **Publish post**.
+
+**Publish post** marks the post as published and opens the
+[publish dialog](/products/keystone/publishing). Posts go live with your site:
+select **Publish live** (or **Republish**) to put the post online. Until then
+it shows only in the builder's preview.
+
+Select **Preview** in the editor to see the post's page in the preview, drafts
+included. A draft is marked **Draft** in the preview and never appears on
+your live site.
+
+## Show posts on your site
+
+Your site gets a blog page at `/blog` that lists every published post, newest
+first. If your site doesn't have a `blog` page of its own, Keystone adds a plain
+one once you publish a post.
+
+To show your latest posts elsewhere, or to link the blog from your navigation,
+ask in chat, for example:
+
+> Add a Blog link to the navigation and a Latest posts section to the home page
+
+> Make the blog page match the rest of the site, with large cover images
+
+When posts are published but nothing on your site links to `/blog` yet, the Blog
+panel offers that first request as a suggestion. Changes like these are normal
+chat turns and use [AI credits](/products/keystone/credits); the posts
+themselves are always written in the Blog panel, never by the AI.
+
+Each post page uses your site's header, footer, and colors, plus the styles of
+your `blog` page, so restyling the blog page restyles every post.
+
+## Edit, unpublish, or delete a post
+
+- **Edit**: open the post from the Blog panel, change it, and select **Save**.
+  Changes to a published post go live the next time you publish your site.
+- **Unpublish**: turns a published post back into a draft. It comes off your
+  live site the next time you publish.
+- **Delete**: removes the post for good after you confirm. A published post
+  comes off your live site the next time you publish.
+
+Changing a published post's **Post address** breaks links to the old address.
+
+If someone else saved the same post while you were editing it, Keystone tells
+you and offers to load the latest version, so neither of you overwrites the
+other by accident.
+
+## Feeds and search engines
+
+A hosted site with published posts also serves:
+
+- An RSS feed at `/blog/feed.xml`, linked from every page so feed readers find
+  it on their own
+- `sitemap.xml` and `robots.txt`, so search engines find every page and post
+- Each post's title, excerpt, cover image, and date in the page's search and
+  social preview tags
+
+## Who can write posts
+
+Anyone who can edit the site can write, publish, and delete its posts. People
+the site is shared with as viewers see the post list but can't change it.
+Publishing the site itself follows the usual
+[publishing rules](/products/keystone/publishing).
+
+## Limits
+
+- Up to 500 posts per site
+- A post's body can be up to 200 KB of text (images are stored separately, as
+  [site images](/products/keystone/building#manage-site-images))
