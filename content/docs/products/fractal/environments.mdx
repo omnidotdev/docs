@@ -9,12 +9,26 @@ every service, its own database, and its own configuration.
 
 ## Define environments
 
-Add environments to your project (one is marked as the default). Each service in
-the project is then deployed into every environment, so `staging` and
+Add environments to your project (at most one is marked as the default). Each
+service in the project is then deployed into every environment, so `staging` and
 `production` never share pods, data, or secrets. Namespaces are
 `fractal-<project>-<environment>` under the hood.
 
 If a project has no environments defined, it runs a single default environment.
+
+## Environment rules
+
+A project's environments must follow these rules:
+
+- **Name format:** lowercase letters, digits, and hyphens, starting and ending
+  with a letter or digit (for example `staging` or `qa-2`)
+- **Name length:** at most 24 characters
+- **Unique names:** each environment's name is unique within the project
+- **Default:** at most one environment is the default
+- **Count:** a project has at most 10 environments
+- **Deploy mode:** `auto`, `manual`, or `promoteFrom`; an environment that
+  deploys by `promoteFrom` names another of the project's environments to
+  promote from
 
 ## Per-environment configuration
 
@@ -42,8 +56,9 @@ There are two ways to ship to a specific environment:
   fractal deploy --service <service> --env staging
   ```
 
-  Pass `--project <project>` when two projects have a service with that name.
-  The same option is `environment` on the MCP `deploy_service` tool.
+  `--env` must name one of the project's environments. Pass
+  `--project <project>` when two projects have a service with that name. The
+  same option is `environment` on the MCP `deploy_service` tool.
 
 <Callout>
 Because environments are separate namespaces, promote changes by deploying the
