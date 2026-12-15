@@ -41,8 +41,15 @@ rates:
 - **Object storage** (buckets and backups) is billed per GB-month past your plan's
   included object storage, at a lower rate than volume storage.
 
-Each running container's compute is metered on the greater of its reserved
-resources (its CPU and memory requests) and what it actually uses.
+### Running services
+
+Each running instance of a service is billed on what it actually uses, with a
+minimum of **0.05 vCPU and 64 MB of memory**, about $1.46 a month at the
+current overage rates. The minimum is compute like any other: it is drawn from
+the monthly compute credit first. A service running two instances is billed on
+at least twice the minimum, and a service that is asleep has no running
+instances, so it is not billed for compute. A game server is also billed on the
+memory it reserves (see [Game servers](/products/fractal/game-servers#what-it-costs)).
 
 ### Managed databases
 
@@ -52,7 +59,8 @@ compute like any other: it is drawn from the same monthly compute credit first.
 A database that reserves or uses more than the minimum is billed on that instead.
 A highly available database counts each of its instances, so a primary with a
 standby is billed on at least twice the minimum. Postgres that you run yourself
-as an ordinary service is billed like any other service, with no minimum.
+as an ordinary service is billed like any other service, on the instance
+minimum above rather than the database one.
 
 ### Workspaces subscribed before these rules
 
@@ -83,9 +91,9 @@ listed on the [pricing page](https://fractal.omni.dev/pricing).
   you raise it. The cap resets when your plan renews, together with the usage it
   covers.
 - **No surprises**: you only ever pay your flat plan price plus any usage above your
-  credit. There are no per-seat compute markups, and the only minimum beyond the
-  plan price is the managed-database minimum described above, which draws from
-  your credit first.
+  credit. There are no per-seat compute markups, and the only minimums beyond the
+  plan price are the per-instance and managed-database minimums described above,
+  which draw from your credit first.
 
 ## Managing your plan
 
