@@ -78,7 +78,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/grid/fractal/environments": "/products/fractal/environments",
   "/grid/fractal/getting-started": "/products/fractal/getting-started",
   "/grid/fractal/pr-previews": "/products/fractal/pr-previews",
-  "/grid/fractal/self-hosting": "/products/fractal/self-hosting",
+  "/grid/fractal/self-hosting": "/products/fractal/byoc",
   "/grid/fractal/shell": "/products/fractal/shell",
   "/grid/kiln": "/products/kiln",
   "/grid/kiln/getting-started": "/products/kiln/getting-started",

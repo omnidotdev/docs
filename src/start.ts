@@ -12,7 +12,8 @@ const { rewrite: rewriteLLM } = rewritePath(
  */
 const permanentRedirects: Record<string, string> = {
   "/grid/vortex/self-hosting": "/help/self-hosting/docker-compose",
-  "/grid/fractal/self-hosting": "/help/self-hosting/kubernetes",
+  "/grid/fractal/self-hosting": "/products/fractal/byoc",
+  "/products/fractal/self-hosting": "/products/fractal/byoc",
   "/armory/manifold/self-hosting": "/help/self-hosting/docker-compose",
   // Vortex now lives under the flat product namespace; keep old links working.
   "/core/vortex": "/products/vortex",

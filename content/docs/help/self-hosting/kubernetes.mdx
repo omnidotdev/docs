@@ -1,24 +1,9 @@
 ---
 title: Kubernetes
-description: Run Fractal on your own Kubernetes cluster (BYOC) and deploy Omni products with Helm charts
+description: Deploy Omni products on Kubernetes with Helm charts
 ---
 
-This page covers Kubernetes-based deployments: running Fractal on your own cluster and Helm charts for individual products.
-
-## Fractal
-
-[Fractal](/products/fractal) can run on a Kubernetes cluster you own through **Bring Your Own Cloud (BYOC)**, which is rolling out with design partners first ([apply for early access](https://fractal.omni.dev/early-access)).
-
-Onboard a cluster with the `fractal` CLI. `fractal cluster connect` validates your kubeconfig, mints a single-use install token, and prints the `kubectl apply` command that installs the Fractal operator (its CRDs, RBAC, and Deployment) into the `fractal-system` namespace:
-
-```bash
-fractal login
-fractal cluster connect --name my-cluster
-# apply the printed manifest, then:
-fractal cluster status
-```
-
-Add `--registry <host/namespace>` to build to and pull from your own container registry. See [Self-hosting (BYOC)](/products/fractal/self-hosting) for the full setup and the [CLI Reference](/products/fractal/cli-reference) for every command.
+This page covers Kubernetes deployments with Helm charts. [Vortex](/products/vortex) is the product that ships one today.
 
 ## Vortex Helm Chart
 
