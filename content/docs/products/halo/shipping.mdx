@@ -9,6 +9,18 @@ Set up shipping from **Settings → Shipping**. Shipping applies to physical pro
 
 Set the address your orders ship from. The origin feeds tax calculation and is where your rates are measured from.
 
+## Where you ship
+
+Choose where your store ships physical goods:
+
+- **Anywhere**: Checkout takes any address. This is the default.
+- **Contiguous US and DC**: The 48 contiguous states and Washington, DC. Alaska, Hawaii, US territories, and military (APO/FPO) addresses are refused.
+- **Custom list**: Country codes such as `CA` allow the whole country. State or province codes such as `US-OR` allow only that state.
+
+Checkout refuses an address outside the list before the buyer pays. When a buyer reaches Stripe checkout without an address (for example from a buy button), Stripe asks for one and offers only the countries on your list. If an order still arrives with an address outside the list, Halo holds it back from your supplier instead of sending it, and you can correct the address or refund the order.
+
+Through the API, set the list with the `setStoreShippingDestinations` mutation (an empty list ships anywhere) and read it back from `currentStore { shippingDestinations }`.
+
 ## Zones
 
 A **shipping zone** is a named group of countries. Create a zone for each region you ship to, and attach rates to it. At checkout, Halo matches the buyer's country to a zone and offers that zone's rates.
