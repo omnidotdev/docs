@@ -43,15 +43,34 @@ workspace who can edit the site and has a verified email address.
    address**.
 4. Select **Save draft** to keep working on it later, or **Publish post**.
 
-**Publish post** saves the post as published and opens the
-[publish dialog](/products/keystone/publishing). Posts go live with your site:
-select **Publish live** (or **Republish**) to put the post online. Until then
-it shows only in the builder's preview, and the Blog panel says your posts
-changed since your site was last published.
+**Publish post** saves the post as published. On a site that's live on
+Keystone hosting, post changes go online on their own: the post shows on your
+live site a few minutes later, with no need to publish the site again. A site
+published before this was available needs one more publish to start; the Blog
+panel says so until then. Editing, unpublishing, or deleting a post updates
+the live site the same way.
+
+On a site that isn't live yet, or one published to a repository, **Publish
+post** opens the [publish dialog](/products/keystone/publishing) instead: select
+**Publish live** (or **Republish**) to put the post online. Until then it shows
+only in the builder's preview, and the Blog panel says your posts changed since
+your site was last published.
 
 Select **Preview** in the editor to see the post's page in the preview,
 drafts included. A draft is marked **Draft** in the preview and never appears
 on your live site.
+
+### Schedule a post
+
+To publish a post later, select **Schedule** instead of **Publish post**, pick
+the date and time it goes live (in your own time zone, up to a year ahead), and
+select **Schedule post**. The post is marked **Scheduled** and shows the day it
+goes live. When that time comes, the post is published and goes online the
+same way a post you publish does.
+
+To change a scheduled post's time, select **Reschedule**. Select **Publish
+now** to publish it right away, or **Unschedule** to turn it back into a
+draft.
 
 ### Tags
 
@@ -124,15 +143,17 @@ every page.
 ## Edit, unpublish, or delete a post
 
 - **Edit**: open the post from the Blog panel, change it, and select **Save**.
-  Changes to a published post go live the next time you publish your site.
+  Changes to a published post go online the same way publishing does: on
+  their own a few minutes later on a site live on Keystone hosting, else the
+  next time you publish your site.
   With [Point and edit](/products/keystone/point-and-edit) on, you can also
   click a post in a post list, or anywhere on a post's page, to open it in the
   Blog panel. If another post has changes you haven't saved, Keystone asks
   before discarding them.
 - **Unpublish**: turns a published post back into a draft. It comes off your
-  live site the next time you publish.
+  live site the same way.
 - **Delete**: removes the post for good after you confirm. A published post
-  comes off your live site the next time you publish.
+  comes off your live site the same way.
 
 Changing a published post's **Post address** breaks links to the old address.
 
@@ -154,8 +175,8 @@ workspace's members can write and edit posts in the site's blog (for example
 **Author**. Each post's address in Halo ends with its slug, such as
 `.../~/content/audrey-lorea-blog/spring-menu`, and a link made before a post's
 slug changed still opens the post.
-Changes made in Halo show in the Blog panel on their own, and go live the next
-time you publish your site.
+Changes made in Halo show in the Blog panel on their own, and go online the
+same way as changes made in Keystone.
 A slug set in Halo that can't be a web address (one with spaces or capital
 letters, for example) keeps that post off your site. The Blog panel marks the
 post with **This post's address can't be used on your site** and offers to
