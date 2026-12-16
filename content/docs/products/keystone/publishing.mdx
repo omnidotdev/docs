@@ -69,6 +69,11 @@ named after the site the first time you publish it (like
 its address. Every page is served (the home page at `/`, other pages at `/<page>`).
 Hosted sites **scale to zero** when idle, so an unvisited site uses no compute;
 the first visit after a quiet spell can take a moment while it wakes up.
+An address with no page shows the site's own **Page not found** page, with its
+header and footer and a link to the home page; add a page called `404` to show
+your own instead. Browsers check pages and their scripts again on every visit,
+so a republish shows right away, and keep the site's images, which never change
+at the same address.
 
 Your site's address shows in the publish dialog as soon as you publish, with
 its status:
@@ -80,7 +85,9 @@ its status:
   refreshes on its own and shows the site as soon as it is up. If a build takes
   longer than usual, the dialog says so; select **Check again** to look again.
 - **Live**: the site is served at its address.
-- **Failed**: the site could not be built this time. Select **Try again** to
+- **Failed**: this publish did not go live: the site could not be built, or
+  the new version did not start and Fractal went back to the one before it.
+  Any earlier version stays up at the site's address. Select **Try again** to
   publish it again.
 
 After further changes, select **Republish** to update the same site at the same
@@ -102,7 +109,8 @@ for the sites your workspace hosts. Your Keystone plan covers building (credits
 and sites); your Fractal plan covers hosting. Fractal's own limits decide
 what the workspace can host. Each hosted site is one project: Fractal Hobby
 includes 50 projects, and Pro and Team include unlimited projects. The plan
-also sets how many custom domains the workspace can use; see
+also sets how many custom domains the workspace can use: 5 on Fractal Hobby,
+unlimited on Pro and Team. See
 [Fractal plans](https://fractal.omni.dev/pricing).
 
 Fractal has no free plan, so a workspace hosts sites once it has a Fractal
