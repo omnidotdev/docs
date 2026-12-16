@@ -96,6 +96,11 @@ first. If your site doesn't have a `blog` page of its own, Keystone adds a plain
 one. It says there are no posts yet until you publish one, so a link to `/blog`
 always works.
 
+The blog page shows 24 posts at a time. Older posts go on further pages at
+`/blog/page/2`, `/blog/page/3`, and so on, with **Newer posts** and **Older
+posts** links at the bottom of each page. Tag pages are split the same way, at
+`/blog/tag/<tag>/page/2`. The builder's preview shows the same pages.
+
 To show your latest posts elsewhere, or to link the blog from your navigation,
 ask in chat, for example:
 
@@ -111,7 +116,10 @@ Each post page and tag page uses your site's header, footer, and colors, plus
 the styles of your `blog` page, so restyling the blog page restyles every post.
 
 A blog page you designed yourself keeps its design when posts fill in: each post
-is listed in the page's own layout.
+is listed in the page's own layout. Each later page of the blog is a copy of
+your blog page holding the next 24 posts. A list on it that shows only one tag's
+posts isn't split into pages: it shows that tag's newest posts, up to 24, on
+every page.
 
 ## Edit, unpublish, or delete a post
 
@@ -176,17 +184,20 @@ neither does copying the images to your site when it publishes.
 
 A hosted site with published posts also serves:
 
-- An RSS feed at `/blog/feed.xml`, linked from every page so feed readers find
-  it on their own, with each post's tags as categories
-- A `sitemap.xml` that lists every page and post, with when each post, the
-  blog, and each tag's page last changed
+- An RSS feed at `/blog/feed.xml` of your newest 100 posts, linked from every
+  page so feed readers find it on their own, with each post's tags as
+  categories
+- A `sitemap.xml` that lists every page and post, every page of the blog and
+  of each tag included, with when each post last changed, and for each page of
+  the blog and of each tag, when a post it lists last changed
 - A `robots.txt` that lets search engines read every page and points them to
   the sitemap
 - Each post's title, excerpt (or the start of the post), date, address, and
   cover image in the page's search and social preview tags, with the cover
   shown large in link previews, a canonical link to the post's own address,
   and structured data that marks the page as a blog post
-- A canonical link on the blog and each tag's page to its own address
+- A canonical link on each page of the blog and of each tag to its own
+  address, with links to the pages before and after it
 
 ## Newsletter
 
