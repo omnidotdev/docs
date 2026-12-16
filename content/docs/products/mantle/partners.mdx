@@ -1,0 +1,189 @@
+---
+title: Partners
+description: Run a partner program, give each partner a code and link, credit their Etsy sales, and record what you pay them
+---
+
+**Partners** runs a partner program: creators and other businesses share your
+shop with their audience through their own discount code, and earn a
+commission on the sales it brings in. Mantle keeps the program's terms, each
+partner's code and link, the sales credited to them, what they have earned, and
+the payments you made. It never holds or sends money: you pay partners outside
+Mantle and record each payment.
+
+Partners is in **Beta**. Etsy is the first sales channel it credits.
+
+## Turn Partners on
+
+Partners is off for every workspace until an owner or admin turns it on. Open
+[Settings](/products/mantle/workspace-settings#modules), find the **Modules**
+card, and switch on **Turn on Partners**. Partners then appears in the sidebar for
+every member of the workspace.
+
+Turning Partners off hides it again and keeps its data. Turning it back on
+shows everything as it was.
+
+## Set up the program
+
+The first visit to Partners shows **Set up your partner program** with the
+program's terms. Each workspace has one
+program (more on Team, see [Limits](#limits)).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Name | Your workspace name followed by "Partners" | Shown on the program and the agreement |
+| Etsy shop | | The shop name in your Etsy address, used to build each partner's link |
+| Commission rate | 15% | The share of each sale a partner earns |
+| Buyer discount | 10% | The discount a partner's code gives their audience, used in the agreement and the Etsy steps |
+| Hold | 30 days | How long a sale waits before its commission can be paid, so returns and refunds settle first |
+| Minimum payment | $25 | Balances below this carry over to the next payment |
+| Terms | A partner agreement | The agreement each partner accepts, filled in with their name, code, and start date |
+
+A commission is a share of the item total after the partner's discount.
+Shipping and sales tax never earn commission.
+
+The commission can also step up with a partner's sales. Select **Add levels**
+and enter each level's rate and the sales it starts at, for example 10%, then
+15% from $500 of sales. Levels start at $0 and go up. **Use one rate** switches
+back to a single rate.
+
+Only owners and admins can change the program. Other members see it read-only.
+
+## Add a partner
+
+Select **Add partner** and fill in:
+
+- **Contact**: an existing contact, or a new one created on the spot. A contact
+  who is a partner cannot be deleted until they are removed from Partners.
+- **Code**: the code their audience enters at checkout, in capital letters and
+  digits, up to 20 characters. Name it after the partner rather than the
+  discount (for example `JANE`), so it keeps working if the discount changes.
+- **Start date**: sales from this day on count.
+- **Payout method**: how you pay them, for example PayPal. Payment details stay
+  outside Mantle.
+- **Tax form**: whether you have their W-9 (or W-8BEN). A payment cannot be
+  recorded until it is marked received.
+- **Custom rate** (optional): a commission rate just for this partner,
+  replacing the program's rate and levels.
+- **Their own Etsy buyer ids** (optional): orders they place themselves are
+  held for review instead of earning commission.
+
+Removing a partner asks for confirmation first. Their code stops earning from
+that day, and sales before it still pay out.
+
+## Create the code on Etsy
+
+Etsy has no way for Mantle to create a coupon code, so each partner's code is
+created in Etsy. The partner page lists the exact steps with the code and
+discount filled in:
+
+1. In Shop Manager, open **Marketing**, then **Sales and discounts**.
+2. Select **New special offer**, then **Create a promo code**.
+3. Choose a percentage off (the program's buyer discount) and enter the
+   partner's code.
+4. Leave the end date empty, then publish.
+
+No other offer in the shop should give a bigger discount than a partner code,
+or buyers skip the code and the sale is not credited.
+
+The partner's link applies the code for their audience automatically. It uses
+Etsy's own link format, for example
+`https://yourshop.etsy.com?coupon=JANE`. Copy the code and the link from the
+partner page.
+
+The partner page also shows their agreement, filled in with their details,
+ready to copy or download.
+
+## Credit sales from Etsy
+
+Etsy does not share coupon codes through its connection, so sales are credited
+from Etsy's order export:
+
+1. In Etsy, open Shop Manager, then **Settings**, **Options**, and
+   **Download Data**.
+2. Choose the CSV type **Orders** (not Order Items) and a date range, and
+   download it. Overlapping ranges are fine.
+3. In Mantle, open **Partners**, then **Import orders**, and choose one or more
+   downloaded files.
+
+Mantle reads the files in your browser and shows a preview before anything is
+saved: the new orders and commission per partner, orders held for review, codes
+that are not partner codes (such as shop-wide sales, which are ignored), orders
+from before a partner's start date, and orders already imported. Select
+**Import** (for example **Import 12 orders**) to save them. If the program has
+no commission rate yet, the preview says so and links to set one. Importing the same orders again changes nothing.
+
+Mantle never stores buyer names, emails, or addresses from the export.
+
+### Orders held for review
+
+An order is held for review, and earns nothing until someone decides, when:
+
+- Etsy shows an adjusted total (for example a partial refund)
+- the synced Etsy order is cancelled or refunded
+- the buyer is the partner themselves
+- the order is in a different currency from the program
+
+For each held order, owners and admins choose **Count** (optionally with a
+corrected amount, which an order in another currency needs) or **Exclude**,
+which asks for confirmation and reverses its commission.
+
+## Pay partners
+
+Open **Partners**, then **Payouts**:
+
+1. Select **Approve due commissions**. Mantle shows how many commissions have
+   passed their hold and their total before approving them.
+2. The **Owed** list shows each partner with a balance, their tax form status,
+   and **Pay now** once the balance reaches the program's minimum.
+3. Pay the partner outside Mantle, then select **Record payment** and enter the
+   date, method, and reference (for example a transaction ID). Leave the
+   amount empty to pay their whole balance. A balance below the minimum can
+   still be paid by typing an amount.
+
+Recording a payment needs two things:
+
+- their tax form marked received on the partner
+- confirmation that their recent posts sharing the code say they earn from it,
+  as US endorsement rules require
+
+A recorded payment marks the commissions it covers as paid, oldest first. If a
+payment was recorded by mistake, **Void** it from the payment history (after
+confirming), and its commissions return to unpaid.
+
+**Export approved** downloads the approved, unpaid commissions as a CSV file
+(partner, order, date, base, rate, and commission).
+
+To take back a single commission, for example for a fraudulent order, open the
+partner and select **Reverse** on the order. The sale stops counting, and if the
+commission was already paid, the amount comes off the next payment.
+
+## How commissions are worked out
+
+- Each sale earns the program's rate (or the partner's custom deal) on its item
+  total after the discount.
+- A commission waits through the hold, then is approved and can be paid.
+  Approved commissions never change.
+- With levels, only approved sales count toward the next level, and a new
+  level applies from the partner's next sale. A level once reached is kept,
+  even if a later refund lowers their sales.
+- Refunded, cancelled, and excluded orders never earn commission. If a
+  commission was already paid when its order is refunded, the amount comes off
+  the partner's next payment.
+
+## Who can do what
+
+Every member of the workspace can see Partners and export approved
+commissions. Only owners and admins can change the program, import orders,
+decide held orders, approve commissions, reverse commissions, and record or
+void payments.
+
+## Limits
+
+| Plan | Programs | Partners |
+| --- | --- | --- |
+| **Free** | 1 | Up to 5 |
+| **Pro** | 1 | Unlimited |
+| **Team** | Unlimited | Unlimited |
+
+Removed partners do not count toward the Free limit. See
+[Plans](/products/mantle/plans).
