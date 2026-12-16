@@ -23,7 +23,7 @@ Fulfill an order by its lines, then mark each fulfillment **shipped** (with an o
 
 ## Suppliers
 
-Connect a supplier so paid orders are fulfilled through a print-on-demand or dropship provider: **Printful** or **Supliful**. A store has at most one active supplier. When an order is paid, Halo sends its physical items to the supplier and the order moves to **fulfilled**. When the supplier ships, Halo marks the fulfillment **shipped** with its tracking number and link.
+Connect a supplier so paid orders are fulfilled through a print-on-demand or dropship provider: **Printful** or **Supliful**. A store has at most one active supplier. When an order is paid, Halo sends its physical items to the supplier and the order moves to **fulfilled**, or to **partially fulfilled** if some of its items are not fulfilled yet (for example, a digital item that has not been delivered). When the supplier ships, Halo marks the fulfillment **shipped** with its tracking number and link.
 
 Connect a supplier with the `upsertFulfillmentConnection` GraphQL mutation; its credentials are encrypted and never returned.
 
@@ -47,6 +47,8 @@ Create a **return request** for some or all of an order's lines with a reason, t
 ## Order emails
 
 When payment succeeds, Halo sends an order confirmation to the buyer, including download links for any digital items. Set a notification email for your store to be alerted on new orders.
+
+When a fulfillment is marked **shipped**, whether by hand or by your connected supplier, the buyer gets a shipping email that names your store and the order. It lists the items in that shipment and, when the fulfillment has them, the carrier, the tracking number, and a link to track the package. A fulfillment shipped without tracking still sends the email, saying the order is on its way. Orders imported from a marketplace such as Amazon get no Halo emails, since the marketplace notifies its own buyers.
 
 ## Customers
 
