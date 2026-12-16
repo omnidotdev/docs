@@ -403,12 +403,13 @@ export const products: CatalogProduct[] = [
       {
         "tier": "free",
         "name": "Blink Free",
-        "description": "Your digital identity hub",
+        "description": "All your links on one page",
         "monthlyPrice": 0,
         "yearlyPrice": 0,
         "features": [
           "10 short links/month",
           "7 themes",
+          "Analytics",
           "Email signups",
           "QR codes",
           "Unlimited links"
@@ -417,25 +418,24 @@ export const products: CatalogProduct[] = [
       {
         "tier": "pro",
         "name": "Blink Pro",
-        "description": "Centralize your digital identity",
+        "description": "Your own theme, without Blink branding",
         "monthlyPrice": 300,
         "yearlyPrice": 3000,
         "features": [
           "100 short links/month",
-          "Analytics",
           "Custom themes",
-          "Everything in Free"
+          "Everything in Free",
+          "Remove Blink branding"
         ]
       },
       {
         "tier": "team",
         "name": "Blink Team",
-        "description": "Professional digital presence for creators",
+        "description": "Unlimited short links for busy pages",
         "monthlyPrice": 800,
         "yearlyPrice": 8000,
         "features": [
           "Everything in Pro",
-          "Remove Blink branding",
           "Unlimited short links"
         ]
       }
@@ -664,7 +664,7 @@ export const products: CatalogProduct[] = [
           "10 GB storage",
           "10 services per project",
           "5 custom domains",
-          "5 projects",
+          "50 projects",
           "Community support",
           "Public buckets + global CDN",
           "Scale-to-zero when idle",
@@ -681,13 +681,13 @@ export const products: CatalogProduct[] = [
         "features": [
           "$20 monthly compute credit, shared across processor and memory",
           "100 GB storage",
-          "25 projects",
           "25 services per project",
           "50 GB bandwidth/month",
           "Auto-scaling",
           "Public buckets + global CDN",
           "Spending cap and usage alerts",
           "Unlimited custom domains",
+          "Unlimited projects",
           "Video transcoding + media CDN"
         ]
       },
@@ -1938,6 +1938,15 @@ export const products: CatalogProduct[] = [
     "releaseDate": "2023-10-30",
     "license": "Apache-2.0",
     "websiteUrl": "https://sigil.omni.dev"
+  },
+  {
+    "id": "signet",
+    "name": "Signet",
+    "realm": "fabric",
+    "icon": "🖋",
+    "status": "coming_soon",
+    "license": "Apache-2.0",
+    "websiteUrl": "https://signet.omni.dev"
   },
   {
     "id": "synapse",
