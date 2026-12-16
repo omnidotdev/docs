@@ -27,7 +27,7 @@ Connect a supplier so paid orders are fulfilled through a print-on-demand or dro
 
 Connect a supplier with the `upsertFulfillmentConnection` GraphQL mutation; its credentials are encrypted and never returned.
 
-If sending an order fails (for example, a SKU the supplier does not know, or an address it refuses), fix the cause and send the order again with the `submitOrderToSupplier` mutation or the `submit_order_to_supplier` [agent tool](/products/halo/agent). An order the supplier already has is never placed twice.
+An order whose address is outside [where you ship](/products/halo/shipping#where-you-ship) is held back and not sent. If sending an order fails (for example, a SKU the supplier does not know, or an address it refuses), fix the cause and send the order again with the `submitOrderToSupplier` mutation or the `submit_order_to_supplier` [agent tool](/products/halo/agent). An order the supplier already has is never placed twice.
 
 ### Supliful
 
