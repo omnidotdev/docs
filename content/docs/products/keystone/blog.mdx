@@ -37,8 +37,9 @@ workspace who can edit the site and has a verified email address.
    Every image needs a short description (alt text) for people who use screen
    readers.
 3. Optionally add an **Excerpt** (the short summary shown in post lists, search
-   results, and social previews), [**Tags**](#tags), a **Cover image**, a
-   **Date** (leave it empty to use the day you publish), and the **Post
+   results, and social previews; without one, search results and previews use
+   the start of the post), [**Tags**](#tags), a **Cover image**, a **Date**
+   (leave it empty to use the day you publish, where you are), and the **Post
    address**.
 4. Select **Save draft** to keep working on it later, or **Publish post**.
 
@@ -158,7 +159,8 @@ posts already use. They count toward the store's media storage on your Halo plan
 [Halo pricing](/products/halo/pricing) for the full limits.
 
 On your published site, post images are served from your site's own address,
-so visitors viewing your posts don't count toward your Halo bandwidth.
+so visitors viewing your posts don't count toward your Halo bandwidth, and
+neither does copying the images to your site when it publishes.
 
 ## Feeds and search engines
 
@@ -166,12 +168,15 @@ A hosted site with published posts also serves:
 
 - An RSS feed at `/blog/feed.xml`, linked from every page so feed readers find
   it on their own, with each post's tags as categories
-- A `sitemap.xml` that lists every page and post
+- A `sitemap.xml` that lists every page and post, with when each post, the
+  blog, and each tag's page last changed
 - A `robots.txt` that lets search engines read every page and points them to
   the sitemap
-- Each post's title, excerpt, date, address, and cover image in the page's
-  search and social preview tags, with a canonical link to the post's own
-  address and structured data that marks the page as a blog post
+- Each post's title, excerpt (or the start of the post), date, address, and
+  cover image in the page's search and social preview tags, with the cover
+  shown large in link previews, a canonical link to the post's own address,
+  and structured data that marks the page as a blog post
+- A canonical link on the blog and each tag's page to its own address
 
 ## Newsletter
 
