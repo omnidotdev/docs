@@ -62,13 +62,20 @@ Select **Add partner** and fill in:
   outside Mantle.
 - **Tax form**: whether you have their W-9 (or W-8BEN). A payment cannot be
   recorded until it is marked received.
+- **Agreement signed**: the day they signed the partner agreement. Leave it
+  empty until they sign. Only owners and admins can set it.
 - **Custom rate** (optional): a commission rate just for this partner,
   replacing the program's rate and levels.
 - **Their own Etsy buyer ids** (optional): orders they place themselves are
   held for review instead of earning commission.
 
-Removing a partner asks for confirmation first. Their code stops earning from
-that day, and sales before it still pay out.
+### The signed agreement
+
+Until a partner's agreement is signed, Mantle sends them no email and no
+payment can be recorded for them. Their page says **Agreement not signed: no
+emails and no payments until it is**. Send them the agreement from their page,
+and once they sign, select **Edit** and enter the date under **Agreement
+signed**.
 
 ## Create the code on Etsy
 
@@ -108,20 +115,44 @@ from Etsy's order export:
 Mantle reads the files in your browser and shows a preview before anything is
 saved: the new orders and commission per partner, orders held for review, codes
 that are not partner codes (such as shop-wide sales, which are ignored), orders
-from before a partner's start date, and orders already imported. Select
-**Import** (for example **Import 12 orders**) to save them. If the program has
-no commission rate yet, the preview says so and links to set one. Importing the same orders again changes nothing.
+from before a partner's start date, codes used after they stopped earning (see
+[Codes after a partner stops earning](#codes-after-a-partner-stops-earning)),
+refunded orders, and orders already imported. Select **Import** (for example
+**Import 12 orders**) to save them. If the program has no commission rate yet,
+the preview says so and links to set one. Importing the same orders again
+changes nothing.
 
 Mantle never stores buyer names, emails, or addresses from the export.
+
+### Coupon orders waiting to be imported
+
+When the shop's Etsy orders sync into Mantle (see
+[Channel orders](/products/mantle/channel-orders)), the Partners page counts the
+synced orders that used a coupon after the latest sale your last import
+covered, for example **5 coupon orders since your last import**, with a link to
+**Import orders**. Etsy does not say which code an order used, so the count can
+include shop-wide promotions. Importing the latest export clears it.
+
+### Refunds
+
+Mantle settles refunds on its own when the facts are clear:
+
+- **Full refund or cancellation**: the order never counts, and its commission
+  is reversed. If the commission was already paid, the amount comes off the
+  partner's next payment (see [Clawbacks and write-offs](#clawbacks-and-write-offs)).
+- **Partial refund**: the order counts on its reduced item total when the
+  export shows it had no shipping and no sales tax. Otherwise it is held for
+  review.
 
 ### Orders held for review
 
 An order is held for review, and earns nothing until someone decides, when:
 
-- Etsy shows an adjusted total (for example a partial refund)
-- the synced Etsy order is cancelled or refunded
+- Etsy shows an adjusted total that Mantle cannot work out on its own (for
+  example a partial refund on an order with shipping or tax)
 - the buyer is the partner themselves
 - the order is in a different currency from the program
+- the partner was paused on the day of the sale (shown as **Partner paused**)
 
 For each held order, owners and admins choose **Count** (optionally with a
 corrected amount, which an order in another currency needs) or **Exclude**,
@@ -129,26 +160,32 @@ which asks for confirmation and reverses its commission.
 
 ## Pay partners
 
-Open **Partners**, then **Payouts**:
+Commissions approve themselves: once a day, Mantle approves every commission
+whose hold has ended. To approve due commissions right away, for example just
+before paying, owners and admins can select **Approve now** under
+**Approvals** on the **Payouts** page.
 
-1. Select **Approve due commissions**. Mantle shows how many commissions have
-   passed their hold and their total before approving them.
-2. The **Owed** list shows each partner with a balance, their tax form status,
-   and **Pay now** once the balance reaches the program's minimum.
-3. Pay the partner outside Mantle, then select **Record payment** and enter the
+To pay a partner, open **Partners**, then **Payouts**:
+
+1. The **Owed** list shows each partner with a balance, their tax form status,
+   whether their agreement is signed, and **Pay now** once the balance reaches
+   the program's minimum.
+2. Pay the partner outside Mantle, then select **Record payment** and enter the
    date, method, and reference (for example a transaction ID). Leave the
    amount empty to pay their whole balance. A balance below the minimum can
    still be paid by typing an amount.
 
-Recording a payment needs two things:
+Recording a payment needs three things:
 
+- their [agreement signed](#the-signed-agreement)
 - their tax form marked received on the partner
 - confirmation that their recent posts sharing the code say they earn from it,
   as US endorsement rules require
 
-A recorded payment marks the commissions it covers as paid, oldest first. If a
-payment was recorded by mistake, **Void** it from the payment history (after
-confirming), and its commissions return to unpaid.
+A recorded payment marks the commissions it covers as paid, oldest first, and
+emails the partner a statement (see [Emails](#emails)). If a payment was
+recorded by mistake, **Void** it from the payment history (after confirming),
+and its commissions return to unpaid.
 
 **Export approved** downloads the approved, unpaid commissions as a CSV file
 (partner, order, date, base, rate, and commission).
@@ -157,25 +194,100 @@ To take back a single commission, for example for a fraudulent order, open the
 partner and select **Reverse** on the order. The sale stops counting, and if the
 commission was already paid, the amount comes off the next payment.
 
+### Clawbacks and write-offs
+
+When a paid commission is reversed later (a refund, or by hand), the amount is
+clawed back: it comes out of what the partner earned and off their next
+payment. Nobody is asked to pay it back. The partner's page and the
+**Clawbacks and write-offs** list on **Payouts** show the amount clawed back,
+and how much comes off the next payment when it is more than they have earned
+since.
+
+If a removed partner still has a clawback left, it is written off rather than
+asked back, and shown as written off on their page and on **Payouts**.
+
+## Emails
+
+Mantle sends two emails through the workspace's Herald:
+
+- **Monthly digest**, on the 1st of each month, to the workspace email in
+  Settings: partners ready to pay and what still blocks the rest, agreements
+  not signed, orders to review, coupon orders waiting to be imported, Etsy
+  coupons to turn off, and codes used after they stopped earning. In January it
+  also lists the partners paid $600 or more in the previous year, for their
+  1099-NEC forms. A month with nothing to report sends nothing.
+- **Payment statement**, to the partner, each time a payment is recorded: the
+  orders it covers (date, order number, sale, rate, and commission) and any paid
+  commissions refunded since their previous payment. It goes only to partners
+  whose agreement is signed and whose contact has an email.
+
+Neither email includes buyer names, emails, or addresses.
+
+Both emails come from the workspace email in
+[Settings](/products/mantle/workspace-settings#workspace-profile), and only
+when Herald is [connected](/products/mantle/workspace-settings#email) and that
+email is on a domain verified in Herald. Otherwise nothing is sent, and the
+Partners page tells owners and admins what to fix.
+
+## Pause or remove a partner
+
+Pausing or removing a partner stops their earning from that day. Orders before
+it still pay out.
+
+- **Pause**: select **Edit** and set the status to **Paused**. Their orders
+  from the day of the pause are held for review as **Partner paused** instead
+  of earning. Setting them back to **Active** ends the pause.
+- **Remove**: select **Remove** and confirm. Their end date is set to that day,
+  and orders from then on are not credited. **Bring back** makes them a partner
+  again.
+
+Either way, their Etsy coupon is listed to turn off (see below).
+
+## Codes after a partner stops earning
+
+### Codes are kept
+
+A code that orders used stays with its partner for good, even switched off, so
+a buyer's code never credits someone else. Mantle refuses to give it to another
+partner and says why. A used code cannot be deleted, only switched off. A code
+no order used yet can be deleted, after confirming, which frees it for another
+partner.
+
+### Etsy coupons to turn off
+
+Etsy has no way for Mantle to switch a coupon off, so the Partners page lists
+each Etsy coupon whose code stopped earning: its code was switched off, or its
+partner was paused, removed, or reached their end date. Turn the coupon off in
+Etsy (in **Sales and discounts**), then select **Turned off in Etsy** next to
+it and confirm. The coupon leaves the list.
+
+### Codes used after they stopped earning
+
+Buyers can keep using a coupon that is still on in Etsy. Those orders are not
+credited. The import preview reports them, and the Partners page lists each
+such code with the number of orders and the latest date, until its coupon is
+marked off in Etsy, and again if orders use it after that.
+
 ## How commissions are worked out
 
 - Each sale earns the program's rate (or the partner's custom deal) on its item
   total after the discount.
-- A commission waits through the hold, then is approved and can be paid.
-  Approved commissions never change.
+- A commission waits through the hold, then is approved (automatically, once a
+  day) and can be paid. Approved commissions never change.
 - With levels, only approved sales count toward the next level, and a new
   level applies from the partner's next sale. A level once reached is kept,
   even if a later refund lowers their sales.
-- Refunded, cancelled, and excluded orders never earn commission. If a
-  commission was already paid when its order is refunded, the amount comes off
-  the partner's next payment.
+- Refunded, cancelled, and excluded orders never earn commission. A partly
+  refunded order earns on its reduced item total when Mantle can work it out.
+  If a commission was already paid when its order is refunded, the amount comes
+  off the partner's next payment.
 
 ## Who can do what
 
 Every member of the workspace can see Partners and export approved
-commissions. Only owners and admins can change the program, import orders,
-decide held orders, approve commissions, reverse commissions, and record or
-void payments.
+commissions. Only owners and admins can change the program, record when a
+partner signed their agreement, import orders, decide held orders, approve
+commissions early, reverse commissions, and record or void payments.
 
 ## Limits
 
