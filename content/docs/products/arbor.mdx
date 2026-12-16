@@ -49,3 +49,9 @@ To move a repository to another of your workspaces, open its settings and select
 - It counts toward the target workspace's plan
 
 Old links keep working: a link or bookmark to the repository's previous page redirects to the same page where it lives now, and its old clone URL keeps working for clone, fetch, and push. A link only redirects for people who may open the repository.
+
+## Connected products
+
+Some Omni products can work in a repository once a workspace owner or admin connects it from that product. A connected product pushes only branches under its own name and opens pull requests from them. If the admin allows it, the product also merges its own pull requests, but only when at least one required check ran, every required check passed, and the branch protection rules allow the merge.
+
+To see which products are connected, open the repository's settings. **Connected products** lists each one and what it may do. To disconnect one, select **Remove** and confirm. It can no longer open or merge pull requests in that repository.
