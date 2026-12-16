@@ -103,6 +103,9 @@ chat turns and use [AI credits](/products/keystone/credits).
 Each post page and tag page uses your site's header, footer, and colors, plus
 the styles of your `blog` page, so restyling the blog page restyles every post.
 
+A blog page you designed yourself keeps its design when posts fill in: each post
+is listed in the page's own layout.
+
 ## Edit, unpublish, or delete a post
 
 - **Edit**: open the post from the Blog panel, change it, and select **Save**.
@@ -143,9 +146,12 @@ A hosted site with published posts also serves:
 
 - An RSS feed at `/blog/feed.xml`, linked from every page so feed readers find
   it on their own, with each post's tags as categories
-- A `robots.txt` that lets search engines read every page
-- Each post's title, excerpt, and date in the page's search and social preview
-  tags, with structured data that marks the page as a blog post
+- A `sitemap.xml` that lists every page and post
+- A `robots.txt` that lets search engines read every page and points them to
+  the sitemap
+- Each post's title, excerpt, date, address, and cover image in the page's
+  search and social preview tags, with a canonical link to the post's own
+  address and structured data that marks the page as a blog post
 
 ## Newsletter
 
