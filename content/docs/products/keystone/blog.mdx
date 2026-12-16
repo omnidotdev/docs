@@ -1,13 +1,14 @@
 ---
 title: Blog
-description: Write posts for your site, keep them in your Halo store, publish them with tag pages and an RSS feed, and email them to subscribers
+description: Write posts for your site or draft them with AI, keep them in your Halo store, publish them with tag pages and an RSS feed, and email them to subscribers
 ---
 
 Every Keystone site can have a blog. You write posts in the builder's **Blog**
 panel, and they're kept in your workspace's [Halo](/products/halo) store, so your
 workspace's members can also write and edit them in Halo. Each published post
 goes live as its own page at `/blog/<post>` when you publish your site. Writing
-posts uses no [AI credits](/products/keystone/credits).
+posts yourself uses no [AI credits](/products/keystone/credits);
+[drafting one with AI](#draft-a-post-with-ai) does.
 
 ## Turn on the blog
 
@@ -32,8 +33,9 @@ workspace who can edit the site and has a verified email address.
    Every image needs a short description (alt text) for people who use screen
    readers.
 3. Optionally add an **Excerpt** (the short summary shown in post lists, search
-   results, and social previews), a **Cover image**, a **Date** (leave it empty
-   to use the day you publish), and the **Post address**.
+   results, and social previews), [**Tags**](#tags), a **Cover image**, a
+   **Date** (leave it empty to use the day you publish), and the **Post
+   address**.
 4. Select **Save draft** to keep working on it later, or **Publish post**.
 
 **Publish post** saves the post as published and opens the
@@ -48,10 +50,38 @@ on your live site.
 
 ### Tags
 
-For now, tags are set in Halo: add them in the post's **Tags** field there
-(see [Edit posts in Halo](#edit-posts-in-halo)). Tags show on the post's page and on
-its card in post lists, and each tag gets its own page at `/blog/tag/<tag>` that
-lists its posts, newest first.
+Type a tag in the editor's **Tags** field and press Enter. To add several at
+once, separate them with commas, for example `bread, rye`. Select the **×**
+beside a tag to remove it. Tags that differ only in capitals or punctuation,
+such as `Rye` and `rye`, count as one tag. Tag changes are saved with the post.
+
+Tags show on the post's page and on its card in post lists, and each tag gets
+its own page at `/blog/tag/<tag>` that lists its posts, newest first. Members
+can also set tags in Halo (see [Edit posts in Halo](#edit-posts-in-halo)).
+
+## Draft a post with AI
+
+1. In the Blog panel, select **Draft with AI**.
+2. Say what the post should be about, for example:
+
+   > Our new spring menu, and the farms we buy from
+
+3. Select **Write draft**.
+
+The AI writes a title, an excerpt, and the post in the voice of your newest
+posts, saves it as a draft, and opens it in the editor. It never publishes
+anything. The AI doesn't make up facts about your business: where a detail is
+missing, it leaves a placeholder in [square brackets] for you to fill in.
+Drafts have no images, so add them in the editor. Read the draft over, then
+save or publish it as usual.
+
+A draft uses [AI credits](/products/keystone/credits) from the site's workspace,
+like a chat message, at the quality picked in the chat's **Options** (see
+[Models](/products/keystone/models)). Drafts paid for with free credits are
+written at **Fast** quality, and the editor says so. Select **Stop** to stop a
+draft that's being written; credits for the work already underway are still
+used. If the workspace is out of credits, the panel links to where you can buy
+more.
 
 ## Show posts on your site
 
@@ -92,9 +122,9 @@ overwrites the other by accident.
 
 The Blog panel links to your store with **Open in Halo**. There, your
 workspace's members can write and edit posts in the `Blog: <site name>` content
-type, including the fields the Blog panel doesn't show, such as **Tags** and
-**Author**. Changes made in Halo show in the Blog panel on their own, and go live
-the next time you publish your site.
+type, including fields the Blog panel doesn't show, such as **Author**.
+Changes made in Halo show in the Blog panel on their own, and go live the next
+time you publish your site.
 
 ## Images
 
@@ -171,8 +201,9 @@ Emails count toward your workspace's [Herald plan](/products/herald/billing):
 
 ## Who can do what
 
-- **Turn on the blog, write, publish, unpublish, and delete posts**: members of
-  the site's workspace who can edit the site and have a verified email address
+- **Turn on the blog, write, draft with AI, publish, unpublish, and delete
+  posts**: members of the site's workspace who can edit the site and have a
+  verified email address
 - **Set up the newsletter**: the same members
 - **Email a post to subscribers**: the workspace's owners and admins
 - **Publish the site**: follows the usual
@@ -188,6 +219,7 @@ post list but can't change it.
 - A post's body can be up to 200 KB of text (images are stored in your Halo
   store)
 - Up to 10 tags per post, each up to 30 characters
+- An AI draft request can be up to 2,000 characters
 - Up to 100 tag pages per site, for the tags on the most posts; other tags show
   on their posts without a link
 - Media storage follows your [Halo plan](/products/halo/pricing): 500 MB on Halo Free,
