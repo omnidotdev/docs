@@ -35,7 +35,8 @@ rates:
 
 - **Compute (processor)** is metered per vCPU and prorated to the second.
 - **Compute (memory)** is metered per GB and prorated to the second.
-- **Bandwidth** is billed per GB of egress past your plan's included transfer.
+- **Bandwidth** is billed per GB past your plan's included transfer (see
+  [Bandwidth](#bandwidth)).
 - **Storage** (volumes and databases) is billed per GB-month past your plan's
   included storage.
 - **Object storage** (buckets and backups) is billed per GB-month past your plan's
@@ -62,7 +63,27 @@ standby is billed on at least twice the minimum. Postgres that you run yourself
 as an ordinary service is billed like any other service, on the instance
 minimum above rather than the database one.
 
-### Workspaces subscribed before these rules
+### Bandwidth
+
+Bandwidth is the data your apps send to the internet: the responses your
+services, sites, and public buckets serve through Fractal's edge. Each plan
+includes a monthly allowance:
+
+| Plan  | Included bandwidth |
+| ----- | ------------------ |
+| Hobby | 100 GB             |
+| Pro   | 1 TB               |
+| Team  | 5 TB               |
+
+Past the allowance, bandwidth is billed at $0.05 per GB and counts toward your
+spending limit like any other usage. The workspace's billing email gets a
+warning at 80% of the allowance and another when it runs out. The allowance
+resets when your plan renews.
+
+Traffic between your own services and databases inside Fractal is not
+bandwidth. The workspace **Billing** page shows the bandwidth used so far this
+period.
+
 
 Subscriptions started before the shared compute credit and the managed-database
 minimum took effect move to them at the start of their first billing period on
