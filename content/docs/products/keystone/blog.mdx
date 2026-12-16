@@ -1,0 +1,194 @@
+---
+title: Blog
+description: Write posts for your site, keep them in your Halo store, publish them with tag pages and an RSS feed, and email them to subscribers
+---
+
+Every Keystone site can have a blog. You write posts in the builder's **Blog**
+panel, and they're kept in your workspace's [Halo](/products/halo) store, so your
+workspace's members can also write and edit them in Halo. Each published post
+goes live as its own page at `/blog/<post>` when you publish your site. Writing
+posts uses no [AI credits](/products/keystone/credits).
+
+## Turn on the blog
+
+1. Open your site in the builder and select **Blog** in the header (on a phone,
+   **Blog** under the chat).
+2. Choose where the posts are kept:
+   - If your workspace has one Halo store, posts go in that store.
+   - If it has several, pick one under **Keep posts in**.
+   - If it has none, Keystone makes one for your workspace. See
+     [Halo pricing](/products/halo/pricing) for how many stores each plan includes.
+3. Select **Turn on blog**.
+
+Keystone adds a content type named `Blog: <site name>` to the store, and each
+post is an entry in it. Turning on the blog takes a member of the site's
+workspace who can edit the site and has a verified email address.
+
+## Write a post
+
+1. In the Blog panel, select **New post** and give it a title.
+2. Write the post. The toolbar adds headings, lists, quotes, links, images, and
+   buttons, and you can start a line with `#` for a heading or `>` for a quote.
+   Every image needs a short description (alt text) for people who use screen
+   readers.
+3. Optionally add an **Excerpt** (the short summary shown in post lists, search
+   results, and social previews), a **Cover image**, a **Date** (leave it empty
+   to use the day you publish), and the **Post address**.
+4. Select **Save draft** to keep working on it later, or **Publish post**.
+
+**Publish post** saves the post as published and opens the
+[publish dialog](/products/keystone/publishing). Posts go live with your site:
+select **Publish live** (or **Republish**) to put the post online. Until then
+it shows only in the builder's preview, and the Blog panel says your posts
+changed since your site was last published.
+
+Select **Preview** in the editor to see the post's page in the preview,
+drafts included. A draft is marked **Draft** in the preview and never appears
+on your live site.
+
+### Tags
+
+For now, tags are set in Halo: add them in the post's **Tags** field there
+(see [Edit posts in Halo](#edit-posts-in-halo)). Tags show on the post's page and on
+its card in post lists, and each tag gets its own page at `/blog/tag/<tag>` that
+lists its posts, newest first.
+
+## Show posts on your site
+
+Your site gets a blog page at `/blog` that lists every published post, newest
+first. If your site doesn't have a `blog` page of its own, Keystone adds a plain
+one once you publish a post.
+
+To show your latest posts elsewhere, or to link the blog from your navigation,
+ask in chat, for example:
+
+> Add a Blog link to the navigation and a Latest posts section to the home page
+
+> Make the blog page match the rest of the site, with large cover images
+
+When posts are published but nothing on your site links to `/blog` yet, the Blog
+panel offers that first request as a suggestion. Changes like these are normal
+chat turns and use [AI credits](/products/keystone/credits).
+
+Each post page and tag page uses your site's header, footer, and colors, plus
+the styles of your `blog` page, so restyling the blog page restyles every post.
+
+## Edit, unpublish, or delete a post
+
+- **Edit**: open the post from the Blog panel, change it, and select **Save**.
+  Changes to a published post go live the next time you publish your site.
+- **Unpublish**: turns a published post back into a draft. It comes off your
+  live site the next time you publish.
+- **Delete**: removes the post for good after you confirm. A published post
+  comes off your live site the next time you publish.
+
+Changing a published post's **Post address** breaks links to the old address.
+
+If someone else saved the same post while you were editing it, in Keystone or in
+Halo, Keystone tells you and offers to load the latest version, so neither of you
+overwrites the other by accident.
+
+## Edit posts in Halo
+
+The Blog panel links to your store with **Open in Halo**. There, your
+workspace's members can write and edit posts in the `Blog: <site name>` content
+type, including the fields the Blog panel doesn't show, such as **Tags** and
+**Author**. Changes made in Halo show in the Blog panel on their own, and go live
+the next time you publish your site.
+
+## Images
+
+The cover images and post images you add in Keystone are kept in your
+workspace's Halo store, and the cover picker lists the store's images, so you
+can reuse them. They count toward the store's media storage on your Halo plan:
+500 MB on Halo Free, 10 GB with Halo Pro, and 50 GB with Halo Team. See
+[Halo pricing](/products/halo/pricing) for the full limits.
+
+On your published site, post images are served from your site's own address,
+so visitors viewing your posts don't count toward your Halo bandwidth.
+
+## Feeds and search engines
+
+A hosted site with published posts also serves:
+
+- An RSS feed at `/blog/feed.xml`, linked from every page so feed readers find
+  it on their own, with each post's tags as categories
+- A `robots.txt` that lets search engines read every page
+- Each post's title, excerpt, and date in the page's search and social preview
+  tags, with structured data that marks the page as a blog post
+
+## Newsletter
+
+Visitors can subscribe to your posts by email, and you can email a published
+post to everyone who subscribed. [Herald](/products/herald), Omni's email
+product, keeps the subscriber list and sends the emails.
+
+### Set up the newsletter
+
+1. In the Blog panel, select **Set up newsletter**. Keystone creates a
+   subscriber list named "Keystone signups" for your workspace in Herald. The
+   sites in a workspace share this one list.
+2. Make sure your site has a newsletter sign-up form. If it doesn't, ask in
+   chat, for example:
+
+   > Add a newsletter sign-up to the footer
+
+3. Publish your site. From then on, its newsletter forms add people to the
+   list. Each new subscriber confirms their address by email before they're
+   added.
+
+Until you set up the newsletter, newsletter forms send sign-ups to the site's
+[inbox](/products/keystone/forms), so a form never stops working. The Blog
+panel shows how many people subscribed and how many are waiting to confirm,
+with a link to manage the list in Herald.
+
+### Email a post
+
+Before the first email, set up sending in Herald:
+
+- Add a sender name and postal address in Herald's **Settings**. Every email
+  shows them at the bottom, as the law requires
+- Verify a [sending domain](/products/herald/domains), so emails go out from
+  your own address
+
+The Blog panel says what's missing and links to the right place in Herald.
+Then:
+
+1. Publish the post and your site, so the email can link to the post's page.
+2. Open the post in the Blog panel and select **Email to subscribers**.
+3. Select **Send email** to confirm.
+
+The email has the post's title, cover image, and text, with a button to read
+it on your site. It goes out from an address on your verified domain, and
+Herald adds an unsubscribe link to every email. A post can be emailed once:
+after that, the Blog panel shows when it went out and to how many people.
+
+If you change a post after publishing your site, publish again before emailing
+it, so the email links to the current version.
+
+Emails count toward your workspace's [Herald plan](/products/herald/billing):
+3,000 a month on Herald Free, and 50,000 with Herald Starter.
+
+## Who can do what
+
+- **Turn on the blog, write, publish, unpublish, and delete posts**: members of
+  the site's workspace who can edit the site and have a verified email address
+- **Set up the newsletter**: the same members
+- **Email a post to subscribers**: the workspace's owners and admins
+- **Publish the site**: follows the usual
+  [publishing rules](/products/keystone/publishing)
+
+People the site is shared with who aren't members of its workspace see that the
+blog is run by the workspace's members, and can't change posts. Viewers see the
+post list but can't change it.
+
+## Limits
+
+- Up to 500 posts per site
+- A post's body can be up to 200 KB of text (images are stored in your Halo
+  store)
+- Up to 10 tags per post, each up to 30 characters
+- Up to 100 tag pages per site, for the tags on the most posts; other tags show
+  on their posts without a link
+- Media storage follows your [Halo plan](/products/halo/pricing): 500 MB on Halo Free,
+  10 GB with Halo Pro, and 50 GB with Halo Team
