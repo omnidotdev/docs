@@ -19,7 +19,26 @@ Returns run alongside this: a fulfilled or completed order can move to **return 
 
 ## Fulfillment
 
-Fulfill an order by its lines, then mark each fulfillment **shipped** (with an optional tracking number and URL) and later **delivered**. You can connect a supplier so orders are fulfilled through a print-on-demand or dropship provider, with at most one active supplier per store.
+Fulfill an order by its lines, then mark each fulfillment **shipped** (with an optional tracking number and URL) and later **delivered**.
+
+## Suppliers
+
+Connect a supplier so paid orders are fulfilled through a print-on-demand or dropship provider: **Printful** or **Supliful**. A store has at most one active supplier. When an order is paid, Halo sends its physical items to the supplier and the order moves to **fulfilled**. When the supplier ships, Halo marks the fulfillment **shipped** with its tracking number and link.
+
+Connect a supplier with the `upsertFulfillmentConnection` GraphQL mutation; its credentials are encrypted and never returned.
+
+If sending an order fails (for example, a SKU the supplier does not know, or an address it refuses), fix the cause and send the order again with the `submitOrderToSupplier` mutation or the `submit_order_to_supplier` [agent tool](/products/halo/agent). An order the supplier already has is never placed twice.
+
+### Supliful
+
+Supliful fulfills supplements and other consumables, shipping to the contiguous United States and Washington, DC only. Orders to any other address are not sent.
+
+1. In Supliful, create an API connection and copy its API key.
+2. Give each product variant in Halo the same SKU as its product in Supliful. Each SKU must match exactly one active Supliful product.
+3. In Supliful, add a webhook endpoint pointing at `https://<your Halo API host>/webhooks/supliful/<your store ID>` and copy its signing secret.
+4. Connect Supliful in Halo with `upsertFulfillmentConnection`, passing `provider: "supliful"` and a `supliful` input with the API key, the signing secret (`webhookSecret`), and `testMode`.
+
+In **test mode**, Halo places Supliful test orders, which are never charged or shipped, so you can check the whole flow first. Turn test mode off to go live: from then on, every paid order is placed with Supliful and charged to your Supliful account right away. Supliful lets you cancel an order for about two hours after it is placed.
 
 ## Returns and refunds
 
