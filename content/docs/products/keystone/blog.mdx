@@ -124,6 +124,12 @@ is listed in the page's own layout.
 
 Changing a published post's **Post address** breaks links to the old address.
 
+A post's address is made from its title: accented letters lose their accents,
+and Cyrillic and Greek titles are spelled in Latin letters (`Привет, мир` becomes
+`privet-mir`). A title in another script, such as Chinese or Arabic, gets a short
+address of its own, such as `post-2071a92f`, which you can change in **Post
+address**.
+
 If someone else saved the same post while you were editing it, in Keystone or in
 Halo, Keystone tells you and offers to load the latest version, so neither of you
 overwrites the other by accident.
@@ -138,6 +144,10 @@ workspace's members can write and edit posts in the site's blog (for example
 slug changed still opens the post.
 Changes made in Halo show in the Blog panel on their own, and go live the next
 time you publish your site.
+A slug set in Halo that can't be a web address (one with spaces or capital
+letters, for example) keeps that post off your site. The Blog panel marks the
+post with **This post's address can't be used on your site** and offers to
+change it to an address made from the post's title.
 
 ### When the site or its store goes
 
