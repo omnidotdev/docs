@@ -28,6 +28,7 @@
     "realms/fabric/index",
     "products/facet",
     "products/keystone",
+    "products/signet",
     "---Grid---",
     "realms/grid/index",
     "products/beacon",

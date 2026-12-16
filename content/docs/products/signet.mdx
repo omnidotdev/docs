@@ -1,0 +1,35 @@
+---
+title: 🖋 Signet
+description: Your signature, provably yours
+---
+
+import { ProductOverview } from "@/components/docs";
+import { PiSealCheckFill, PiSignatureFill } from "react-icons/pi";
+
+<ProductOverview
+  tags={[
+    {
+      label: "E-Signatures",
+      icon: <PiSignatureFill />,
+      className: "bg-amber-100 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300",
+    },
+    {
+      label: "Provenance",
+      icon: <PiSealCheckFill />,
+      className: "bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
+    },
+  ]}
+  links={[
+    {
+      href: "https://signet.omni.dev",
+      label: "Visit Website",
+      type: "website",
+    },
+  ]}
+/>
+
+**Omni Signet** is an open-source e-signature service built around provenance. Sign documents with a cryptographically verifiable signature and a tamper-evident provenance trail, send documents for signature with shareable links, and self-host the whole service.
+
+## Documentation coming soon
+
+Signet is not yet generally available. Documentation will be published here at launch.
