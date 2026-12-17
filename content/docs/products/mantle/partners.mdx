@@ -36,7 +36,8 @@ program (more on Team, see [Limits](#limits)).
 | Buyer discount | 10% | The discount a partner's code gives their audience, used in the agreement and the Etsy steps |
 | Hold | 30 days | How long a sale waits before its commission can be paid, so returns and refunds settle first |
 | Minimum payment | $25 | Balances below this carry over to the next payment |
-| Terms | A partner agreement | The agreement each partner accepts, filled in with their name, code, and start date |
+| Terms | The standard partner agreement | The agreement each partner accepts, filled in for each partner (see [The partner agreement](#the-partner-agreement)) |
+| Version | 1, dated the day the program is set up | The agreement's version, stated in it |
 
 A commission is a share of the item total after the partner's discount.
 Shipping and sales tax never earn commission.
@@ -58,6 +59,45 @@ scheduled. Tell partners about a change yourself: Mantle does not email them
 about it.
 
 Only owners and admins can change the program. Other members see it read-only.
+
+### The partner agreement
+
+A new program starts from the standard partner agreement. It is a starting
+point, not legal advice: review it for your business before partners sign it.
+**Use the standard agreement** puts it back after edits.
+
+The agreement holds blanks in square brackets that Mantle fills in for each
+partner when it is sent:
+
+| Blank | Filled from |
+| --- | --- |
+| `[COMPANY NAME]`, `[BRAND]` | The company name in [Settings](/products/mantle/workspace-settings#workspace-profile), and the same name without "LLC" or "Inc." |
+| `[STATE OF FORMATION]`, `[ENTITY TYPE]`, `[PRIVACY URL]` | The state of formation, entity type and privacy policy URL in Settings |
+| `[DISCOUNT]` | The buyer discount, for example 10% |
+| `[RATE]` | The partner's custom deal, else the program's rate, for example 15% |
+| `[HOLD DAYS]`, `[MINIMUM]` | The hold and the minimum payment, for example 30 and $25 |
+| `[SHOP]`, `[LINK]` | The Etsy shop, as "the Northwind Goods Etsy shop", and the partner's coupon link |
+| `[VERSION]` | The program's version and its date, for example 2 (January 5, 2027) |
+| `[PARTNER NAME]`, `[CODE]`, `[START DATE]`, `[PAYMENT METHOD]` | The partner's full legal name, code, start date and payout method |
+
+An agreement written before these blanks existed may use `[10]` for the
+discount's number, which still works. An agreement is never sent with a blank
+left: the partner page names each one, and **Send onboarding** waits until
+they are filled in.
+
+### Agreement versions
+
+Each partner's copy is kept with the version they were sent. Once any partner
+has the current version, a change to what the agreement says (its text, the
+buyer discount, the hold, the minimum payment or the Etsy shop) must be saved
+as a new version: Mantle refuses the save, raises **Version** by one, and asks
+you to save again. Until then the current version can still be edited in
+place. A version never goes back once a partner was sent the agreement.
+
+The partners list shows the version each partner was sent and flags **Older
+agreement** for anyone on an earlier one. Their partner page says so too. Give
+them the changes with the agreement's 30 days' notice; Mantle does not email
+them about it.
 
 ## Recruit partners
 
@@ -180,8 +220,8 @@ What the partner receives:
 - An email from Signet, sent on behalf of the person who selected **Send
   onboarding**, with a link to sign.
 - A one-time code by email to confirm it is them before signing.
-- The agreement exactly as the partner page shows it, with their name, code,
-  start date, payout method, and any custom deal filled in, ending with a line
+- The agreement exactly as the partner page shows it, with every blank filled
+  in (see [The partner agreement](#the-partner-agreement)), ending with a line
   for their signature and the date, followed by the company's countersignature
   line.
 - The W-9, where they enter their tax ID and sign.
@@ -201,8 +241,8 @@ What Mantle records:
   it in Signet. The W-9 is recorded only once the agreement is countersigned,
   since until then the request can still be cancelled or declined.
 - **The agreement sent**: the partner's **Agreement** card shows the agreement
-  exactly as it was sent, with the day it went out and its version (from a
-  line reading `Version ...` in the program's terms, when there is one). It
+  exactly as it was sent, with the day it went out and its version (from the
+  line reading `Version ...` in the agreement, when there is one). It
   stays as sent even after you change the program's terms, and the card notes
   when the terms have changed since. Before anything is sent, the card shows
   the program's current terms, labelled **Current program terms, not yet
@@ -224,8 +264,9 @@ link to the signed copy, which asks the partner for a one-time code before it
 downloads. Recording the signature sends nothing from Mantle.
 
 **Send onboarding** needs an email on the partner's contact and an agreement in
-the program, and every placeholder in the agreement filled in (for example a
-code for `[CODE]`). It is not offered once the agreement is signed or while a
+the program, and every blank in the agreement filled in (for example a code
+for `[CODE]`, or the state of formation in Settings for `[STATE OF
+FORMATION]`). It is not offered once the agreement is signed or while a
 request is out, and a removed partner has to be brought back first.
 
 ## Dispatch a partner
@@ -269,7 +310,7 @@ message can hold these blanks, filled in for each partner:
 | `[LINK]` | Their Etsy link with the code applied |
 | `[DISCOUNT]` | The buyer discount, for example 10% |
 | `[RATE]` | Their commission, for example 10%, or 10% and up with levels |
-| `[MINIMUM]` | The minimum payment, for example $25.00 |
+| `[MINIMUM]` | The minimum payment, for example $25 (cents shown only when there are some) |
 | `[HOLD DAYS]` | The hold, in days |
 | `[BRAND]` | Your company name, without "LLC" or "Inc." |
 | `[SENDER]` | The name of the owner or admin who dispatched them |
