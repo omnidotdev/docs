@@ -61,9 +61,11 @@ Select **Add partner** and fill in:
 - **Payout method**: how you pay them, for example PayPal. Payment details stay
   outside Mantle.
 - **Tax form**: whether you have their W-9 (or W-8BEN). A payment cannot be
-  recorded until it is marked received.
+  recorded until it is marked received. [Send onboarding](#send-onboarding)
+  marks it for you once they sign.
 - **Agreement signed**: the day they signed the partner agreement. Leave it
   empty until they sign. Only owners and admins can set it.
+  [Send onboarding](#send-onboarding) records it for you.
 - **Custom rate** (optional): a commission rate just for this partner,
   replacing the program's rate and levels.
 - **Their own Etsy buyer ids** (optional): orders they place themselves are
@@ -73,9 +75,51 @@ Select **Add partner** and fill in:
 
 Until a partner's agreement is signed, Mantle sends them no email and no
 payment can be recorded for them. Their page says **Agreement not signed: no
-emails and no payments until it is**. Send them the agreement from their page,
-and once they sign, select **Edit** and enter the date under **Agreement
-signed**.
+emails and no payments until it is**. Use [Send onboarding](#send-onboarding)
+to have them sign it online, or send them the agreement yourself and, once
+they sign, select **Edit** and enter the date under **Agreement signed**.
+
+### Send onboarding
+
+**Send onboarding** asks Signet, Omni's e-signature service, to email the
+partner one signing request: the program's agreement, followed by a W-9 to fill
+in. Nothing is sent until an owner or admin selects **Send onboarding** on the
+partner's page and confirms. The confirmation names the partner and the email
+it goes to, for example "Signet will email Jane Doe at jane@example.com the
+partner agreement and a W-9 to sign."
+
+What the partner receives:
+
+- An email from Signet, sent on behalf of the person who selected **Send
+  onboarding**, with a link to sign.
+- A one-time code by email to confirm it is them before signing.
+- The agreement exactly as the partner page shows it, with their name, code,
+  start date, payout method, and any custom deal filled in, ending with a line
+  for their signature and the date.
+- The W-9, where they enter their tax ID and sign.
+
+What Mantle records:
+
+- **Sent on**: the day the request went out, shown in the partner's
+  **Onboarding** card. A partner has at most one request out at a time.
+- **Signed on**: once they finish signing, the agreement is recorded as signed
+  on that day, and the tax form as received.
+- **Tax form on file**: the day the W-9 arrived, with a **View in Signet** link
+  to the signed document. Only members of the workspace can open it in Signet.
+
+Mantle never stores the tax ID or anything else entered on the W-9. Those stay
+in Signet.
+
+If the request is cancelled, declined, or expires in Signet before it is
+signed, the card shows **Not sent** again and **Send onboarding** comes back.
+Once they finish, Signet emails them a link to their signed copy, which asks
+for a one-time code before it downloads. Recording the signature sends nothing
+from Mantle.
+
+**Send onboarding** needs an email on the partner's contact and an agreement in
+the program, and every placeholder in the agreement filled in (for example a
+code for `[CODE]`). It is not offered once the agreement is signed or while a
+request is out, and a removed partner has to be brought back first.
 
 ## Create the code on Etsy
 
@@ -98,7 +142,7 @@ Etsy's own link format, for example
 partner page.
 
 The partner page also shows their agreement, filled in with their details,
-ready to copy or download.
+ready to copy or download, or to send through [Send onboarding](#send-onboarding).
 
 ## Credit sales from Etsy
 
@@ -285,9 +329,10 @@ marked off in Etsy, and again if orders use it after that.
 ## Who can do what
 
 Every member of the workspace can see Partners and export approved
-commissions. Only owners and admins can change the program, record when a
-partner signed their agreement, import orders, decide held orders, approve
-commissions early, reverse commissions, and record or void payments.
+commissions. Only owners and admins can change the program, send onboarding,
+record when a partner signed their agreement, import orders, decide held
+orders, approve commissions early, reverse commissions, and record or void
+payments.
 
 ## Limits
 
