@@ -236,7 +236,22 @@ Execute SQL through an MCP database server. `operation` is `query`, `insert`, `u
 
 ### `email`
 
-Send an email through Herald (or another configured provider). Supports `to`/`cc`/`bcc` (single or array), HTML or text body, and attachments.
+Send an email through Herald (or another configured provider). Supports `to`/`cc`/`bcc` (single or array), a `replyTo` address, HTML or text body, and attachments.
+
+With `"contentType": "html"`, every `{{ }}` value inserted into the body is HTML-escaped, so event data such as a store or product name shows as text and cannot add markup or links. When the body is complete HTML that an earlier step built and escaped itself, set `"trustedHtml": true` to send it as written. Only use it for HTML your workflow builds, never for raw event data. The subject is always sent on one line, and an address containing a line break is refused.
+
+```json
+{
+  "id": "send_receipt",
+  "type": "email",
+  "email": {
+    "to": "{{trigger.data.buyerEmail}}",
+    "subject": "Your {{trigger.data.storeName}} order",
+    "body": "<p>Thanks for shopping with {{trigger.data.storeName}}.</p>",
+    "contentType": "html"
+  }
+}
+```
 
 ### `file`, `queue`
 
