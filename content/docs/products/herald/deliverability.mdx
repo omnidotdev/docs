@@ -25,7 +25,16 @@ A workspace without a verified domain can send broadcasts from its address on He
 
 - Only contacts who confirmed a double opt-in sign-up receive shared mail, newsletters only.
 - Each workspace can send 1,000 emails a month from it, and 2,500 once it is past the first-week warm-up. The limit is set by how established the workspace is as a sender, not by its plan.
-- Shared sending pauses automatically for a workspace when, over the last 14 days and at least 100 shared emails, its complaint rate reaches 0.3% (with at least 2 complaints) or its bounce rate reaches 5% (with at least 3 bounces). Herald checks after every bounce or complaint and before every shared broadcast, and copies still queued stop too. Contact support@omni.dev to resume. A pause affects only the shared address: a domain of your own, once verified, is not paused.
+- Shared sending pauses automatically for a workspace based on its shared mail over the last 14 days:
+  - 3 spam complaints pause it, however much it has sent.
+  - Below 20 shared emails, 2 complaints or 3 bounces pause it.
+  - From 20 shared emails on, a complaint rate of 0.3% (with at least 2 complaints) or a bounce rate of 5% (with at least 3 bounces) pauses it.
+
+  Herald checks after every bounce or complaint and before every shared broadcast, and copies still queued stop too. Contact support@omni.dev to resume. A pause affects only the shared address: a domain of your own, once verified, is not paused.
+- The whole shared domain is watched too. When, over the last 14 days and at least 200 shared emails from all workspaces, the complaint rate reaches 0.2% (with at least 2 complaints) or the bounce rate reaches 3% (with at least 3 bounces), Herald stops giving out new shared addresses and pauses the workspaces that claimed theirs in the last 14 days, until Omni has looked into it. Workspaces that already send from the shared address keep their address.
+- A hard bounce or spam complaint on any workspace's shared mail keeps that address off every workspace's shared sends, not just the one that sent it. Unsubscribes stay with the workspace they were sent to.
+- Replies to shared mail always go to a current member of the workspace. When that member leaves, shared sending waits until someone chooses where replies go.
+- The sender name on shared mail can't be an email or web address, or read as Omni, Herald, an Omni product, or a reserved name.
 - Shared mail is DKIM-signed with the shared domain and leaves from the shared customer sending pool.
 
 A domain of your own gives you your own reputation and none of these limits.

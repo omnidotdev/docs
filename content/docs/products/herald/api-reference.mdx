@@ -83,13 +83,14 @@ A workspace without a verified sending domain can send broadcasts from its addre
   | --- | --- |
   | `available` | The address is claimed and can send now |
   | `unclaimed` | The workspace can send once it claims an address; `suggestedHandle` is a free name to claim |
+  | `reply_to_needed` | The address is claimed, but replies went to someone who is no longer a member; claim again to send replies to you |
   | `paused` | Shared sending is paused after too many bounces or spam complaints |
   | `limit_reached` | This month's shared emails are used |
   | `own_domain` | The workspace has its own verified domain and sends from it instead |
-  | `disabled` | Shared sending isn't offered right now |
+  | `disabled` | Shared sending isn't offered, or new addresses aren't given out right now |
 
-  `usedThisMonth` counts sent and queued copies against `monthlyLimit`. `reason` says what to do whenever `available` is false.
-- `claimSharedSender(handle, tenantId)` (owners and admins signed in to the dashboard, with a verified email) claims the address and returns the same fields. Omit `handle` to take the suggested one. A handle is claimed once and never changes; calling again returns the claimed address and moves replies to the caller's email. Refusals: `EMAIL_NOT_VERIFIED`, `BAD_USER_INPUT` (an invalid or reserved handle), `HANDLE_TAKEN`, `HANDLE_ALREADY_CLAIMED`, `SHARED_SENDER_OWN_DOMAIN`, and `SHARED_SENDER_DISABLED`.
+  `usedThisMonth` counts sent and queued copies against `monthlyLimit`. `reason` says what to do whenever `available` is false. `replyTo` is a member's email, so it is `null` for an API key that can only send.
+- `claimSharedSender(handle, tenantId)` (owners and admins signed in to the dashboard, with a verified email) claims the address and returns the same fields. Omit `handle` to take the suggested one. A handle is claimed once and never changes; calling again returns the claimed address and moves replies to the caller's email. Refusals: `EMAIL_NOT_VERIFIED`, `BAD_USER_INPUT` (an invalid or reserved handle), `HANDLE_TAKEN`, `HANDLE_ALREADY_CLAIMED`, `SHARED_SENDER_OWN_DOMAIN`, `SHARED_SENDER_DISABLED`, and `SHARED_SENDER_CLAIMS_PAUSED` (no new addresses are given out right now).
 - Send a broadcast from the claimed `address` (or `from`). Besides the usual readiness refusals, a shared broadcast can be refused with:
 
   | Code | Meaning |
@@ -101,6 +102,9 @@ A workspace without a verified sending domain can send broadcasts from its addre
   | `SHARED_SENDER_LIMIT_REACHED` | The broadcast would go past this month's limit; the message says how many are left |
   | `SHARED_SENDER_NEWSLETTER_ONLY` | Outreach can't be sent from the shared address |
   | `SHARED_SENDER_REPLY_TO` | The reply-to isn't the workspace's reply address; leave it blank or use that address |
+  | `SHARED_SENDER_REPLY_TO_NEEDED` | Replies have nowhere to go because their member left; claim again to set them |
+  | `SHARED_SENDER_NAME` | The sender name is an email or web address, or reads as a reserved name; change it in Settings |
+  | `SHARED_SENDER_DISABLED` | Shared sending isn't offered right now |
   | `NO_CONFIRMED_RECIPIENTS` | Nobody in the audience confirmed a double opt-in sign-up |
 
 ### Audiences

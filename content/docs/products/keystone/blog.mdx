@@ -271,9 +271,11 @@ posts go out from:
 - **Herald's shared address**: until then, posts go out from your workspace's
   address on Herald's shared sending domain, such as
   `yourbakery@herald.omni.dev`, named after your workspace's handle (or a
-  similar free name when that one is taken). Keystone sets the address up when
-  you email your first post, and it doesn't change after that. Emails show
-  your sender name, and replies go to your workspace owner's email address.
+  similar free name when that one is taken or reserved). Keystone sets the
+  address up when you email your first post, and it doesn't change after that.
+  Emails show your sender name, and replies go to your workspace owner's email
+  address. If the person replies went to leaves the workspace, the next post
+  you email sends replies to the workspace owner instead.
 
 Then:
 
@@ -299,16 +301,26 @@ The shared address is for newsletters to people who asked for them, so it has
 a few guardrails:
 
 - Only subscribers who confirmed their email address get posts from it.
-  Keystone's newsletter forms ask every new subscriber to confirm, so this
-  covers everyone who signed up through your site.
+  Keystone's newsletter forms email every new subscriber a link to a page where
+  they select **Confirm subscription**, so this covers everyone who signed up
+  through your site and confirmed. Someone who bounced or reported spam on
+  any newsletter from the shared domain is left out too.
+- Your sender name in Herald must be your own or your business's name: not an
+  email or web address, and not one that reads as Omni, Herald, or an Omni
+  product.
 - Each workspace can send up to 1,000 emails a month from it, rising to 2,500
   once your workspace is past Herald's
   [first-week warm-up](/products/herald/deliverability#shared-sending-pool-and-safeguards).
   The limit doesn't depend on your plan. The Blog panel shows how many you've
   sent this month.
-- If too many recent emails bounce or get marked as spam, sending from the
-  shared address pauses for your workspace. The Blog panel says so; contact
-  support@omni.dev to resume.
+- If too many recent emails bounce or get marked as spam (for example, 3 spam
+  reports within 14 days), sending from the shared address pauses for your
+  workspace. The Blog panel says so; contact support@omni.dev to resume. See
+  [Herald deliverability](/products/herald/deliverability#the-shared-address)
+  for the exact thresholds.
+- New shared addresses can be unavailable for a while if the shared domain as a
+  whole gets too many bounces or complaints. The Blog panel says so, and a
+  verified domain of your own still works.
 
 To send more than the monthly limit, or to send from your own address,
 [verify a sending domain](/products/herald/domains) in Herald. Select **Use
