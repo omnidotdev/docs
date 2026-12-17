@@ -1,0 +1,160 @@
+---
+title: Store
+description: Sell physical products and digital downloads from your site through your workspace's Halo store
+---
+
+<Callout type="warn">**Coming soon.**</Callout>
+
+Every Keystone site can sell. You add products in the builder's **Store** view,
+which opens beside the preview in place of the chat, and they're kept in your
+workspace's [Halo](/products/halo) store. Halo runs checkout, payments, payouts,
+and order emails, so the products you add also appear in Halo, and everything
+Halo offers for orders stays available there.
+
+## Set up the store
+
+1. Open your site in the builder and select **Store** in the header (or
+   **Store** in the site's menu; on a phone, **Store** under the chat). The
+   **X** in the view takes you back to the chat.
+2. Choose which store the site sells from:
+   - If your workspace has one Halo store, the site sells from it.
+   - If it has several, pick one under **Sell from**. The store your site's
+     [blog](/products/keystone/blog) uses is picked first, so the blog and the
+     shop share a store.
+   - If it has none, Keystone makes one for your workspace.
+3. Select **Set up store**.
+
+Setting up the store, adding products, and connecting payments take an owner or
+admin of the site's workspace with a verified email address. Other members of
+the workspace can see the store and its products. People a site is shared with
+can't open its store.
+
+## Add a product
+
+1. In the Store view, select **Add product**.
+2. Give it a **Title** and, optionally, a **Description**.
+3. Choose its **Type**:
+   - **Physical**: something you ship to the buyer.
+   - **Digital**: a file the buyer downloads after paying.
+
+   The type can't change once the product is saved.
+4. Enter a **Price** in your store's currency.
+5. Select **Save draft** to keep working on it later, or **Put on sale** to
+   sell it right away.
+
+Each product has one version for now, with no sizes or colors to choose from.
+
+### Stock
+
+For a physical product, select **Track stock** and enter the **Quantity** you
+have. Each sale counts it down, and the product shows as **Sold out** on your
+site when it reaches 0. Without tracking, the product can always be bought.
+
+### Images
+
+Select **Add images** to upload up to 10 images. The first image is the one your
+site shows; use the arrows to change the order. Removing an image from a product
+keeps it in your Halo store's media.
+
+### Digital files
+
+For a digital product, select **Upload file** and pick the file buyers get. A
+digital product can't go on sale until it has a file. To change it, select
+**Replace file**: people who already bought the product download the new file
+from then on.
+
+### Unsaved changes
+
+Changes you haven't saved are kept on your device as you type, so a refresh or
+leaving the product loses none of your typing. The next time you open the
+product, Keystone offers to restore them, carrying over only the fields you
+changed. If someone changed the product's title, description, or status in Halo
+or in another tab since, Keystone shows both versions side by side so you choose
+what to keep. Changes made in Halo to price, stock, or images aren't compared:
+restoring keeps them, unless you changed the same field on your device. Signing
+out of Keystone clears these copies after asking about any unsaved changes.
+
+If you leave the product while an image or file is still uploading, the upload
+finishes: a file is added to the product, and an image is kept with your unsaved
+changes. If a new product can't be saved, for example at your plan's product
+limit, Keystone says its file wasn't uploaded and why. Reloading or closing the
+page stops an upload, so your browser asks first.
+
+## Connect payments
+
+Buyers can only check out once the store takes payments, which go to your own
+[Stripe](https://stripe.com) account through Halo.
+
+1. In the Store view, select **Connect payments**.
+2. Follow Stripe's steps to set up or connect your account. When you finish,
+   Stripe sends you back to the Store view.
+
+Stripe checks your details before payouts start. Until it's done, the Store view
+says **Stripe is checking your details**, and **Finish connecting payments**
+takes you back to Stripe if it needs more from you. Once payments are connected,
+**Payouts in Halo** opens your payout settings. See
+[Payments](/products/halo/payments) in the Halo docs.
+
+## Put products on sale
+
+**Put on sale** makes a product available on your site. A product needs a price
+before it goes on sale, and a digital product needs its file.
+
+- **Take off sale** turns a product back into a draft, which your site doesn't
+  show.
+- **Archive** takes a product off your site and out of the list, after you
+  confirm. It stays in Halo: **Show archived** lists it, and **Restore** brings
+  it back as a draft.
+
+## Add a shop section
+
+Your products show on your site through a product grid. While the site doesn't
+have one, the Store view's checklist offers **Add a shop section**, which asks
+the AI to add it to your home page (this uses
+[AI credits](/products/keystone/credits)). You can also ask in chat, for example
+"add a shop page with my products", or add the **Store products** block from
+[Point and edit](/products/keystone/point-and-edit#add-a-block) with no credits.
+
+The grid shows the products on sale, each with its first image, price, and a
+**Buy now** button, and updates as you change products, with no republish
+needed. Products that are sold out show a disabled **Sold out** button.
+
+## Publish your site
+
+Buyers can check out once your site is [published](/products/keystone/publishing)
+as a hosted site. In the builder's preview the grid shows your products, but
+**Buy now** says checkout opens once the site is published.
+
+## How buyers check out
+
+Selecting **Buy now** opens a secure checkout hosted by Halo and Stripe, where
+the buyer enters their details and pays. Afterward they return to the page of
+your site they started from, at your site's own address or its connected
+[custom domain](/products/keystone/publishing#custom-domains).
+
+Checkout doesn't add shipping costs yet, so include shipping in the price of a
+physical product. Tax is calculated at checkout as set up in your Halo store.
+
+Each buyer gets a receipt by email, and you get a copy of each order. For a
+digital product, the receipt has a link to a download page, where the buyer
+downloads the file. See [Digital Products](/products/halo/digital-products).
+
+## Limits
+
+Selling needs no paid plan. Each order carries a small Halo fee on top of
+Stripe's own card processing fees:
+
+| | Halo Free | Halo Pro |
+|---|---|---|
+| Products in the store | Up to 25 | Unlimited |
+| Halo fee per order | 2% | 1% |
+| Largest digital file | 20 MB | 50 MB |
+
+Archived products count toward the product limit. See
+[Halo pricing](/products/halo/pricing) for every plan.
+
+## What stays in Halo
+
+Orders, refunds, fulfillment, shipping, and taxes are managed in Halo. The Store
+view links to your store's orders in Halo, and **Open in Halo** opens its
+products there.
