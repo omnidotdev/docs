@@ -369,7 +369,7 @@ Execute a registered plugin (built-in or WASM) with `pluginId`, `function`, and 
 
 ### `code`
 
-Run JavaScript or TypeScript. `sandbox` picks the execution environment: `mcp` (default), `worker` (isolated Bun Worker), or `wasm` (QuickJS through Extism). MCP sandbox can install npm `dependencies` before execution.
+Run JavaScript or TypeScript. `sandbox` picks the execution environment: `mcp` (default, runs on an MCP code-sandbox server and can install npm `dependencies` before execution) or `wasm` (QuickJS through Extism, with no network access). `worker` is an older name for `wasm`. If the chosen sandbox cannot start, the step fails right away and the run history says so.
 
 ### `mcp`
 
