@@ -1,9 +1,15 @@
 ---
 title: Sending Domains
-description: Add and verify a sending domain so Herald can sign and send mail as your brand.
+description: Add and verify a sending domain so Herald can sign and send mail as your brand, or start with the shared address before you have one.
 ---
 
-Before Herald can send on your behalf you must verify a **sending domain**. Verification proves you control the domain and lets Herald sign your mail with DKIM.
+To send as your brand, verify a **sending domain**. Verification proves you control the domain and lets Herald sign your mail with DKIM.
+
+## No domain yet: the shared address
+
+A workspace without a verified domain can still send [broadcasts](/products/herald/broadcasts#send-from-the-shared-address) to subscribers who confirmed their email, from its own address on Herald's shared sending domain (for example `yourbrand@herald.omni.dev`). It is meant for getting started: only newsletters (and test copies of them) go out from it, up to a monthly limit, and everything else (transactional email, outreach, sequences, and broadcasts past the limit) needs a domain of your own.
+
+Verifying a domain is the upgrade. Once your workspace has a verified domain, send from it: the shared address stops working for your workspace, and the shared limit no longer applies.
 
 ## Add a domain
 

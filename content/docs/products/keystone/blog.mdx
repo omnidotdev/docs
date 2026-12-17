@@ -257,14 +257,26 @@ with a link to manage the list in Herald.
 
 ### Email a post
 
-Before the first email, set up sending in Herald:
+Before the first email, add a sender name and postal address in Herald's
+**Settings**. Every email shows them at the bottom, as the law requires. The
+Blog panel says what's missing and links to the right place in Herald.
 
-- Add a sender name and postal address in Herald's **Settings**. Every email
-  shows them at the bottom, as the law requires
-- Verify a [sending domain](/products/herald/domains), so emails go out from
-  your own address
+You don't need a domain of your own to start. The Blog panel shows the address
+posts go out from:
 
-The Blog panel says what's missing and links to the right place in Herald.
+- **Your own domain**: once your workspace verifies a
+  [sending domain](/products/herald/domains) in Herald, posts go out from an
+  address on it, such as `newsletter@yourbakery.com`. A verified domain always
+  takes priority.
+- **Herald's shared address**: until then, posts go out from your workspace's
+  address on Herald's shared sending domain, such as
+  `yourbakery@herald.omni.dev`, named after your workspace's handle (or a
+  similar free name when that one is taken or reserved). Keystone sets the
+  address up when you email your first post, and it doesn't change after that.
+  Emails show your sender name, and replies go to your workspace owner's email
+  address. If the person replies went to leaves the workspace, the next post
+  you email sends replies to the workspace owner instead.
+
 Then:
 
 1. Publish the post, and make sure it's on your live site, so the email can
@@ -275,13 +287,44 @@ Then:
 3. Select **Send email** to confirm.
 
 The email has the post's title, cover image, and text, with a button to read
-it on your site. It goes out from an address on your verified domain, and
-Herald adds an unsubscribe link to every email. A post can be emailed once:
-after that, the Blog panel shows when it went out and to how many people.
+it on your site. Herald adds an unsubscribe link to every email. A post can be
+emailed once: after that, the Blog panel shows when it went out and to how many
+people.
 
 If you change a post before it's on your live site, wait until the change is
 live (or publish your site) before emailing it, so the email links to the
 current version.
+
+#### Sending from the shared address
+
+The shared address is for newsletters to people who asked for them, so it has
+a few guardrails:
+
+- Only subscribers who confirmed their email address get posts from it.
+  Keystone's newsletter forms email every new subscriber a link to a page where
+  they select **Confirm subscription**, so this covers everyone who signed up
+  through your site and confirmed. Someone who bounced or reported spam on
+  any newsletter from the shared domain is left out too.
+- Your sender name in Herald must be your own or your business's name: not an
+  email or web address, and not one that reads as Omni, Herald, or an Omni
+  product.
+- Each workspace can send up to 1,000 emails a month from it, rising to 2,500
+  once your workspace is past Herald's
+  [first-week warm-up](/products/herald/deliverability#shared-sending-pool-and-safeguards).
+  The limit doesn't depend on your plan. The Blog panel shows how many you've
+  sent this month.
+- If too many recent emails bounce or get marked as spam (for example, 3 spam
+  reports within 14 days), sending from the shared address pauses for your
+  workspace. The Blog panel says so; contact support@omni.dev to resume. See
+  [Herald deliverability](/products/herald/deliverability#the-shared-address)
+  for the exact thresholds.
+- New shared addresses can be unavailable for a while if the shared domain as a
+  whole gets too many bounces or complaints. The Blog panel says so, and a
+  verified domain of your own still works.
+
+To send more than the monthly limit, or to send from your own address,
+[verify a sending domain](/products/herald/domains) in Herald. Select **Use
+your own domain** in the Blog panel to get there.
 
 Emails count toward your workspace's [Herald plan](/products/herald/billing):
 3,000 a month on Herald Free, and 50,000 with Herald Starter.

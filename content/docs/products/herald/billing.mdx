@@ -7,7 +7,7 @@ Every Herald plan includes a number of emails each month. What happens past that
 
 ## Included emails
 
-Each message counts once toward the month's included emails, whatever its recipients. The count resets at the start of each calendar month (UTC). Scheduled emails, broadcasts, and sequence steps count when they send, not when they are scheduled. A message the mail server refused before sending does not count.
+Each message counts once toward the month's included emails, whatever its recipients. Broadcasts from a workspace's [shared address](/products/herald/broadcasts#send-from-the-shared-address) count the same way, and also have their own monthly limit (1,000 emails, 2,500 once the workspace is past its first-week warm-up). That limit is the same on every plan: upgrading doesn't raise it, and verifying your own [sending domain](/products/herald/domains) removes it. The count resets at the start of each calendar month (UTC). Scheduled emails, broadcasts, and sequence steps count when they send, not when they are scheduled. A message the mail server refused before sending does not count.
 
 - **Free plan:** sending stops at the included emails until the next month. A refused send returns `quota_exceeded` (HTTP 429 over REST, `QUOTA_EXCEEDED` over GraphQL)
 - **Paid plans:** sending continues past the included emails, and each additional 1,000 emails is billed as overage at the end of the billing period
