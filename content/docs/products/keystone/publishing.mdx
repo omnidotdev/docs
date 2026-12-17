@@ -9,11 +9,14 @@ description: Host your site on Fractal in your own workspace, or share a 7-day p
   describe how hosting works.
 </Callout>
 
-Select **Publish** in the builder to put your site on the web. You can also
-ask in the chat ("publish my site", "go live"), which opens the same publish
-dialog without using credits, or select **Publish your site** under the chat.
-Asking for changes and to publish in one message ("make the header blue and
-publish") makes the changes first, then opens the dialog. Publishing means
+Select **Publish** in the builder's header to put your site on the web. It
+opens a small panel with where your site stands and the button to publish it.
+You can also ask in the chat ("publish my site", "go live"), which opens the
+same panel without using credits, or select **Publish your site** under the
+chat. Asking for changes and to publish in one message ("make the header blue
+and publish") makes the changes first, then opens the panel. Everything else
+about publishing (the site's domain, its preview link, its repository, taking
+it offline) is in [Site settings](#site-settings). Publishing means
 hosting it on Fractal; a preview link is a short-lived way to show your work
 before it goes live, never a substitute for hosting:
 
@@ -29,12 +32,32 @@ before it goes live, never a substitute for hosting:
 | **Keystone badge** | Shown on Free, removed on Pro and Team | Shown on Free, removed on Pro and Team |
 | **Integration blocks** | Live | Live |
 
+## Site settings
+
+**Site settings** keeps everything about a site that isn't its pages. Open it
+with the gear button in the builder's header, from **Site settings** in the
+site's menu (select the site's name), or on phones from **Site settings** under
+the chat. It opens beside the preview, in place of the chat, and the **X**
+takes you back to the chat. Its sections are:
+
+| Section | What it holds |
+|---|---|
+| **Publishing** | Where the site is live and its status, its connected apps, **Take offline**, the preview link, and GitHub sync |
+| **Domain** | The site's [custom domain](#custom-domains) (asks you to publish first if the site isn't live) |
+| **Newsletter** | The blog's [newsletter](/products/keystone/blog#newsletter), its sender details, and sending from your own domain |
+| **Subscribers** | The people who signed up for the newsletter |
+
+You see the sections you can use: the newsletter sections show once its blog
+is on. Each section has its own address,
+so a refresh, your browser's back button, or a link (such as the one in a
+domain email) opens the same section.
+
 ## Host on Fractal
 
 Select **Publish live** to deploy your site as a live site on
 [Fractal](/products/fractal), Omni's cloud. Any Point and edit changes, including
 text you're still typing, are saved first so they go live too; if they can't be
-saved, nothing is published and the dialog says so. The site belongs to your
+saved, nothing is published and the panel says so. The site belongs to your
 **workspace**, not to Keystone:
 
 - **Fractal project**: each hosted site gets its own project in your workspace
@@ -48,8 +71,8 @@ saved, nothing is published and the dialog says so. The site belongs to your
   its project, while the project's URL and the site's address stay the same.
   See [Connected projects](/products/fractal/connected-projects) for what you
   can change on Fractal.
-  After publishing, the publish dialog's **Connected apps** list opens the
-  site's hosting on Fractal and its code on Arbor.
+  After publishing, **Site settings** > **Publishing** lists **Connected
+  apps**, which open the site's hosting on Fractal and its code on Arbor.
 - **Code repository**: the site's code lives in a repository your workspace owns
   on [Arbor](/products/arbor), Omni's code host, so your team can find and clone
   it. The repository is private: only your workspace's members can open it, and
@@ -75,15 +98,15 @@ your own instead. Browsers check pages and their scripts again on every visit,
 so a republish shows right away, and keep the site's images, which never change
 at the same address.
 
-Your site's address shows in the publish dialog as soon as you publish, with
-its status:
+Your site's address shows in the publish panel and in **Site settings** >
+**Publishing** as soon as you publish, with its status:
 
 - **Building**: a newly hosted site is built first, which usually takes a few
-  minutes. The dialog keeps checking, even if you close it or reload the page,
+  minutes. Keystone keeps checking, even if you close the panel or reload the page,
   and shows **Copy link** and **Visit** once the site is live. Until then, its
   address shows a short page saying the site is almost ready; that page
   refreshes on its own and shows the site as soon as it is up. If a build takes
-  longer than usual, the dialog says so; select **Check again** to look again.
+  longer than usual, Keystone says so; select **Check again** to look again.
 - **Live**: the site is served at its address.
 - **Failed**: this publish did not go live: the site could not be built, or
   the new version did not start and Fractal went back to the one before it.
@@ -99,7 +122,7 @@ waits: Keystone says the site is already publishing, so try again when it is
 done.
 
 If Fractal refuses to host the site, or hosting cannot run just now, nothing is
-published: the publish dialog says why, and a site that was already live keeps
+published: the publish panel says why, and a site that was already live keeps
 serving its last publish. Try again once the reason is fixed.
 
 ### Hosting and your Fractal plan
@@ -115,15 +138,15 @@ unlimited on Pro and Team. See
 
 Fractal has no free plan, so a workspace hosts sites once it has a Fractal
 plan. If the workspace has no Fractal plan, or its plan has no room for another
-site, the publish dialog says so and links to **Choose a Fractal plan**, which
+site, the publish panel says so and links to **Choose a Fractal plan**, which
 opens checkout for that workspace's Fractal plan on your Omni account. Once
 you pay, you come back to the site and it publishes on its own in the
-workspace you chose the plan for: the dialog says your plan is activating,
+workspace you chose the plan for: the panel says your plan is activating,
 which can take up to a minute. If the site still can't go live after that, the
-dialog names the workspace that needs a plan: select **Publish live** again in
+panel names the workspace that needs a plan: select **Publish live** again in
 a few minutes, or select **Choose a Fractal plan** if you chose the plan for
 another workspace. If you come back signed out, sign in and you return to the
-site to finish publishing. If you cancel checkout, the dialog says so and you
+site to finish publishing. If you cancel checkout, the panel says so and you
 can choose a plan again. If you cannot deploy in the workspace on Fractal at
 all, ask a workspace owner for access.
 
@@ -131,8 +154,8 @@ Changing your Keystone plan never takes a hosted site down.
 
 ### Take a site offline
 
-To stop hosting a site, open **Publish** and select **Take offline**, then
-confirm. Its project is removed from the workspace on Fractal, so its address
+To stop hosting a site, open **Site settings** > **Publishing** and select
+**Take offline**, then confirm. Its project is removed from the workspace on Fractal, so its address
 stops working, its custom domain is disconnected, and it stops counting toward
 your Fractal plan; its preview link is turned off too. If you added services of
 your own to the project, only the site's service is removed, and the project
@@ -142,16 +165,16 @@ repository, and **Publish live** puts it back online at the same
 
 If a site's service is deleted in the Fractal dashboard instead, Keystone stops
 showing the site as live. If the site's project is moved to the trash, the site
-is offline: the publish dialog says so and links to the workspace's trash on
+is offline: Keystone says so and links to the workspace's trash on
 Fractal, where a workspace admin can restore the project. Publishing the site
 waits until the project is restored or the trash is emptied.
 
 ## Preview link
 
 A preview link shows your site's latest changes to anyone you send it to, for
-**7 days**. Use it to get feedback before the site goes live. Open **Publish**
-and select **Share a preview link**; the dialog shows the link, **Copy**, and
-the day it stops working.
+**7 days**. Use it to get feedback before the site goes live. Open **Site
+settings** > **Publishing** and select **Share a preview link**; Keystone shows
+the link, **Copy**, and the day it stops working.
 
 - It always shows your latest changes, including ones you have not published.
 - It opens on the home page, every other page is below it (`<link>/about`), and
@@ -194,11 +217,11 @@ handlers written into the HTML are removed.
 
 ## Choose a workspace
 
-If you belong to more than one workspace, the publish dialog for a site that is
+If you belong to more than one workspace, the publish panel for a site that is
 not hosted yet asks which one to publish under. It starts on the workspace the
 site already belongs to. Pick another workspace to move the site into it; that
 workspace must have room under its Keystone site limit. A hosted site's publish
-dialog offers no workspace: move it with
+panel offers no workspace: move it with
 **Move to workspace** instead, which takes its hosting and code along and keeps
 it online. See
 [Move a site to another workspace](/products/keystone/workspaces#move-a-site-to-another-workspace).
@@ -217,20 +240,26 @@ stays in the workspace's repository on Arbor. See
 Once your site is hosted, you can serve it on a domain you own, such as
 `example.com` or `shop.example.com`. Your site keeps working at its
 `fractaldeploy.app` address the whole time you set the domain up. In a team
-workspace, only owners and admins can connect or remove a site's domain.
+workspace, only owners and admins can connect or remove a site's domain. People
+the site is shared with from outside its workspace see a note saying so.
 
-1. Open **Publish** and, under **Custom domain**, enter your domain and select
-   **Connect domain**. You can paste a full address; Keystone keeps only the
-   domain.
-2. Keystone shows the DNS records to add. Each record has a **Name** and a
-   **Value**, each with a copy button, and a note on what it is for. Sign in
-   where your domain's DNS is managed (usually where you bought the domain),
-   open its DNS settings, and add each record exactly as shown. Names are given
-   the way most DNS settings ask for them: `@` means the root domain itself.
-3. Keystone checks your records automatically and marks each one **Found** as
-   soon as public DNS shows it. Select **Check now** to check straight away.
+1. Open **Site settings** > **Domain** (or **Connect a domain** in the publish
+   panel), enter your domain, and select **Connect domain**. You can paste a
+   full address; Keystone keeps only the domain.
+2. Keystone shows only the DNS records you need to add now, each with a
+   **Name** and a **Value** and a copy button for each. When it can tell where
+   your domain's DNS is managed from its nameservers (such as Cloudflare,
+   GoDaddy, Namecheap, or Porkbun), it names that provider, links to its DNS
+   page, and gives its own two or three steps. Otherwise, sign in where your
+   domain's DNS is managed (usually where you bought the domain), open its DNS
+   settings, and add each record exactly as shown. Names are given the way most
+   DNS settings ask for them: `@` means the root domain itself.
+3. Keystone checks your records on its own, and records it finds fold into a
+   short "records are in place" line. Select **Check now** to check straight
+   away. If something doesn't add up, **Having trouble?** lists the usual
+   fixes.
 
-The domain moves through four steps, shown in the dialog:
+The domain moves through four steps, shown in **Domain**:
 
 | Step | What happens |
 |---|---|
@@ -240,8 +269,15 @@ The domain moves through four steps, shown in the dialog:
 | **Live** | Your site serves on your domain, marked **Primary**, with **Copy link** and **Open** |
 
 DNS changes usually show up within minutes, and can take up to 48 hours,
-depending on your DNS provider. You can close the dialog meanwhile; the setup
-carries on, and the dialog shows where it stands when you open it again.
+depending on your DNS provider. You can keep working meanwhile: Keystone keeps
+checking while the site is open in the builder, wherever you are in it, and
+shows a notification when the domain goes live or needs your attention. Keystone
+also emails the person who connected the domain when it goes live or needs
+attention, with a link back to **Site settings** > **Domain**, so you don't have
+to keep the builder open. If the site moves to another workspace, these emails
+go to the person who moved it. For a domain connected before these emails
+existed, the member who published the site is emailed only if it needs
+attention.
 
 Once the domain is live, it becomes your site's address everywhere in Keystone,
 and the `fractaldeploy.app` address redirects to it, so links you shared
@@ -249,7 +285,12 @@ before keep working. Your site's own links (its canonical addresses, its
 sitemap, and its blog feed) switch to the domain on their own a few minutes
 after you connect or remove it, with no need to publish again. If they can't
 (the site was last published before automatic updates were available, or its
-automatic updates are paused), the dialog asks you to publish it once more.
+automatic updates are paused), **Site settings** > **Domain** asks you to
+publish it once more, with **Publish now**.
+
+Once the domain is live, **Domain** offers **Also send your newsletter from**
+your domain, which opens **Site settings** > **Newsletter** to send your blog's
+newsletter from an address at your own domain.
 
 ### Root domains and www
 
@@ -259,8 +300,10 @@ Your site answers on both the root domain and its `www`, whichever you connect:
   it.
 - **Connect `www`** (`www.example.com`): `example.com` redirects to it.
 
-Once you have confirmed you own the domain, Keystone lists the records for the
-other host too; add them like the rest, and the redirect is secured with SSL.
+Once you have confirmed you own the domain, Keystone offers the records for the
+other host too, under **Also send www.example.com visitors here (optional)**
+(or the root domain, if you connected `www`); add them like the rest, and the
+redirect is secured with SSL.
 Another subdomain (`shop.example.com`) stands alone.
 
 Some DNS providers accept a CNAME record on the root domain; others call the
@@ -271,7 +314,8 @@ the root domain's records and forward `example.com` to `www.example.com` in
 your provider's domain forwarding settings.
 
 If your DNS provider can proxy traffic for a record, turn that off and set
-each record to **DNS only**, or the domain cannot be verified.
+each record to **DNS only**, or the domain cannot be verified. On Cloudflare,
+the steps say so.
 
 ### Domain problems
 
@@ -295,4 +339,4 @@ includes, upgrade the workspace's Fractal plan.
 ## Sync to GitHub
 
 To keep a copy of your site's code in your own GitHub repository, link the site
-to a repository from the publish dialog. See [GitHub Sync](/products/keystone/github-sync).
+to a repository in **Site settings** > **Publishing**. See [GitHub Sync](/products/keystone/github-sync).
