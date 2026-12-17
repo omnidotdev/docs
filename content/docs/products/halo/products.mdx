@@ -7,7 +7,15 @@ Manage your catalog from **Products** in the dashboard. Products surface on your
 
 ## Products and variants
 
-Each product has a title, slug, description, status (draft, published, or archived), tags, and a vendor. Only published products appear on your storefront; drafts and archived products stay visible to your workspace only. Add **options** (for example Size and Color) and Halo tracks a **variant** for each combination, with its own SKU and barcode.
+Each product has a title, slug, description, status, tags, and a vendor. The status decides where it shows:
+
+- **Active**: Listed on your storefront and in search.
+- **Unlisted**: Buyable from its own link, but left out of listings and search.
+- **Draft** and **Archived**: Visible to your workspace only.
+
+Add **options** (for example Size and Color) and Halo tracks a **variant** for each combination, with its own SKU and barcode. A variant can also carry a **Supplier product ID**, the ID of the matching product at your supplier, which orders sent to the supplier use instead of the SKU (see [Suppliers](/products/halo/orders#suppliers)).
+
+Set a product's **Tax code** to tell Stripe Tax what kind of product it is; leave it blank to use the store default (see [Tax codes](/products/halo/tax#tax-codes)).
 
 ## Prices
 

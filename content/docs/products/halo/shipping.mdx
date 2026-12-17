@@ -34,3 +34,5 @@ Each zone can carry one or more **rates**. A rate has a name, an estimated deliv
 - **Weight-based**: Applies when the cart weight falls inside a weight window, using the per-variant weights from your inventory.
 
 Only active rates in the matching zone are offered, and only those whose value or weight window the cart satisfies.
+
+Each rate also has a **speed**: **Standard** or **Expedited**. Offer an expedited rate only when your orders can actually ship faster. A store fulfilled by a [supplier](/products/halo/orders#suppliers) that ships every order at one speed, such as Supliful, can't add or turn on an expedited rate, and checkout leaves out any expedited rates and live carrier rates it already has, so a buyer is never charged for a speed that can't be delivered.
