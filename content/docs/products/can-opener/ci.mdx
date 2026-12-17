@@ -1,0 +1,25 @@
+---
+title: CI
+description: GitHub Actions workflows and a readiness gate
+---
+
+`can-opener ci` adds `.github/workflows/ci.yml` with one job per stack detected at the project root:
+
+| Stack | Detected from | Job |
+| --- | --- | --- |
+| Rust | `Cargo.toml` | `cargo fmt --check`, `cargo clippy`, `cargo test` |
+| Node | `package.json` (Bun, npm, pnpm, or Yarn from the lockfile) | install, then the `lint`, `build`, and `test` scripts that exist |
+| Python | `pyproject.toml`, `setup.py`, `requirements.txt` | install, then `pytest` |
+| Go | `go.mod` | `go vet`, `go test` |
+
+It is skipped when workflows already exist (`--force` replaces them).
+
+## Readiness gate
+
+With `ci.readiness_gate = true` (the default), `.github/workflows/can-opener.yml` runs `can-opener check --min-score <check.min_score>` on every push and pull request, so new secrets, missing license headers, or leftover proprietary markers fail the build after the project is public.
+
+The gate can also run anywhere else:
+
+```sh
+can-opener check --min-score 90 --quiet
+```

@@ -1,0 +1,52 @@
+---
+title: Readiness Check
+description: Score how ready a project is to publish
+---
+
+`can-opener check` scans the project without changing anything and scores it from 0 to 100.
+
+| Category | Points | Passes when |
+| --- | --- | --- |
+| No secrets in files | 30 | No secret is detected in the working tree |
+| No secrets in past commits | 15 | No secret is detected in any blob reachable from a branch or tag, other than the current tree |
+| No env files committed | 10 | No `.env`, `.env.local`, or `.env.*.local` is tracked |
+| License file | 10 | A `LICENSE`, `LICENSE.md`, `COPYING`, or similar file contains a recognized license |
+| SPDX headers | 5 | Share of source files with an `SPDX-License-Identifier` (only when `license.headers` is on) |
+| Community files | 10 | The enabled guides exist (root, `.github/`, or `docs/`) with no contact placeholder |
+| README | 5 | A README with at least five non-empty lines |
+| CI workflows | 5 | GitHub Actions, GitLab CI, CircleCI, Woodpecker, or Forgejo workflows exist |
+| No proprietary code | 5 | No redaction marker or `exclude_dirs` file remains |
+| No internal domains | 5 | No configured internal domain appears (only when `internal_domains` is set) |
+
+Categories that do not apply are left out, and the score is scaled to 100.
+
+## Options
+
+| Flag | Effect |
+| --- | --- |
+| `--min-score <n>` | Exit with status 1 below this score (default: `check.min_score`, 80) |
+| `--json` | Print the full report as JSON |
+| `--verbose` | List every finding instead of the first five per category |
+| `--no-history` | Skip scanning past commits |
+
+## JSON output
+
+```sh
+can-opener check --json
+```
+
+```json
+{
+  "project": "acme-api",
+  "score": 38,
+  "min_score": 80,
+  "passed": false,
+  "items": [
+    { "id": "secrets", "label": "No secrets in files", "earned": 0.0, "max": 30.0, "summary": "2 found", "fix": "can-opener sanitize", "details": ["src/config.ts:12  aws-access-key-id  AKIA…(20 chars)"] }
+  ],
+  "secrets": [{ "path": "src/config.ts", "rule": "aws-access-key-id", "line": 12, "preview": "AKIA…(20 chars)" }],
+  "history_secrets": []
+}
+```
+
+Each item carries the command that fixes it in `fix`.

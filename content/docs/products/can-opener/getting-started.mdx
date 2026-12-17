@@ -1,0 +1,76 @@
+---
+title: Getting Started
+description: Install Can-Opener and prepare a private project for release
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+## Installation
+
+| Channel | Command |
+| --- | --- |
+| Homebrew (macOS, Linux) | `brew install omnidotdev/tap/can-opener` |
+| Cargo | `cargo install can-opener` |
+| AUR | `paru -S omnidotdev-can-opener-bin` |
+| Binaries | [GitHub Releases](https://github.com/omnidotdev/can-opener/releases) |
+
+`git` must be on your `PATH` for history scanning and rewriting.
+
+## 1. Check readiness
+
+Run `check` at the root of the project:
+
+```sh
+can-opener check
+```
+
+```txt
+can-opener check · acme-api
+
+  ✗ No secrets in files           0/30  2 found
+      src/config.ts:12  aws-access-key-id  AKIA…(20 chars)
+      src/db.ts:4  credential-url  Hk29…(9 chars)
+  ✗ No secrets in past commits    0/15  1 found
+      deploy/prod.env:3  stripe-key  sk_l…(32 chars)
+  ✓ No env files committed       10/10  none
+  ✗ License file                  0/10  missing
+  ...
+
+  Readiness score: 38/100  (minimum 80)
+```
+
+Secrets are never printed in full: each finding shows the first four characters and the length.
+
+## 2. Create a config
+
+```sh
+can-opener init
+```
+
+`init` detects the license, copyright holder, and stack, then asks a few questions: which license to use, a contact for conduct and security reports, internal domains to scrub, and whether to keep history or start fresh. Pass `--yes` to accept the detected defaults. See [Configuration](/products/can-opener/configuration) for every option.
+
+## 3. Preview the changes
+
+```sh
+can-opener open --dry-run
+```
+
+The dry run prints one unified diff for every file the pipeline would create, change, or delete, followed by a preview of the history rewrite: which secrets would be scrubbed from past commits, which paths dropped, and which authors remapped.
+
+## 4. Produce the public copy
+
+```sh
+can-opener open --output ../acme-public
+```
+
+`--output` clones the repository (all branches and tags) into a new directory and runs the pipeline there, so the private repository is never modified. The copy has no `origin` remote.
+
+When it finishes, `open` prints the new readiness score. Review the copy, then push it to a **new** remote.
+
+<Callout type="warn">
+Rotate every credential that `sanitize` or `history` redacted. Anything that was ever committed to the private repository should be treated as exposed.
+</Callout>
+
+## Working in place
+
+Without `--output`, `open` changes the current repository. The working tree must be clean; `open` commits its changes as `chore: prepare for open source`, then asks before rewriting history (`--yes` skips the prompt). A backup bundle of every ref is written to `.git/can-opener/` first.

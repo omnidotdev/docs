@@ -1,0 +1,37 @@
+---
+title: Commands
+description: Every command and flag
+---
+
+## Global flags
+
+| Flag | Effect |
+| --- | --- |
+| `-C, --dir <dir>` | Project directory (default: current directory) |
+| `-c, --config <path>` | Config file, relative to the project (default: `.can-opener.toml`) |
+| `--dry-run` | Print a unified diff instead of writing anything |
+| `-q, --quiet` | Only print warnings and errors |
+| `--no-color` | Disable color (also honors `NO_COLOR`) |
+
+## Commands
+
+| Command | Flags | Description |
+| --- | --- | --- |
+| `init` | `-y, --yes`, `--force` | Create `.can-opener.toml` |
+| `check` | `--min-score <n>`, `--json`, `-v, --verbose`, `--no-history` | Score readiness; exits 1 below the minimum |
+| `open` | `-o, --output <dir>`, `-y, --yes`, `--skip <steps>`, `--force` | Run the full pipeline. `--skip` takes a comma-separated list of `redact`, `sanitize`, `license`, `community`, `readme`, `ci`, `history` |
+| `redact` | | Remove proprietary code |
+| `sanitize` | | Redact secrets, env files, key files, and internal domains |
+| `license` | `-s, --spdx <id>`, `--force` | Write the license file and SPDX headers |
+| `community` | `--force` | Add community health files and templates |
+| `readme` | `--force` | Scaffold a README |
+| `ci` | `--force` | Add GitHub Actions workflows |
+| `history` | `-y, --yes` | Rewrite git history |
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Success, or `check` met the minimum score |
+| `1` | An error, or `check` scored below the minimum |
+| `2` | Invalid arguments |

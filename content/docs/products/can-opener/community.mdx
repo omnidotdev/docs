@@ -1,0 +1,30 @@
+---
+title: Community Files and README
+description: Contributing, conduct, and security guides, templates, and a README
+---
+
+## Community files
+
+`can-opener community` adds what a public project is expected to have, skipping anything that already exists at the root, in `.github/`, or in `docs/`:
+
+- `CONTRIBUTING.md`, with the project's own build and test commands
+- `CODE_OF_CONDUCT.md`, the Contributor Covenant 2.1
+- `SECURITY.md`, with private reporting instructions
+- `.github/ISSUE_TEMPLATE/` bug report and feature request forms, and a pull request template
+
+Set `community.contact` to the address that receives conduct and security reports. Without it, both files carry a placeholder and `check` does not count them as ready.
+
+If an organization already provides these files (for example, through a GitHub `.github` repository), turn the matching options off so `check` stops asking for them:
+
+```toml
+[community]
+code_of_conduct = false
+contributing = false
+security = false
+```
+
+`--force` replaces existing files.
+
+## README
+
+`can-opener readme` scaffolds a README when none exists: title, license badge, description, install commands for each detected stack, development commands, contributing, and license sections. Metadata comes from `Cargo.toml`, `package.json`, `pyproject.toml`, or `go.mod`, and `[project]` in the config overrides it. `--force` replaces an existing README.

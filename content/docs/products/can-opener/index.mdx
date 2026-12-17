@@ -1,0 +1,68 @@
+---
+title: 🥫 Can-Opener
+description: Pop the lid on closed source
+---
+
+import { ProductOverview } from "@/components/docs";
+import app from "@/lib/config/app.config";
+import { SiRust, SiGit } from "react-icons/si";
+
+<ProductOverview
+  tags={[
+    {
+      label: "Rust",
+      icon: <SiRust />,
+      className: "bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
+    },
+    {
+      label: "Git",
+      icon: <SiGit />,
+      className: "bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-300",
+    },
+  ]}
+  links={[
+    {
+      href: "https://can-opener.omni.dev",
+      label: "Visit Website",
+      type: "website",
+    },
+    {
+      href: `${app.socials.github}/can-opener`,
+      label: "Visit Repository",
+      type: "repository",
+    },
+  ]}
+  alerts={[
+    {
+      title: "Preview everything first",
+      description:
+        "Every step accepts --dry-run and prints a unified diff. `open --output` works on a copy, so the private repository is never touched.",
+    },
+  ]}
+/>
+
+**Omni Can-Opener** is a Rust CLI that turns a closed-source project into a FOSS-ready repository in one command. It finds and redacts secrets in files and across git history, strips proprietary code, adds a license with SPDX headers, writes community health files, scaffolds CI, and scores how ready the project is to publish.
+
+## Why Can-Opener
+
+- **One pipeline**: secret scanning, redaction, licensing, community files, CI, and history rewriting run as one command with one config file
+- **History included**: secrets removed from the current tree are also scrubbed from every past commit, and author emails can be remapped
+- **Readiness score**: `can-opener check` works on private repositories, before anything is published, and gates CI with `--min-score`
+- **Safe by default**: dry-run diffs for every step, a copy-based workflow with `--output`, and a backup bundle before any history rewrite
+
+## How it works
+
+```sh
+can-opener check                          # score 0 to 100, list what blocks publishing
+can-opener open --dry-run                 # preview every change
+can-opener open --output ../acme-public   # produce the clean copy
+```
+
+`open` runs these steps in order:
+
+1. [**redact**](/products/can-opener/redact): remove code marked `@proprietary` and excluded directories
+2. [**sanitize**](/products/can-opener/sanitize): redact secrets, replace env files with examples, rewrite internal domains
+3. [**license**](/products/can-opener/license): write the license file and SPDX headers
+4. [**community**](/products/can-opener/community): add contributing, conduct, and security guides, a README, and issue templates
+5. [**ci**](/products/can-opener/ci): add GitHub Actions workflows and a readiness gate
+6. [**history**](/products/can-opener/history): commit the result, then scrub every past commit

@@ -1,0 +1,17 @@
+{
+  "title": "🥫 Can-Opener",
+  "pages": [
+    "getting-started",
+    "configuration",
+    "---Pipeline---",
+    "check",
+    "sanitize",
+    "redact",
+    "license",
+    "community",
+    "ci",
+    "history",
+    "---Reference---",
+    "commands"
+  ]
+}

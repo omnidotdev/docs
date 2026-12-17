@@ -1,0 +1,37 @@
+---
+title: Licensing
+description: License files, manifest fields, and SPDX headers
+---
+
+`can-opener license` writes the license file, points manifest license fields at it, and adds SPDX headers to source files.
+
+```sh
+can-opener license                 # use license.spdx from the config (default Apache-2.0)
+can-opener license --spdx MIT      # override
+```
+
+## Supported licenses
+
+`Apache-2.0`, `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `MPL-2.0`, `GPL-3.0-only`, `GPL-3.0-or-later`, `LGPL-3.0-only`, `LGPL-3.0-or-later`, `AGPL-3.0-only`, `AGPL-3.0-or-later`, `Unlicense`
+
+Common aliases such as `apache`, `gpl-3.0`, or `bsd` are accepted.
+
+## License file
+
+If an existing `LICENSE`, `LICENSE.md`, `LICENCE`, or `COPYING` already contains the requested license, it is left alone (`--force` rewrites it). Otherwise the existing file is replaced in place, or `LICENSE` is created. The `license` field in `Cargo.toml`, `package.json`, and `pyproject.toml` is updated to match.
+
+## SPDX headers
+
+With `license.headers = true`, each source file gets a two-line header in its own comment syntax:
+
+```rust
+// SPDX-FileCopyrightText: 2026 Acme Corp
+// SPDX-License-Identifier: Apache-2.0
+```
+
+- Shebangs, encoding lines, and XML declarations stay first
+- Files that already carry the same identifier are skipped; a different identifier is updated in place
+- Generated files (`@generated`, `DO NOT EDIT`), minified files, and `vendor/`, `third_party/`, and `node_modules/` are skipped
+- Add globs to `license.header_exclude` to skip more
+
+Headers are added to Rust, JavaScript, TypeScript, Go, Java, Kotlin, Swift, C and C++, C#, Dart, Zig, Python, Ruby, shell, Elixir, Nix, Lua, SQL, Haskell, CSS, Vue, Svelte, and more.

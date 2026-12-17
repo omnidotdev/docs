@@ -1,0 +1,46 @@
+---
+title: Redacting Proprietary Code
+description: Remove code that should stay private
+---
+
+`can-opener redact` removes code marked with redaction markers and everything under `redact.exclude_dirs`.
+
+## Whole files
+
+A comment containing the marker anywhere in a file removes the file:
+
+```py
+# @proprietary
+def price_for(customer): ...
+```
+
+## Blocks
+
+Wrap the private part of a file in start and end markers. The markers and everything between them are removed:
+
+```ts
+export function charge(order: Order) {
+  // @proprietary-start
+  applyEnterpriseDiscount(order);
+  // @proprietary-end
+  return submit(order);
+}
+```
+
+Markers only count inside comments (`//`, `#`, `--`, `/*`, `*`, `<!--`, `;`), so prose that mentions a marker is left alone. An unclosed or nested block stops the run with the file and line.
+
+## Directories
+
+```toml
+[redact]
+exclude_dirs = ["internal/", "services/billing/"]
+```
+
+## Custom markers
+
+```toml
+[redact]
+markers = ["@proprietary", "@internal"]
+```
+
+Files removed by `redact` during `open` are also dropped from every past commit by [history](/products/can-opener/history).

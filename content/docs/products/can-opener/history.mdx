@@ -1,0 +1,50 @@
+---
+title: History
+description: Scrub secrets from every commit, remap authors, or start fresh
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+Removing a secret from the latest commit does not remove it from the repository: every earlier commit still contains it. `can-opener history` rewrites all branches and tags.
+
+```sh
+can-opener history --dry-run   # what would change
+can-opener history             # rewrite, after a confirmation prompt
+```
+
+## Rewrite mode (default)
+
+Every commit is replayed with:
+
+- **Secrets and internal domains** in file contents and commit messages replaced, using the same rules as [sanitize](/products/can-opener/sanitize)
+- **Authors and committers** remapped with `history.author_map`, either per address or per domain:
+
+  ```toml
+  [history]
+  author_map = { "dev@corp.acme.com" = "Dev <dev@acme.dev>", "@corp.acme.com" = "@acme.dev" }
+  ```
+
+- **Paths dropped** from every commit: `history.drop_paths`, plus, during `open`, every file that `redact` and `sanitize` removed (env files, key files, proprietary files)
+
+Commit order, dates, and messages are otherwise preserved. Rewritten commits get new hashes, and commit signatures are removed.
+
+## Fresh mode
+
+```toml
+[history]
+fresh = true
+fresh_message = "Initial public release"
+```
+
+The current branch is replaced with a single commit holding the current tree, and every other branch and tag is deleted. The tree must already be clean: fresh mode refuses to run while it still contains secrets, internal domains, or dropped paths (run [sanitize](/products/can-opener/sanitize) first, or use `open`).
+
+## Safety
+
+- The working tree must be clean
+- A backup bundle of every ref is written to `.git/can-opener/backup-<timestamp>.bundle`. Restore with `git fetch <bundle> '+refs/*:refs/*'`, and delete the bundle once the new history checks out (it still holds the original history)
+- Remote-tracking refs and the stash, which pin old objects, are deleted, and unreachable objects are pruned
+- The confirmation prompt is skipped with `--yes`, and always skipped on an `--output` copy
+
+<Callout type="warn">
+Publish rewritten history to a new remote. Never force-push it over the private repository, and rotate every credential that was found.
+</Callout>

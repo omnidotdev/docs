@@ -1,0 +1,39 @@
+---
+title: Secrets and Sanitizing
+description: What Can-Opener detects and how it cleans it up
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+`can-opener sanitize` rewrites the working tree. Preview it with `--dry-run`.
+
+## What it does
+
+- **Secrets**: each detected secret is replaced with `REDACTED` (set `sanitize.replacement` to change it), keeping the surrounding code intact
+- **Env files**: `.env`, `.env.local`, and `.env.<mode>.local` are removed and replaced with a `.env.example` that keeps keys and comments but blanks every value. `.gitignore` gains entries so they stay local. Mode files such as `.env.production` are often committed on purpose for public build settings, so they are scanned and redacted like any other file instead of removed
+- **Key files**: files that hold nothing but a private key, and `.p12`, `.pfx`, `.jks`, and `.keystore` files, are removed
+- **Internal domains**: every `internal_domains` entry, including subdomains and email addresses, is rewritten to `public_domain` (`api.corp.acme.com` becomes `api.example.com`)
+
+Lockfiles, the config file, and `sanitize.exclude_paths` are never touched.
+
+## Detection rules
+
+| Rule | Matches |
+| --- | --- |
+| `private-key` | PEM private keys with real key material |
+| `aws-access-key-id`, `aws-secret-access-key` | AWS credentials |
+| `github-token`, `github-fine-grained-token`, `gitlab-token` | Forge access tokens |
+| `slack-token`, `slack-webhook`, `discord-webhook`, `telegram-bot-token` | Chat bots and webhooks |
+| `stripe-key`, `sendgrid-key`, `twilio-key` | Payment and messaging keys |
+| `google-api-key`, `llm-api-key` | Cloud and model provider keys |
+| `npm-token`, `pypi-token` | Package registry tokens |
+| `jwt` | Signed JSON Web Tokens |
+| `credential-url` | URLs with an embedded password, such as `postgres://app:...@db` |
+| `generic-secret` | High-entropy values assigned to names like `api_key`, `secret`, `token`, or `password` |
+| `custom-N` | Each pattern in `sanitize.patterns` |
+
+The heuristic rules (`generic-secret`, `credential-url`, `jwt`) skip placeholders such as `your-api-key`, `${VAR}`, or `changeme`, local development credentials such as `postgres:postgres@localhost`, and test and fixture files, where fake values are the norm. Provider-specific rules apply everywhere.
+
+<Callout type="warn">
+Redacting a secret does not make it safe. Rotate every credential Can-Opener finds.
+</Callout>

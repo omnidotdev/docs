@@ -1,0 +1,68 @@
+---
+title: Configuration
+description: Every option in .can-opener.toml
+---
+
+Can-Opener reads `.can-opener.toml` from the project root. Every section and key is optional; unknown keys are rejected so typos surface immediately. Use `--config <path>` to read a different file.
+
+```toml
+[project]
+name = "acme"                      # detected from Cargo.toml, package.json, pyproject.toml, or go.mod
+description = "Acme service"
+repository = "https://github.com/acme/acme"
+
+[license]
+spdx = "Apache-2.0"                # see License for the supported identifiers
+holder = "Acme Corp"               # defaults to the manifest author, then git user.name
+year = "2026"                      # defaults to the current year; ranges like "2019-2026" work
+headers = true                     # add SPDX headers to source files
+header_exclude = ["generated/"]
+
+[sanitize]
+patterns = ["ACME_[A-Z0-9]{32}"]   # extra secret patterns; capture group 1 is the secret when present
+exclude_paths = ["fixtures/"]      # never scanned or rewritten
+env_files = ["deploy/*.env"]       # extra env files to replace with examples
+internal_domains = ["corp.acme.com"]
+public_domain = "example.com"      # replaces internal domains
+replacement = "REDACTED"           # replaces secrets
+
+[redact]
+markers = ["@proprietary"]         # also matches <marker>-start and <marker>-end
+exclude_dirs = ["internal/"]
+
+[community]
+contributing = true
+code_of_conduct = true
+security = true
+templates = true                   # issue and pull request templates
+contact = "oss@acme.dev"           # used in the code of conduct and security policy
+
+[history]
+clean_secrets = true
+fresh = false                      # true squashes history into one commit
+fresh_message = "Initial public release"
+drop_paths = ["secrets/"]
+author_map = { "dev@corp.acme.com" = "Dev <dev@acme.dev>", "@corp.acme.com" = "@acme.dev" }
+
+[ci]
+provider = "github-actions"
+readiness_gate = true
+
+[check]
+min_score = 80
+history = true                     # scan past commits for secrets
+```
+
+## Keeping the config private
+
+A config that lists `internal_domains` or an `author_map` names things the public repository should not contain. `open` keeps such a config on disk but removes it from the published tree and adds it to `.git/info/exclude`.
+
+## Silencing a false positive
+
+Add `can-opener:ignore` anywhere on a line to skip it in every scan:
+
+```ts
+const EXAMPLE_KEY = "AKIA..."; // can-opener:ignore
+```
+
+To skip whole files, add them to `sanitize.exclude_paths`.
