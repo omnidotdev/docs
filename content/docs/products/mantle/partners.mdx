@@ -185,9 +185,22 @@ What Mantle records:
   Signet** link to the signed document. Only members of the workspace can open
   it in Signet. The W-9 is recorded only once the agreement is countersigned,
   since until then the request can still be cancelled or declined.
+- **The agreement sent**: the partner's **Agreement** card shows the agreement
+  exactly as it was sent, with the day it went out and its version (from a
+  line reading `Version ...` in the program's terms, when there is one). It
+  stays as sent even after you change the program's terms, and the card notes
+  when the terms have changed since. Before anything is sent, the card shows
+  the program's current terms, labelled **Current program terms, not yet
+  sent**.
 
 Mantle never stores the tax ID or anything else entered on the W-9. Those stay
 in Signet.
+
+If Signet does not answer in time when you select **Send onboarding**, select
+it again: the retry repeats the same request, and Signet hands back the one it
+already created instead of emailing the partner twice. Mantle also checks with
+Signet every hour on each request still out, so a signature or a cancellation
+is recorded even if an update from Signet is missed.
 
 If the request is cancelled, declined, or expires in Signet before it is
 signed and countersigned, the card shows **Not sent** again and **Send
