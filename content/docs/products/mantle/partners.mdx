@@ -48,6 +48,65 @@ back to a single rate.
 
 Only owners and admins can change the program. Other members see it read-only.
 
+## Recruit partners
+
+Mantle takes someone from interested to signed up in a few steps, and nothing
+reaches them until an owner or admin chooses to send it:
+
+1. **Prospects**: contacts you would like as partners, invited by a Herald
+   campaign you send.
+2. **Applications**: people who ask to join through a form on your site.
+3. **Dispatch**: one click sends a new partner their welcome email (their code
+   and link) and their agreement and W-9 to sign.
+
+### Invite prospects
+
+Tag the contacts you would like to invite with `partner prospect` on
+[People](/products/mantle/people). Then, on Partners, select **Invite
+prospects**. Mantle gets the invite ready in Herald and sends nothing:
+
+- a **Partner prospects** contact view, listing everyone with the tag
+- the Herald audience that reads that view
+- a **Partner invite** template in Herald, with your program's deal filled in
+  (the buyer discount, the commission, the payment minimum and hold) and each
+  contact's first name
+
+Write and send the campaign in Herald as you would any other: pick the
+**Partner invite** template, review it, and send it through Herald's approval.
+Herald's reply tracking shows who answered. If you edit the template in Herald,
+**Invite prospects** keeps your version.
+
+When a prospect says yes, add them as a partner (see [Add a partner](#add-a-partner))
+and [dispatch](#dispatch-a-partner) them.
+
+### Applications from your site
+
+A "Become a partner" form on your site can post applications straight into
+Mantle: the applicant's name, email, where they post (links), their audience
+size, and why they want to join. The site uses a workspace API key whose only
+permission is submitting applications (`partners:apply`), kept on the site's
+server. That key cannot read anything, including the applications.
+
+Mantle checks each application, takes at most 30 an hour per workspace, and
+keeps one open application per email: applying again while one waits updates
+it. Applications are never approved on their own. While Partners is off, or no
+program is active, the form is told applications are closed.
+
+Open **Partners**, then **Applications**, to review them. New ones are listed
+first, and the Partners page shows how many are waiting. Owners and admins can:
+
+- **Approve**: adds them as a partner on the program's terms, with a code
+  named after them (for example `AUDREY`, or `AUDREYH` if that is taken), or a
+  code you enter. An existing contact with the same email is used, and tagged
+  `partner`. **Approving sends nothing**: dispatch them from their partner page
+  when you are ready.
+- **Decline**: closes the application. Nothing is sent, and they can apply
+  again later.
+- **Delete**: removes a spam application, after confirming.
+
+Approving needs room on your plan for another contact and partner (see
+[Limits](#limits)).
+
 ## Add a partner
 
 Select **Add partner** and fill in:
@@ -141,11 +200,64 @@ the program, and every placeholder in the agreement filled in (for example a
 code for `[CODE]`). It is not offered once the agreement is signed or while a
 request is out, and a removed partner has to be brought back first.
 
+## Dispatch a partner
+
+**Dispatch** on a partner's page brings them into the program in one step.
+Nothing is sent until an owner or admin selects **Dispatch** and confirms. The
+confirmation names the partner and the email it goes to, and lists what will be
+sent:
+
+1. If they have no code yet, Mantle gives them one named after them (or the
+   code you enter).
+2. Their [onboarding](#send-onboarding) goes out through Signet: the agreement
+   and a W-9, which you countersign after they sign.
+3. Their **welcome email** goes out through Herald: their code, their link,
+   how they earn and get paid, and that the agreement is on its way.
+
+On an Etsy program, a code Mantle just made does not exist in Etsy yet. The
+dispatch is then **held** and nothing is sent, so a partner never gets a code
+that does not work. Create the code in Etsy (see [Create the code on
+Etsy](#create-the-code-on-etsy)), then mark it live: **Mark live and send to
+Audrey** sends the held welcome and onboarding in the same step, and **Mark
+live** alone sends nothing.
+
+Dispatch is refused, before anything is sent, when the partner is paused or
+removed, has no email, was already dispatched, or when partner emails cannot be
+sent (see [Emails](#emails)). If Signet cannot take the onboarding, the welcome
+is not sent either. A partner whose onboarding went out earlier gets only the
+welcome.
+
+### The welcome email
+
+Each program has its own welcome email under **Partner emails** in the
+program's settings. Until you write one, Mantle's own is used. The subject and
+message can hold these blanks, filled in for each partner:
+
+| Blank | Filled with |
+| --- | --- |
+| `[NAME]` | Their first name |
+| `[FULL NAME]` | Their full name |
+| `[CODE]` | Their code |
+| `[LINK]` | Their Etsy link with the code applied |
+| `[DISCOUNT]` | The buyer discount, for example 10% |
+| `[RATE]` | Their commission, for example 10%, or 10% and up with levels |
+| `[MINIMUM]` | The minimum payment, for example $25.00 |
+| `[HOLD DAYS]` | The hold, in days |
+| `[BRAND]` | Your company name, without "LLC" or "Inc." |
+| `[SENDER]` | The name of the owner or admin who dispatched them |
+
+A blank with nothing to fill it (for example `[LINK]` on a program with no
+Etsy shop) stops the dispatch, so no partner gets an email with a gap in it.
+**Use Mantle's default** clears your version.
+
 ## Create the code on Etsy
 
 Etsy has no way for Mantle to create a coupon code, so each partner's code is
-created in Etsy. The partner page lists the exact steps with the code and
-discount filled in:
+created in Etsy. Codes Mantle makes (when you approve an application or
+dispatch a partner) are listed on the Partners page under **Codes to create in
+Etsy**, and marked **Create in Etsy** on the partner's page, until you select
+**Mark live** and confirm. The partner page lists the exact steps with the code
+and discount filled in:
 
 1. In Shop Manager, open **Marketing**, then **Sales and discounts**.
 2. Select **New special offer**, then **Create a promo code**.
@@ -272,8 +384,11 @@ asked back, and shown as written off on their page and on **Payouts**.
 
 ## Emails
 
-Mantle sends two emails through the workspace's Herald:
+Mantle sends three emails through the workspace's Herald:
 
+- **Welcome**, to a partner when you [dispatch](#dispatch-a-partner) them:
+  their code, their link, and how the program works. Sent once, only when you
+  select **Dispatch** (or **Mark live and send**).
 - **Monthly digest**, on the 1st of each month, to the workspace email in
   Settings: partners ready to pay and what still blocks the rest, agreements
   not signed, orders to review, coupon orders waiting to be imported, Etsy
@@ -287,11 +402,14 @@ Mantle sends two emails through the workspace's Herald:
 
 Neither email includes buyer names, emails, or addresses.
 
-Both emails come from the workspace email in
-[Settings](/products/mantle/workspace-settings#workspace-profile), and only
-when Herald is [connected](/products/mantle/workspace-settings#email) and that
-email is on a domain verified in Herald. Otherwise nothing is sent, and the
-Partners page tells owners and admins what to fix.
+The digest comes from the workspace email in
+[Settings](/products/mantle/workspace-settings#workspace-profile). The welcome
+and statements come from the program's **partner sender** (for example
+`partners@yourshop.com`, under **Partner emails** in the program's settings),
+or the workspace email when none is set, and replies go to that address. Every
+email needs Herald [connected](/products/mantle/workspace-settings#email) and
+its address on a domain verified in Herald. Otherwise nothing is sent, and
+Mantle tells owners and admins what to fix.
 
 ## Pause or remove a partner
 
@@ -348,8 +466,10 @@ marked off in Etsy, and again if orders use it after that.
 
 ## Who can do what
 
-Every member of the workspace can see Partners and export approved
-commissions. Only owners and admins can change the program, send onboarding,
+Every member of the workspace can see Partners, including applications, and
+export approved commissions. Only owners and admins can change the program,
+invite prospects, approve, decline or delete applications, dispatch partners,
+mark codes live in Etsy, send onboarding,
 record when a partner signed their agreement, import orders, decide held
 orders, approve commissions early, reverse commissions, and record or void
 payments.
