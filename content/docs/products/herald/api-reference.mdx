@@ -55,6 +55,54 @@ Reads are tenant-scoped: an API key only ever sees its own workspace's data.
 - `approveBroadcast(id, contentHash, brandKitVersion)` approves and schedules a requested broadcast (owners, admins, and full keys). Pass the `contentHash` and `brandKitVersion` from the `previewBroadcast` you reviewed; if the broadcast or the brand kit changed since, approval is refused with `BROADCAST_CHANGED`. `brandKitVersion` is optional, but without it a brand change made during the review is not detected.
 - `audienceAttributeKeys(audienceId)` lists the distinct top-level attribute keys of an audience's contacts (up to 100, sorted), for suggesting personalization tags. It returns keys only, never values.
 
+### Shared sender
+
+A workspace without a verified sending domain can send broadcasts from its address on the shared sending domain (see [send from the shared address](/products/herald/broadcasts#send-from-the-shared-address)).
+
+- `sharedSender(tenantId)` (any member or API key) reads where the workspace stands. `tenantId` is optional and only needed when the caller can reach several workspaces. It returns:
+
+  ```json
+  {
+    "available": true,
+    "state": "available",
+    "domain": "herald.omni.dev",
+    "handle": "yourbrand",
+    "suggestedHandle": null,
+    "address": "yourbrand@herald.omni.dev",
+    "from": "Your Brand <yourbrand@herald.omni.dev>",
+    "replyTo": "you@example.com",
+    "monthlyLimit": 1000,
+    "usedThisMonth": 120,
+    "reason": null
+  }
+  ```
+
+  `state` is one of:
+
+  | `state` | Meaning |
+  | --- | --- |
+  | `available` | The address is claimed and can send now |
+  | `unclaimed` | The workspace can send once it claims an address; `suggestedHandle` is a free name to claim |
+  | `paused` | Shared sending is paused after too many bounces or spam complaints |
+  | `limit_reached` | This month's shared emails are used |
+  | `own_domain` | The workspace has its own verified domain and sends from it instead |
+  | `disabled` | Shared sending isn't offered right now |
+
+  `usedThisMonth` counts sent and queued copies against `monthlyLimit`. `reason` says what to do whenever `available` is false.
+- `claimSharedSender(handle, tenantId)` (owners and admins signed in to the dashboard, with a verified email) claims the address and returns the same fields. Omit `handle` to take the suggested one. A handle is claimed once and never changes; calling again returns the claimed address and moves replies to the caller's email. Refusals: `EMAIL_NOT_VERIFIED`, `BAD_USER_INPUT` (an invalid or reserved handle), `HANDLE_TAKEN`, `HANDLE_ALREADY_CLAIMED`, `SHARED_SENDER_OWN_DOMAIN`, and `SHARED_SENDER_DISABLED`.
+- Send a broadcast from the claimed `address` (or `from`). Besides the usual readiness refusals, a shared broadcast can be refused with:
+
+  | Code | Meaning |
+  | --- | --- |
+  | `SHARED_SENDER_UNCLAIMED` | Claim an address first |
+  | `SHARED_SENDER_ADDRESS_MISMATCH` | The from address is another address on the shared domain |
+  | `SHARED_SENDER_OWN_DOMAIN` | The workspace has its own verified domain; send from it |
+  | `SHARED_SENDER_PAUSED` | Shared sending is paused for the workspace |
+  | `SHARED_SENDER_LIMIT_REACHED` | The broadcast would go past this month's limit; the message says how many are left |
+  | `SHARED_SENDER_NEWSLETTER_ONLY` | Outreach can't be sent from the shared address |
+  | `SHARED_SENDER_REPLY_TO` | The reply-to isn't the workspace's reply address; leave it blank or use that address |
+  | `NO_CONFIRMED_RECIPIENTS` | Nobody in the audience confirmed a double opt-in sign-up |
+
 ### Audiences
 
 - Every audience has a `kind`: `standard` (built in Herald), `managed` (mirrored from another product with `syncContact`), or `team` (synced from the workspace's members).

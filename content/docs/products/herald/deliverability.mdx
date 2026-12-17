@@ -7,7 +7,7 @@ Herald manages deliverability for you: mail sends from a managed, shared sending
 
 ## Sending domains and DKIM
 
-Herald sends only from domains you own and verify. When you add a sending domain, Herald gives you the DNS records to publish so it can sign outbound mail with DKIM. A verified, DKIM-signed domain is what lets receiving servers trust your mail.
+Herald sends from domains you own and verify, plus a workspace's [shared address](#the-shared-address) for newsletters before it has one. When you add a sending domain, Herald gives you the DNS records to publish so it can sign outbound mail with DKIM. A verified, DKIM-signed domain is what lets receiving servers trust your mail.
 
 ```ts
 await herald.domains.create({ domain: "mail.yourdomain.com" });
@@ -18,6 +18,17 @@ await herald.domains.create({ domain: "mail.yourdomain.com" });
 Herald sends from a managed sending pool shared across customers. Your domain reputation is your own, since every message is DKIM-signed with your verified domain. To protect the pool, a new account warms up over its first week, with a daily sending cap that rises each day, and paid plans have a safety ceiling above their monthly allowance so a runaway or compromised key cannot flood it. Your own [spending limit](/products/herald/billing#spending-limit) caps what overage can cost.
 
 Dedicated IPs are coming soon.
+
+## The shared address
+
+A workspace without a verified domain can send broadcasts from its address on Herald's shared sending domain (see [broadcasts](/products/herald/broadcasts#send-from-the-shared-address)). Every workspace on the shared domain shares its reputation, so it has guardrails your own domain doesn't need:
+
+- Only contacts who confirmed a double opt-in sign-up receive shared mail, newsletters only.
+- Each workspace can send 1,000 emails a month from it, and 2,500 once it is past the first-week warm-up. The limit is set by how established the workspace is as a sender, not by its plan.
+- Shared sending pauses automatically for a workspace when, over the last 14 days and at least 100 shared emails, its complaint rate reaches 0.3% (with at least 2 complaints) or its bounce rate reaches 5% (with at least 3 bounces). Herald checks after every bounce or complaint and before every shared broadcast, and copies still queued stop too. Contact support@omni.dev to resume. A pause affects only the shared address: a domain of your own, once verified, is not paused.
+- Shared mail is DKIM-signed with the shared domain and leaves from the shared customer sending pool.
+
+A domain of your own gives you your own reputation and none of these limits.
 
 ## Suppression management
 

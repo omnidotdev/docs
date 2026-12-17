@@ -13,6 +13,19 @@ Also in **Settings**, set a **default from address** so every new broadcast star
 
 To make every broadcast look like your brand, set up a [brand kit](/products/herald/brand) first: logo, colors, font, and footer note.
 
+## Send from the shared address
+
+Without a verified [sending domain](/products/herald/domains), a workspace can send broadcasts from its address on Herald's shared sending domain, such as `yourbrand@herald.omni.dev`.
+
+- **Claim the address once.** Its name (the part before the @) is 3 to 40 lowercase letters, numbers, and single hyphens, and can't be changed after it's claimed. Role names such as `support`, `admin`, `noreply`, or `postmaster`, and names starting with `omni` or `herald`, are reserved, and each name belongs to one workspace only. Owners and admins claim it with the `claimSharedSender` [GraphQL mutation](/products/herald/api-reference#shared-sender), and products built on Herald, such as [Keystone](/products/keystone/blog#email-a-post), claim it for you when you first send.
+- **From and reply-to are fixed.** Every copy shows your workspace sender name as the From name, and replies go to the workspace's reply address: the email of the owner or admin who claimed it, or the workspace owner when a product claimed it. Leave **Reply-to** blank, or set it to that address.
+- **Confirmed subscribers only.** Only contacts who confirmed a [double opt-in sign-up](/products/herald/signup-forms#email-confirmation-double-opt-in) get a shared broadcast. Imported, API-added, and synced contacts, and contacts from a single opt-in form, are left out. A broadcast that would reach nobody confirmed is refused.
+- **Newsletters only.** [Outreach](#outreach) can't go out from the shared address.
+- **A monthly limit.** Each workspace can send 1,000 emails a month from the shared address, rising to 2,500 once it is past the [first-week warm-up](/products/herald/deliverability#shared-sending-pool-and-safeguards). Sent and queued copies both count, the count resets at the start of each month (UTC), and a broadcast that would go past it is refused with how many are left. The limit is the same on every plan.
+- **An automatic pause.** If too many recent shared emails bounce or are marked as spam, shared sending pauses for the workspace (see [deliverability](/products/herald/deliverability#the-shared-address)). Contact support@omni.dev to resume, or verify your own domain to keep sending.
+
+The sender name and postal address are required, the compliance footer and one-click unsubscribe are added, and your [suppression list](/products/herald/suppressions) applies, exactly as for any broadcast. A test copy to your own verified email address works as usual.
+
 ## Write a broadcast
 
 In the dashboard, go to **Broadcasts** and select **New broadcast**. Name it, pick the audience (and optionally a segment), set **From**, and write the subject. **From** starts from your default from address and takes a sender name, the part before the @, and one of your verified domains, with a line under it showing exactly what recipients see. A blank sender name uses your workspace sender name. To email your own workspace's members, pick the [team audience](/products/herald/audiences-and-segments#team-audience).
@@ -110,6 +123,7 @@ If a check fails, Settings shows why, such as a rejected password. Each reply al
 
 - Contacts who unsubscribed, and any address on your [suppression list](/products/herald/suppressions), are automatically skipped.
 - Contacts still awaiting [sign-up confirmation](/products/herald/signup-forms#email-confirmation-double-opt-in) are skipped until they confirm.
+- From the [shared address](#send-from-the-shared-address), every contact who didn't confirm a double opt-in sign-up is skipped.
 - Each recipient gets a one-click `List-Unsubscribe` header (RFC 8058) and the compliance footer.
 
 Broadcasts count toward your monthly send quota the same as any other message.

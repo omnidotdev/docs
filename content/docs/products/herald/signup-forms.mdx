@@ -39,7 +39,8 @@ The hidden `website` field is a honeypot. People never fill it in, automated sig
 With **Require email confirmation** on (the default), a new subscriber is added as **Awaiting confirmation** and receives an email with a confirmation link. They are subscribed only after they open the link, which proves they own the inbox and keeps typos and fake addresses off your list. Links expire after 7 days.
 
 - Contacts awaiting confirmation never receive broadcasts or sequence steps. When they confirm, they join any [sequence](/products/herald/sequences) attached to the audience, like any new contact.
-- The confirmation email comes from your workspace: your default from address when it is on a verified [sending domain](/products/herald/domains), otherwise `noreply@` on your first verified domain. A workspace with no verified domain sends it from Herald's shared sender, named "*Your workspace* via Herald".
+- Only contacts who confirmed this way can get broadcasts from a workspace's [shared address](/products/herald/broadcasts#send-from-the-shared-address). Keep confirmation on if you send from it.
+- The confirmation email comes from your workspace: your default from address when it is on a verified [sending domain](/products/herald/domains), otherwise `noreply@` on your first verified domain. A workspace with no verified domain sends it from Herald's own sender, named "*Your workspace* via Herald" (not the workspace's shared address, which is for broadcasts).
 - At most one confirmation email goes to an address per day, however many times it is submitted.
 
 Turning confirmation off subscribes new addresses immediately. Keep it on unless you already verify addresses another way.
