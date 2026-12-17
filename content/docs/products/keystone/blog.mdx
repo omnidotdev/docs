@@ -252,22 +252,44 @@ product, keeps the subscriber list and sends the emails.
 
 Until you set up the newsletter, newsletter forms send sign-ups to the site's
 [inbox](/products/keystone/forms), so a form never stops working. The Blog
-panel shows how many people subscribed and how many are waiting to confirm,
-with a link to manage the list in Herald.
+panel shows how many people subscribed and how many are waiting to confirm.
+
+Everything below happens in the Blog panel. You never need to open Herald,
+though workspace owners and admins also see a small **Open in Herald** link for
+anything more advanced.
+
+### Add your sender details
+
+Every newsletter email shows a sender name and a postal address at the bottom,
+as the law requires. Until both are set, the Blog panel asks for them:
+
+1. Enter a **Sender name**: your own name or your business's name.
+2. Enter a **Postal address**. A PO box works.
+3. Select **Save sender details**.
+
+If you open a post to email it first, the same fields show right there. To
+change them later, select **Edit sender details** in the Blog panel.
+
+### See and remove subscribers
+
+Select the subscriber count (for example, **12 subscribers**) to see everyone
+on the list, newest first, with whether they're subscribed or still waiting to
+confirm and the day they joined. Search by email to find someone, and select
+**Show more** for the next page.
+
+To take someone off the list, select **Remove** next to their email, then
+confirm. They stop getting your posts, and they can subscribe again from your
+site.
 
 ### Email a post
-
-Before the first email, add a sender name and postal address in Herald's
-**Settings**. Every email shows them at the bottom, as the law requires. The
-Blog panel says what's missing and links to the right place in Herald.
 
 You don't need a domain of your own to start. The Blog panel shows the address
 posts go out from:
 
-- **Your own domain**: once your workspace verifies a
-  [sending domain](/products/herald/domains) in Herald, posts go out from an
-  address on it, such as `newsletter@yourbakery.com`. A verified domain always
-  takes priority.
+- **Your own domain**: once you
+  [send from your own domain](#send-from-your-own-domain), posts go out from an
+  address on it, such as `news@yourbakery.com`. A verified domain always takes
+  priority.
 - **Herald's shared address**: until then, posts go out from your workspace's
   address on Herald's shared sending domain, such as
   `yourbakery@herald.omni.dev`, named after your workspace's handle (or a
@@ -305,9 +327,10 @@ a few guardrails:
   they select **Confirm subscription**, so this covers everyone who signed up
   through your site and confirmed. Someone who bounced or reported spam on
   any newsletter from the shared domain is left out too.
-- Your sender name in Herald must be your own or your business's name: not an
-  email or web address, and not one that reads as Omni, Herald, or an Omni
-  product.
+- Your sender name must be your own or your business's name: not an email or
+  web address, and not one that reads as Omni, Herald, or an Omni product. If
+  it isn't, the Blog panel says so; select **Edit sender details** to change
+  it.
 - Each workspace can send up to 1,000 emails a month from it, rising to 2,500
   once your workspace is past Herald's
   [first-week warm-up](/products/herald/deliverability#shared-sending-pool-and-safeguards).
@@ -323,8 +346,61 @@ a few guardrails:
   verified domain of your own still works.
 
 To send more than the monthly limit, or to send from your own address,
-[verify a sending domain](/products/herald/domains) in Herald. Select **Use
-your own domain** in the Blog panel to get there.
+[send from your own domain](#send-from-your-own-domain).
+
+### Send from your own domain
+
+Posts can go out from an address at a domain you own, such as
+`news@yourbakery.com`. You add a few DNS records where your domain is managed
+(usually where you bought it), and Keystone checks them for you.
+
+1. In the Blog panel, select **Use your own domain**. If your site is live on
+   a custom domain, it's filled in for you.
+2. Select **Add domain**. Keystone lists the DNS records your domain needs.
+3. Sign in where your domain's DNS is managed, open the DNS settings for your
+   domain, and add each record. Use the copy buttons next to each name and
+   value, and copy them exactly. Some providers call the name **Host**; `@`
+   means the domain itself.
+4. Wait for each record to show **Found**. Keystone checks again on its own
+   every so often while the page is open, and you can select **Check now** at
+   any time. DNS changes usually show up within minutes, and can take up to 48
+   hours.
+
+Some records may already be right, such as a DMARC record your domain already
+has. Those show as **Already set**, and you don't need to change them.
+
+#### Update an existing SPF record
+
+A domain can have only one SPF record (a TXT record on the domain itself that
+starts with `v=spf1`). If your domain already has one, for example because your
+website or email provider added it, Keystone doesn't ask you to add a second
+one. That record shows as **Edit your existing record**, with its **Value now**
+and the value to **Change it to**, which keeps everything already in it and
+adds your newsletter. Edit that record at your DNS provider and replace its
+value with the new one, instead of adding a new record. A second SPF record
+would make email from your domain fail checks.
+
+#### Choose your from address
+
+Once your domain shows **Verified**, choose the part of the address before the
+`@` (`news` unless you change it) and select **Save address**. The Blog panel
+then shows the address posts go out from, such as `news@yourbakery.com`.
+
+A domain shows **Action needed** when another workspace already sends from it,
+or when it publishes a different DKIM key than the one Keystone lists. Check
+that the DKIM record matches the value shown exactly.
+
+To stop sending from your domain, select **Remove domain** and confirm. Posts
+go back to the shared address, if your workspace can use it. To use the domain
+again, you add and verify it from the start. Its DNS records stay at your DNS
+provider until you delete them there.
+
+Each sending domain counts toward your workspace's
+[Herald plan](/products/herald/billing): Herald Free includes 1, and paid
+Herald plans include more. If your plan has no room for another, the Blog panel
+says so.
+
+### Newsletter costs
 
 Emails count toward your workspace's [Herald plan](/products/herald/billing):
 3,000 a month on Herald Free, and 50,000 with Herald Starter.
@@ -338,7 +414,8 @@ Emails count toward your workspace's [Herald plan](/products/herald/billing):
 - **Turn on the blog and choose its store**: members of the site's workspace
   who can edit the site and have a verified email address
 - **Set up the newsletter**: the same members
-- **Email a post to subscribers**: the workspace's owners and admins
+- **Email a post to subscribers, add sender details, send from your own
+  domain, and see or remove subscribers**: the workspace's owners and admins
 - **Publish the site**: follows the usual
   [publishing rules](/products/keystone/publishing)
 
