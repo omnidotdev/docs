@@ -36,3 +36,11 @@ Each zone can carry one or more **rates**. A rate has a name, an estimated deliv
 Only active rates in the matching zone are offered, and only those whose value or weight window the cart satisfies.
 
 Each rate also has a **speed**: **Standard** or **Expedited**. Offer an expedited rate only when your orders can actually ship faster. A store fulfilled by a [supplier](/products/halo/orders#suppliers) that ships every order at one speed, such as Supliful, can't add or turn on an expedited rate, and checkout leaves out any expedited rates and live carrier rates it already has, so a buyer is never charged for a speed that can't be delivered.
+
+## Keystone sites
+
+On a [Keystone](/products/keystone/store#shipping) site that sells from your store, a buyer picks the country an order ships to and one of your rates before paying, so the shipping cost is known when Stripe's checkout page opens. Stripe then asks for the full address, limited to that country, and calculates tax on it.
+
+The countries a buyer can pick are those in your zones that have an active rate, that your [supplier](/products/halo/orders#suppliers) can ship at that rate's speed, that are on your [where you ship](#where-you-ship) list, and that Stripe's checkout accepts. When no country qualifies, buyers can't check out physical products until you add a rate. Halo offers the cheapest eligible rate first and charges exactly the rate the buyer chose; if the rate changes before they pay, they're asked to choose again.
+
+Stripe's checkout page can limit the country but not the state or province. When your list allows only some states of a country, the buyer is told it ships to parts of that country only, and an order to a state outside your list is held back from your supplier, as above, for you to correct or refund.
