@@ -46,6 +46,17 @@ and enter each level's rate and the sales it starts at, for example 10%, then
 15% from $500 of sales. Levels start at $0 and go up. **Use one rate** switches
 back to a single rate.
 
+### Change the rate
+
+A change to the commission rate or levels asks when it **Takes effect on**,
+30 days from today by default, which gives partners the 30 days' notice the
+partner agreement promises. Orders made before that day keep the rate they were
+made under; orders from that day on earn the new one. The day can be today or
+later. Until it arrives, the program shows the scheduled change, and **Cancel
+change** drops it (after confirming). Setting another change replaces the one still
+scheduled. Tell partners about a change yourself: Mantle does not email them
+about it.
+
 Only owners and admins can change the program. Other members see it read-only.
 
 ## Recruit partners
@@ -117,6 +128,8 @@ Select **Add partner** and fill in:
   digits, up to 20 characters. Name it after the partner rather than the
   discount (for example `JANE`), so it keeps working if the discount changes.
 - **Start date**: sales from this day on count.
+- **Last day sales count** (optional): the partner's end date. Orders placed on
+  that day still earn.
 - **Payout method**: how you pay them, for example PayPal. Payment details stay
   outside Mantle.
 - **Tax form**: whether you have their W-9 (or W-8BEN). A payment cannot be
@@ -126,7 +139,9 @@ Select **Add partner** and fill in:
   empty until they sign. Only owners and admins can set it.
   [Send onboarding](#send-onboarding) records it for you.
 - **Custom rate** (optional): a commission rate just for this partner,
-  replacing the program's rate and levels.
+  replacing the program's rate and levels. Changing or removing it later works
+  like [changing the program's rate](#change-the-rate): it takes effect on the
+  day you choose, and earlier orders keep their rate.
 - **Their own Etsy buyer ids** (optional): orders they place themselves are
   held for review instead of earning commission.
 
@@ -333,6 +348,13 @@ Mantle settles refunds on its own when the facts are clear:
   export shows it had no shipping and no sales tax. Otherwise it is held for
   review.
 
+Before a commission is approved, Mantle checks the order once more. With Etsy
+[connected](/products/mantle/channel-orders), it asks Etsy for the order's
+current state; otherwise it uses the order as last synced from Etsy, when there
+is one. A cancelled or fully refunded order is reversed instead of approved, and
+a partly refunded one is held for review. If Etsy cannot be reached, the
+commission is not approved that day and is checked again the next day.
+
 ### Orders held for review
 
 An order is held for review, and earns nothing until someone decides, when:
@@ -358,7 +380,10 @@ To pay a partner, open **Partners**, then **Payouts**:
 
 1. The **Owed** list shows each partner with a balance, their tax form status,
    whether their agreement is signed, and **Pay now** once the balance reaches
-   the program's minimum.
+   the program's minimum. A removed partner, or one past their end date, shows
+   **Final payment** once none of their orders is still on hold or held for
+   review: their remaining balance is paid even below the minimum, as the
+   partner agreement promises.
 2. Pay the partner outside Mantle, then select **Record payment** and enter the
    date, method, and reference (for example a transaction ID). Leave the
    amount empty to pay their whole balance. A balance below the minimum can
@@ -372,7 +397,10 @@ Recording a payment needs three things:
   as US endorsement rules require
 
 A recorded payment marks the commissions it covers as paid, oldest first, and
-emails the partner a statement (see [Emails](#emails)). If a payment was
+emails the partner a statement (see [Emails](#emails)). If the statement could
+not be sent (for example the partner had no email yet), the payment shows
+**Statement not sent** on the partner's page; select **Send statement** to send
+it again. If a payment was
 recorded by mistake, **Void** it from the payment history (after confirming),
 and its commissions return to unpaid.
 
@@ -405,9 +433,14 @@ Mantle sends three emails through the workspace's Herald:
 - **Monthly digest**, on the 1st of each month, to the workspace email in
   Settings: partners ready to pay and what still blocks the rest, agreements
   not signed, orders to review, coupon orders waiting to be imported, Etsy
-  coupons to turn off, and codes used after they stopped earning. In January it
-  also lists the partners paid $600 or more in the previous year, for their
-  1099-NEC forms. A month with nothing to report sends nothing.
+  coupons to turn off, and codes used after they stopped earning. It also lists
+  final payments due to ended partners and payment statements that were not
+  sent, and, while commissions are on hold, asks for an Etsy Orders export
+  covering at least the hold plus 15 days so refunds are imported before those
+  commissions are approved. In January it also lists the partners whose
+  payments in the previous year reached the 1099-NEC threshold for that year
+  ($600 for payments through 2025, $2,000 for payments from 2026), for their
+  forms. A month with nothing to report sends nothing.
 - **Payment statement**, to the partner, each time a payment is recorded: the
   orders it covers (date, order number, sale, rate, and commission) and any paid
   commissions refunded since their previous payment. It goes only to partners
@@ -426,15 +459,23 @@ Mantle tells owners and admins what to fix.
 
 ## Pause or remove a partner
 
-Pausing or removing a partner stops their earning from that day. Orders before
-it still pay out.
-
-- **Pause**: select **Edit** and set the status to **Paused**. Their orders
-  from the day of the pause are held for review as **Partner paused** instead
-  of earning. Setting them back to **Active** ends the pause.
+- **Pause**: select **Edit**, set the status to **Paused**, and say why. The
+  reason is required and shows on the partner's page, so you can tell the
+  partner, as the partner agreement promises. Mantle does not email them. While
+  paused, their orders from the day of the pause are held for review as
+  **Partner paused**, and their pending commissions are held instead of being
+  approved. Nothing is dropped: setting them back to **Active** ends the pause
+  and releases the held commissions to approve as usual, and you decide each
+  held order with **Count** or **Exclude**, or take back a commission with
+  **Reverse**.
 - **Remove**: select **Remove** and confirm. Their end date is set to that day,
-  and orders from then on are not credited. **Bring back** makes them a partner
-  again.
+  which is the last day their sales count: orders placed that day still earn,
+  and orders after it are not credited. They are still paid for earlier orders
+  once those clear the hold (see [Pay partners](#pay-partners)). **Bring back**
+  makes them a partner again.
+
+An end date you set on a partner works the same way: sales on that day still
+count.
 
 Either way, their Etsy coupon is listed to turn off (see below).
 
@@ -452,7 +493,7 @@ partner.
 
 Etsy has no way for Mantle to switch a coupon off, so the Partners page lists
 each Etsy coupon whose code stopped earning: its code was switched off, or its
-partner was paused, removed, or reached their end date. Turn the coupon off in
+partner was paused, removed, or is past their end date. Turn the coupon off in
 Etsy (in **Sales and discounts**), then select **Turned off in Etsy** next to
 it and confirm. The coupon leaves the list.
 
@@ -465,8 +506,9 @@ marked off in Etsy, and again if orders use it after that.
 
 ## How commissions are worked out
 
-- Each sale earns the program's rate (or the partner's custom deal) on its item
-  total after the discount.
+- Each sale earns the program's rate (or the partner's custom deal) in force on
+  its sale date, on its item total after the discount. A rate change never
+  reaches orders made before it took effect.
 - A commission waits through the hold, then is approved (automatically, once a
   day) and can be paid. Approved commissions never change.
 - With levels, only approved sales count toward the next level, and a new
