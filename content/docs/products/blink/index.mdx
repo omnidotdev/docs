@@ -1,0 +1,70 @@
+---
+title: 🔗 Blink
+description: Your bio link, in a blink. Unlimited links, themes, email signups, short links, and QR codes, free to use.
+---
+
+import { ProductOverview } from "@/components/docs";
+import { FaIdCard, FaLink, FaQrcode } from "react-icons/fa";
+
+<ProductOverview
+  tags={[
+    {
+      label: "Link in Bio",
+      icon: <FaIdCard />,
+      className: "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300",
+    },
+    {
+      label: "Short Links",
+      icon: <FaLink />,
+      className: "bg-lime-100 text-lime-800 dark:bg-lime-900/20 dark:text-lime-300",
+    },
+    {
+      label: "QR Codes",
+      icon: <FaQrcode />,
+      className: "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300",
+    },
+  ]}
+  links={[
+    {
+      href: "https://blink.omni.dev",
+      label: "Visit Website",
+      type: "website",
+    },
+  ]}
+  alerts={[
+    {
+      title: "What is Blink?",
+      description:
+        "A link-in-bio page with unlimited links, seven themes, email signups, short links, and QR codes. Free to use, analytics included, with paid plans for custom themes, a custom domain, branding removal, and more short links.",
+    },
+  ]}
+/>
+
+**Omni Blink**, short for *bio link*, puts every place you live online on one page at `blink.omni.dev/@<handle>`. Share it anywhere, and see what people tap with free analytics.
+
+## Why Blink?
+
+- **Unlimited links on every plan**: a clean list by default, or sized tiles with photos and stickers when you want more
+- **Themes**: seven presets free, or a custom theme with your own colors, fonts, backgrounds, and buttons on Pro
+- **Video and music**: YouTube, Vimeo, Spotify, SoundCloud, and Apple Music players right on your page, free on every plan, that load only when a visitor taps play
+- **Email signups**: visitors join your mailing list right from your page, with double opt-in and unsubscribe handled by Herald, where you write to them
+- **Support and shop**: Crystal blocks take donations and sponsorships, and Halo blocks sell your products
+- **Short links and QR codes**: short links to anything you share, and QR codes you can repoint without reprinting
+- **Import**: bring your links over from the link page you use today
+- **Custom domains**: show your page at a domain you own, like `links.yourname.com`, with Pro
+- **Workspaces**: build pages together with your team
+
+<Cards>
+  <Card title="Getting Started" href="/products/blink/getting-started">
+    Claim your page, add links, pick a theme, and share it
+  </Card>
+  <Card title="Custom Domains" href="/products/blink/custom-domains">
+    Show your page at a domain you own, with Pro
+  </Card>
+  <Card title="Pricing" href="/products/blink/pricing">
+    What Free, Pro, and Team include
+  </Card>
+  <Card title="API Reference" href="/products/blink/api">
+    GraphQL endpoint, REST routes, authentication, and rate limits
+  </Card>
+</Cards>

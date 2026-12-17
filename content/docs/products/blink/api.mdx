@@ -1,0 +1,66 @@
+---
+title: API Reference
+description: GraphQL endpoint, REST routes, authentication, and rate limits for the Blink API.
+---
+
+The Blink API exposes a GraphQL endpoint, a few REST routes for public pages, and health probes.
+
+## Base URL
+
+`https://api.blink.omni.dev`
+
+## Authentication
+
+Authenticated requests carry a bearer token from Omni Identity (`identity.omni.dev`) in the `Authorization` header:
+
+```
+Authorization: Bearer <access_token>
+```
+
+Tokens come from the OAuth 2.0 authorization code flow with PKCE. The app handles sign-in and refresh; other clients use the standard Identity flow. Public page reads and the beacon routes need no token.
+
+## GraphQL
+
+Endpoint: `POST /graphql`
+
+Schema introspection is turned off in production. Common operations:
+
+- `profileByUsername(username: String!)`: a public page with its blocks
+- `createProfile`, `updateProfile`, `deleteProfile`: a page's details, including `isIndexable`, whether search engines may list it (on by default)
+- `createTreeNode`, `updateTreeNode`, `deleteTreeNode`: blocks (links, video and music embeds, headers, email signups, Crystal and Halo blocks, nested pages). An embed's `url` must be a YouTube, Vimeo, Spotify, SoundCloud, or Apple Music page in the form the app saves it
+- `shortLinks`, `createShortLink`, `updateShortLink`, `deleteShortLink`: short links, visible only to their owner
+- `emailSignups(profileId)` and `setUpEmailSignups(profileId)`: the workspace's email signup form, which collects into its Herald audience
+- `customDomainSettings(profileId)`, `addCustomDomain(profileId, hostname)`, `checkCustomDomain(profileId)`, `removeCustomDomain(profileId)`: a page's custom domain, its DNS records and status, a DNS check on demand, and removal. Owner only; adding one needs a plan that includes a custom domain, and checks are limited to one every 10 seconds per domain and 20 every 10 minutes per account
+- `previewLinkImport(url: String!)`: reads another link page at a public `https://` address and returns the links on it as `{ links: [{ title, url, platform }] }`, where `platform` names the socials-row icon for a social profile (or is null). Saves nothing. Signed-in users only, 10 per account every 10 minutes
+
+Every write checks your access to the workspace and your plan's limits. Writes that set a page's name or bio, or a block's text, are also checked for content that is not allowed; a refused write fails with the error code `CONTENT_REFUSED` in `extensions.code`, the field in `extensions.field`, and a message naming it.
+
+## REST routes
+
+| Method | Path | Auth | Purpose |
+|--------|------|------|---------|
+| `GET` | `/health`, `/ready` | none | Liveness and readiness probes |
+| `GET` | `/q/:shortCode` | none | Redirects a QR code to its destination and counts the scan |
+| `GET` | `/api/short-links/resolve/:handle/:slug` | none | Returns a short link's destination as `{ url }` and counts the click |
+| `GET` | `/api/sitemap/pages?page=` | none | Lists the pages that allow search engines, as `{ pages: [{ handle, updatedAt }], pageCount }`, 45,000 per page. Feeds `blink.omni.dev/sitemap.xml` |
+| `POST` | `/api/uploads` | bearer | Uploads an avatar or block image (multipart field `file`, JPEG, PNG, WebP, GIF, HEIC, or AVIF, up to 5 MB). The image is re-encoded to WebP with location and camera metadata removed, and `{ url }` is returned |
+| `POST` | `/api/tree-node/:id/click`, `/api/profile/:username/view` | none | Click and view counts |
+| `GET` | `/api/profile/by-username/:username/branding` | none | Whether a page shows the Blink footer |
+| `GET` | `/api/custom-domains/host/:hostname`, `/api/custom-domains/handle/:handle` | none | The page a connected custom domain shows (`{ handle }`), or the domain a page shows at (`{ hostname }`). Cacheable for 60 seconds |
+| `GET` | `/api/entitlements/check?feature=&organizationId=` | bearer | Whether a workspace's plan includes a feature |
+| `GET` | `/api/billing/prices` | none | Blink's plans and prices |
+| `POST` | `/api/ecosystem/support/checkout`, `/api/ecosystem/buy/checkout` | none | Starts a Crystal donation or sponsorship, or a Halo purchase, from a page |
+
+Uploaded images are public at their returned URL, so do not upload anything private.
+
+## Webhooks
+
+The API receives signed webhooks from other Omni services under `/webhooks`: plan changes from billing, workspace membership changes for authorization, and account and workspace deletions from Identity.
+
+## Rate limits
+
+Requests are limited to 100 per minute per client. Uploads and link imports are also limited per account.
+
+## CORS
+
+Browsers can call the API from the Blink app's origins only.
