@@ -124,7 +124,8 @@ its own switch, and both start off. Only owners and admins can change them.
   them from the subscriber list in Keystone or Herald (or delete the list),
   Mantle turns off email consent for your contacts with that address. This
   happens even while **Newsletter subscribers** is off. Removing someone who
-  never confirmed changes nothing.
+  never confirmed changes nothing, and a removal never turns off consent the
+  person gave again after it, such as by subscribing again and confirming.
 - A sign-up that arrives late, after that person's unsubscribe or removal,
   never adds them or turns consent back on. Neither does a sign-up confirmed
   before a consent change made in Mantle. A new subscription confirmed later
