@@ -25,24 +25,24 @@ Fulfill an order by its lines, then mark each fulfillment **shipped** (with an o
 
 Connect a supplier so paid orders are fulfilled through a print-on-demand or dropship provider: **Printful** or **Supliful**. A store has at most one active supplier. When an order is paid, Halo sends its physical items to the supplier and the order moves to **fulfilled**, or to **partially fulfilled** if some of its items are not fulfilled yet (for example, a digital item that has not been delivered). When the supplier ships, Halo marks the fulfillment **shipped** with its tracking number and link.
 
-Connect a supplier with the `upsertFulfillmentConnection` GraphQL mutation; its credentials are encrypted and never returned.
+Connect Supliful from **Settings → Fulfillment**, or any supplier with the `upsertFulfillmentConnection` GraphQL mutation. Credentials are encrypted and never returned. The `storeFulfillmentStatus` query reports which supplier is connected, whether test mode is on, and whether a webhook secret is saved, without returning any secret.
 
-An order whose address is outside [where you ship](/products/halo/shipping#where-you-ship) is held back and not sent. If sending an order fails (for example, a SKU the supplier does not know, or an address it refuses), fix the cause and send the order again with the `submitOrderToSupplier` mutation or the `submit_order_to_supplier` [agent tool](/products/halo/agent). An order the supplier already has is never placed twice.
+Each order's page has a **Supplier** panel showing whether the order was sent, was not sent because the supplier refused it or failed, or is on hold, with the reason. Halo holds an order back when it has no shipping address or its address is outside [where you ship](/products/halo/shipping#where-you-ship) or where the supplier delivers. When an order is not sent or is held, Halo emails your store's order notification address (or its support email when none is set) so it doesn't sit unshipped. Fix the cause (for example, map a variant to its supplier product, or correct the address), then click **Send to supplier again**, or use the `submitOrderToSupplier` mutation or the `submit_order_to_supplier` [agent tool](/products/halo/agent). An order the supplier already has is never placed twice.
 
 ### Supliful
 
-Supliful fulfills supplements and other consumables, shipping to the contiguous United States and Washington, DC only. Orders to any other address are not sent.
+Supliful fulfills supplements and other consumables, shipping to the contiguous United States and Washington, DC only, at one standard speed. Orders to any other address are held, and the store can't offer expedited shipping rates (see [Rates](/products/halo/shipping#rates)).
 
 1. In Supliful, create an API connection and copy its API key.
-2. Give each product variant in Halo the same SKU as its product in Supliful. Each SKU must match exactly one active Supliful product.
-3. In Supliful, add a webhook endpoint pointing at `https://<your Halo API host>/webhooks/supliful/<your store ID>` and copy its signing secret.
-4. Connect Supliful in Halo with `upsertFulfillmentConnection`, passing `provider: "supliful"` and a `supliful` input with the API key, the signing secret (`webhookSecret`), and `testMode`.
+2. In Halo, set each variant's **Supplier product ID** to the ID of its product in Supliful (in **Variants & inventory** on the product, or `supplierProductId` through the API). A variant without one is matched by SKU instead, which works only when its SKU equals exactly one active Supliful product's SKU.
+3. Open **Settings → Fulfillment** in Halo and copy the webhook URL, `https://api.halo.omni.dev/webhooks/supliful/<your store ID>`. In Supliful, add a webhook endpoint with that URL and copy its signing secret.
+4. Back in **Settings → Fulfillment**, enter the API key and the signing secret, keep **Place test orders** checked, and click **Connect Supliful**. Through the API, call `upsertFulfillmentConnection` with `provider: "supliful"` and a `supliful` input with the API key, the signing secret (`webhookSecret`), and `testMode`.
 
 In **test mode**, Halo places Supliful test orders, which are never charged or shipped, so you can check the whole flow first. Turn test mode off to go live: from then on, every paid order is placed with Supliful and charged to your Supliful account right away. Supliful lets you cancel an order for about two hours after it is placed.
 
 ## Returns and refunds
 
-Create a **return request** for some or all of an order's lines with a reason, then approve it to restock the items. Refund a captured payment in full or in part; Halo tracks the cumulative refunded amount so successive refunds can never exceed what was captured.
+Create a **return request** for some or all of an order's lines with a reason, then approve it to restock the items. Refund a captured payment in full or in part from the order's **Payments** section: enter the amount (the full remaining balance by default) and confirm. The refund goes back to the buyer's card through your store's payment account, and cannot be undone. Halo tracks the cumulative refunded amount so successive refunds can never exceed what was captured. A card refund can show as pending in Stripe for a few days, but Halo marks the payment refunded or partially refunded as soon as Stripe accepts it.
 
 ## Order emails
 
