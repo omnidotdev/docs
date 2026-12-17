@@ -109,15 +109,24 @@ its own switch, and both start off. Only owners and admins can change them.
 - A contact is matched by email address within your workspace. When one exists,
   Mantle adds the tag and fills an empty phone, and keeps everything else as it
   was. Otherwise it adds a new contact, while your plan has room for one.
+- When your plan's contact limit is reached, new people are not added, and the
+  setting shows how many were left out. The Free plan holds up to 100 contacts;
+  Pro and Team have no contact limit.
 - A form message is not consent to marketing email, so it never turns on
-  **Email consent**. Only a confirmed newsletter subscription does.
+  **Email consent**. Only a newsletter subscription the person confirmed by
+  email does.
 - When a subscriber unsubscribes from the newsletter, Mantle turns off email
-  consent for your contacts with that address.
+  consent for your contacts with that address. A sign-up confirmed before a
+  later unsubscribe or consent change never turns it back on.
 - Each contact's page shows where they came from, such as "Contact form on
-  Ada's Bakery", with the message they sent.
-- Mantle receives a form's email, name, phone, company, and message. The rest
-  of a submission stays in the site's inbox. A company is linked only when your
-  workspace already has exactly one company with that name.
+  Ada's Bakery", with the message they sent. The message stays in the site's
+  inbox and is shown from there, so deleting it in Keystone removes it from
+  the contact too.
+- Mantle reads a form's email, name, phone, and company to add the sender, only
+  while **Site form messages** is on. The rest of a submission stays in the
+  site's inbox. A company is linked only when your workspace already has
+  exactly one company with that name.
+- A contact you delete is not added back by the same form message or sign-up.
 
 Turning a switch off stops new people from being added. Contacts already added
 stay.
