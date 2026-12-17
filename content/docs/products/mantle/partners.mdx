@@ -62,7 +62,7 @@ Select **Add partner** and fill in:
   outside Mantle.
 - **Tax form**: whether you have their W-9 (or W-8BEN). A payment cannot be
   recorded until it is marked received. [Send onboarding](#send-onboarding)
-  marks it for you once they sign.
+  marks it for you once the agreement is signed and countersigned.
 - **Agreement signed**: the day they signed the partner agreement. Leave it
   empty until they sign. Only owners and admins can set it.
   [Send onboarding](#send-onboarding) records it for you.
@@ -86,7 +86,20 @@ partner one signing request: the program's agreement, followed by a W-9 to fill
 in. Nothing is sent until an owner or admin selects **Send onboarding** on the
 partner's page and confirms. The confirmation names the partner and the email
 it goes to, for example "Signet will email Jane Doe at jane@example.com the
-partner agreement and a W-9 to sign."
+partner agreement and a W-9 to sign. Once they sign, Signet emails you to
+countersign the agreement."
+
+The request is signed in order:
+
+1. The partner signs the agreement and fills in and signs the W-9.
+2. The person who selected **Send onboarding** countersigns the agreement for
+   the company. Their signature line is labeled with the company name from
+   your workspace settings, for example "MatterForge LLC, by Jane Doe". They
+   never sign the W-9.
+
+When it is your turn, Signet emails you its usual request to sign, and the
+partner's **Onboarding** card shows a **Countersign in Signet** link that opens
+the agreement in Signet, signed in as you.
 
 What the partner receives:
 
@@ -95,26 +108,33 @@ What the partner receives:
 - A one-time code by email to confirm it is them before signing.
 - The agreement exactly as the partner page shows it, with their name, code,
   start date, payout method, and any custom deal filled in, ending with a line
-  for their signature and the date.
+  for their signature and the date, followed by the company's countersignature
+  line.
 - The W-9, where they enter their tax ID and sign.
 
 What Mantle records:
 
+- **Not sent**: no request has gone out.
 - **Sent on**: the day the request went out, shown in the partner's
   **Onboarding** card. A partner has at most one request out at a time.
-- **Signed on**: once they finish signing, the agreement is recorded as signed
-  on that day, and the tax form as received.
-- **Tax form on file**: the day the W-9 arrived, with a **View in Signet** link
-  to the signed document. Only members of the workspace can open it in Signet.
+- **Waiting for your countersignature**: the partner has signed, and the
+  agreement waits for the countersignature, with the **Countersign in Signet**
+  link.
+- **Signed on**: once both have signed, the agreement is recorded as signed on
+  that day, and the tax form as received.
+- **Tax form on file**: the day the request was completed, with a **View in
+  Signet** link to the signed document. Only members of the workspace can open
+  it in Signet. The W-9 is recorded only once the agreement is countersigned,
+  since until then the request can still be cancelled or declined.
 
 Mantle never stores the tax ID or anything else entered on the W-9. Those stay
 in Signet.
 
 If the request is cancelled, declined, or expires in Signet before it is
-signed, the card shows **Not sent** again and **Send onboarding** comes back.
-Once they finish, Signet emails them a link to their signed copy, which asks
-for a one-time code before it downloads. Recording the signature sends nothing
-from Mantle.
+signed and countersigned, the card shows **Not sent** again and **Send
+onboarding** comes back. Once both have signed, Signet emails each of you a
+link to the signed copy, which asks the partner for a one-time code before it
+downloads. Recording the signature sends nothing from Mantle.
 
 **Send onboarding** needs an email on the partner's contact and an agreement in
 the program, and every placeholder in the agreement filled in (for example a
