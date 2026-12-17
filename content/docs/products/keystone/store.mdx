@@ -63,6 +63,11 @@ digital product can't go on sale until it has a file. To change it, select
 **Replace file**: people who already bought the product download the new file
 from then on.
 
+Each purchase allows 5 downloads within 30 days of buying, so a bought file
+can't be shared forever. To change a product's download limit or how long its
+link lasts, open the product in Halo. See
+[Download limits and expiry](/products/halo/digital-products#download-limits-and-expiry).
+
 ### Unsaved changes
 
 Changes you haven't saved are kept on your device as you type, so a refresh or
@@ -94,6 +99,22 @@ says **Stripe is checking your details**, and **Finish connecting payments**
 takes you back to Stripe if it needs more from you. Once payments are connected,
 **Payouts in Halo** opens your payout settings. See
 [Payments](/products/halo/payments) in the Halo docs.
+
+### Test mode
+
+Your Halo store has a [test mode](/products/halo/payments#test-mode) for trying
+checkout end to end with no real payment. Once your site is published, the
+Store view shows a **Test mode** label while it's on, and your site shows a
+**Test mode: no real payments** note above its products and beside its buy
+buttons. **Turn it off in Halo** opens the setting. Turn test mode off before
+you take real orders.
+
+### New-order emails
+
+Halo emails you about each new order once your store has an address for it. In
+the Store view's Payments section, **Store settings in Halo** opens your
+store's settings, where you add your address under **Order notifications**. See
+[Order emails](/products/halo/orders#order-emails).
 
 ## Put products on sale
 
@@ -130,14 +151,17 @@ as a hosted site. In the builder's preview the grid shows your products, but
 Selecting **Buy now** opens a secure checkout hosted by Halo and Stripe, where
 the buyer enters their details and pays. Afterward they return to the page of
 your site they started from, at your site's own address or its connected
-[custom domain](/products/keystone/publishing#custom-domains).
+[custom domain](/products/keystone/publishing#custom-domains), and see a
+thank-you message saying their receipt is on its way.
 
 Checkout doesn't add shipping costs yet, so include shipping in the price of a
 physical product. Tax is calculated at checkout as set up in your Halo store.
 
-Each buyer gets a receipt by email, and you get a copy of each order. For a
-digital product, the receipt has a link to a download page, where the buyer
-downloads the file. See [Digital Products](/products/halo/digital-products).
+Each buyer gets a receipt by email, and you get an email for each order once
+your store has a [new-order email address](#new-order-emails). For a digital
+product, the receipt has a link to a download page, where the buyer downloads
+the file, up to 5 times within 30 days. See
+[Digital Products](/products/halo/digital-products).
 
 ## Limits
 
