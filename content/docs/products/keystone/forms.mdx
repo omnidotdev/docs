@@ -77,6 +77,18 @@ If a notification email fails to send, Keystone tries again a few times over the
 next hour, then waits until new submissions arrive. Submissions always reach the
 inbox, whether or not the email does.
 
+## Keep senders in Mantle
+
+[Mantle](/products/mantle) can add the people who send your forms to your
+workspace's contacts, tagged `website`. The message stays in the site's inbox,
+and the contact's page in Mantle shows it from there. Turn on
+**Site form messages** under
+[Add people from Keystone](/products/mantle/workspace-settings#add-people-from-keystone)
+in Mantle's Workspace settings, or select **Also keep these people in Mantle**
+in a site's inbox. Only messages from your published site are added, never
+from a preview link, and only those with an email address. A form message does
+not give consent to marketing email.
+
 ## Limits and spam protection
 
 - Each form carries a hidden field that people never see. Bots that fill it in
@@ -94,5 +106,11 @@ inbox, whether or not the email does.
 Omni stores your visitors' submissions on your behalf: you decide what your
 forms ask and what you do with the answers, so tell your visitors how you will
 use them. Submissions are kept until you delete them, and deleting a site
-deletes its submissions. See the [Privacy Policy](https://omni.dev/legal/privacy)
+deletes its submissions. When your workspace turns on
+[Keep senders in Mantle](#keep-senders-in-mantle), a new sender's email, name,
+and phone are also kept in your workspace's Mantle contacts until you delete
+them there. A sender who is already a contact only gains the `website` tag and,
+if the contact had none, the phone. A contact is linked to a company only when
+your workspace already has exactly one company with the name they entered. Their message stays only in the inbox, so deleting a
+submission removes it from Mantle too. See the [Privacy Policy](https://omni.dev/legal/privacy)
 and [Terms of Service](https://omni.dev/legal/terms).

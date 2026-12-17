@@ -1,12 +1,12 @@
 ---
 title: Workspace settings
-description: Business details, branding, your plan, modules, fields, document numbering, and email sending
+description: Business details, branding, your plan, modules, fields, people from Keystone, document numbering, and email sending
 ---
 
 Open **Settings** from the bottom of the sidebar (or from the
 [command palette](/products/mantle/keyboard-shortcuts)). Settings covers the
-workspace profile, your plan, standard and custom fields, document numbering,
-and email. All of them apply to the whole workspace.
+workspace profile, your plan, standard and custom fields, people from
+Keystone, document numbering, and email. All of them apply to the whole workspace.
 
 Only workspace owners and admins can change workspace settings, including the
 profile, fields, document numbering, and email. Other members see them
@@ -98,6 +98,50 @@ reappear if the field is turned back on.
 Owners and admins add fields to contacts and companies here, such as a
 qualification select or a budget number. See
 [custom fields](/products/mantle/people#custom-fields).
+
+## Add people from Keystone
+
+If your workspace builds sites with [Keystone](/products/keystone), Mantle can
+keep the people who reach you through them in your contacts. Each source has
+its own switch, and both start off. Only owners and admins can change them.
+
+| Switch | Who is added | Tag | Email consent |
+| --- | --- | --- | --- |
+| Site form messages | Visitors who send a [form](/products/keystone/forms) on one of your published sites | `website` | No |
+| Newsletter subscribers | People who confirm a subscription to your [Keystone newsletter](/products/keystone/blog#newsletter) | `newsletter` | Yes |
+
+- A contact is matched by email address within your workspace. When one exists,
+  Mantle adds the tag and fills an empty phone, and keeps everything else as it
+  was, including the name. Otherwise it adds a new contact with the email,
+  name, and phone, while your plan has room for one.
+- When your plan's contact limit is reached, new people are not added, and the
+  setting shows how many were left out. The Free plan holds up to 100 contacts;
+  Pro and Team have no contact limit.
+- A form message is not consent to marketing email, so it never turns on
+  **Email consent**. Only a newsletter subscription the person confirmed by
+  email does.
+- When a confirmed subscriber unsubscribes from the newsletter, or you remove
+  them from the subscriber list in Keystone or Herald (or delete the list),
+  Mantle turns off email consent for your contacts with that address. This
+  happens even while **Newsletter subscribers** is off. Removing someone who
+  never confirmed changes nothing, and a removal never turns off consent the
+  person gave again after it, such as by subscribing again and confirming.
+- A sign-up that arrives late, after that person's unsubscribe or removal,
+  never adds them or turns consent back on. Neither does a sign-up confirmed
+  before a consent change made in Mantle. A new subscription confirmed later
+  does count.
+- Each contact's page shows where they came from, such as "Contact form on
+  Ada's Bakery", with the message they sent. The message stays in the site's
+  inbox and is shown from there, so deleting it in Keystone removes it from
+  the contact too.
+- Mantle reads a form's email, name, phone, and company to add the sender, only
+  while **Site form messages** is on. The rest of a submission stays in the
+  site's inbox. A company is linked only when your workspace already has
+  exactly one company with that name; Mantle never creates one.
+- A contact you delete is not added back by the same form message or sign-up.
+
+Turning a switch off stops new people from being added. Contacts already added
+stay.
 
 ## Document numbering
 
