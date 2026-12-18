@@ -38,12 +38,12 @@ A failed check blocks the run and exits with code 3. The report stays in place
 with the failures listed under a Failures heading. Fix the cause, then re-run:
 
 ```bash
-can-opener audit <run>
+can audit <run>
 ```
 
 ## Sign-off binding
 
-A person signs the report with `can-opener sign-off`. The signature stores the
+A person signs the report with `can sign-off`. The signature stores the
 name, the time, and the report hash. A signature only holds while nothing it
 covers has changed: the report, its listed artifacts, the rebuild folder, and the
 rendered `REPORT.md` and `PROVENANCE.md` are hashed again. Any change after the

@@ -10,7 +10,7 @@ attestations, the review, or the sign-off.
 ## Terms
 
 Every command except `terms` needs accepted terms. In a terminal, the first run
-shows them and asks. Elsewhere, run `can-opener terms --accept`. See
+shows them and asks. Elsewhere, run `can terms --accept`. See
 [Responsible Use](/docs/products/can-opener/responsible-use).
 
 ## Attestations
@@ -39,8 +39,8 @@ shows them and asks for your name to approve. Without a terminal, the run stops
 with exit code 4:
 
 ```bash
-can-opener review <run>
-can-opener resume <run>
+can review <run>
+can resume <run>
 ```
 
 `--yes-review` skips this review only for targets whose license was detected as
@@ -52,8 +52,8 @@ After the audit passes, you type your name to sign the provenance report, or pas
 `--sign-off <NAME>`. Without a name, the run stops with exit code 4:
 
 ```bash
-can-opener sign-off <run> --name "Your Name"
-can-opener resume <run>
+can sign-off <run> --name "Your Name"
+can resume <run>
 ```
 
 See [Audit and Provenance](/docs/products/can-opener/audit-and-provenance) for

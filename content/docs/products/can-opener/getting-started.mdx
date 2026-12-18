@@ -3,11 +3,11 @@ title: Getting Started
 description: Install Can Opener and run your first rebuild
 ---
 
-This walkthrough installs the CLI, accepts the terms, and runs a first rebuild.
+This walkthrough installs the CLI, accepts the terms, and runs a first rebuild with `can open`.
 
 ## 1. Install the CLI
 
-Install from crates.io:
+Install from crates.io. Every package installs the `can` command:
 
 ```bash
 cargo install can-opener
@@ -27,7 +27,7 @@ To build from source, install Rust 1.88+ and a C compiler, then:
 git clone https://github.com/omnidotdev/can-opener
 cd can-opener
 cargo build --release
-# binary is at target/release/can-opener
+# binary is at target/release/can
 ```
 
 ## 2. Check the prerequisites
@@ -60,18 +60,18 @@ a model. Cost figures in the output are rough estimates.
 Every command except `terms` requires accepted terms. Read them and accept:
 
 ```bash
-can-opener terms
-can-opener terms --accept
+can terms
+can terms --accept
 ```
 
 In a terminal, the first run also shows the terms and asks. The full terms are at
 [omni.dev/legal/can-opener](https://omni.dev/legal/can-opener). A new terms
 version must be accepted again.
 
-## 5. Run your first rebuild
+## 5. Open your first target
 
 ```bash
-can-opener rebuild https://github.com/acme/widget --name gizmo
+can open https://github.com/acme/widget --name gizmo
 ```
 
 The `--name` flag is required, and the new name must differ from the original's
@@ -86,10 +86,10 @@ When the run completes, the rebuild is in the run folder under
 `.can-opener/runs/<run>/build/`. Check progress at any time with:
 
 ```bash
-can-opener status
+can status
 ```
 
-Press Ctrl-C to stop. The run stays resumable with `can-opener resume <run>`.
+Press Ctrl-C to stop. The run stays resumable with `can resume <run>`.
 
 ## Next Steps
 

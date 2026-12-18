@@ -11,7 +11,7 @@ omitted.
 
 | Command | Description |
 | --- | --- |
-| `rebuild <TARGET> --name <NAME>` | Run every stage |
+| `open <TARGET> --name <NAME>` | Run every stage |
 | `resume [RUN_ID]` | Continue the latest or given run from its next stage |
 | `status [RUN_ID]` | Show stages done, stack, parity, audit result, sign-off, and token use |
 | `scout <TARGET>` | Look up license and open alternatives only |
@@ -24,7 +24,7 @@ omitted.
 A standalone audit of two arbitrary trees is not supported. `audit` re-runs the
 audit for an existing run.
 
-## Setup flags (`rebuild`, `spec`)
+## Setup flags (`open`, `spec`)
 
 | Flag | Description |
 | --- | --- |
@@ -41,14 +41,14 @@ access, and make hosted dependencies self-hostable.
 
 | Flag | Applies to | Description |
 | --- | --- | --- |
-| `--stop-after <STAGE>` | `rebuild`, `resume` | Stop after `scout`, `study`, `filter`, `build`, or `verify` |
-| `--sign-off <NAME>` | `rebuild`, `resume` | Sign off the report with this name once the audit passes |
-| `--yes` | `rebuild`, `spec`, `resume` | Accept defaults for the pickers. Never skips terms, attestations, review, or sign-off |
-| `--yes-review` | `rebuild`, `spec`, `resume` | Skip review for targets whose license was detected as closed |
-| `--attest` | `rebuild`, `spec`, `resume` | Confirm the standard attestation without a prompt (the text is printed) |
-| `--attest-open-source` | `rebuild`, `spec`, `resume` | Confirm the open source target attestation without a prompt |
+| `--stop-after <STAGE>` | `open`, `resume` | Stop after `scout`, `study`, `filter`, `build`, or `verify` |
+| `--sign-off <NAME>` | `open`, `resume` | Sign off the report with this name once the audit passes |
+| `--yes` | `open`, `spec`, `resume` | Accept defaults for the pickers. Never skips terms, attestations, review, or sign-off |
+| `--yes-review` | `open`, `spec`, `resume` | Skip review for targets whose license was detected as closed |
+| `--attest` | `open`, `spec`, `resume` | Confirm the standard attestation without a prompt (the text is printed) |
+| `--attest-open-source` | `open`, `spec`, `resume` | Confirm the open source target attestation without a prompt |
 
-## Model flags (`rebuild`, `spec`)
+## Model flags (`open`, `spec`)
 
 | Flag | Description |
 | --- | --- |
@@ -73,6 +73,6 @@ Credentials come from `SYNAPSE_API_KEY`, `ANTHROPIC_API_KEY`, or
 
 ## Interrupting
 
-Press Ctrl-C to stop. The run stays resumable with `can-opener resume <run>`. The
+Press Ctrl-C to stop. The run stays resumable with `can resume <run>`. The
 sandbox containers and network of the run are removed on a best-effort basis, and
 a second Ctrl-C exits at once.
