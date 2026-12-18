@@ -1,0 +1,57 @@
+---
+title: How It Works
+description: The clean-room wall, what each stage sees, and the run folder layout
+---
+
+Can-Opener separates studying the original from writing the rebuild. Each stage
+is a separate step with its own inputs, and the only thing that crosses from
+study to build is a filtered spec.
+
+## What each stage sees and writes
+
+| Stage | Sees | Writes |
+| --- | --- | --- |
+| **Scout** | The target's location and license files | A report with the detected license and open alternatives (no model is used) |
+| **Study** | The original: source, or public pages of a web app | A raw behavior spec, in its own words |
+| **Filter** | Only the raw spec text, never the source, pages, or screenshots | The clean spec |
+| **Build** | Only the clean spec, the chosen stack, and your options | The rebuild, written in a sandbox |
+| **Verify** | The clean spec, the rebuild, and (for web targets) the original | Scenarios and a parity report |
+| **Audit** | The rebuild and the study material | The provenance report (no model is used) |
+
+## The wall
+
+- **Study** describes behavior in its own words. It does not write the rebuild.
+- **Filter** is a separate agent from Study. It rewrites the raw spec so that no code, copied text, names, or code structure crosses over. Deterministic leak checks then gate the stage: any findings go back to the same agent for up to three fix rounds, and the stage is done only when the checks pass.
+- **Build** is a fresh agent. It never receives the target, the study folder, the raw spec, or any name or location of the original.
+- **Verify** scenarios are written by a fresh agent that reads only the clean spec.
+
+## Web targets
+
+Web targets are studied logged out. Study stays on the target's domain, honors
+`robots.txt`, refuses login, payment, and account paths, and never types into
+password or card fields. Logged-in study is not supported in this version.
+
+## The run folder
+
+Every run lives in `.can-opener/runs/<run>/`, under the current directory or the
+folder given with `--out`. The run id is a UTC timestamp plus four hex
+characters, for example `20261217-153000-a1b2`.
+
+| Path | Contents |
+| --- | --- |
+| `state.json` | Run state: target, options, finished stages, attestations, sign-off |
+| `scout/` | Scout report |
+| `study/` | Study material, including the raw spec |
+| `spec/` | The clean spec written by Filter |
+| `filter/` | Filter working files: leak check report and reviewer notes |
+| `stack/` | The resolved build stack |
+| `build/` | The rebuild |
+| `verify/` | Scenarios, `parity.json`, and `importer.json` when a sample export is used |
+| `audit/` | `report.json` and `REPORT.md` |
+| `transcripts/` | Model transcripts |
+
+## Resuming
+
+Runs resume from the first stage not yet finished with `can-opener resume`.
+Rerunning an earlier stage marks the later stages as not finished, and clears any
+sign-off, because their output is stale.

@@ -1,0 +1,55 @@
+---
+title: Verify
+description: Check that the rebuild behaves like the original
+---
+
+Verify checks the rebuild against behavior scenarios. A fresh agent reads only the
+clean spec and writes the scenarios. A runner plays them against the rebuild and,
+for web targets, against the original. The result is `verify/parity.json`.
+
+## Where the rebuild runs
+
+The rebuild runs inside the build sandbox, never on the host. Its HTTP scenarios
+run from inside the sandbox too. Page (browser) steps are not run against the
+rebuild: they are recorded as skipped and counted separately.
+
+## The headline
+
+Scenarios that ran on the rebuild fall into these groups:
+
+- **Compared match**: passes on the rebuild and on the original, so the two were compared.
+- **Spec only**: passes on the rebuild, and the original was skipped, so it holds the spec and nothing was compared.
+- **Not checkable**: could not run on the rebuild.
+- The rest ran on the rebuild and failed, or passed there while failing on the original.
+
+The headline reads "X of Y checked behaviors match the original; Z follow the
+spec only; U not checkable". The last two clauses are left out when zero. Check it
+with `can-opener status`.
+
+## Failing scenarios
+
+Failing rebuild scenarios go back to a Build agent for up to three fix rounds. The
+agent is told only what the rebuild did. A scenario that fails on the original
+probably encodes a wrong expectation, so it is not sent as a fix task.
+
+## The original is read only
+
+For web targets, the original is a live site owned by someone else. Verify treats
+it as read only:
+
+- Only GET requests are sent.
+- A scenario with a form-filling step runs on the rebuild only.
+- A click on anything that could submit a form or run a script is refused.
+- Redirects are not followed.
+- The target's domain only, honoring `robots.txt`, at one request or navigation per second.
+- Login, payment, and account paths are refused.
+- One run sends at most 150 requests, unless the run options set a different limit.
+
+Repository targets run the rebuild's tests, mapped to features, plus any HTTP
+scenarios the rebuild can serve. The original is not run.
+
+## Data importer
+
+When you pass `--sample-export <FILE>`, a sample data export from the original,
+Build writes an importer, and Verify loads the sample with it in a separate
+sandbox. The result is `verify/importer.json`.

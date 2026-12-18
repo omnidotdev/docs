@@ -1,0 +1,52 @@
+---
+title: Audit and Provenance
+description: The final checks and the report you sign
+---
+
+The Audit stage is deterministic and uses no model. It compares the rebuild with
+the original study material, gathers what the earlier stages recorded, and writes
+the provenance report.
+
+## What the audit checks
+
+- **Code clones**: Source is normalized and fingerprinted, and shared stretches between the original and the rebuild are compared token by token.
+- **Shared text**: Long runs of text shared with the original.
+- **Images**: Raster images are compared by perceptual hash.
+- **Names**: The original's names, and planted marker strings, must not appear in the rebuild.
+- **Dependencies**: The rebuild must not depend on the package it reimplements.
+- **Coverage**: A rebuild file that cannot be checked is recorded and fails the audit.
+
+## The report
+
+The audit writes two files in `audit/`:
+
+- `report.json`, with everything, including the full target.
+- `REPORT.md`, the readable form, opening with a disclaimer.
+
+A passing report is copied into the rebuild as `PROVENANCE.md`. The Markdown
+shows the original's names as `[name]` and quotes no more than six tokens of the
+original's text, so it can ship with the rebuild. It records the target, the
+attestations, the model turns of each stage as hashes, the filter and build
+summaries, the parity headline, and the artifacts it covers.
+
+The report states it records the process used. It is not legal advice and does
+not guarantee the absence of infringement.
+
+## Failed audits
+
+A failed check blocks the run and exits with code 3. The report stays in place
+with the failures listed under a Failures heading. Fix the cause, then re-run:
+
+```bash
+can-opener audit <run>
+```
+
+## Sign-off binding
+
+A person signs the report with `can-opener sign-off`. The signature stores the
+name, the time, and the report hash. A signature only holds while nothing it
+covers has changed: the report, its listed artifacts, the rebuild folder, and the
+rendered `REPORT.md` and `PROVENANCE.md` are hashed again. Any change after the
+audit is refused, and a new audit clears the earlier sign-off.
+
+A run is complete when every stage is done and a valid sign-off is in place.

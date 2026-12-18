@@ -1,0 +1,53 @@
+---
+title: Responsible Use
+description: What Can-Opener is for, what it blocks, and who is responsible
+---
+
+Can-Opener helps you own your tools. You are responsible for choosing targets you
+may study and for how you use the output.
+
+<Callout type="warn">
+  Can-Opener is not legal advice and does not guarantee that a rebuild is free of
+  infringement. The provenance report records the process used, nothing more.
+</Callout>
+
+## Terms
+
+The full terms are at [omni.dev/legal/can-opener](https://omni.dev/legal/can-opener).
+You must accept them before any command other than `terms` runs, and again when a
+new terms version is published. This page summarizes how the tool behaves, and the
+terms govern.
+
+## Prohibited uses
+
+The standard attestation, which every run records, states that you will not:
+
+- Bypass DRM, license checks, paywalls, or access controls.
+- Use the original's name, logos, or other trademarks.
+
+It also states that you have the right to study the target and to use what you
+build, and that you are solely responsible for how you use the output.
+
+For a target that is already open source, an additional attestation confirms you
+reviewed the existing project and its forks.
+
+## Safeguards
+
+- **Terms and attestations** are required before Study, and recorded in the run.
+- **Logged out only**: Web targets are studied without an account. Logged-in study is not supported in this version.
+- **Login and checkout blocking**: Study and Verify refuse login-like, payment, checkout, and account paths, never type into password or card fields, and submit nothing from a page with a password field.
+- **robots.txt**: Honored for web targets. When it cannot be read, Can-Opener stays out.
+- **Rate limit and scope**: One request or navigation per second, on the target's domain only.
+- **Read-only original**: Verify only sends GET requests to the original, with a cap on requests per run.
+- **A new name**: The rebuild's name must differ from the original's names, and the audit checks for them.
+- **Clean-room separation**: The builder never sees the original. See [How It Works](/docs/products/can-opener/how-it-works).
+- **A human signs**: A person reviews flagged items and signs the provenance report.
+
+## Disclaimers in the output
+
+Every rebuild ships with a README disclaimer and a notice stating that it is an
+independent reimplementation, not affiliated with, endorsed by, or derived from
+the source code of any other product, and provided as is without warranty. Every
+audit report opens with the same position: AI-assisted, not legal advice, no
+guarantee of the absence of infringement, and the user who ran the process is
+responsible for its use.
