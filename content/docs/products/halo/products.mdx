@@ -27,7 +27,7 @@ Set a price per variant in your store's currency, with an optional compare-at pr
 
 ## Inventory
 
-Track stock per variant. Each inventory item records whether the variant requires shipping, its weight, cost, origin country, and HS code (used for shipping and customs), and holds an available, reserved, and incoming quantity per location. Stock is reserved when an order is confirmed and released if the order is cancelled.
+Track stock per variant. Each inventory item records whether the variant requires shipping, its weight, cost, origin country, and HS code (used for shipping and customs), and holds an available, reserved, and incoming quantity per location. Stock is reserved when a buyer starts checkout and released if the order is cancelled, including a checkout left unpaid. Cancelling a partly fulfilled order releases only the units not yet fulfilled.
 
 Stock tracking is optional per variant. A tracked variant cannot be bought once its available stock reaches 0. An untracked variant has no stock count and is always purchasable, which suits products a supplier ships to order and digital products. Turn tracking on or off with **Track stock** on each variant in **Variants & inventory**; turning it off clears the saved count.
 
