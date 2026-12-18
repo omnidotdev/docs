@@ -52,12 +52,12 @@ access, and make hosted dependencies self-hostable.
 
 | Flag | Description |
 | --- | --- |
-| `--provider <NAME>` | `anthropic` (default), `synapse`, or `openai-compatible` |
-| `--base-url <URL>` | API base URL. Required for `synapse` and `openai-compatible`. No username, password, or query string |
+| `--provider <NAME>` | `synapse`, `anthropic`, or `openai-compatible`. Default: `synapse` when `SYNAPSE_API_KEY` is set, otherwise `anthropic` |
+| `--base-url <URL>` | API base URL. Defaults to the provider's own address; required for `openai-compatible`. No username, password, or query string |
 | `--model <ID>` | Model id. Default `claude-opus-5-5` |
 | `--no-fallbacks` | Turn off server-side fallbacks |
 
-Credentials come from `ANTHROPIC_API_KEY`, `SYNAPSE_API_KEY`, or
+Credentials come from `SYNAPSE_API_KEY`, `ANTHROPIC_API_KEY`, or
 `OPENAI_API_KEY`, never from a flag.
 
 ## Exit codes

@@ -41,17 +41,19 @@ Can-Opener reads model credentials from the environment only, never from a flag
 or file.
 
 ```bash
-export ANTHROPIC_API_KEY=...
+export SYNAPSE_API_KEY=...      # an Omni Synapse key
+# or
+export ANTHROPIC_API_KEY=...    # your own Anthropic key
 ```
 
 | Provider (`--provider`) | Environment variable |
 | --- | --- |
-| `anthropic` (default) | `ANTHROPIC_API_KEY` |
-| `synapse` | `SYNAPSE_API_KEY` |
+| `synapse` (default when `SYNAPSE_API_KEY` is set) | `SYNAPSE_API_KEY` |
+| `anthropic` (default otherwise) | `ANTHROPIC_API_KEY` |
 | `openai-compatible` | `OPENAI_API_KEY` |
 
-The `synapse` and `openai-compatible` providers also need `--base-url`. Use
-`--model` to pick a model. Cost figures in the output are rough estimates.
+The `openai-compatible` provider also needs `--base-url`. Use `--model` to pick
+a model. Cost figures in the output are rough estimates.
 
 ## 4. Accept the terms
 
