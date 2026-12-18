@@ -17,7 +17,18 @@ Every product counts toward your plan's product limit, archived and draft ones i
 
 Products added from a [Keystone](/products/keystone/store) site's Store view (coming soon) are products of this store, so they appear here, and changes made in either place show in both.
 
-Add **options** (for example Size and Color) and Halo tracks a **variant** for each combination, with its own SKU and barcode. A variant can also carry a **Supplier product ID**, the ID of the matching product at your supplier, which orders sent to the supplier use instead of the SKU (see [Suppliers](/products/halo/orders#suppliers)).
+Add **options** (for example Size and Color) and Halo tracks a **variant** for each combination, with its own SKU and barcode.
+
+Each variant is linked to its value for every option, so the size and color pickers on a Keystone site (coming soon) always match the right variant. When you change a product's options from a [Keystone](/products/keystone/store#sizes-and-colors) site (coming soon), Halo keeps that link:
+
+- Renaming a value keeps its variants' prices, stock, images, and supplier link.
+- Adding an option gives every existing variant its first value, so their prices and stock carry over.
+- Removing a value archives its variants while any order, cart, or subscription points at them, so order history keeps their names, and deletes the rest. Archived variants are hidden from shoppers.
+- Removing an option keeps one live variant for each combination that remains, with its price and stock, and archives the others.
+
+From a Keystone site (coming soon), a variant can also be taken off sale on its own, which hides it from shoppers and refuses it at checkout until it's offered again. A product can have up to 3 options, 50 values per option, and 100 variants, on every plan. Variants don't count toward the product limit.
+
+A variant can also carry a **Supplier product ID**, the ID of the matching product at your supplier, which orders sent to the supplier use instead of the SKU (see [Suppliers](/products/halo/orders#suppliers)).
 
 Set a product's **Tax code** to tell Stripe Tax what kind of product it is; leave it blank to use the store default (see [Tax codes](/products/halo/tax#tax-codes)).
 

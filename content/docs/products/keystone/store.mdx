@@ -42,11 +42,9 @@ can't open its store.
 5. Select **Save draft** to keep working on it later, or **Put on sale** to
    sell it right away.
 
-Each product has one version for now, with no sizes or colors to choose from.
-
 ### Stock
 
-For a physical product, select **Track stock** and enter the **Quantity** you
+For a physical product without sizes or colors, select **Track stock** and enter the **Quantity** you
 have. Each sale counts it down, and the product shows as **Sold out** on your
 site when it reaches 0. Without tracking, the product can always be bought.
 
@@ -85,6 +83,64 @@ finishes: a file is added to the product, and an image is kept with your unsaved
 changes. If a new product can't be saved, for example at your plan's product
 limit, Keystone says its file wasn't uploaded and why. Reloading or closing the
 page stops an upload, so your browser asks first.
+
+## Sizes and colors
+
+A physical product can come in sizes, colors, or any other choice, each with its
+own price, stock, and image. Digital products have one version.
+
+1. Open the product and find **Sizes and colors**.
+2. Add an option: **Size**, **Color**, or a name of your own. A product can have
+   up to 3 options.
+3. Add its values, for example S, M, and L. **Add standard sizes** fills in XS
+   to 3XL. Use the arrows to change their order, or select a value to rename it.
+4. Select **Save sizes and colors**, or **Discard changes** to go back to the
+   saved ones. Until then, **Save draft** and **Put on sale** wait. For a
+   product already on sale, **Take off sale** waits too, while **Save changes**
+   still saves its other fields.
+
+Keystone makes a **version** for each combination, such as Black / M. A product
+can have up to 100 versions, and an option up to 50 values. Sizes and colors
+don't count as extra products toward your plan's product limit.
+
+Renaming a value keeps its versions' prices, stock, and images. Removing a value
+takes its versions off your site, after you confirm. Past orders keep them.
+
+### Versions
+
+Once the options are saved, the **Versions** grid lists every version. With two
+options it's a table, with colors (or the first option) as rows and the other
+option as columns. For each version, set:
+
+- **Price** in your store's currency. **Set price for all** on a row or column
+  fills in the whole row or column.
+- **Track stock** and the quantity on hand, as for a product without options.
+- An **image** from the product's images, shown when a buyer picks that version.
+  **Set image for all** on a color's row gives every size that color's photo.
+- **Offered**: turn it off for a combination you don't sell. It comes off your
+  site, and you can offer it again later.
+
+Changes in the grid save with **Save draft** or **Put on sale**, or with **Save
+changes** for a product already on sale. A product with options goes on sale
+only when every version you offer has a price.
+
+## Shipping
+
+Buyers pay for shipping at checkout, at the rates you set in Halo. The Store
+view's **Shipping** card shows your shipping zones and rates and how many
+countries you ship to. Select **Set up shipping in Halo** (or **Edit in Halo**)
+to change them: see [Shipping](/products/halo/shipping) in the Halo docs.
+
+Buyers can't check out physical products until at least one country
+qualifies, meaning one of your rates covers it. The Store view's checklist
+shows **Set up shipping** only when your store has a physical product, and the
+step is ready once at least one country qualifies.
+
+When a buyer checks out a physical product, they choose the country it ships
+to and one of your rates for that country before paying. Your site offers the
+countries your rates cover. If you ship to only some states or provinces of a
+country, the buyer sees that it ships to parts of that country only. Taxes are
+calculated at checkout on the address the buyer enters.
 
 ## Connect payments
 
@@ -137,26 +193,61 @@ the AI to add it to your home page (this uses
 "add a shop page with my products", or add the **Store products** block from
 [Point and edit](/products/keystone/point-and-edit#add-a-block) with no credits.
 
-The grid shows the products on sale, each with its first image, price, and a
-**Buy now** button, and updates as you change products, with no republish
-needed. Products that are sold out show a disabled **Sold out** button.
+The grid shows the products on sale, each with its first image and price (or
+its price range when versions cost different amounts), and updates as you
+change products, with no republish needed. Each card has a button:
+
+- **Buy** for a digital product.
+- **Add to cart** for a physical product without options.
+- **Choose options** for a product with sizes or colors, which opens its details.
+- **Subscribe** for a subscription.
+- A disabled **Sold out** when nothing can be bought.
+
+Selecting a product's image or title opens its details: its images, price,
+description, a choice for each option, the quantity, and **Add to cart** and
+**Buy now**. A size or color that's sold out can't be picked. On a page about
+one product, the **Product details** block shows the same details on the page
+itself.
+
+### Cart button
+
+A site with products should have a cart button in its header. A **Product
+details** block counts as one, since it carries its own cart. While a site has
+neither, the
+[follow-up suggestions](/products/keystone/preview#follow-up-suggestions) offer
+**Add a cart button**, which adds one to the header of every page. You can
+also add the **Cart button** block to a page from
+[Point and edit](/products/keystone/point-and-edit#add-a-block). The button
+shows how many items are in the cart and opens it.
 
 ## Publish your site
 
 Buyers can check out once your site is [published](/products/keystone/publishing)
-as a hosted site. In the builder's preview the grid shows your products, but
-**Buy now** says checkout opens once the site is published.
+as a hosted site. In the builder's preview the grid and product details show
+your products, but the cart and checkout open only once the site is published.
 
-## How buyers check out
+## Cart and checkout
 
-Selecting **Buy now** opens a secure checkout hosted by Halo and Stripe, where
-the buyer enters their details and pays. Afterward they return to the page of
-your site they started from, at your site's own address or its connected
+Buyers add products to the cart and check out once, or select **Buy now** to buy
+one product on its own. The cart shows each item, its quantity, and the
+subtotal. For physical items, the buyer chooses where to ship and a shipping
+rate, and the cart shows the shipping cost. A subscription is always bought on
+its own, never in the cart.
+
+If a price changes after an item is added, the cart shows the new price, which
+is what the buyer pays. An item that comes off sale shows **No longer
+available** and has to be removed before checkout.
+
+Checkout opens a secure page hosted by Halo and Stripe, where the buyer enters
+their details and pays. Afterward they return to the page of your site they
+started from, at your site's own address or its connected
 [custom domain](/products/keystone/publishing#custom-domains), and see a
-thank-you message saying their receipt is on its way.
+thank-you message saying their receipt is on its way. If they cancel, their
+cart is kept.
 
-Checkout doesn't add shipping costs yet, so include shipping in the price of a
-physical product. Tax is calculated at checkout as set up in your Halo store.
+Tax is calculated at checkout as set up in your Halo store. The cart works only
+on your published site. An unfinished cart is kept for 30 days after it last
+changed, then deleted.
 
 Each buyer gets a receipt by email, and you get an email for each order once
 your store has a [new-order email address](#new-order-emails). For a digital
@@ -174,12 +265,16 @@ Stripe's own card processing fees:
 | Products in the store | Up to 25 | Unlimited |
 | Halo fee per order | 2% | 1% |
 | Largest digital file | 20 MB | 50 MB |
+| Storage for images and files | 500 MB | 10 GB |
 
-Archived products count toward the product limit. See
+Archived products count toward the product limit. Sizes and colors don't: a
+shirt in 15 sizes and colors is one product. On every plan, a product can have
+up to 3 options, 50 values per option, and 100 versions, and a cart up to 50
+items with up to 99 of each. See
 [Halo pricing](/products/halo/pricing) for every plan.
 
 ## What stays in Halo
 
-Orders, refunds, fulfillment, shipping, and taxes are managed in Halo. The Store
+Orders, refunds, fulfillment, shipping rates, and taxes are managed in Halo. The Store
 view links to your store's orders in Halo, and **Open in Halo** opens its
 products there.
