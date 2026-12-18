@@ -39,7 +39,7 @@ Each rate also has a **speed**: **Standard** or **Expedited**. Offer an expedite
 
 ## Keystone sites
 
-On a [Keystone](/products/keystone/store#shipping) site that sells from your store (coming soon), a buyer picks the country an order ships to and one of your rates before paying, so the shipping cost is known when Stripe's checkout page opens. Stripe then asks for the full address, limited to that country, and calculates tax on it.
+On a [Keystone](/products/keystone/store#shipping) site that sells from your store, a buyer picks the country an order ships to and one of your rates before paying, so the shipping cost is known when Stripe's checkout page opens. Stripe then asks for the full address, limited to that country, and calculates tax on it.
 
 The countries a buyer can pick are those in your zones that have an active rate, that your [supplier](/products/halo/orders#suppliers) can ship at that rate's speed, that are on your [where you ship](#where-you-ship) list, and that Stripe's checkout accepts. When no country qualifies, buyers can't check out physical products until you add a rate. Halo offers the cheapest eligible rate first and charges exactly the rate the buyer chose; if the rate changes before they pay, they're asked to choose again.
 
