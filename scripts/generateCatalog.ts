@@ -214,6 +214,8 @@ export interface CatalogProductLogo {
   svg?: string;
   /** Single-color vector mark, when one exists. */
   mono?: string;
+  /** White single-color vector mark for dark surfaces, when a mono mark exists. */
+  monoWhite?: string;
   /** Transparent PNG renders of the mark, keyed by pixel size. */
   png: Record<"64" | "128" | "256" | "512", string>;
   /** Multi-size favicon (16, 32, 48). */
