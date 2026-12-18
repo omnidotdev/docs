@@ -120,6 +120,8 @@ its own switch, and both start off. Only owners and admins can change them.
 | Site form messages | Visitors who send a [form](/products/keystone/forms) on one of your published sites | `website` | No |
 | Newsletter subscribers | People who confirm a subscription to your [Keystone newsletter](/products/keystone/blog#newsletter) | `newsletter` | Yes |
 
+{/* catalog-snapshot: mantle max_contacts (omni-api planConfigs.ts) */}
+
 - A contact is matched by email address within your workspace. When one exists,
   Mantle adds the tag and fills an empty phone, and keeps everything else as it
   was, including the name. Otherwise it adds a new contact with the email,

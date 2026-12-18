@@ -15,6 +15,8 @@ Keys are stored per vendor (`openai`, `anthropic`, `google`, ...). Your `openai`
 
 ### Managed Credits
 
+{/* catalog-snapshot: synapse features (omni-api planConfigs.ts) */}
+
 Use Synapse-provided keys with pay-as-you-go pricing. Provider costs are passed through with a 15% margin. No need to manage individual provider accounts.
 
 ### Hybrid
@@ -22,6 +24,8 @@ Use Synapse-provided keys with pay-as-you-go pricing. Provider costs are passed 
 Combine BYOK and managed keys. Attach provider keys to specific Synapse API keys, and fall back to managed credits when no BYOK key is available.
 
 ## Subscription Tiers
+
+{/* catalog-snapshot: synapse monthlyPrice max_requests_per_month max_api_keys smart_routing stt_enabled tts_enabled image_gen_enabled embeddings_enabled analytics_retention_days team_rbac overageRates.requests (omni-api planConfigs.ts) */}
 
 | | Free | Pro | Team |
 |---|---|---|---|
@@ -46,6 +50,8 @@ A Synapse subscription belongs to a workspace, and so does every API key. A key'
 - A team key stops working when the person who created it leaves the workspace or is no longer an admin, so the team's requests are never sent on behalf of someone who has lost access. Create a replacement from a current admin before changing someone's role
 
 ## Request Overage
+
+{/* catalog-snapshot: synapse overageRates.requests (omni-api planConfigs.ts) */}
 
 Pro and Team include a monthly request allowance. Requests above it keep working and are billed as overage at the end of each billing period:
 

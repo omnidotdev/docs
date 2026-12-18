@@ -14,6 +14,8 @@ plans and prices.
 
 ## Start with a trial
 
+{/* catalog-snapshot: fractal trialDays (omni-api planConfigs.ts) */}
+
 Fractal has no free plan: Hobby is the entry plan, and Pro includes a
 **14-day free trial**. A workspace needs a plan before it can deploy, and its
 **Billing** settings show **No plan** until you choose one.
@@ -25,6 +27,8 @@ can pick up where you left off by choosing a plan (see
 [If a workspace has no plan](#if-a-workspace-has-no-plan)).
 
 ## How usage-based billing works
+
+{/* catalog-snapshot: fractal included_compute_credit_cents (omni-api planConfigs.ts) */}
 
 Each plan includes a monthly **compute credit** equal to its flat price: $5 on
 Hobby, $20 on Pro, and $50 on Team. The credit is one amount shared across
@@ -44,6 +48,8 @@ rates:
 
 ### Running services
 
+{/* catalog-snapshot: fractal overageRates.compute_vcpu_hours overageRates.compute_memory_gb_hours (omni-api planConfigs.ts) */}
+
 Each running instance of a service is billed on what it actually uses, with a
 minimum of **0.05 vCPU and 64 MB of memory**, about $1.46 a month at the
 current overage rates. The minimum is compute like any other: it is drawn from
@@ -53,6 +59,8 @@ instances, so it is not billed for compute. A game server is also billed on the
 memory it reserves (see [Game servers](/products/fractal/game-servers#what-it-costs)).
 
 ### Managed databases
+
+{/* catalog-snapshot: fractal overageRates.compute_vcpu_hours overageRates.compute_memory_gb_hours (omni-api planConfigs.ts) */}
 
 Each managed database instance is billed on at least **0.1 vCPU and 0.5 GB of
 memory**, about $6.30 a month at the current overage rates. This minimum is
@@ -69,11 +77,15 @@ Bandwidth is the data your apps send to the internet: the responses your
 services, sites, and public buckets serve through Fractal's edge. Each plan
 includes a monthly allowance:
 
+{/* catalog-snapshot: fractal max_bandwidth_bytes_per_month (omni-api planConfigs.ts) */}
+
 | Plan  | Included bandwidth |
 | ----- | ------------------ |
 | Hobby | 100 GB             |
 | Pro   | 1 TB               |
 | Team  | 5 TB               |
+
+{/* catalog-snapshot: fractal overageRates.bandwidth_bytes (omni-api planConfigs.ts) */}
 
 Past the allowance, bandwidth is billed at $0.05 per GB and counts toward your
 spending limit like any other usage. The workspace's billing email gets a
