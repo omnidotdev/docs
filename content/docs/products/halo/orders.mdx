@@ -9,7 +9,7 @@ Every purchase becomes an **order** you manage from **Orders** in the dashboard.
 
 An order moves through a defined set of states:
 
-- **Pending**: Created but not yet paid. A pending order can be confirmed or cancelled. A checkout left unpaid is cancelled automatically after about 30 minutes, releasing its stock. A buyer can take at most 99 of an item per checkout.
+- **Pending**: Created but not yet paid. A pending order can be confirmed or cancelled. A checkout left unpaid is cancelled automatically, usually within 30 minutes, releasing its stock. A buyer can take at most 99 of an item per checkout.
 - **Confirmed**: Payment captured and inventory reserved.
 - **Partially fulfilled** and **Fulfilled**: Some or all lines have shipped.
 - **Completed**: The order is finished.
@@ -44,7 +44,7 @@ In **test mode**, Halo places Supliful test orders, which are never charged or s
 
 Create a **return request** for some or all of an order's lines with a reason, then approve it to restock the items. Refund a captured payment in full or in part from the order's **Payments** section: enter the amount (the full remaining balance by default) and confirm. The refund goes back to the buyer's card through your store's payment account, and cannot be undone. Halo tracks the cumulative refunded amount so successive refunds can never exceed what was captured. A card refund can show as pending in Stripe for a few days, but Halo marks the payment refunded or partially refunded as soon as Stripe accepts it.
 
-A refund made directly in your Stripe dashboard also shows on the order, though it does not return Halo's platform fee (see [Pricing](/products/halo/pricing#the-platform-fee)). If a buyer disputes a charge with their bank, the order is flagged with the dispute's status, and if the dispute is lost the buyer's access to any digital items on the order is revoked.
+A refund made directly in your Stripe dashboard also shows on the order, though it does not return Halo's platform fee (see [Pricing](/products/halo/pricing#the-platform-fee)). If a buyer disputes a charge with their bank, the order page shows a dispute notice with its status and reason, and if the dispute is lost the buyer's access to any digital items on the order is revoked.
 
 If a buyer completes payment for an order that was already cancelled, Halo refunds the payment in full automatically.
 
