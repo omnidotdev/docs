@@ -17,7 +17,21 @@ Publish your refund, privacy, terms, and shipping policies from **Settings → S
 
 Set a **support email** and a **reply-to email** under **Customer contact** in **Settings → Store**. Order confirmations, shipping emails, and subscription emails tell buyers to write to your support email with questions, and a buyer who replies to one of those emails reaches your reply-to address, or your support email when reply-to is blank. Leave the support email blank to show the platform's support address instead. Each field takes one email address.
 
-These emails are still sent from the platform's sending address; only the support address and replies point to your store.
+These emails come from the platform's sending address unless you set up a [sender address](#sender-address) on your own domain.
+
+## Sender address
+
+Order confirmations and shipping emails can come from an address on your own domain, such as `orders@send.yourstore.com`, instead of the platform's sending address.
+
+1. In **Settings → Store**, under **Sender address**, enter the address and select **Set up sender address**.
+2. Add the DNS records Halo shows at your domain provider. Each record lists its type, name, and value, with a button to copy each one. When a record says to replace an existing one (such as an SPF record already on the domain), change that record's value rather than adding a second record.
+3. Halo checks the records automatically. Select **Check DNS** to check right away.
+
+Use a subdomain such as `send.yourstore.com` rather than `yourstore.com` itself, so the new records never touch the mailbox records for your main domain. Any domain you control works.
+
+Until the domain is verified, the section shows **Waiting for DNS**, and order emails keep coming from the platform's sending address, with replies going to your support email. DNS changes can take a while to show up. Once the domain verifies, the section shows **Active** and order emails come from your address. If the records can't be verified as they stand, the section shows **Not verified**; make sure each record matches exactly, then check DNS again. Keep the records in place after verification, or order emails go back to the platform's sending address.
+
+Select **Change address** to use another address. A new address on the same domain takes effect at once; one on a different domain replaces the current address after you confirm, and order emails come from the platform's sending address until the new domain verifies. Select **Remove** to go back to the platform's sending address. A domain can be used by only one store.
 
 ## Social links
 
