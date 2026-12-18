@@ -128,8 +128,10 @@ view's **Shipping** card shows your shipping zones and rates and how many
 countries you ship to. Select **Set up shipping in Halo** (or **Edit in Halo**)
 to change them: see [Shipping](/products/halo/shipping) in the Halo docs.
 
-Until your store has at least one shipping rate, buyers can't check out
-physical products, and the Store view's checklist shows **Set up shipping**.
+Buyers can't check out physical products until at least one country
+qualifies, meaning one of your rates covers it. The Store view's checklist
+shows **Set up shipping** only when your store has a physical product, and the
+step is ready once at least one country qualifies.
 
 When a buyer checks out a physical product, they choose the country it ships
 to and one of your rates for that country before paying. Your site offers the
@@ -152,8 +154,8 @@ other members don't see it.
    an API token there, and copy it.
 3. Paste it into **API token** and select **Connect**.
 
-Keystone saves the token in your Halo store, never in Keystone, and Halo sets up
-shipping updates from the supplier for you. If they couldn't be set up, the card
+Keystone passes the token to Halo, which saves it, and Halo sets up shipping
+updates from the supplier for you. If they couldn't be set up, the card
 says so and **Retry** tries again. A store sends orders to one supplier at a
 time: if it already uses another one, change suppliers in Halo.
 
@@ -180,7 +182,7 @@ supplier makes each one.
 When an order is paid, Halo sends its made-to-order items to your supplier.
 Other physical items in the same order stay with you to ship. By default each
 order waits in your supplier account until you confirm it there. Turn on
-automatic sending (you confirm it once) to send each paid order right away;
+automatic sending (after you confirm) to send each paid order right away;
 your supplier then charges your account as each order is sent.
 
 **Disconnect** stops sending new orders to the supplier and deletes the saved
