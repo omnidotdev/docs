@@ -3,6 +3,8 @@ title: Payouts
 description: Connect Stripe, verify your identity, and withdraw your earnings
 ---
 
+import { PlatformFee } from "@/components/docs";
+
 Payments on Crystal flow directly to your own Stripe account, never through a
 shared pool. That means you set this up **first**: until a Stripe account is
 connected and verified, your public page shows "Coming soon" and no one can
@@ -53,7 +55,7 @@ history** (also mirrored on the **Earnings** page).
 
 ## Fees
 
-Crystal takes a flat 4% platform fee per transaction (0% for verified
+Crystal takes a flat <PlatformFee productId="crystal" /> platform fee per transaction (0% for verified
 open-source projects and nonprofits), plus standard Stripe payment processing,
 which you bear. Both come out before funds reach your available balance. See
 [payments and fees](/products/crystal/payments-fees) for the full detail.

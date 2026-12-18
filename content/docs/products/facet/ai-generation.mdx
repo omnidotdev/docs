@@ -55,11 +55,17 @@ device. AI generation has two paths:
   generations spend more credits. The panel shows your balance and a typical
   cost per part.
 
+{/* catalog-snapshot: facet included_credits (omni-api planConfigs.ts) */}
+
+{/* catalog-snapshot: omni-api CARD_VERIFIED_MONTHLY_CREDITS (omni-api aiBilling.ts) */}
+
 Managed generation is available on Facet Pro, which includes 2,000 credits a
 month, or once your workspace has bought a credit pack. On Free, the panel links
-to your Omni account to buy credits or upgrade, or you can add a card to unlock
-50 free AI credits a month. You can always generate with your own Synapse key
-instead. When your balance runs out, generation stops before
+to your Omni account to buy credits or upgrade, and you can always generate with
+your own Synapse key instead. On Free you can also add a card to your Omni
+account to unlock
+[50 free AI credits a month](/help/ai-credits#free-ai-credits-with-a-card) in
+your personal workspace, which generate on Facet's free model. When your balance runs out, generation stops before
 anything is charged. Purchased credits do not expire at the end of the month.
 
 Managed generation refunds the credits for answers you could not use: an answer
@@ -69,7 +75,8 @@ set amount of AI usage per workspace each day. A request the AI declines, or one
 too large to finish in one answer, is still charged.
 
 <Callout type="warn">
-With Pro or purchased credits, you generate on your workspace's credit balance.
+With Pro, purchased credits, or free credits from a card, you generate on your
+workspace's credit balance.
 Otherwise, expand **Use your own Synapse key** and paste your Synapse key.
 </Callout>
 
