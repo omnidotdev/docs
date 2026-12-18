@@ -31,7 +31,8 @@ Combine BYOK and managed keys. Attach provider keys to specific Synapse API keys
 | **Smart routing** | No | Yes | Yes |
 | **All modalities** | LLM only | LLM, STT, TTS, images, embeddings | LLM, STT, TTS, images, embeddings |
 | **Analytics retention** | 7 days | 90 days | 365 days |
-| **Team RBAC** | No | No | Yes |
+| **Workspaces** | 1 | 10 | Unlimited |
+| **Spending cap and usage alerts** | No | Yes | Yes |
 | **Request overage** | None (hard limit) | $0.20 per 1K requests | $0.10 per 1K requests |
 
 > Paid tiers are billed monthly. All tiers include BYOK. Managed credits are for paying workspaces: a paid tier, or a workspace that has bought credits. On Free with no purchased credits, managed requests are refused with `402` (`payment_required`). The Free tier is subject to a hard request limit with no overage.
@@ -74,7 +75,6 @@ Each tier includes a set of entitlements enforced by the gateway and API:
 - **`smart_routing`** -- access to cost/quality/latency routing strategies
 - **`stt_enabled`**, **`tts_enabled`**, **`image_gen_enabled`**, **`embeddings_enabled`** -- modality access
 - **`analytics_retention_days`** -- how long usage data is retained
-- **`team_rbac`** -- workspace roles and permissions
 - **`byok_enabled`** -- bring your own provider keys
 
 View your current entitlements in the [Synapse dashboard](https://synapse.omni.dev/dashboard/billing).
