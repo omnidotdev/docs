@@ -9,7 +9,7 @@ Every purchase becomes an **order** you manage from **Orders** in the dashboard.
 
 An order moves through a defined set of states:
 
-- **Pending**: Created but not yet paid. A pending order can be confirmed or cancelled. A checkout left unpaid is cancelled automatically, usually within 30 minutes, releasing its stock. A buyer can take at most 99 of an item per checkout.
+- **Pending**: Created but not yet paid. A pending order can be confirmed or cancelled. A checkout left unpaid is cancelled automatically, usually within 30 minutes, releasing its stock. Starting a new checkout for the same cart (for example, clicking the payment button twice) cancels the earlier unpaid one and closes its payment page, so a cart can only be paid for once. A buyer can take at most 99 of an item per checkout.
 - **Confirmed**: Payment captured and inventory reserved.
 - **Partially fulfilled** and **Fulfilled**: Some or all lines have shipped.
 - **Completed**: The order is finished.
@@ -27,7 +27,9 @@ Connect a supplier so paid orders are fulfilled through a print-on-demand or dro
 
 Connect Supliful from **Settings → Fulfillment**, or any supplier with the `upsertFulfillmentConnection` GraphQL mutation. Credentials are encrypted and never returned. The `storeFulfillmentStatus` query reports which supplier is connected, whether test mode is on, and whether a webhook secret is saved, without returning any secret.
 
-Each order's page has a **Supplier** panel showing whether the order was sent, was not sent because the supplier refused it or failed, or is on hold, with the reason. Halo holds an order back when it has no shipping address or its address is outside [where you ship](/products/halo/shipping#where-you-ship) or where the supplier delivers. When an order is not sent or is held, Halo emails your store's order notification address (or its support email when none is set) so it doesn't sit unshipped. Fix the cause (for example, map a variant to its supplier product, or correct the address), then click **Send to supplier again**, or use the `submitOrderToSupplier` mutation or the `submit_order_to_supplier` [agent tool](/products/halo/agent). An order the supplier already has is never placed twice.
+Each order's page has a **Supplier** panel showing whether the order was sent, was not sent because the supplier refused it or failed, or is on hold, with the reason. Halo holds an order back when it has no shipping address or its address is outside [where you ship](/products/halo/shipping#where-you-ship) or where the supplier delivers. If your supplier connection can't be used (for example, its saved credentials no longer work), the order is not sent and is never quietly left for you to ship by hand. When an order is not sent or is held, Halo emails your store's order notification address (or its support email when none is set) so it doesn't sit unshipped.
+
+After an order is sent, the panel also shows when the supplier puts it on hold, releases the hold, or cancels it. Halo emails you when the supplier holds an order or cancels one you didn't ask it to cancel. Fix the cause (for example, map a variant to its supplier product, or correct the address), then click **Send to supplier again**, or use the `submitOrderToSupplier` mutation or the `submit_order_to_supplier` [agent tool](/products/halo/agent). An order the supplier already has is never placed twice.
 
 ### Supliful
 
@@ -40,6 +42,10 @@ Supliful fulfills supplements and other consumables, shipping to the contiguous 
 
 In **test mode**, Halo places Supliful test orders, which are never charged or shipped, so you can check the whole flow first. Turn test mode off to go live: from then on, every paid order is placed with Supliful and charged to your Supliful account right away. Supliful lets you cancel an order for about two hours after it is placed.
 
+Test orders and real orders never cross: an order placed while your store's payments are in test mode is never sent to a live supplier connection (it shows as held, with no email), and a paid order is never sent through a connection still in test mode (it is held and you're emailed, so you can turn test mode off and send it again).
+
+Supliful needs the recipient's first and last name, so checkout asks for both.
+
 ## Carts
 
 A shopper's cart keeps its items and quantities while they shop, priced at your current prices. An unfinished cart is deleted 30 days after it last changed; orders placed from it are kept. A cart holds up to 50 items with up to 99 of each, and only items in your store's currency.
@@ -51,6 +57,8 @@ Create a **return request** for some or all of an order's lines with a reason, t
 A refund made directly in your Stripe dashboard also shows on the order, though it does not return Halo's platform fee (see [Pricing](/products/halo/pricing#the-platform-fee)). If a buyer disputes a charge with their bank, the order page shows a dispute notice with its status and reason, and if the dispute is lost the buyer's access to any digital items on the order is revoked.
 
 If a buyer completes payment for an order that was already cancelled, Halo refunds the payment in full automatically.
+
+When an order sent to your [supplier](#suppliers) is refunded in full (from Halo or your Stripe dashboard) or cancelled, Halo asks the supplier to cancel it too, so goods nobody paid for don't ship. A partial refund leaves the order shipping. If the supplier can't cancel it (for example, Supliful only cancels an order for about two hours after it is placed) or it has already shipped, the order's **Supplier** panel says so and Halo emails you, so you can stop it with the supplier yourself.
 
 ## Order emails
 
