@@ -1,0 +1,60 @@
+---
+title: Review and Attestations
+description: The human gates in every run
+---
+
+Four gates keep a person in control of a run. `--yes` accepts defaults for the
+license, toggle, and stack pickers, but it never skips the terms, the
+attestations, the review, or the sign-off.
+
+## Terms
+
+Every command except `terms` needs accepted terms. In a terminal, the first run
+shows them and asks. Elsewhere, run `can terms --accept`. See
+[Responsible Use](/docs/products/can-opener/responsible-use).
+
+## Attestations
+
+Before Study, you confirm an attestation by typing `yes`. The run records the
+time and a hash of the exact text confirmed.
+
+| Attestation | Required |
+| --- | --- |
+| **Standard** | Every run. Confirms you have the right to study the target and use what you build, that you will not bypass DRM, license checks, paywalls, or access controls, that you will not use the original's name, logos, or trademarks, and that you are responsible for how you use the output |
+| **Open source target** | When Scout finds the target is already open source. Confirms you reviewed the existing project and its forks and still want an independent reimplementation |
+
+Scout shows the existing project, forks, and alternatives before the open source
+attestation. For a target with no detected license, the alternatives are shown
+before the standard attestation.
+
+Without a terminal, pass `--attest` (the text is printed first), and
+`--attest-open-source` for open source targets. A resumed run asks again for any
+attestation missing from its record. A run whose Scout report is missing or
+unreadable stops, because the target's license is then unknown.
+
+## Human review
+
+Filter can leave items it could not settle in `REVIEW.md`. In a terminal, the run
+shows them and asks for your name to approve. Without a terminal, the run stops
+with exit code 4:
+
+```bash
+can review <run>
+can resume <run>
+```
+
+`--yes-review` skips this review only for targets whose license was detected as
+closed. It is refused for open source, unknown-license, and web targets.
+
+## Sign-off
+
+After the audit passes, you type your name to sign the provenance report, or pass
+`--sign-off <NAME>`. Without a name, the run stops with exit code 4:
+
+```bash
+can sign-off <run> --name "Your Name"
+can resume <run>
+```
+
+See [Audit and Provenance](/docs/products/can-opener/audit-and-provenance) for
+what the signature covers.

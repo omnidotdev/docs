@@ -1,0 +1,48 @@
+---
+title: Stacks
+description: Choose the language and tools the rebuild is written in
+---
+
+The stack decides which language and tools the rebuild uses. Pass it with
+`--stack`, or pick it in a terminal after Study has detected the original's
+stack.
+
+| `--stack` value | Meaning |
+| --- | --- |
+| `mirror` | Match the original's detected stack as closely as possible (default) |
+| `typescript`, `rust`, `python`, `go` | A curated, tested profile |
+| Any other text | A custom description, for example `Go + htmx + SQLite` |
+
+## Mirror
+
+Mirror reads the stack detected during Study and rebuilds on the closest
+equivalent.
+
+## Profiles
+
+Each profile fixes a container image, a test command, and the package registries
+the build sandbox may reach.
+
+| Profile | Image | Test command |
+| --- | --- | --- |
+| `typescript` | `oven/bun:1` | `bun test` |
+| `rust` | `rust:1` | `cargo test` |
+| `python` | `python:3.12` | `pytest -q` |
+| `go` | `golang:1` | `go test ./...` |
+
+## Custom
+
+A free-form description is resolved into one of the supported images and the
+matching package registries. The sandbox only opens access to the registries of
+the languages the stack involves, plus operating system package mirrors.
+
+## Changing a stack
+
+The stack is stored in the run. Changing it on a run drops the resolved stack, so
+the next build resolves it again.
+
+## Registry access
+
+The build sandbox whitelists package registries, so the builder can install
+dependencies. The Audit stage checks the rebuild's dependencies and fails if the
+rebuild depends on the package it reimplements.
