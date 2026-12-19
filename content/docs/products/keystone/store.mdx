@@ -157,7 +157,8 @@ says **Stripe is checking your details**, and **Finish connecting payments**
 takes you back to Stripe if it needs more from you. Once payments are connected,
 **Open payouts dashboard** opens Stripe's dashboard for your account, where you
 sign in with your Stripe account's email address or phone number to see your
-balance and payouts. **Payouts in Halo** opens your payout settings. See
+balance and payouts. Only the person who connected the Stripe account can sign
+in there. **Payouts in Halo** opens your payout settings. See
 [Payments](/products/halo/payments) in the Halo docs.
 
 ### Test mode
@@ -250,9 +251,9 @@ cart is kept.
 
 Tax is calculated at checkout as set up in your Halo store. The cart works only
 on your published site. A buyer's browser keeps their cart for the address they
-started it on, so a cart started at your site's own address doesn't follow
-them to its custom domain, or the reverse. An unfinished cart is kept for 30
-days after it last changed, then deleted.
+started it on, so a cart started at your site's own address under
+`fractaldeploy.app` doesn't follow them to its custom domain, or the reverse.
+An unfinished cart is kept for 30 days after it last changed, then deleted.
 
 Each buyer gets a receipt by email, and you get an email for each order once
 your store has a [new-order email address](#new-order-emails). For a digital
