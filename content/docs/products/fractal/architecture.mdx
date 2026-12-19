@@ -48,7 +48,8 @@ roll back to any previous revision at any time. Each service tracks its own stat
 2. **Build**: on each push to the tracked branch, Fractal builds your app
    automatically (from your Dockerfile, or with zero configuration). Builds run
    on dedicated build capacity; when it is busy, a build waits its turn and
-   shows as **Queued** until it starts.
+   shows as **Queued** until it starts. Customer builds go ahead of Omni's own
+   internal builds, so Omni's own deploys can't crowd yours out.
 3. **Roll out**: the new version is deployed with zero downtime and served
    over HTTPS. Certificates are provisioned and renewed automatically, including
    for [custom domains](/products/fractal/custom-domains).
