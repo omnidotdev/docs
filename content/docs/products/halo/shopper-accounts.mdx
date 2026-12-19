@@ -40,3 +40,5 @@ A storefront you build yourself can offer the same sign-in from its own server:
 3. Omni form-posts `code` and `state` to your callback. Check that `state` matches the one you stored for this browser, then exchange the code with `POST https://identity.omni.dev/api/shopper/sessions`, sending `code` and your PKCE `codeVerifier`.
 4. Keep the returned session token in an httpOnly cookie, never in page JavaScript. Send it to the Halo API as `Authorization: Bearer <token>` together with `X-Storefront-Domain`, and query `currentCustomer` and `myOrders`. A `401` means the session ended: clear the cookie.
 5. To sign out, call `POST https://identity.omni.dev/api/shopper/sessions/revoke` with the token and clear the cookie.
+
+A storefront that calls Halo from its own server can also give each shopper their own rate limits with a [storefront key](/products/halo/stores#storefront-key).

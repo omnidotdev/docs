@@ -1,6 +1,6 @@
 ---
 title: Stores
-description: Brand your store, publish your policies, set your customer contact emails, add social links, and sell on your own domain.
+description: Brand your store, publish your policies, set your customer contact emails, add social links, sell on your own domain, and connect a storefront you build yourself.
 ---
 
 Halo is multi-tenant: each merchant signs up and gets a store. Every store has its own storefront, catalog, content, and settings, backed by its own currency, timezone, and default locale.
@@ -60,3 +60,34 @@ domain.
 {/* catalog-snapshot: halo max_team_members (omni-api planConfigs.ts) */}
 
 Invite people to help run a store and assign each a role. Every plan includes unlimited team members (Halo bills by stores and usage, not per seat). See [Pricing](/products/halo/pricing).
+
+## Custom storefronts
+
+A storefront you build yourself talks to the Halo API with `X-Storefront-Domain` set to your store's domain, so every request is about your store. For shopper sign-in, see [Shopper accounts](/products/halo/shopper-accounts#custom-storefronts).
+
+### Newsletter signups
+
+Sign shoppers up for your store's newsletter with the `signUpForNewsletter` mutation:
+
+```graphql
+mutation {
+  signUpForNewsletter(input: { email: "shopper@example.com", source: "footer" }) {
+    subscribed
+  }
+}
+```
+
+The answer is `{ "subscribed": true }` whether the email is new or already on your list, so show your usual thank-you message either way. Emails are matched without regard to case, and an email that unsubscribed stays unsubscribed. An address that isn't a valid email gets a `BAD_USER_INPUT` error, and too many signups from one visitor in a short time get `RATE_LIMITED`.
+
+### Storefront key
+
+Halo limits how many requests, checkouts, and newsletter signups each visitor makes. A storefront that calls Halo from its own server, rather than from the shopper's browser, reaches Halo as one visitor, so all of its shoppers share those limits. A storefront key lets the server name each shopper, so each counts on their own.
+
+1. In **Settings → Store**, under **Storefront key**, select **Create storefront key**. Only workspace owners and admins can create or replace the key.
+2. Copy the key. It is shown once: Halo keeps only a hash of it, and afterwards shows only its last four characters.
+3. Store it as a secret on your storefront's server, never in code that runs in the browser.
+4. On each request your server makes to Halo for a shopper, send the key in `X-Halo-Storefront-Key` and the shopper's IP address in `X-Halo-Shopper-Ip`, along with `X-Storefront-Domain`.
+
+Send the address the shopper actually connected from, as your own proxies recorded it: the rightmost `X-Forwarded-For` entries that your hosting adds, stepping past any CDN in front of your site. Never send an address the visitor can set, or one visitor could get a fresh limit on every request.
+
+The key only changes how the limits count your shoppers. It gives no access to your store, and it counts only on requests for your own store. A key that is sent too often in a short time stops counting shoppers apart until the window ends. If the key leaks, select **Replace key**: the old key stops working right away, and your storefront counts as one visitor until it sends the new one.
