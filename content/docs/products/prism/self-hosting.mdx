@@ -35,6 +35,8 @@ Optional:
 | --- | --- |
 | `AUTH_SCOPES` | Sign-in scopes. Defaults to `openid profile email offline_access`, which suits any provider. Add `organization` when signing in with Omni Identity to use Omni workspaces |
 | `APP_PORT`, `API_PORT` | Host ports (defaults `3000` and `4000`) |
+| `AUTH_AUDIENCE`, `AUTH_AUDIENCE_MODE`, `AUTH_CLIENT_IDS` | Omni's access token policy, read only when `AUTH_BASE_URL` is `https://identity.omni.dev`. `AUTH_AUDIENCE` lists the audiences a JWT access token must name (comma-separated, default `https://api.prism.omni.dev`). `AUTH_CLIENT_IDS` lists the client ids an opaque access token must come from (comma-separated). `AUTH_AUDIENCE_MODE` is `log` (the default: other tokens are accepted and logged) or `enforce` (they are refused, and every opaque token is refused while `AUTH_CLIENT_IDS` is unset). With any other provider the API ignores them and logs a warning at startup for each one that is set |
+| `TRUSTED_PROXY_HOPS` | Reverse proxies in front of the API that append to `X-Forwarded-For`. The client address for rate limits and visitor counts is read that many entries from the right. Default `1` (one reverse proxy, such as a TLS terminator), `2` with a CDN in front of it, `0` when the API port is exposed directly |
 
 ## Run
 
