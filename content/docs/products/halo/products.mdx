@@ -46,7 +46,14 @@ When you create a product without entering inventory, Halo leaves its stock untr
 
 ## Collections
 
-Group products into **collections** (shown as Categories in the dashboard) to organize your storefront. You choose the products in each collection. Feature a collection to highlight it on your storefront.
+Group products into **collections** (shown as Categories in the dashboard) to organize your storefront. The dashboard creates collections and edits their title, slug, position, and whether they are featured. Feature a collection to highlight it on your storefront.
+
+A collection is either manual or automatic:
+
+- **Manual**: holds the products added to it with the `createCollectionProduct` GraphQL mutation. The dashboard doesn't add products to collections yet.
+- **Automatic**: holds the products its rules match. Set `type` to `automatic` and `rules` to `{ "match": "all" | "any", "conditions": [...] }` with the `createCollection` or `updateCollection` mutation. Each condition has a `field` (`tag`, `vendor`, `product_type`, `status`, `price_min`, or `price_max`), an `operator`, and a `value`. Tags, vendor, and product type match with `equals` (the exact value) or `contains` (part of it). `price_min` and `price_max` compare the price buyers pay, in the store's currency, in minor units (cents for USD, so `5000` is $50.00). The dashboard has no rules editor yet.
+
+An automatic collection's storefront page lists its active products that match the rules, and stays current as products, prices, rules, and the store's currency change. A discount scoped to an automatic collection checks the rules when the code is used, so it applies to every matching product the store sells, unlisted ones included. Products can't be added to or removed from an automatic collection by hand, and a manual collection can't become automatic while it still holds products: remove them first.
 
 ## Media
 
