@@ -43,8 +43,11 @@ with no credentials:
 
 The first time the client connects, the server answers `401` and points the
 client at Omni sign-in. The client opens your browser, you sign in, and a
-consent page names the client and what it can access. Approve it, and the
-client stores the sign-in and refreshes it on its own. Sign-in uses the
+consent page names the client and the service it asks to use, Runa's MCP
+server, along with what that access allows: reading and changing your projects
+and tasks. Approve it, and the client stores the sign-in and refreshes it on its
+own. The client can use only the service you approved, and has to ask again
+before it can use any other. Sign-in uses the
 standard [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)
 flow (OAuth 2.1 with PKCE), so any client that supports it connects without
 extra setup.

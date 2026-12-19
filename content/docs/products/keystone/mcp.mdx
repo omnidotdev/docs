@@ -27,7 +27,8 @@ with no credentials:
 ```
 
 The first time the agent connects, it opens your browser to Omni sign-in. Sign
-in, check the client named on the consent page, and approve it. The agent keeps
+in, check the client and the service named on the consent page (the Keystone
+API, to read and edit the sites you can reach), and approve it. The agent keeps
 the sign-in and refreshes it on its own. Sign-in follows the standard
 [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)
 flow, so any client that supports it connects without extra setup. Approve only
