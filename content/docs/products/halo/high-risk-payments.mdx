@@ -13,6 +13,8 @@ Each high-risk merchant brings their own Authorize.Net account. Connect it to yo
 
 At checkout, the buyer is handed off to Authorize.Net's hosted payment page to enter their card, then returned to your store. The redirect is locked to the fixed gateway URL and secured by a single-use token, so no card data passes through your storefront.
 
+Authorize.Net takes only currencies with two decimal places. A store that pays through it can't check out in currencies such as JPY or KWD: checkout refuses the order before any payment page opens.
+
 ## Refunds
 
 Refunds are issued back through Authorize.Net, in full or in part, with the same per-payment refund tracking as the rest of Halo.

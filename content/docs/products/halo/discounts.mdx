@@ -11,6 +11,8 @@ When you create a discount, pick its **Type**: percentage, fixed amount, or free
 
 A free-shipping code takes the whole shipping charge off the order. On a subscription, every delivery ships free. A code counts as used once the order is paid, and only when it took something off. Free-shipping codes apply at checkout only: they can't be added to, removed from, or replaced on an existing order.
 
+If a code would leave less to pay than the smallest card payment Stripe takes, checkout refuses it and asks the buyer to remove the code or add to the order (see [Payments](/products/halo/payments#smallest-payment)). A code that takes the whole order to zero checks out normally.
+
 ## Scope
 
 By default a discount applies to the whole order.
@@ -21,6 +23,6 @@ On the Pro and Team plans, set **Applies to** to specific products or specific c
 
 ## Applying a code to an existing order
 
-Store owners and admins, and the store's [AI agent](/products/halo/agent), can apply a percentage or fixed-amount code to an unpaid order, or remove its code, as long as the order has no open payment page. The order's total changes to match, and the code counts as used once the order is confirmed.
+Store owners and admins, and the store's [AI agent](/products/halo/agent), can apply a percentage or fixed-amount code to an unpaid order, or remove its code, as long as the order has no open payment page. The order's total changes to match, and the code counts as used once the order is confirmed. Its tax stays as it was: tax is worked out at checkout, so applying or removing a code here doesn't recalculate it.
 
-A paid order can't take a code: [refund part of the payment](/products/halo/orders#returns-and-refunds) instead. An order whose payment page is still open can't either, since that page would keep charging the old total, and neither can one whose payment failed: the buyer can check out again and use the code there. Buyers enter codes at checkout.
+A paid order can't take a code: [refund part of the payment](/products/halo/orders#returns-and-refunds) instead. An order whose payment page is still open can't either, since that page would keep charging the old total, and neither can one whose payment failed: the buyer can check out again and use the code there. Neither can an order that's already been placed or returned. Buyers enter codes at checkout.
