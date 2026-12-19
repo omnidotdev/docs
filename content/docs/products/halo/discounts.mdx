@@ -1,25 +1,26 @@
 ---
 title: Discounts
-description: Create discount codes, set usage and date limits, scope them to products, and run automatic or stacking discounts.
+description: Create discount codes, set usage and date limits, and scope them to products or collections.
 ---
 
-Create discounts from **Marketing → Discounts**. A discount reduces an order's total at checkout, either when a buyer enters its code or automatically.
+Create discounts from **Marketing → Discounts**. A discount reduces an order's total at checkout when a buyer enters its code.
 
 ## Basic discounts
 
-A basic discount is a single code with a percentage, fixed-amount, or free-shipping value. Set an optional minimum purchase, a total usage limit, and a start and end date. Basic codes are available on every plan.
+When you create a discount, pick its **Type**: percentage, fixed amount, or free shipping. Set an optional minimum purchase, a total usage limit, a status, and a start and end date. Basic codes are available on every plan.
+
+A free-shipping code takes the whole shipping charge off the order. On a subscription, every delivery ships free. A code counts as used once the order is paid, and only when it took something off. Free-shipping codes apply at checkout only: they can't be added to, removed from, or replaced on an existing order.
 
 ## Scope
 
-By default a discount applies to the whole order. You can instead scope it to specific products, collections, or customer groups so it only applies to matching items.
-
-## Advanced discounts
+By default a discount applies to the whole order.
 
 {/* catalog-snapshot: halo advanced_discounts (omni-api planConfigs.ts) */}
 
-Advanced discount behavior is available on the Pro and Team plans (see [Pricing](/products/halo/pricing)):
+On the Pro and Team plans, set **Applies to** to specific products or specific collections and pick one or more (see [Pricing](/products/halo/pricing)). A scoped code must name at least one product or collection. An automatic collection matches by its rules (see [Collections](/products/halo/products#collections)). It applies only when the order holds a matching item, and it takes its value off the matching items only: 20% off a product takes 20% off that product's items, and a fixed amount is capped at their total. On the payment page the discount comes off those items' prices, so tax is worked out on what the buyer pays for each item. The minimum purchase still counts the whole order. A scoped free-shipping code takes off all of the shipping once the order holds a matching item.
 
-- **Automatic**: Apply with no code entered, so qualifying carts are discounted automatically.
-- **Per-customer limits**: Cap how many times a single customer can use a discount.
-- **Multi-target scope**: Target several products or collections at once.
-- **Stacking rules**: Control whether a discount combines with other product or shipping discounts.
+## Applying a code to an existing order
+
+Store owners and admins, and the store's [AI agent](/products/halo/agent), can apply a percentage or fixed-amount code to an unpaid order, or remove its code, as long as the order has no open payment page. The order's total changes to match, and the code counts as used once the order is confirmed.
+
+A paid order can't take a code: [refund part of the payment](/products/halo/orders#returns-and-refunds) instead. An order whose payment page is still open can't either, since that page would keep charging the old total, and neither can one whose payment failed: the buyer can check out again and use the code there. Buyers enter codes at checkout.
