@@ -1,6 +1,6 @@
 ---
 title: AI & Ingestion
-description: The Signal model, email-to-feedback, optional AI triage, and moderation
+description: The Signal model, optional AI triage, moderation, and the ingestion sources on the way
 ---
 
 Backfeed is evolving from a feedback board into an **AI-native feedback brain**:
@@ -21,10 +21,6 @@ are simply Signals with a different source and type.
 
 {/* catalog-snapshot: backfeed features (omni-api planConfigs.ts) */}
 
-- **Email ingestion**: every project has a dedicated inbound email address;
-  messages sent to it become pending Signals that workspace admins review and
-  promote to board posts. The address and the Signals are visible only to
-  workspace members, even on a public board.
 - **AI duplicate detection** (Pro and Team): with an embedding/AI provider
   configured, incoming feedback is checked for duplicates.
 - **Moderation**: submissions can be screened before they reach a board.
@@ -37,7 +33,14 @@ flow still works.
 
 ## Rolling out
 
-More connectors are on the way: in-app widgets, social mentions, app-store
-reviews, and chat channels (the Signal model already supports these source
-types). AI auto-tagging and sentiment (for Pro) and theme clustering and
-summaries (for Team) are coming soon. Track them on the [roadmap](/products/backfeed/roadmap).
+More connectors are on the way:
+
+- **Email capture**: each project gets its own inbound email address, and
+  messages sent to it become pending Signals that workspace admins review and
+  promote to board posts. The address and the Signals are visible only to
+  workspace members, even on a public board.
+- **In-app widgets, social mentions, app-store reviews, and chat channels**
+  (the Signal model already supports these source types).
+
+AI auto-tagging and sentiment (for Pro) and theme clustering and summaries (for
+Team) are coming soon too. Track them on the [roadmap](/products/backfeed/roadmap).
