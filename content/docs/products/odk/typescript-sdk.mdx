@@ -185,7 +185,7 @@ const User = v.object({
 | `z.string().uuid()` | `string` with format |
 | `z.string().email()` | `string` with format |
 | `z.number()` | `float64` |
-| `z.number().int()` | `safeint` (`int32` when explicit bounds fit 32 bits) |
+| `z.number().int()` | `safeint` (`int32` when both a min and a max are set and fit in 32 bits) |
 | `z.boolean()` | `boolean` |
 | `z.date()` | `utcDateTime` |
 | `z.array(T)` | `T[]` |
@@ -194,7 +194,7 @@ const User = v.object({
 | `z.union([])` | `union` |
 | `z.optional()` | `?` modifier |
 | `z.nullable()` | `T \| null` |
-| `.default(x)` | `?` modifier with `= x` |
+| `.default(x)` | `?` modifier with `= x` (the `= x` is left out when TypeSpec cannot write the value as a literal, such as a date) |
 | `.describe("...")` | `@doc("...")` |
 
 ## Constraints
