@@ -148,7 +148,7 @@ const User = z.object({
   age: z.number().int().min(0).max(150),
   role: z.enum(["admin", "user"]),
   tags: z.array(z.string()),
-  metadata: z.record(z.string()),
+  metadata: z.record(z.string(), z.string()),
 });
 ```
 
@@ -194,7 +194,7 @@ const User = v.object({
 | `z.union([])` | `union` |
 | `.optional()` | `?` modifier |
 | `.nullable()` | `T \| null` on an object field |
-| `.default(x)` | `?` modifier with `= x` (the `= x` is left out when TypeSpec cannot write the value as a literal, such as `NaN` or an enum member whose value is not a valid identifier, like `"high-res"`) |
+| `.default(x)` | `?` modifier with `= x` (the `= x` is left out when TypeSpec cannot write the value as a literal, such as a referenced enum member whose value is not a valid identifier, like `"high-res"`) |
 | `.describe("...")` | `@doc("...")` |
 
 ## Constraints
