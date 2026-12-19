@@ -44,9 +44,9 @@ with no credentials:
 The first time the client connects, the server answers `401` and points the
 client at Omni sign-in. The client opens your browser, you sign in, and a
 consent page names the client, the service it is asking for (the Runa MCP
-server), and what that access allows. Approve it, and the
-client stores the sign-in and refreshes it on its own. Sign-in uses the
-standard [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)
+server), and what that access allows. Approve it, and the client stores the
+sign-in and refreshes it on its own. Sign-in uses the standard
+[MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)
 flow (OAuth 2.1 with PKCE), so any client that supports it connects without
 extra setup.
 
@@ -54,11 +54,13 @@ An MCP client is never approved automatically: the consent page appears the
 first time each client connects. Approve only a sign-in your own client
 started.
 
-Clients connected before the consent page named the service must approve again:
-their saved sign-in stops working, and the next connection opens your browser
-to sign in and approve the Runa MCP server on the consent page. If your client
-does not do this on its own, use its reconnect or re-authenticate option, or
-remove and add the server again.
+Clients connected before December 19, 2026, when the consent page started
+naming the service, must approve again. Access a client already holds keeps
+working for up to 15 minutes, until it next refreshes its sign-in. The client
+then opens your browser to the consent page (after Omni sign-in, if you are
+signed out), where you approve the Runa MCP server. If your client does not do
+this on its own, use its reconnect or re-authenticate option, or remove and add
+the server again.
 
 ## Connect with an API token
 
