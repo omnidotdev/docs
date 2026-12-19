@@ -148,7 +148,7 @@ const User = z.object({
   age: z.number().int().min(0).max(150),
   role: z.enum(["admin", "user"]),
   tags: z.array(z.string()),
-  metadata: z.record(z.string()),
+  metadata: z.record(z.string(), z.string()),
 });
 ```
 
@@ -185,14 +185,17 @@ const User = v.object({
 | `z.string().uuid()` | `string` with format |
 | `z.string().email()` | `string` with format |
 | `z.number()` | `float64` |
-| `z.number().int()` | `int64` |
+| `z.number().int()` | `safeint` (`int32` when both a min and a max are set and fit in 32 bits) |
 | `z.boolean()` | `boolean` |
-| `z.date()` | `utcDateTime` |
+| `z.date()` | `unknown` on Zod 4, `string` with the `date-time` format on Zod 3 (use `z.iso.datetime()` on Zod 4, or `z.string().datetime()` on Zod 3, for a timestamp) |
 | `z.array(T)` | `T[]` |
 | `z.object({})` | `model` |
-| `z.enum([])` | `union` |
+| `z.enum([])` | `enum` when it is a named schema, a union of literals when inline |
 | `z.union([])` | `union` |
-| `z.optional()` | `?` modifier |
+| `.optional()` | `?` modifier |
+| `.nullable()` | `T \| null` on an object field |
+| `.default(x)` | `?` modifier with `= x` (the `= x` is left out when TypeSpec cannot write the value as a literal, such as a referenced enum member whose value is not a valid identifier, like `"high-res"`) |
+| `.describe("...")` | `@doc("...")` |
 
 ## Constraints
 
@@ -202,6 +205,7 @@ Zod constraints are mapped to TypeSpec decorators:
 const User = z.object({
   name: z.string().min(1).max(100),  // @minLength(1) @maxLength(100)
   age: z.number().min(0).max(150),   // @minValue(0) @maxValue(150)
+  tags: z.array(z.string()).max(4),  // @maxItems(4)
   email: z.string().regex(/^.+@.+$/), // @pattern("^.+@.+$")
 });
 ```
@@ -259,7 +263,7 @@ const User = z.object({
   email: z.string().email(),
   username: z.string().min(3).max(32),
   role: UserRole,
-  createdAt: z.date(),
+  createdAt: z.iso.datetime(),
 });
 
 const Post = z.object({
