@@ -1,0 +1,61 @@
+---
+title: 🎮 Aspen
+description: A real-time 3D game engine and editor, with instant play-links
+---
+
+import { ClosedBeta, ProductOverview } from "@/components/docs";
+import { FaCube, FaLink, FaCodeBranch } from "react-icons/fa";
+
+{/* catalog-snapshot: aspen status (omni-api products.ts) */}
+
+<ProductOverview
+  tags={[
+    {
+      label: "3D engine",
+      icon: <FaCube />,
+      className: "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300",
+    },
+    {
+      label: "Play-links",
+      icon: <FaLink />,
+      className: "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300",
+    },
+    {
+      label: "Open source",
+      icon: <FaCodeBranch />,
+      className: "bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
+    },
+  ]}
+  links={[
+    { href: "https://aspen.omni.dev", label: "Visit Website", type: "website" },
+    {
+      href: "https://github.com/omnidotdev/aspen",
+      label: "Visit Repository",
+      type: "repository",
+    },
+  ]}
+/>
+
+<ClosedBeta productId="aspen" />
+
+**Aspen** is a real-time 3D game engine with a built-in editor. Build a scene in
+the native desktop editor or in your browser, publish it, and share a play-link:
+anyone who opens the link plays it right in the browser, with nothing to install.
+
+## What you can build
+
+- **Scenes**: primitives, imported models, 3D text, procedural terrain with
+  grass, and a lighting environment you tune per scene
+- **Materials**: physically based materials, glowing emissive surfaces, and
+  shader materials for generative visuals
+- **Gameplay**: physics bodies, a playable character, and no-code behavior rules
+  (when something happens, check a condition, run actions)
+- **Experiences**: a game with a playable character, or a visual that the camera
+  orbits on its own
+
+## How it fits together
+
+- The engine, editor, and play runtime are open source under Apache-2.0
+- Projects are saved to your Aspen account, so you can open them from any device
+- Plans belong to a workspace. A team workspace on Aspen Studio keeps
+  [shared projects](/products/aspen/projects) its members edit together
