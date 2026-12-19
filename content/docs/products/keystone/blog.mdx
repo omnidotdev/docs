@@ -1,0 +1,490 @@
+---
+title: Blog
+description: Write posts for your site or draft them with AI, keep them in your Halo store, publish them with tag pages and RSS and Atom feeds, and email them to subscribers
+---
+
+<Callout type="info">**Beta.** The blog and newsletter are new, so details can still change. Tell us what you find at [support@omni.dev](mailto:support@omni.dev).</Callout>
+
+Every Keystone site can have a blog. You write posts in the builder's **Blog**
+view, which opens beside the preview in place of the chat, and they're kept in your workspace's [Halo](/products/halo) store, so your
+workspace's members can also write and edit them in Halo. Each published post
+goes live as its own page at `/blog/<post>` when you publish your site. Writing
+posts yourself uses no [AI credits](/products/keystone/credits);
+[drafting one with AI](#draft-a-post-with-ai) does.
+
+## Turn on the blog
+
+1. Open your site in the builder and select **Blog** in the header (or **Blog**
+   in the site's menu; on a phone, **Blog** under the chat). The **X** in the
+   view takes you back to the chat.
+2. Choose where the posts are kept:
+   - If your workspace has one Halo store, posts go in that store.
+   - If it has several, pick one under **Keep posts in**.
+   - If it has none, Keystone makes one for your workspace. Halo Free includes
+     1 store, Halo Pro up to 3, and Halo Team up to 10 (see
+     [Halo pricing](/products/halo/pricing)).
+3. Select **Turn on blog**.
+
+Keystone adds a content type for the site's posts to the store, and each post is
+an entry in it. Halo lists it under the site's name, such as **Audrey Lorea
+blog**, at an address made from that name, such as
+`/@<workspace>/<store>/~/content/audrey-lorea-blog`. Renaming the site renames
+the list in Halo and keeps its address, so links to it keep working. Turning on the blog takes a member of the site's
+workspace who can edit the site and has a verified email address.
+
+## Write a post
+
+1. In the Blog view, select **New post** and give it a title.
+2. Write the post. The toolbar adds headings, lists, quotes, links, images, and
+   buttons, and you can start a line with `#` for a heading or `>` for a quote.
+   Every image needs a short description (alt text) for people who use screen
+   readers.
+3. Optionally add an **Excerpt** (the short summary shown in post lists, search
+   results, and social previews; without one, search results and previews use
+   the start of the post), [**Tags**](#tags), a **Cover image**, a **Date**
+   (leave it empty to use the day you publish, where you are), and the **Post
+   address**.
+4. Select **Save draft** to keep working on it later, or **Publish post**.
+
+**Publish post** saves the post as published. On a site that's live on
+Keystone hosting, post changes go online on their own: the post shows on your
+live site a few minutes later, with no need to publish the site again. A site
+published before this was available needs one more publish to start; the Blog
+view says so until then. Editing, unpublishing, or deleting a post updates
+the live site the same way.
+
+On a site that isn't live yet, or one published to a repository, **Publish
+post** opens the [publish panel](/products/keystone/publishing) instead: select
+**Publish live** (or **Republish**) to put the post online. Until then it shows
+only in the builder's preview, and the Blog view says your posts changed since
+your site was last published.
+
+Select **Preview** in the editor to see the post's page in the preview,
+drafts included. A draft is marked **Draft** in the preview and never appears
+on your live site.
+
+### Schedule a post
+
+To publish a post later, select **Schedule** instead of **Publish post**, pick
+the date and time it goes live (in your own time zone, up to a year ahead), and
+select **Schedule post**. The post is marked **Scheduled** and shows the day it
+goes live. When that time comes, the post is published and goes online the
+same way a post you publish does.
+
+To change a scheduled post's time, select **Reschedule**. Select **Publish
+now** to publish it right away, or **Unschedule** to turn it back into a
+draft.
+
+### Tags
+
+Type a tag in the editor's **Tags** field and press Enter. To add several at
+once, separate them with commas, for example `bread, rye`. Select the **×**
+beside a tag to remove it. Tags that differ only in capitals or punctuation,
+such as `Rye` and `rye`, count as one tag. Tag changes are saved with the post.
+
+Tags show on the post's page and on its card in post lists, and each tag gets
+its own page at `/blog/tag/<tag>` that lists its posts, newest first. Members
+can also set tags in Halo (see [Edit posts in Halo](#edit-posts-in-halo)).
+
+### Unsaved changes
+
+Your edits are never lost:
+
+- **Drafts save on their own** a few seconds after you stop typing, and the
+  editor shows **Saved**. A new post starts saving once it has a title and some
+  writing.
+- **Published and scheduled posts** never save on their own, so nothing changes
+  on your live site until you select **Save**. Until then, the editor says your
+  unsaved changes are kept on this device.
+- **Every edit is also kept on your device** as you type. If you reload the page,
+  close the tab, or your browser quits, open the post again and select
+  **Restore** to pick up where you left off, or **Discard** to drop the changes.
+  A new post you never saved is listed under **Not saved yet** in the blog, and
+  each new post keeps its own changes.
+- **If the post was saved since** (by you on another device, by someone else, or
+  in Halo), Keystone doesn't overwrite it. Select **Compare** to see your changes
+  next to what's saved now, field by field, then **Use my changes** or **Discard
+  my changes**.
+- **Leaving a post** (opening another post, going back to the list or the chat,
+  or switching sites) keeps your changes, and Keystone says so. Selecting **All
+  posts** saves a draft first.
+
+Each post has its own address in the builder, so a refresh or your browser's
+back button opens the same post, and you can share a link to it with someone
+who can edit the site. Changes kept on a device stay on that device, for that
+signed-in account, for up to 30 days. Signing out clears them from the device;
+if any still hold unsaved changes, Keystone names them and asks first.
+
+## Draft a post with AI
+
+1. In the Blog view, select **Draft with AI**.
+2. Say what the post should be about, for example:
+
+   > Our new spring menu, and the farms we buy from
+
+3. Select **Write draft**.
+
+The AI writes a title, an excerpt, and the post in the voice of your newest
+posts, saves it as a draft, and opens it in the editor. It never publishes
+anything. The AI doesn't make up facts about your business: where a detail is
+missing, it leaves a placeholder in [square brackets] for you to fill in.
+Drafts have no images, so add them in the editor. Read the draft over, then
+save or publish it as usual.
+
+A draft uses [AI credits](/products/keystone/credits) from the site's workspace,
+whoever asks for it, like a chat message, at the quality picked in the chat's **Options** (see
+[Models](/products/keystone/models)). Drafts paid for with free credits are
+written at **Fast** quality, and the editor says so. Credits included with
+Keystone Pro and Team, or bought in a pack, write at the quality you pick. Select **Stop** to stop a
+draft that's being written; credits for the work already underway are still
+used. If the workspace is out of credits, the view links to where you can buy
+more.
+
+## Show posts on your site
+
+Your site gets a blog page at `/blog` that lists every published post, newest
+first. If your site doesn't have a `blog` page of its own, Keystone adds a plain
+one. It says there are no posts yet until you publish one, so a link to `/blog`
+always works.
+
+The blog page shows 24 posts at a time. Older posts go on further pages at
+`/blog/page/2`, `/blog/page/3`, and so on, with **Newer posts** and **Older
+posts** links at the bottom of each page. Tag pages are split the same way, at
+`/blog/tag/<tag>/page/2`. The builder's preview shows the same pages.
+
+To show your latest posts elsewhere, or to link the blog from your navigation,
+ask in chat, for example:
+
+> Add a Blog link to the navigation and a Latest posts section to the home page
+
+> Make the blog page match the rest of the site, with large cover images
+
+When posts are published but nothing on your site links to `/blog` yet, the Blog
+view offers **Add a Blog link and latest posts**. Selecting it makes that first
+change right away as a normal chat turn: the preview comes forward so you can
+watch it, and a message says when it is done. Like any chat turn, it uses
+[AI credits](/products/keystone/credits), shows in the chat, and can be undone
+from [Version history](/products/keystone/building#version-history-and-undo). The offer
+goes away once a page links to the blog, and people who can only view the site
+never see it.
+
+Each post page and tag page uses your site's header, footer, and colors, plus
+the styles of your `blog` page, so restyling the blog page restyles every post.
+
+A blog page you designed yourself keeps its design when posts fill in: each post
+is listed in the page's own layout. Each later page of the blog is a copy of
+your blog page holding the next 24 posts. A list on it that shows only one tag's
+posts isn't split into pages: it shows that tag's newest posts, up to 24, on
+every page.
+
+## Edit, unpublish, or delete a post
+
+- **Edit**: open the post from the Blog view, change it, and select **Save**.
+  Changes to a published post go online the same way publishing does: on
+  their own a few minutes later on a site live on Keystone hosting, else the
+  next time you publish your site.
+  With [Point and edit](/products/keystone/point-and-edit) on, you can also
+  click a post in a post list, or anywhere on a post's page, to open it in the
+  Blog view. If another post has changes you haven't saved, they're kept (see
+  [Unsaved changes](#unsaved-changes)).
+- **Unpublish**: turns a published post back into a draft. It comes off your
+  live site the same way.
+- **Delete**: removes the post for good after you confirm. A published post
+  comes off your live site the same way.
+
+Changing a published post's **Post address** breaks links to the old address.
+
+A post's address is made from its title: accented letters lose their accents,
+and Cyrillic and Greek titles are spelled in Latin letters (`Привет, мир` becomes
+`privet-mir`). A title in another script, such as Chinese or Arabic, gets a short
+address of its own, such as `post-2071a92f`, which you can change in **Post
+address**.
+
+If someone else saved the same post while you were editing it, in Keystone or in
+Halo, Keystone tells you and offers to load the latest version, so neither of you
+overwrites the other by accident.
+
+## Edit posts in Halo
+
+The Blog view links to your store with **Open in Halo**. There, your
+workspace's members can write and edit posts in the site's blog (for example
+**Audrey Lorea blog**), including fields the Blog view doesn't show, such as
+**Author**. Each post's address in Halo ends with its slug, such as
+`.../~/content/audrey-lorea-blog/spring-menu`, and a link made before a post's
+slug changed still opens the post.
+Changes made in Halo show in the Blog view on their own, and go online the
+same way as changes made in Keystone.
+A slug set in Halo that can't be a web address (one with spaces or capital
+letters, for example) keeps that post off your site. The Blog view marks the
+post with **This post's address can't be used on your site** and offers to
+change it to an address made from the post's title.
+
+### When the site or its store goes
+
+- **Deleting the site, or moving it to another workspace**, doesn't delete its
+  posts. They stay in the original workspace's Halo store as an ordinary
+  content type its members can keep, edit, or delete in Halo.
+- **Deleting the site's content type, or the whole store, in Halo** deletes
+  its posts and turns the site's blog off. Turn the blog on again to start a
+  new one.
+
+## Images
+
+The cover images and post images you add in Keystone are kept in your
+workspace's Halo store, and the cover picker lists the store's images, so you
+can reuse them. Someone the site is shared with who isn't a member of its
+workspace sees only the images added to this site's blog and the covers its
+posts already use. They count toward the store's media storage on your Halo plan:
+500 MB on Halo Free, 10 GB with Halo Pro, and 50 GB with Halo Team. See
+[Halo pricing](/products/halo/pricing) for the full limits.
+
+On your published site, post images are served from your site's own address,
+so visitors viewing your posts don't count toward your Halo bandwidth, and
+neither does copying the images to your site when it publishes.
+
+In a newsletter email, images link to your Halo store instead, so they keep
+working after you publish again or move your site to another domain. Opening
+one from an email counts toward the store's bandwidth on your Halo plan. If you
+delete an image from the store, its link in emails already sent stops working,
+and an image deleted before you send is left out of the email.
+
+## Feeds and search engines
+
+A hosted site with published posts also serves:
+
+- An RSS feed at `/blog/feed.xml` and an Atom feed at `/blog/atom.xml` of your
+  newest 100 posts, both linked from every page so feed readers find them on
+  their own, with each post's tags as categories
+- A `sitemap.xml` that lists every page and post, every page of the blog and
+  of each tag included, with when each post last changed, and for each page of
+  the blog and of each tag, when a post it lists last changed
+- A `robots.txt` that lets search engines read every page and points them to
+  the sitemap
+- Each post's title, excerpt (or the start of the post), date, address, and
+  cover image in the page's search and social preview tags, with the cover
+  shown large in link previews, a canonical link to the post's own address,
+  and structured data that marks the page as a blog post. A post without a
+  cover gets a [link preview image](/products/keystone/publishing#icon-and-link-previews)
+  drawn with its title and date
+- A canonical link on each page of the blog and of each tag to its own
+  address, with links to the pages before and after it
+
+## Newsletter
+
+Visitors can subscribe to your posts by email, and you can email a published
+post to everyone who subscribed. [Herald](/products/herald), Omni's email
+product, keeps the subscriber list and sends the emails.
+
+### Set up the newsletter
+
+1. Open **Site settings** > **Newsletter** (from the gear button in the
+   header, or **Set up a newsletter** under your posts in the Blog view) and
+   select **Set up newsletter**. Keystone creates a
+   subscriber list named "Keystone signups" for your workspace in Herald. The
+   sites in a workspace share this one list.
+2. Make sure your site has a newsletter sign-up form. If it doesn't, ask in
+   chat, for example:
+
+   > Add a newsletter sign-up to the footer
+
+3. Publish your site. From then on, its newsletter forms add people to the
+   list. Each new subscriber confirms their address by email before they're
+   added.
+
+Until you set up the newsletter, newsletter forms send sign-ups to the site's
+[inbox](/products/keystone/forms), so a form never stops working.
+**Newsletter** shows how many people subscribed and how many are waiting to
+confirm, and the Blog view sums it up under your posts.
+
+Everything below happens in **Site settings** > **Newsletter** and
+**Subscribers**. You never need to open Herald,
+though workspace owners and admins also see a small **Open in Herald** link for
+anything more advanced.
+
+### Add your sender details
+
+Every newsletter email shows a sender name and a postal address at the bottom,
+as the law requires. Until both are set, **Newsletter** asks for them:
+
+1. Enter a **Sender name**: your own name or your business's name.
+2. Enter a **Postal address**. A PO box works.
+3. Select **Save sender details**.
+
+If you open a post to email it first, the same fields show right there. To
+change them later, select **Edit sender details** in **Newsletter**.
+
+### See and remove subscribers
+
+Open **Site settings** > **Subscribers** (or select the subscriber count, for
+example **12 subscribers**, in **Newsletter**) to see everyone
+on the list, newest first, with whether they're subscribed or still waiting to
+confirm and the day they joined. Search by email to find someone, and select
+**Show more** for the next page.
+
+To take someone off the list, select **Remove** next to their email, then
+confirm. They stop getting your posts, and they can subscribe again from your
+site.
+
+To also keep subscribers in your workspace's [Mantle](/products/mantle)
+contacts, turn on **Newsletter subscribers** under
+[Add people from Keystone](/products/mantle/workspace-settings#add-people-from-keystone).
+Mantle adds each person once they confirm, tagged `newsletter`, with consent to
+email, and turns that consent off if they unsubscribe or you remove them from
+the list.
+
+### Email a post
+
+You don't need a domain of your own to start. **Newsletter** shows the address
+posts go out from:
+
+- **Your own domain**: once you
+  [send from your own domain](#send-from-your-own-domain), posts go out from an
+  address on it, such as `news@yourbakery.com`. A verified domain always takes
+  priority.
+- **Herald's shared address**: until then, posts go out from your workspace's
+  address on Herald's shared sending domain, such as
+  `yourbakery@herald.omni.dev`, named after your workspace's handle (or a
+  similar free name when that one is taken or reserved). Keystone sets the
+  address up when you email your first post, and it doesn't change after that.
+  Emails show your sender name, and replies go to your workspace owner's email
+  address. If the person replies went to leaves the workspace, the next post
+  you email sends replies to the workspace owner instead.
+
+Then:
+
+1. Publish the post, and make sure it's on your live site, so the email can
+   link to the post's page. On a site live on Keystone hosting, a published or
+   scheduled post goes online on its own a few minutes later; otherwise publish
+   your site.
+2. Open the post in the Blog view and select **Email to subscribers**.
+3. Select **Send email** to confirm.
+
+The email has the post's title, cover image, and text, with a button to read
+it on your site. Herald adds an unsubscribe link to every email. A post can be
+emailed once: after that, the Blog view shows when it went out and to how many
+people.
+
+If you change a post before it's on your live site, wait until the change is
+live (or publish your site) before emailing it, so the email links to the
+current version.
+
+#### Sending from the shared address
+
+The shared address is for newsletters to people who asked for them, so it has
+a few guardrails:
+
+- Only subscribers who confirmed their email address get posts from it.
+  Keystone's newsletter forms email every new subscriber a link to a page where
+  they select **Confirm subscription**, so this covers everyone who signed up
+  through your site and confirmed. Someone who bounced or reported spam on
+  any newsletter from the shared domain is left out too.
+- Your sender name must be your own or your business's name: not an email or
+  web address, and not one that reads as Omni, Herald, or an Omni product. If
+  it isn't, **Newsletter** says so; select **Edit sender details** to change
+  it.
+- Each workspace can send up to 1,000 emails a month from it, rising to 2,500
+  once your workspace is past Herald's
+  [first-week warm-up](/products/herald/deliverability#shared-sending-pool-and-safeguards).
+  The limit doesn't depend on your plan. **Newsletter** shows how many you've
+  sent this month.
+- If too many recent emails bounce or get marked as spam (for example, 3 spam
+  reports within 14 days), sending from the shared address pauses for your
+  workspace. **Newsletter** says so; contact support@omni.dev to resume. See
+  [Herald deliverability](/products/herald/deliverability#the-shared-address)
+  for the exact thresholds.
+- New shared addresses can be unavailable for a while if the shared domain as a
+  whole gets too many bounces or complaints. **Newsletter** says so, and a
+  verified domain of your own still works.
+
+To send more than the monthly limit, or to send from your own address,
+[send from your own domain](#send-from-your-own-domain).
+
+### Send from your own domain
+
+Posts can go out from an address at a domain you own, such as
+`news@yourbakery.com`. You add a few DNS records where your domain is managed
+(usually where you bought it), and Keystone checks them for you.
+
+1. In **Site settings** > **Newsletter**, go to **Send from your own domain**
+   (or select **Use your own domain**). If your site is live on a custom
+   domain, it's filled in for you, and **Site settings** > **Domain** offers
+   **Also send your newsletter from** that domain once it's live.
+2. Select **Add domain**. Keystone lists the DNS records your domain needs.
+3. Sign in where your domain's DNS is managed, open the DNS settings for your
+   domain, and add each record. Use the copy buttons next to each name and
+   value, and copy them exactly. Some providers call the name **Host**; `@`
+   means the domain itself.
+4. Wait for each record to show **Found**. Keystone checks again on its own
+   every so often while **Newsletter** is open, and you can select **Check now** at
+   any time. DNS changes usually show up within minutes, and can take up to 48
+   hours.
+
+Some records may already be right, such as a DMARC record your domain already
+has. Those show as **Already set**, and you don't need to change them.
+
+#### Update an existing SPF record
+
+A domain can have only one SPF record (a TXT record on the domain itself that
+starts with `v=spf1`). If your domain already has one, for example because your
+website or email provider added it, Keystone doesn't ask you to add a second
+one. That record shows as **Edit your existing record**, with its **Value now**
+and the value to **Change it to**, which keeps everything already in it and
+adds your newsletter. Edit that record at your DNS provider and replace its
+value with the new one, instead of adding a new record. A second SPF record
+would make email from your domain fail checks.
+
+#### Choose your from address
+
+Once your domain shows **Verified**, choose the part of the address before the
+`@` (`news` unless you change it) and select **Save address**. **Newsletter**
+then shows the address posts go out from, such as `news@yourbakery.com`.
+
+A domain shows **Action needed** when another workspace already sends from it,
+or when it publishes a different DKIM key than the one Keystone lists. Check
+that the DKIM record matches the value shown exactly.
+
+To stop sending from your domain, select **Remove domain** and confirm. Posts
+go back to the shared address, if your workspace can use it. To use the domain
+again, you add and verify it from the start. Its DNS records stay at your DNS
+provider until you delete them there.
+
+Each sending domain counts toward your workspace's
+[Herald plan](/products/herald/billing): Herald Free includes 1, and paid
+Herald plans include more. If your plan has no room for another,
+**Newsletter** says so.
+
+### Newsletter costs
+
+Emails count toward your workspace's [Herald plan](/products/herald/billing):
+3,000 a month on Herald Free, and 50,000 with Herald Starter.
+
+## Who can do what
+
+- **Read posts, drafts included**: anyone who can view the site
+- **Write, draft with AI, publish, unpublish, and delete posts, and add
+  images**: anyone who can edit the site and has a verified email address,
+  whether a member of the site's workspace or someone the site is shared with
+- **Turn on the blog and choose its store**: members of the site's workspace
+  who can edit the site and have a verified email address
+- **Set up the newsletter**: the same members
+- **Email a post to subscribers, add sender details, send from your own
+  domain, and see or remove subscribers**: the workspace's owners and admins
+- **Publish the site**: follows the usual
+  [publishing rules](/products/keystone/publishing)
+
+People the site is shared with who aren't members of its workspace work only on
+that site's blog: they see its posts and the images its blog uses, never the
+rest of the workspace's Halo store, and they can't open the posts in Halo.
+Viewers see the post list but can't change it.
+
+## Limits
+
+- Up to 500 posts per site
+- A post's body can be up to 200 KB of text (images are stored in your Halo
+  store)
+- Up to 10 tags per post, each up to 30 characters
+- An AI draft request can be up to 2,000 characters
+- Up to 100 tag pages per site, for the tags on the most posts; other tags show
+  on their posts without a link
+- Media storage follows your [Halo plan](/products/halo/pricing): 500 MB on Halo Free,
+  10 GB with Halo Pro, and 50 GB with Halo Team

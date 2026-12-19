@@ -13,7 +13,9 @@ A namespace's registry lives under `/mcp/<namespace>`:
 https://api.manifold.omni.dev/mcp/<namespace>
 ```
 
-The `omni` namespace lists Omni's public MCP servers (Fractal, Runa, and Halo today), kept in step with the Omni product catalog:
+{/* catalog-snapshot: api mcpServers isPublic (omni-api mcpServers.ts) */}
+
+The `omni` namespace lists Omni's public MCP servers (Fractal and Runa today), kept in step with the Omni product catalog:
 
 ```
 https://api.manifold.omni.dev/mcp/omni
@@ -106,7 +108,7 @@ Each entry is a standard `server.json` (the example shows one of its icons): `re
 `_meta["dev.omni/catalog"].auth` says how a client authenticates to a server's hosted endpoint:
 
 - **`oauth`:** the client signs in through the browser with an Omni account, discovering the sign-in from the server itself, so the remote declares no credential header. Fractal and Runa also accept their own API tokens as a bearer for headless use.
-- **`token`:** the remote declares a required `Authorization: Bearer {token}` header, plus any other header the server needs (Halo, for example, also needs `X-Store-Slug` to pick the store).
+- **`token`:** the remote declares a required `Authorization: Bearer {token}` header, plus any other header the server needs (for example, a header that picks which store or workspace to act on).
 
 ## Freshness
 

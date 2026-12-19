@@ -157,8 +157,14 @@ After each turn (and when you reopen a site) the builder offers up to four **fol
 Each turn suggests next steps for your site, and Keystone adds its own for what
 the site lacks, such as **Add an About page**, **Add a contact form**, **Add
 testimonials**, **Make it bolder**, **Add an FAQ**, or **Polish for mobile**.
-Selecting one fills the prompt; it is sent only when you send it. **Publish your
-site** sits before them and opens the [publish dialog](/products/keystone/publishing);
+Keystone's own suggestions make their change right away when selected, as a
+normal chat turn: it shows in the chat, uses
+[AI credits](/products/keystone/credits), and can be undone from Version
+history. The preview comes forward so you can watch it, and a message says when
+it is done. Suggestions written for your site after a turn end in **…** and
+fill in the prompt instead, so you can read and edit them (some ask for details
+such as your store's address) before you send. **Publish your
+site** sits before them and opens the [publish panel](/products/keystone/publishing);
 asking the chat to publish or go live does the same, without using credits.
 
 A suggestion that uses another Omni product shows that product's logo, and
@@ -189,7 +195,8 @@ Keystone's side too, and the site stays exactly as it was. The builder shows
 **Stopped. Nothing was changed. Credits for the AI work already underway are
 still used.** The model finishes the work it had started, and those
 [credits](/products/keystone/credits) are spent. Your request goes back into the
-prompt, ready to send again or edit.
+prompt, ready to send again or edit. A suggestion that made its change right
+away leaves the prompt as it was; select it again to rerun it.
 
 A site runs one turn at a time. While a turn someone else started is running
 (or one of yours, in another tab), the chat names who is making it, for example
@@ -198,7 +205,8 @@ waits until it finishes; what you type stays in the message box. Only the
 person who started a turn can stop it. If someone else changed the site since
 your builder last showed it, your request is refused before anything is spent,
 the builder shows their change, and your request goes back into the message
-box to send again. See
+box to send again (for a suggestion that made its change right away, **Try
+again** reruns it on top of their change). See
 [Work on a site together](/products/keystone/workspaces#work-on-a-site-together).
 
 ## Try again after a failed turn
@@ -206,7 +214,9 @@ box to send again. See
 If a turn fails for a reason that may pass, such as a dropped connection or a
 busy moment, the message under the chat offers **Try again**. The failed turn
 is taken off the chat (nothing was saved for it) and your request is back in
-the prompt, so **Try again** sends it again, or you can edit it first. Failures
+the prompt, so **Try again** sends it again, or you can edit it first. A
+suggestion that made its change right away stays out of the prompt: **Try
+again**, under the chat or in the message on screen, runs it again. Failures
 that a retry cannot fix, such as running out of credits, show their own action
 instead. See [Troubleshooting](/products/keystone/troubleshooting).
 
@@ -299,9 +309,11 @@ remembers your choice on that device. See [Models](/products/keystone/models).
 
 Every turn you send spends [AI credits](/products/keystone/credits) from the
 site's workspace. A turn's cost depends on the model, the size of the site, and
-how many pages the change rewrites. Starting from a template, picking a starter, selecting a
-follow-up suggestion, switching preview sizes, viewing the code, and downloading your code never
-spend credits. Only sending a prompt does, and Enhance, which uses a small
+how many pages the change rewrites. Starting from a template, picking a starter,
+switching preview sizes, viewing the code, and downloading your code never
+spend credits. Only a turn does (sending a prompt, or selecting any suggestion
+or one-click change button that sends its change right away), and Enhance,
+which uses a small
 fraction of a turn.
 
 ## Fair use

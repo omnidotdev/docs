@@ -3,8 +3,10 @@ title: Verification
 description: Get verified as an open-source project or nonprofit for a 0% platform fee
 ---
 
+import { PlatformFee } from "@/components/docs";
+
 Verified open-source projects and nonprofits pay a **0% platform fee** on
-Crystal, instead of the flat 4% that applies to every other account. The 0% rate
+Crystal, instead of the flat <PlatformFee productId="crystal" /> that applies to every other account. The 0% rate
 is unlocked by verifying your workspace; it is reviewed by the Crystal team, not
 granted automatically.
 
@@ -16,10 +18,27 @@ granted automatically.
 
 ## Who qualifies
 
+Verification applies to a workspace, not to the person or company behind it.
 Two kinds of workspace can be verified:
 
-- **Open-source project** a project released under an open-source license
-- **Nonprofit** a registered nonprofit organization
+- **Open-source project**: the workspace exists to fund a project released
+  under an open-source license, and everything it collects (donations,
+  sponsorships, memberships, funding goals) supports that open-source work
+- **Nonprofit**: the workspace belongs to a registered nonprofit organization in
+  good standing
+
+### Open source alongside commercial work
+
+An open-source workspace must not sell closed-source software, paid licenses, or
+commercial services. If you or your company also do commercial work, keep the
+two apart:
+
+- Create a dedicated workspace for the open-source project and verify that one
+- Run commercial products and services from a separate workspace, which pays
+  the standard <PlatformFee productId="crystal" /> fee
+
+A verified open-source workspace that starts selling commercial products or
+services no longer qualifies, and its verification can be revoked.
 
 ## Request verification
 
@@ -54,4 +73,4 @@ request by hand, and you are emailed when it is decided.
 Verification is time-bound rather than permanent. As the expiry date approaches,
 the Settings section prompts an owner or admin to **re-attest** that the
 workspace still qualifies, which renews the 0% fee for another period. If
-verification lapses, the standard 4% platform fee applies until it is renewed.
+verification lapses, the standard <PlatformFee productId="crystal" /> platform fee applies until it is renewed.

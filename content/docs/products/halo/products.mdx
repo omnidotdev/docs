@@ -7,7 +7,30 @@ Manage your catalog from **Products** in the dashboard. Products surface on your
 
 ## Products and variants
 
-Each product has a title, slug, description, status (draft, published, or archived), tags, and a vendor. Only published products appear on your storefront; drafts and archived products stay visible to your workspace only. Add **options** (for example Size and Color) and Halo tracks a **variant** for each combination, with its own SKU and barcode.
+Each product has a title, slug, description, status, tags, and a vendor. The status decides where it shows:
+
+- **Active**: Listed on your storefront and in search.
+- **Unlisted**: Buyable from its own link, but left out of listings and search.
+- **Draft** and **Archived**: Visible to your workspace only.
+
+Every product counts toward your plan's product limit, archived and draft ones included (see [Pricing](/products/halo/pricing)).
+
+Products added from a [Keystone](/products/keystone/store) site's Store view are products of this store, so they appear here, and changes made in either place show in both.
+
+Add **options** (for example Size and Color) and Halo tracks a **variant** for each combination, with its own SKU and barcode.
+
+Each variant is linked to its value for every option, so the size and color pickers on a Keystone site always match the right variant. When you change a product's options from a [Keystone](/products/keystone/store#sizes-and-colors) site, Halo keeps that link:
+
+- Renaming a value keeps its variants' prices, stock, images, and supplier link.
+- Adding an option gives every existing variant its first value, so their prices and stock carry over.
+- Removing a value archives its variants while any order, cart, or subscription points at them, so order history keeps their names, and deletes the rest. Archived variants are hidden from shoppers.
+- Removing an option keeps one live variant for each combination that remains, with its price and stock, and archives the others.
+
+From a Keystone site, a variant can also be taken off sale on its own, which hides it from shoppers and refuses it at checkout until it's offered again. A product can have up to 3 options, 50 values per option, and 100 variants, on every plan. Variants don't count toward the product limit.
+
+A variant can also carry a **Supplier product ID**, the ID of the matching product at your supplier, which orders sent to the supplier use instead of the SKU (see [Suppliers](/products/halo/orders#suppliers)).
+
+Set a product's **Tax code** to tell Stripe Tax what kind of product it is; leave it blank to use the store default (see [Tax codes](/products/halo/tax#tax-codes)).
 
 ## Prices
 
@@ -15,7 +38,11 @@ Set a price per variant in your store's currency, with an optional compare-at pr
 
 ## Inventory
 
-Track stock per variant. Each inventory item records whether the variant requires shipping, its weight, cost, origin country, and HS code (used for shipping and customs), and holds an available, reserved, and incoming quantity per location. Stock is reserved when an order is confirmed and released if the order is cancelled.
+Track stock per variant. Each inventory item records whether the variant requires shipping, its weight, cost, origin country, and HS code (used for shipping and customs), and holds an available, reserved, and incoming quantity per location. Stock is reserved when a buyer starts checkout and released if the order is cancelled, including a checkout left unpaid. Cancelling a partly fulfilled order releases only the units not yet fulfilled.
+
+Stock tracking is optional per variant. A tracked variant cannot be bought once its available stock reaches 0. An untracked variant has no stock count and is always purchasable, which suits products a supplier ships to order and digital products. Turn tracking on or off with **Track stock** on each variant in **Variants & inventory**; turning it off clears the saved count.
+
+When you create a product without entering inventory, Halo leaves its stock untracked if the product is digital or your store has an active fulfillment connection (such as Supliful or Printful). Otherwise it starts tracked at 0. Enter an inventory number to track stock from the start.
 
 ## Collections
 

@@ -14,6 +14,8 @@ plans and prices.
 
 ## Start with a trial
 
+{/* catalog-snapshot: fractal trialDays (omni-api planConfigs.ts) */}
+
 Fractal has no free plan: Hobby is the entry plan, and Pro includes a
 **14-day free trial**. A workspace needs a plan before it can deploy, and its
 **Billing** settings show **No plan** until you choose one.
@@ -26,6 +28,8 @@ can pick up where you left off by choosing a plan (see
 
 ## How usage-based billing works
 
+{/* catalog-snapshot: fractal included_compute_credit_cents (omni-api planConfigs.ts) */}
+
 Each plan includes a monthly **compute credit** equal to its flat price: $5 on
 Hobby, $20 on Pro, and $50 on Team. The credit is one amount shared across
 processor and memory: compute usage is priced at the overage rates and drawn
@@ -35,13 +39,16 @@ rates:
 
 - **Compute (processor)** is metered per vCPU and prorated to the second.
 - **Compute (memory)** is metered per GB and prorated to the second.
-- **Bandwidth** is billed per GB of egress past your plan's included transfer.
+- **Bandwidth** is billed per GB past your plan's included transfer (see
+  [Bandwidth](#bandwidth)).
 - **Storage** (volumes and databases) is billed per GB-month past your plan's
   included storage.
 - **Object storage** (buckets and backups) is billed per GB-month past your plan's
   included object storage, at a lower rate than volume storage.
 
 ### Running services
+
+{/* catalog-snapshot: fractal overageRates.compute_vcpu_hours overageRates.compute_memory_gb_hours (omni-api planConfigs.ts) */}
 
 Each running instance of a service is billed on what it actually uses, with a
 minimum of **0.05 vCPU and 64 MB of memory**, about $1.46 a month at the
@@ -53,6 +60,8 @@ memory it reserves (see [Game servers](/products/fractal/game-servers#what-it-co
 
 ### Managed databases
 
+{/* catalog-snapshot: fractal overageRates.compute_vcpu_hours overageRates.compute_memory_gb_hours (omni-api planConfigs.ts) */}
+
 Each managed database instance is billed on at least **0.1 vCPU and 0.5 GB of
 memory**, about $6.30 a month at the current overage rates. This minimum is
 compute like any other: it is drawn from the same monthly compute credit first.
@@ -61,6 +70,31 @@ A highly available database counts each of its instances, so a primary with a
 standby is billed on at least twice the minimum. Postgres that you run yourself
 as an ordinary service is billed like any other service, on the instance
 minimum above rather than the database one.
+
+### Bandwidth
+
+Bandwidth is the data your apps send to the internet: the responses your
+services, sites, and public buckets serve through Fractal's edge. Each plan
+includes a monthly allowance:
+
+{/* catalog-snapshot: fractal max_bandwidth_bytes_per_month (omni-api planConfigs.ts) */}
+
+| Plan  | Included bandwidth |
+| ----- | ------------------ |
+| Hobby | 100 GB             |
+| Pro   | 1 TB               |
+| Team  | 5 TB               |
+
+{/* catalog-snapshot: fractal overageRates.bandwidth_bytes (omni-api planConfigs.ts) */}
+
+Past the allowance, bandwidth is billed at $0.05 per GB and counts toward your
+spending limit like any other usage. The workspace's billing email gets a
+warning at 80% of the allowance and another when it runs out. The allowance
+resets when your plan renews.
+
+Traffic between your own services and databases inside Fractal is not
+bandwidth. The workspace **Billing** page shows the bandwidth used so far this
+period.
 
 ### Workspaces subscribed before these rules
 
@@ -71,8 +105,7 @@ then, the workspace keeps a separate included allowance for processor and for
 memory, and no database minimum. The workspace **Billing** page shows which
 rules the current period uses and, while the change is pending, its date.
 
-Projects, services, custom domains, and team seats are plan features, not metered
-usage. Public object-storage buckets and their CDN are included on every plan (see
+Projects, services, and custom domains are plan features, not metered usage. Public object-storage buckets and their CDN are included on every plan (see
 [Object Storage](./object-storage)).
 
 The exact overage rates and each plan's included credit, storage, and bandwidth are
@@ -144,7 +177,8 @@ This applies to workspaces paused on or after November 29, 2026.
 
 ## Running on your own cluster
 
-Prefer to run Fractal on infrastructure you own? **Bring Your Own Cloud** offers a
-flat per-cluster price with no per-app compute markup, and is rolling out with design
-partners first. See [self-hosting](/products/fractal/self-hosting) or
+Need your workloads on infrastructure you own? **Bring your own cluster (BYOC)**
+connects your Kubernetes cluster to Fractal for a flat per-cluster price with no
+per-app compute markup, and is rolling out with design partners first. See
+[Bring your own cluster](/products/fractal/byoc) or
 [apply for early access](https://fractal.omni.dev/early-access).

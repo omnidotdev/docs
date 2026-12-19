@@ -31,18 +31,13 @@ import { PiShoppingCart, PiCreditCard, PiShieldCheck } from "react-icons/pi";
       type: "website",
     },
   ]}
-  alerts={[
-    {
-      title: "🚧 Early access",
-      description:
-        "Halo is in early access. The documentation reflects how the product works today and may change as it opens up further.",
-    },
-  ]}
 />
 
 **Omni Halo** is a commerce and content platform for creators. Sign up and get a store, sell physical and digital products, model your own content, and publish pages and articles, all while connecting your own Stripe account so you stay in control of your payments and payouts.
 
 ## Key Features
+
+{/* catalog-snapshot: halo ai_agents (omni-api planConfigs.ts) */}
 
 - **Storefront and merchant dashboard**: A customer-facing store plus a dashboard to manage your catalog, content, orders, and settings
 - **Physical and digital products**: Sell physical goods and digital products (file downloads, license keys, and external links) from the same catalog
@@ -51,19 +46,23 @@ import { PiShoppingCart, PiCreditCard, PiShieldCheck } from "react-icons/pi";
 - **Shipping and tax**: Set shipping zones and rates, and collect sales tax automatically with Stripe Tax
 - **Orders and fulfillment**: Track orders through their lifecycle, fulfill with tracking, and handle returns and refunds
 - **Test mode**: Place real end-to-end orders with no money before you go live
-- **AI agents**: Run store operations through an agent action API and an MCP server (Team tier)
+- **AI agents** (coming soon): Run store operations through an agent action API and an MCP server (Team plan)
 
 ## Halo across Omni
 
 Halo is where your workspace keeps its products and content, and other Omni products read it directly. A product or post lives in one place and shows up everywhere you use it:
 
+{/* catalog-snapshot: halo ai_agents (omni-api planConfigs.ts) */}
+
 - **[Keystone](/products/keystone)**: sites show your products with working buy buttons, your latest posts, and shopper sign-in and order history. See [Keystone integrations](/products/keystone/integrations#halo-store-blocks)
 - **[Blink](/products/blink)**: a Buy block puts a product on your bio link page with its photo and price, and checks out in place
-- **AI agents**: the [agent action API and MCP server](/products/halo/agent) work with the same store (Team tier)
+- **AI agents** (coming soon): the [agent action API and MCP server](/products/halo/agent) will work with the same store (Team plan)
 
 Halo has no custom domain of its own. To sell on your own domain, publish a Keystone site that shows your store and attach the domain to the site. See [Stores](/products/halo/stores).
 
 ## Documentation
+
+{/* catalog-snapshot: halo ai_agents (omni-api planConfigs.ts) */}
 
 - [Getting Started](/products/halo/getting-started): Create your store, connect Stripe, and take it live
 - [Stores](/products/halo/stores): Branding, policies, social links, and selling on your own domain
@@ -75,7 +74,7 @@ Halo has no custom domain of its own. To sell on your own domain, publish a Keys
 - [Discounts](/products/halo/discounts): Discount codes, automatic discounts, and stacking
 - [Tax](/products/halo/tax): Automatic sales tax at checkout via Stripe Tax
 - [Orders](/products/halo/orders): Order lifecycle, fulfillment, returns, and emails
-- [Agents](/products/halo/agent): The agent action API and MCP server (Team tier)
+- [Agents](/products/halo/agent): The agent action API and MCP server, coming soon to the Team plan
 - [Sales Channels](/products/halo/sales-channels): Sync orders from the Amazon sales channel
 - [High-Risk Payments](/products/halo/high-risk-payments): Bring your own Authorize.Net gateway
 - [Pricing](/products/halo/pricing): Plans and the per-sale platform fee

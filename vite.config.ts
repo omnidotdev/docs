@@ -90,7 +90,9 @@ const viteConfig = defineConfig({
     // Fleet standard: the nitro v2 vite plugin. Nitro v3 (nitro/vite) is still an
     // untested alpha whose dev server strips the content-type header off server
     // function responses, which breaks all client-side navigation in dev
-    nitroV2Plugin({ preset: "node-server" }),
+    // No server source maps: the server bundle carries every page in one
+    // ~19 MB chunk, and mapping it pushed the build past its 9.5 GiB memory
+    nitroV2Plugin({ preset: "node-server", sourceMap: false }),
   ],
 });
 

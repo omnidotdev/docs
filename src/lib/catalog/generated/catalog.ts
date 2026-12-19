@@ -33,6 +33,8 @@ export interface CatalogProductLogo {
   svg?: string;
   /** Single-color vector mark, when one exists. */
   mono?: string;
+  /** White single-color vector mark for dark surfaces, when a mono mark exists. */
+  monoWhite?: string;
   /** Transparent PNG renders of the mark, keyed by pixel size. */
   png: Record<"64" | "128" | "256" | "512", string>;
   /** Multi-size favicon (16, 32, 48). */
@@ -78,26 +80,27 @@ export const products: CatalogProduct[] = [
     "icon": "🌲",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/favicon.ico",
-      "version": "83107c20adc4",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/favicon.ico",
+      "version": "3ce1c9cbe2b5",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/arbor/83107c20adc4/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/arbor/3ce1c9cbe2b5/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
@@ -127,8 +130,7 @@ export const products: CatalogProduct[] = [
           "25 GB storage",
           "Email support",
           "Everything in Free",
-          "Org-wide polyrepo dependency graph",
-          "Unlimited collaborators"
+          "Org-wide polyrepo dependency graph"
         ]
       },
       {
@@ -153,26 +155,27 @@ export const products: CatalogProduct[] = [
     "icon": "🎮",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/favicon.ico",
-      "version": "848863b2e1fb",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/favicon.ico",
+      "version": "bff4dc179a85",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/aspen/848863b2e1fb/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/aspen/bff4dc179a85/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
@@ -225,26 +228,27 @@ export const products: CatalogProduct[] = [
     "icon": "📣",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/favicon.ico",
-      "version": "3748490338c6",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/favicon.ico",
+      "version": "cf0754a47373",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/backfeed/3748490338c6/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/backfeed/cf0754a47373/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2025-05-06",
@@ -305,26 +309,27 @@ export const products: CatalogProduct[] = [
     "icon": "🗼",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/favicon.ico",
-      "version": "063984e95b4c",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/favicon.ico",
+      "version": "42c55ccf6847",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/beacon/063984e95b4c/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/beacon/42c55ccf6847/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-02-09",
@@ -375,26 +380,27 @@ export const products: CatalogProduct[] = [
     "icon": "🔗",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/favicon.ico",
-      "version": "fc3dff483c03",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/favicon.ico",
+      "version": "747667f75823",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/blink/fc3dff483c03/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/blink/747667f75823/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Proprietary",
@@ -403,12 +409,13 @@ export const products: CatalogProduct[] = [
       {
         "tier": "free",
         "name": "Blink Free",
-        "description": "Your digital identity hub",
+        "description": "All your links on one page",
         "monthlyPrice": 0,
         "yearlyPrice": 0,
         "features": [
           "10 short links/month",
           "7 themes",
+          "Analytics",
           "Email signups",
           "QR codes",
           "Unlimited links"
@@ -417,25 +424,24 @@ export const products: CatalogProduct[] = [
       {
         "tier": "pro",
         "name": "Blink Pro",
-        "description": "Centralize your digital identity",
+        "description": "Your own theme, without Blink branding",
         "monthlyPrice": 300,
         "yearlyPrice": 3000,
         "features": [
           "100 short links/month",
-          "Analytics",
           "Custom themes",
-          "Everything in Free"
+          "Everything in Free",
+          "Remove Blink branding"
         ]
       },
       {
         "tier": "team",
         "name": "Blink Team",
-        "description": "Professional digital presence for creators",
+        "description": "Unlimited short links for busy pages",
         "monthlyPrice": 800,
         "yearlyPrice": 8000,
         "features": [
           "Everything in Pro",
-          "Remove Blink branding",
           "Unlimited short links"
         ]
       }
@@ -448,25 +454,26 @@ export const products: CatalogProduct[] = [
     "icon": "📿",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/icon-512.png"
       },
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/favicon.ico",
-      "version": "670244201792",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/favicon.ico",
+      "version": "f790c6185332",
       "adaptive": {
         "background": "#0a0a0a",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/charm/670244201792/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/charm/f790c6185332/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
@@ -479,26 +486,27 @@ export const products: CatalogProduct[] = [
     "icon": "💎",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/favicon.ico",
-      "version": "9ee805b115e6",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/favicon.ico",
+      "version": "5c12b16372f8",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/crystal/9ee805b115e6/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/crystal/5c12b16372f8/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-11-17",
@@ -529,26 +537,27 @@ export const products: CatalogProduct[] = [
     "icon": "🌿",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/favicon.ico",
-      "version": "9ec41083b21f",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/favicon.ico",
+      "version": "9a4a44ad3da2",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/eden/9ec41083b21f/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/eden/9a4a44ad3da2/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-01-01",
@@ -562,26 +571,27 @@ export const products: CatalogProduct[] = [
     "icon": "🔶",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/favicon.ico",
-      "version": "908fd84989bd",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/favicon.ico",
+      "version": "bd9699bf07b3",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/facet/908fd84989bd/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/facet/bd9699bf07b3/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-09-22",
@@ -612,8 +622,8 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 1900,
         "yearlyPrice": 19000,
         "features": [
+          "2,000 AI credits a month",
           "Everything in Free",
-          "More AI generation credits",
           "Priority models (coming soon)"
         ]
       }
@@ -626,26 +636,27 @@ export const products: CatalogProduct[] = [
     "icon": "🔷",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/favicon.ico",
-      "version": "6a67013d7d2a",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/favicon.ico",
+      "version": "e31817c09c43",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/fractal/6a67013d7d2a/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/fractal/e31817c09c43/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-08-17",
@@ -660,11 +671,11 @@ export const products: CatalogProduct[] = [
         "yearlyPrice": 0,
         "features": [
           "$5 monthly compute credit, shared across processor and memory",
-          "10 GB bandwidth/month",
           "10 GB storage",
           "10 services per project",
+          "100 GB bandwidth/month",
           "5 custom domains",
-          "5 projects",
+          "50 projects",
           "Community support",
           "Public buckets + global CDN",
           "Scale-to-zero when idle",
@@ -680,14 +691,14 @@ export const products: CatalogProduct[] = [
         "yearlyPrice": 0,
         "features": [
           "$20 monthly compute credit, shared across processor and memory",
+          "1 TB bandwidth/month",
           "100 GB storage",
-          "25 projects",
           "25 services per project",
-          "50 GB bandwidth/month",
           "Auto-scaling",
           "Public buckets + global CDN",
           "Spending cap and usage alerts",
           "Unlimited custom domains",
+          "Unlimited projects",
           "Video transcoding + media CDN"
         ]
       },
@@ -700,7 +711,7 @@ export const products: CatalogProduct[] = [
         "features": [
           "$50 monthly compute credit, shared across processor and memory",
           "300 GB storage included (up to 500 GB)",
-          "500 GB bandwidth/month",
+          "5 TB bandwidth/month",
           "Auto-scaling",
           "Public buckets + global CDN",
           "Spending cap and usage alerts",
@@ -719,26 +730,27 @@ export const products: CatalogProduct[] = [
     "icon": "🌱",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/favicon.ico",
-      "version": "e6e6ff3f8570",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/favicon.ico",
+      "version": "42d5fa7b6e8a",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/garden/e6e6ff3f8570/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/garden/42d5fa7b6e8a/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2025-06-20",
@@ -752,26 +764,27 @@ export const products: CatalogProduct[] = [
     "icon": "😇",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/favicon.ico",
-      "version": "1e8275e461d1",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/favicon.ico",
+      "version": "c6367c5d8fcd",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/halo/1e8275e461d1/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/halo/c6367c5d8fcd/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-11-12",
@@ -822,7 +835,6 @@ export const products: CatalogProduct[] = [
           "50 GB media storage",
           "Advanced discounts",
           "Custom agents (coming soon)",
-          "SSO/SAML (coming soon)",
           "Unlimited products",
           "Up to 10 stores",
           "Video media (poster and MP4 transcoding)"
@@ -838,26 +850,27 @@ export const products: CatalogProduct[] = [
     "icon": "🦋",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/favicon.ico",
-      "version": "77d3ad5213cb",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/favicon.ico",
+      "version": "4985d2f11836",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/harmony/77d3ad5213cb/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/harmony/4985d2f11836/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
@@ -878,26 +891,27 @@ export const products: CatalogProduct[] = [
     "icon": "💓",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/favicon.ico",
-      "version": "b1131fc6f0c1",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/favicon.ico",
+      "version": "19946f2acc25",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/b1131fc6f0c1/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/heartbeat/19946f2acc25/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
@@ -910,26 +924,27 @@ export const products: CatalogProduct[] = [
     "icon": "🕊️",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/favicon.ico",
-      "version": "32e20196b4da",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/favicon.ico",
+      "version": "3d88a6ece6f0",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/herald/32e20196b4da/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/herald/3d88a6ece6f0/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-09-18",
@@ -989,7 +1004,6 @@ export const products: CatalogProduct[] = [
           "Audit logs",
           "Managed shared IP pool with warm-up",
           "Spending cap and usage alerts",
-          "SSO (coming soon)",
           "Unlimited sending domains"
         ]
       },
@@ -1001,7 +1015,6 @@ export const products: CatalogProduct[] = [
         "yearlyPrice": 0,
         "features": [
           "Audit logs",
-          "SSO (coming soon)",
           "Unlimited sending domains",
           "Unlimited volume"
         ]
@@ -1015,26 +1028,27 @@ export const products: CatalogProduct[] = [
     "icon": "🗝️",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/favicon.ico",
-      "version": "5f53db63cf95",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/favicon.ico",
+      "version": "578f928190bf",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/keystone/5f53db63cf95/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/keystone/578f928190bf/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Proprietary",
@@ -1096,26 +1110,27 @@ export const products: CatalogProduct[] = [
     "icon": "🔥",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/favicon.ico",
-      "version": "bb7e1708be96",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/favicon.ico",
+      "version": "24d14c05ba82",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/kiln/bb7e1708be96/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/kiln/24d14c05ba82/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-09-25",
@@ -1129,26 +1144,27 @@ export const products: CatalogProduct[] = [
     "icon": "🔲",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/favicon.ico",
-      "version": "0fe895870fa8",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/favicon.ico",
+      "version": "992e1329a6ef",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/lattice/0fe895870fa8/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/lattice/992e1329a6ef/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-11-08",
@@ -1162,26 +1178,27 @@ export const products: CatalogProduct[] = [
     "icon": "🧬",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/favicon.ico",
-      "version": "d799233cdad4",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/favicon.ico",
+      "version": "7c6182c430cf",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/life-json/d799233cdad4/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/life-json/7c6182c430cf/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-02-06",
@@ -1195,26 +1212,27 @@ export const products: CatalogProduct[] = [
     "icon": "➰",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/favicon.ico",
-      "version": "590528871179",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/favicon.ico",
+      "version": "a869ac235cbb",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/manifold/590528871179/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/manifold/a869ac235cbb/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-11-04",
@@ -1228,6 +1246,7 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 0,
         "yearlyPrice": 0,
         "features": [
+          "1 namespace",
           "10 GB bandwidth/month",
           "2 GB storage",
           "3 private repos"
@@ -1240,6 +1259,7 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 1200,
         "yearlyPrice": 12000,
         "features": [
+          "10 namespaces",
           "100 GB storage",
           "500 GB bandwidth/month",
           "Unlimited private repos",
@@ -1269,26 +1289,27 @@ export const products: CatalogProduct[] = [
     "icon": "🌋",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/favicon.ico",
-      "version": "4f86d37178b0",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/favicon.ico",
+      "version": "c23507135784",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/mantle/4f86d37178b0/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/mantle/c23507135784/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-11-24",
@@ -1302,6 +1323,7 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 0,
         "yearlyPrice": 0,
         "features": [
+          "1 partner program, up to 5 partners",
           "Quotes, contracts, and inventory",
           "Unlimited team members",
           "Up to 10 invoices per month",
@@ -1317,7 +1339,8 @@ export const products: CatalogProduct[] = [
         "features": [
           "Everything in Free",
           "Unlimited contacts",
-          "Unlimited invoices"
+          "Unlimited invoices",
+          "Unlimited partners"
         ]
       },
       {
@@ -1327,7 +1350,8 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 2000,
         "yearlyPrice": 20000,
         "features": [
-          "Everything in Pro"
+          "Everything in Pro",
+          "Unlimited partner programs"
         ]
       }
     ]
@@ -1347,26 +1371,27 @@ export const products: CatalogProduct[] = [
     "icon": "🍯",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/favicon.ico",
-      "version": "1227a8470409",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/favicon.ico",
+      "version": "2847b56d2073",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/nectar/1227a8470409/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/nectar/2847b56d2073/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
@@ -1379,26 +1404,27 @@ export const products: CatalogProduct[] = [
     "icon": "🇴",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/favicon.ico",
-      "version": "13ffd31ac810",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/favicon.ico",
+      "version": "2b9545882749",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/odk/13ffd31ac810/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/odk/2b9545882749/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-11-08",
@@ -1412,26 +1438,27 @@ export const products: CatalogProduct[] = [
     "icon": "⏣",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/favicon.ico",
-      "version": "292111ecc764",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/favicon.ico",
+      "version": "610ad9261875",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/292111ecc764/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-cli/610ad9261875/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-01-27",
@@ -1445,26 +1472,27 @@ export const products: CatalogProduct[] = [
     "icon": "⎉",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/favicon.ico",
-      "version": "201a22b439d7",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/favicon.ico",
+      "version": "6fe3c25a6c7f",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/201a22b439d7/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/omni-terminal/6fe3c25a6c7f/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-02-27",
@@ -1478,26 +1506,27 @@ export const products: CatalogProduct[] = [
     "icon": "🦦",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/favicon.ico",
-      "version": "50bf43759078",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/favicon.ico",
+      "version": "50771c62062b",
       "adaptive": {
         "background": "#0a0a0a",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/orin/50bf43759078/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/orin/50771c62062b/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
@@ -1510,26 +1539,27 @@ export const products: CatalogProduct[] = [
     "icon": "🎭",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/favicon.ico",
-      "version": "6426053144f0",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/favicon.ico",
+      "version": "8795d6dda6e3",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/persona-json/6426053144f0/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/persona-json/8795d6dda6e3/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-02-06",
@@ -1543,26 +1573,27 @@ export const products: CatalogProduct[] = [
     "icon": "📊",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/favicon.ico",
-      "version": "76223751c94d",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/favicon.ico",
+      "version": "189c11e83819",
       "adaptive": {
         "background": "#0a0a0a",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/prism/76223751c94d/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/prism/189c11e83819/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
@@ -1606,9 +1637,7 @@ export const products: CatalogProduct[] = [
         "features": [
           "5,000,000 events/month",
           "Everything in Pro",
-          "GraphQL read API",
           "Unlimited data retention",
-          "Unlimited members",
           "Unlimited products"
         ]
       }
@@ -1629,26 +1658,27 @@ export const products: CatalogProduct[] = [
     "icon": "⊗",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/favicon.ico",
-      "version": "260c530bdad3",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/favicon.ico",
+      "version": "742b21ffc89e",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/rdk/260c530bdad3/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/rdk/742b21ffc89e/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2025-10-31",
@@ -1661,26 +1691,27 @@ export const products: CatalogProduct[] = [
     "icon": "🏃",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/favicon.ico",
-      "version": "8e289afcd6e2",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/favicon.ico",
+      "version": "87abcabb3c98",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/run/8e289afcd6e2/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/run/87abcabb3c98/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-10-31",
@@ -1694,26 +1725,27 @@ export const products: CatalogProduct[] = [
     "icon": "🌙",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/favicon.ico",
-      "version": "a0e37b8ff14d",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/favicon.ico",
+      "version": "5e781ba3f4d6",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/runa/a0e37b8ff14d/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/runa/5e781ba3f4d6/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2025-12-21",
@@ -1881,26 +1913,27 @@ export const products: CatalogProduct[] = [
     "icon": "🧲",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/favicon.ico",
-      "version": "65785c01955a",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/favicon.ico",
+      "version": "37b513a36642",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/sift/65785c01955a/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/sift/37b513a36642/apple-touch-icon.png"
     },
     "status": "coming_soon",
     "license": "Apache-2.0",
@@ -1913,31 +1946,41 @@ export const products: CatalogProduct[] = [
     "icon": "🖌️",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/favicon.ico",
-      "version": "b7c0c638830e",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/favicon.ico",
+      "version": "c49eea04eb79",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/sigil/b7c0c638830e/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/sigil/c49eea04eb79/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2023-10-30",
     "license": "Apache-2.0",
     "websiteUrl": "https://sigil.omni.dev"
+  },
+  {
+    "id": "signet",
+    "name": "Signet",
+    "realm": "fabric",
+    "icon": "🖋",
+    "status": "coming_soon",
+    "license": "Apache-2.0",
+    "websiteUrl": "https://signet.omni.dev"
   },
   {
     "id": "synapse",
@@ -1946,26 +1989,27 @@ export const products: CatalogProduct[] = [
     "icon": "🧠",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/favicon.ico",
-      "version": "f1eef3e372af",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/favicon.ico",
+      "version": "6d9895ebf4cf",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/synapse/f1eef3e372af/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/synapse/6d9895ebf4cf/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-09-20",
@@ -2029,26 +2073,27 @@ export const products: CatalogProduct[] = [
     "icon": "🫚",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/favicon.ico",
-      "version": "340932e84464",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/favicon.ico",
+      "version": "9b57de5f74c9",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/taproot/340932e84464/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/taproot/9b57de5f74c9/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-11-03",
@@ -2062,26 +2107,27 @@ export const products: CatalogProduct[] = [
     "icon": "🍓",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/favicon.ico",
-      "version": "b1c34015276e",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/favicon.ico",
+      "version": "744d241fc316",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/thornberry/b1c34015276e/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/thornberry/744d241fc316/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-07-06",
@@ -2095,26 +2141,27 @@ export const products: CatalogProduct[] = [
     "icon": "📡",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/favicon.ico",
-      "version": "ba9755713dc9",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/favicon.ico",
+      "version": "01b0a297e49e",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/ba9755713dc9/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/thrivestream/01b0a297e49e/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-06-05",
@@ -2128,26 +2175,27 @@ export const products: CatalogProduct[] = [
     "icon": "🌪️",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/favicon.ico",
-      "version": "289ed2e40735",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/favicon.ico",
+      "version": "f6d9dc7dce31",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/vortex/289ed2e40735/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/vortex/f6d9dc7dce31/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2026-09-20",
@@ -2161,12 +2209,12 @@ export const products: CatalogProduct[] = [
         "monthlyPrice": 0,
         "yearlyPrice": 0,
         "features": [
-          "1 user",
           "10 connected accounts",
           "2,500 executions/month",
           "5 workflows",
           "All integrations",
-          "Community support"
+          "Community support",
+          "Unlimited users"
         ]
       },
       {
@@ -2196,7 +2244,6 @@ export const products: CatalogProduct[] = [
           "All integrations",
           "Audit log API",
           "Custom plugins",
-          "SSO/SAML (coming soon)",
           "Unlimited connected accounts",
           "Unlimited users",
           "Unlimited workflows"
@@ -2211,26 +2258,27 @@ export const products: CatalogProduct[] = [
     "icon": "🌺",
     "logo": {
       "png": {
-        "64": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/mark-64.png",
-        "128": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/mark-128.png",
-        "256": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/mark-256.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/mark-512.png"
+        "64": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/mark-64.png",
+        "128": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/mark-128.png",
+        "256": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/mark-256.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/mark-512.png"
       },
       "pwa": {
-        "192": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/icon-192.png",
-        "512": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/icon-512.png"
+        "192": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/icon-192.png",
+        "512": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/icon-512.png"
       },
-      "svg": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/mark.svg",
-      "mono": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/mark-mono.svg",
-      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/app-icon-1024.png",
-      "favicon": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/favicon.ico",
-      "version": "1121508252ba",
+      "svg": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/mark.svg",
+      "mono": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/mark-mono.svg",
+      "appIcon": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/app-icon-1024.png",
+      "favicon": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/favicon.ico",
+      "version": "6f90bed7ca09",
       "adaptive": {
         "background": "#ffffff",
-        "foreground": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/adaptive-foreground-1024.png",
-        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/adaptive-monochrome-1024.png"
+        "foreground": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/adaptive-foreground-1024.png",
+        "monochrome": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/adaptive-monochrome-1024.png"
       },
-      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/1121508252ba/apple-touch-icon.png"
+      "monoWhite": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/mark-mono-white.svg",
+      "appleTouchIcon": "https://catalog-assets.fractalusercontent.com/logos/zenpetal/6f90bed7ca09/apple-touch-icon.png"
     },
     "status": "active",
     "releaseDate": "2023-10-30",

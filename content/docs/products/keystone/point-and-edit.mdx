@@ -26,6 +26,11 @@ every element stays visible and clickable. To select what surrounds it, pick a
 name next to **In** at the top of the panel (for example the section a heading
 sits in). Press **Escape** to clear the selection.
 
+Blog posts are edited in the [Blog view](/products/keystone/blog#edit-unpublish-or-delete-a-post),
+not in place: clicking a post in a post list, or anywhere on a post's page,
+opens that post in the Blog view's editor. Clicking around a list's posts
+selects the list itself, so you can style it.
+
 ## Edit text
 
 Click any text in the preview and type: the cursor goes where you clicked.
@@ -107,6 +112,11 @@ You can also ask in chat for a site-wide change, such as "make the brand color
 deep green" or "use rounder corners everywhere". Keystone keeps every site's
 look in one set of site styles, so a change like that reaches every page.
 
+An older site may not name its colors and fonts as site styles yet. Site styles
+then offers **Move colors and fonts into site styles**, which makes that change
+right away as a chat turn (it uses AI credits and can be undone from Version
+history), so you can edit them there.
+
 ## Add a block
 
 With an element selected, **Add a block below** adds a ready-made section
@@ -117,11 +127,22 @@ after it:
 | **Contact form** | Messages arrive in the site's [inbox](/products/keystone/forms) |
 | **Email sign-up** | Adds subscribers to a [Herald](https://herald.omni.dev) audience with your sign-up key, or to the site's inbox without one |
 | **Store products** | Your [Halo](https://halo.omni.dev) store's live products, with prices and Buy buttons |
+| **Product details** | One product's images, price, size and color choices, and Add to cart, on a site with a [store](/products/keystone/store) |
+| **Cart button** | A Cart link that shows the item count and opens the cart, on a site with a store |
 | **Latest posts** | The newest posts from your Halo store's blog |
 | **Support button** | One-time tips through [Crystal](https://crystal.omni.dev) |
 
-For **Store products** and **Latest posts**, pick the store from the list of
-Halo stores your site's workspace owns. When the workspace has only one store,
+On a site with a [store](/products/keystone/store), **Store
+products** has no store to pick: it shows the products the site sells. For
+**Product details**, pick the product to show: it only offers products on
+sale or unlisted, and with none it says "Put a product on sale in the Store
+panel first." **Cart button** has nothing to
+set. Blocks are added to the page below the selected element, so to put the
+cart button in your site's header, where buyers can reach it from any page, ask
+for it in chat.
+
+Otherwise, for **Store products** and **Latest posts**, pick the store from the
+list of Halo stores your site's workspace owns. When the workspace has only one store,
 it is already picked. A store without a domain yet shows in the list but can't
 be picked until you add a domain to it in Halo.
 

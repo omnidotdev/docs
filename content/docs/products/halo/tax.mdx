@@ -13,6 +13,19 @@ Add the jurisdictions where you are required to collect tax from **Settings → 
 
 Stripe Tax calculates from your **tax origin** (your head-office address). Halo derives this from your connected account's business address when it first verifies, and you can override it later if your tax origin differs.
 
+## Where tax is calculated
+
+Tax follows the order's ship-to address. When your storefront collects the shipping address before checkout, Halo passes it to Stripe so the order is taxed where it ships, even when the card's billing address is in another state. When Stripe collects the address on its own checkout page, it taxes on that address.
+
+## Tax codes
+
+A tax code tells Stripe Tax what kind of product it is taxing, which can change the rate or exempt the product in some regions. Codes are Stripe tax codes in the form `txcd_` plus 8 digits (for example, `txcd_40090001` for dietary supplements).
+
+- **Store default**: set **Default product tax code** under **Settings → Tax**. It applies to every product without its own code
+- **Per product**: set **Tax code** in the product editor to override the store default for that product
+
+Each checkout line uses the product's code, then the store default, then none. Leave both blank and Stripe uses your account's default tax behavior. Choosing a code does not start collecting tax on its own: tax is only collected in regions where you have an active registration.
+
 <Callout type="warn">
   You remain responsible for registering with the relevant tax authorities and
   remitting what you collect. Halo calculates and collects tax, but does not

@@ -3,10 +3,14 @@ title: Cloud Features
 description: Optional cloud sync and remote access
 ---
 
+import { Pricing } from "@/components/docs";
+
 Beacon is designed to work completely offline, but you can optionally connect your Omni account to unlock additional features.
 
+{/* catalog-snapshot: beacon features (omni-api planConfigs.ts) */}
+
 <Callout type="warning">
-  Cloud features are **planned** and not yet available. This page describes the intended design. BYOK (Bring Your Own Key) mode is fully functional today.
+  AI credits and BYOK (Bring Your Own Key) mode are available today. Memory sync, the persona marketplace, and remote access are **planned** and not yet available; their sections describe the intended design.
 </Callout>
 
 ## Local vs Cloud
@@ -58,7 +62,7 @@ Browse and install personas created by the community.
 **Access:**
 Navigate to the Persona Marketplace in the Beacon app, or visit [personas.omni.dev](https://personas.omni.dev).
 
-## AI Credits <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
+## AI Credits
 
 Use Omni-hosted AI models with pay-per-use [AI credits](/help/ai-credits), one balance per workspace shared across Omni products, instead of bringing your own API keys.
 
@@ -68,13 +72,7 @@ Use Omni-hosted AI models with pay-per-use [AI credits](/help/ai-credits), one b
 - Usage tracking and budgets
 - Access to premium models
 
-**Configure:**
-```toml
-[cloud]
-use_omni_credits = true
-# Optional: set a monthly budget
-monthly_budget = 20.00
-```
+**Configure:** go to **Settings → Cloud → Connect Omni Account** (see [Getting Started](/products/beacon/getting-started#ai-credits)).
 
 **BYOK (Bring Your Own Key):**
 If you prefer to use your own API keys, Beacon works without AI credits:
@@ -156,12 +154,9 @@ Configure in your Omni account settings.
 
 ## Pricing
 
-| | Free | Pro | Team |
-|---|------|-----|------|
-| Price | $0 | $5/month or $45/year | $15/month or $135/year |
-| AI | Omni credits or your own key | 300 AI credits/month | 1,000 AI credits/month |
-| Conversations | Up to 5 | Unlimited | Unlimited |
-| Voice dictation | No | Yes | Yes |
+<Pricing productId="beacon" features />
+
+{/* catalog-snapshot: beacon max_conversations (omni-api planConfigs.ts) */}
 
 On Free, a new conversation past the fifth is refused with a notice to delete a conversation or upgrade. Reopening an existing conversation always works, and deleting one frees its place.
 

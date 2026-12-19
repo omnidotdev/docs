@@ -57,7 +57,10 @@ example, an app connects to its database.
 
 Open the service to follow the rollout. If build capacity is busy, the status
 reads **Queued (waiting for build capacity)** until your build starts, then
-**Building image** while it builds. The service tabs give you:
+**Building image** while it builds. Part of the build capacity is always kept
+for customers, and your builds go ahead of Omni's own internal builds when it
+is tight, so Omni's own deploys can't crowd yours out. The service tabs give
+you:
 
 - **Overview**: status, current image, and live CPU and memory
 - **Activity**: deploy and pod events as they happen
@@ -148,7 +151,7 @@ For a single command, pass `--workspace <slug>` or set `FRACTAL_WORKSPACE`. See
 
 On hosted Fractal the CLI talks to `https://api.fractal.omni.dev` with your
 login. No kubeconfig is involved, and `fractal cluster connect` is not needed
-(it is only for [bring-your-own-cluster](/products/fractal/self-hosting)
+(it is only for [bring-your-own-cluster](/products/fractal/byoc)
 setups).
 
 ## 6. Deploy and read logs from the CLI
