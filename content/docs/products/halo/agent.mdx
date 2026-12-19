@@ -48,12 +48,12 @@ An MCP client will connect with your Omni account through the browser. Add the s
 }
 ```
 
-The first time the client connects, the server answers `401` and points the client at Omni sign-in. The client opens your browser, you sign in, and a consent page names the client and what it can access. Approve only a sign-in your own client started. Sign-in uses the standard [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization) flow (OAuth 2.1 with PKCE), so a client that supports it needs no extra setup, and it refreshes the sign-in on its own.
+The first time the client connects, the server answers `401` and points the client at Omni sign-in. The client opens your browser, you sign in, and a consent page names the client and the service it asks to use, Halo's MCP server, along with what that access allows: running the stores you manage, including products, orders, and refunds. Approve only a sign-in your own client started. The client gets access to Halo's MCP server only, so it has to ask again before it can use any other service. Sign-in uses the standard [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization) flow (OAuth 2.1 with PKCE), so a client that supports it needs no extra setup, and it refreshes the sign-in on its own.
 
-Every action runs with your own access: the agent reaches only the stores of the workspaces you belong to, and each store needs the Team plan. The sign-in is for the MCP server only, so the client cannot use it to call the rest of the Halo API.
+Every action runs with your own access: the agent reaches only the stores of the workspaces you belong to, and each store needs the Team plan. The token is accepted only by the MCP server, so the client cannot use it to call the rest of the Halo API.
 
 ### Choose a store
 
-Every tool takes an optional `store` argument with the slug of the store to act on. The `list_stores` tool lists the stores you can use, with their slugs. When you have exactly one store, tools use it without the argument.
+Every tool takes an optional `store` argument with the slug of the store to act on. The `list_stores` tool lists the stores you manage, with their slugs. A store that is not on the Team plan is listed with `agentsEnabled: false`, and its tools are not available until it upgrades. When you have exactly one store, tools use it without the argument.
 
 A client that can send headers may instead name the store for the whole connection with the `X-Store-Slug` (or `X-Storefront-Domain`) header; the `store` argument still overrides it for a single call.
