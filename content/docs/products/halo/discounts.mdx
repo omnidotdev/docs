@@ -7,7 +7,7 @@ Create discounts from **Marketing → Discounts**. A discount reduces an order's
 
 ## Basic discounts
 
-A basic discount is a single code with a percentage, fixed-amount, or free-shipping value. Set an optional minimum purchase, a total usage limit, and a start and end date. Basic codes are available on every plan.
+When you create a discount, pick its **Type**: percentage, fixed amount, or free shipping. Set an optional minimum purchase, a total usage limit, a status, and a start and end date. Basic codes are available on every plan.
 
 A free-shipping code takes the whole shipping charge off the order. On a subscription, every delivery ships free. A code counts as used once the order is paid, and only when it took something off. Free-shipping codes apply at checkout only: they can't be added to, removed from, or replaced on an existing order.
 
@@ -17,4 +17,8 @@ By default a discount applies to the whole order.
 
 {/* catalog-snapshot: halo advanced_discounts (omni-api planConfigs.ts) */}
 
-On the Pro and Team plans you can instead scope a discount to specific products or collections, one or several at once, so it only applies to orders holding a matching item (see [Pricing](/products/halo/pricing)).
+On the Pro and Team plans, set **Applies to** to specific products or specific collections and pick one or more (see [Pricing](/products/halo/pricing)). A scoped code applies only when the order holds a matching item, and it takes its value off the matching items only: 20% off a product takes 20% off that product's items, and a fixed amount is capped at their total. The minimum purchase still counts the whole order.
+
+## Applying a code to an existing order
+
+Store owners and admins, and the store's [AI agent](/products/halo/agent), can apply a percentage or fixed-amount code to a pending or confirmed order. On a confirmed order the code counts as used right away; on a pending order it counts once the order is confirmed.
