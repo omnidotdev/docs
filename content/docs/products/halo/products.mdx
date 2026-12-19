@@ -34,7 +34,7 @@ Set a product's **Tax code** to tell Stripe Tax what kind of product it is; leav
 
 ## Prices
 
-Set a price per variant in your store's currency, with an optional compare-at price to show a markdown. A variant can also carry a **recurring** price (billed every day, week, month, or year) to sell it as a subscription product.
+Set a price per variant in your store's currency, with an optional compare-at price to show a markdown. A price must be an amount cards can be charged in: three-decimal currencies such as KWD are charged in steps of 0.010, and ISK and UGX in whole units. Halo refuses any other price rather than rounding it, and rounds prices brought in from [Mantle](/products/mantle) to the nearest step. A variant can also carry a **recurring** price (billed every day, week, month, or year) to sell it as a subscription product.
 
 ## Inventory
 
