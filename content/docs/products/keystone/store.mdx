@@ -26,8 +26,9 @@ Halo offers for orders stays available there.
 
 Setting up the store, adding products, and connecting payments take an owner or
 admin of the site's workspace with a verified email address. Other members of
-the workspace can see the store and its products. People a site is shared with
-can't open its store.
+the workspace can see the store and its products, and the Store view tells them
+when it opens that only owners and admins can change it. People a site is
+shared with can't open its store.
 
 ## Add a product
 
@@ -154,7 +155,9 @@ Buyers can only check out once the store takes payments, which go to your own
 Stripe checks your details before payouts start. Until it's done, the Store view
 says **Stripe is checking your details**, and **Finish connecting payments**
 takes you back to Stripe if it needs more from you. Once payments are connected,
-**Payouts in Halo** opens your payout settings. See
+**Open payouts dashboard** opens Stripe's dashboard for your account, where you
+sign in with your Stripe account's email address or phone number to see your
+balance and payouts. **Payouts in Halo** opens your payout settings. See
 [Payments](/products/halo/payments) in the Halo docs.
 
 ### Test mode
@@ -246,8 +249,10 @@ thank-you message saying their receipt is on its way. If they cancel, their
 cart is kept.
 
 Tax is calculated at checkout as set up in your Halo store. The cart works only
-on your published site. An unfinished cart is kept for 30 days after it last
-changed, then deleted.
+on your published site. A buyer's browser keeps their cart for the address they
+started it on, so a cart started at your site's own address doesn't follow
+them to its custom domain, or the reverse. An unfinished cart is kept for 30
+days after it last changed, then deleted.
 
 Each buyer gets a receipt by email, and you get an email for each order once
 your store has a [new-order email address](#new-order-emails). For a digital
