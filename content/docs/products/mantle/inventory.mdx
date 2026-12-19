@@ -1,0 +1,257 @@
+---
+title: Inventory
+description: Track products, variants, stock levels, low-stock thresholds, and stock adjustments, and sync the catalog to Etsy
+---
+
+**Inventory** keeps a list of the products you sell, how many are in stock, and
+a history of every change you record.
+
+## Add a product
+
+Select **New product**. The form has three sections:
+
+| Section | Fields |
+| --- | --- |
+| Details | Name, SKU, description, unit price |
+| Stock | Current quantity, low-stock threshold |
+| Status | Active |
+
+SKUs are unique within a workspace. Turn off **Active** for products you no
+longer sell; they stay in Inventory under the **Inactive** tab instead of being
+deleted.
+
+## The inventory list
+
+The list shows each product with its SKU, unit price, stock, and status.
+Search by name or SKU, and filter with the tabs, each with a count:
+
+- **All**
+- **Low stock**: at or below the product's low-stock threshold
+- **Out of stock**: zero or fewer in stock
+- **Inactive**: products marked as not active
+
+The page header sums up how many products are low or out of stock. Each row has
+a menu with **View**, **Edit**, and **Delete**.
+
+## Stock levels and low stock
+
+A product's stock level comes from its current quantity:
+
+- **Out**: the quantity is zero or less
+- **Low**: the quantity is at or below the low-stock threshold
+- No badge: anything above the threshold, or any positive quantity when no
+  threshold is set
+
+Low and out badges appear in the list and on the product's page. Active products
+at or below their threshold also appear under **Needs attention** on the
+[dashboard](/products/mantle/dashboard).
+
+## Stock adjustments
+
+A product's page shows its quantity in stock, unit price, and low-stock
+threshold, followed by its **Adjustment history**. Record an adjustment each
+time stock changes. The adjustment updates the **In stock** count, and the
+history explains how the count got where it is:
+
+1. Select **Adjust stock** (or **Add adjustment** above the history).
+2. Enter the **Quantity change**: a positive number for stock added (`10`) or a
+   negative number for stock removed (`-5`).
+3. Enter a **Reason**, such as Restock, Sold, or Damaged.
+4. Save the adjustment.
+
+An adjustment cannot be edited after it is recorded. To correct a mistake,
+record another adjustment for the difference. If an adjustment is deleted, its
+change to the stock count is reversed.
+
+## Variants
+
+A product can have variants, one for each combination of its options, such as
+color and size. Each variant has its own SKU, price, cost, quantity, and
+**Active** state. A variant without its own price or cost uses the product's,
+so changing the product's unit price moves every variant that follows it while
+a variant priced on its own keeps its price. Variant SKUs do not have to be
+unique: a sales channel often uses one SKU for every color of a size.
+
+Variants are part of the Mantle API (`productVariants` on each product). The
+Inventory screens show the product-level fields.
+
+## Import products from a file
+
+To add or update many products at once, describe them in a JSON manifest and
+import it with a command in the `mantle-api` repository, with `DATABASE_URL`
+set:
+
+```bash
+bun import:products <workspaceId> products.json
+```
+
+```json
+{
+  "defaults": {
+    "fulfillmentType": "made_to_order",
+    "channels": ["etsy"],
+    "unitPrice": 14,
+    "listingTemplate": "Zodiac Keychains",
+    "variants": [
+      { "options": { "color": "Black" }, "quantity": 10 },
+      { "options": { "color": "White" }, "quantity": 10 }
+    ]
+  },
+  "skuCodes": { "color": { "Black": "BLK", "White": "WHT" } },
+  "products": [
+    {
+      "sku": "3DP-KEY-ZOD-LEO",
+      "name": "Leo Keychain",
+      "description": "Bold and bright.",
+      "templateFields": { "sign": "Leo" }
+    }
+  ]
+}
+```
+
+- Each product uses the field names of the Mantle API (`unitPrice`,
+  `costPrice`, `weight`, `fulfillmentType`, `channels`, `templateFields`,
+  `tags`, `isActive`), and each variant its `options`, `sku`, `price`,
+  `costPrice`, `quantity`, and `isActive`. `listingTemplate` names one of the
+  workspace's listing templates. A misspelled field is an error
+- `defaults` applies to every product; a product's own fields win
+- `skuCodes` builds each variant's SKU: the product's SKU plus the code of each
+  of its options, in the order `skuCodes` lists them, so `size` before `color`
+  gives `3DP-FIG-FOX-S-BLK`. A variant can also set its own `sku`
+- Products are matched by SKU and variants by their options. Only the fields
+  in the manifest are written, so changes made in Mantle to other fields stay.
+  Nothing is deleted: a variant missing from the manifest is listed and kept
+
+Without `--apply` the command only prints the plan: what it creates, what it
+changes, and warnings such as a variant with no price, no quantity, or a SKU
+longer than Etsy's 32 characters. A product that leaves a listing template
+placeholder empty is an error, and any error stops the import before anything
+is written. Add `--apply` to write the whole file at once, then push new
+products to Etsy with `bun sync:channels`.
+
+## Print files
+
+<Callout type="info">
+  Print files in Mantle are temporary. [Foundry](/products/foundry) will become
+  the home for model files: once it can hold them, the files move there and
+  each variant points at its Foundry model instead.
+</Callout>
+
+A variant can carry the print file (STL) it is manufactured from. Files are
+stored privately per workspace, and Mantle records each file's name, size,
+SHA-256 checksum, and upload time on the variant, along with the
+manufacturing supplier's id for its copy of the file (such as a Slant 3D file
+id).
+
+Upload files with a command in the `mantle-api` repository, with
+`DATABASE_URL` and the `PRINT_FILES_S3_*` bucket settings set:
+
+```bash
+bun print-files:upload <workspaceId> <directory> [<directory>...] --apply
+```
+
+The command finds every file named `<SKU>.stl` in each directory (and its
+subfolders) and gives it to every variant with that SKU, so variants that
+share a SKU share the file. When the same SKU appears in more than one
+directory, the last directory wins: list the originals first and a folder of
+revised files after them. Without `--apply` it only prints the plan. Running
+it again skips files that have not changed and replaces the ones that have.
+Add `--supplier-file-ids <file>` to record supplier file ids from JSON lines
+(`{"sku": "...", "fileId": "..."}`); a changed file without one clears the
+old id, because the supplier holds the previous file under it.
+
+Print files are part of the Mantle API: the `printFile*` and `supplierFileId`
+fields on each variant, and `GET /print-files/<variantId>`, which downloads the
+file for members of the variant's workspace. Send the same
+`Authorization: Bearer` access token as for the GraphQL API. Deleting a
+workspace deletes its print files.
+
+## Fulfillment
+
+Each product has a fulfillment type:
+
+- **Stocked**: shipped from stock on hand
+- **Dropship**: shipped by the supplier
+- **Made to order**: produced after the order is placed. The quantity is how
+  many orders the product can take, not stock on hand
+
+## Sell on Etsy
+
+Mantle keeps the Etsy catalog: products, variants, prices, SKUs, and
+quantities are edited in Mantle and pushed to Etsy. Etsy-only listing fields
+(the long search title, tags, materials, category, shipping and processing
+profiles) are stored with the product's Etsy link, so the product name in
+Mantle can stay short.
+
+The sync runs as commands in the `mantle-api` repository, with `DATABASE_URL`
+and `ETSY_API_KEY` (the Etsy app's `keystring:shared_secret`) set in
+`.env.local`:
+
+1. Connect the shop once. The command prints an Etsy authorization link and
+   saves the connection when you approve it:
+
+   ```bash
+   bun channel:connect <workspaceId> etsy
+   ```
+
+2. Import the shop's active listings. Each listing becomes a product (or
+   updates the product already linked to it) with a variant for every option
+   combination and its real SKU. A product name changed in Mantle and every
+   cost are kept:
+
+   ```bash
+   bun import:etsy <workspaceId>
+   ```
+
+3. Push Mantle's changes to Etsy. Price, SKU, and quantity are written per
+   variant; title, description, tags, and materials per listing. Active
+   products with `etsy` in their channels and no Etsy listing yet are created
+   as drafts, with their images and variants. Drafts are never published:
+   publish them in Etsy, which charges the listing fee:
+
+   ```bash
+   bun sync:channels <workspaceId> --channel etsy
+   ```
+
+Both `import:etsy` and `sync:channels` only print the planned changes, as a
+table per listing. Add `--apply` to write them. A new draft takes its category,
+shipping profile, and processing profile from the connection's
+`listingDefaults`, else from the values most existing listings share; the
+command lists any it still needs.
+
+### Listing templates
+
+A listing template holds the copy that similar products share, so a change to
+it reaches every listing that uses it on the next sync. A template has:
+
+- A description with `{{placeholders}}`: `{{name}}` (the product name),
+  `{{description}}` (the product's own intro), and any field the product sets
+  in its template fields, such as `{{sign}}` or `{{dimensions}}`
+- Tags, which can use the same placeholders (`{{sign}} keychain`)
+- Optional materials
+- Defaults per channel, such as the Etsy category, shipping profile, return
+  policy, shop section (by name), and package weight and size
+
+A templated product supplies only what is unique to it: its intro, its
+template fields, and its own tags. When it syncs, Mantle writes the rendered
+description, the product's tags followed by the template's (Etsy keeps 13, and
+the sync names any it drops), and the template's materials, and moves the
+listing into the template's shop section. A product that leaves a placeholder
+empty fails on its own and is not pushed, so no listing ships with a gap.
+Importing from Etsy never overwrites a templated product's description.
+
+A shop that uses calculated shipping needs each new draft's package weight
+and size. Set them in the template's Etsy defaults (`itemWeight` with
+`itemWeightUnit`, and `itemLength`, `itemWidth`, `itemHeight` with
+`itemDimensionsUnit`), for example a 2 oz charm in a 6 x 4 x 1 in mailer.
+Mantle never copies them from other listings, since each design ships in its
+own package.
+
+Creating a missing Etsy shop section needs the `shops_w` scope. Connections
+made before Mantle asked for it need `bun channel:connect` once more.
+
+## Delete a product
+
+Delete a product from its row menu. Mantle asks for confirmation, and deleting
+removes the product and its adjustment history. This cannot be undone. To keep
+a product's history, mark it inactive instead.

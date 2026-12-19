@@ -261,10 +261,10 @@ query {
 ```
 
 Parameters:
-- `first` / `last` — Page size
-- `after` / `before` — Cursor from `pageInfo`
-- `condition` — Exact field matching
-- `filter` — Advanced filtering
+- `first` / `last`: page size, at most 100. A larger value is refused with a `PAGE_SIZE_LIMIT` error, and a list queried with neither returns its first 100 rows
+- `after` / `before`: cursor from `pageInfo`
+- `condition`: exact field matching
+- `filter`: advanced filtering
 
 ## Authentication
 

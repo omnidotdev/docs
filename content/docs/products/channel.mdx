@@ -1,0 +1,208 @@
+---
+title: 🐝 Channel
+description: Write once, tailor every post per platform, review it, and publish everywhere
+---
+
+import { ProductOverview } from "@/components/docs";
+import app from "@/lib/config/app.config";
+import { FaChartBar, FaBullhorn, FaRocket } from "react-icons/fa";
+
+<ProductOverview
+  productId="channel"
+  tags={[
+    {
+      label: "Marketing",
+      icon: <FaBullhorn />,
+      className: "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300",
+    },
+    {
+      label: "Analytics",
+      icon: <FaChartBar />,
+      className: "bg-purple-100 text-purple-800 dark:bg-purple-900/20 dark:text-purple-300",
+    },
+    {
+      label: "Automation",
+      icon: <FaRocket />,
+      className: "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300",
+    },
+  ]}
+  links={[
+    {
+      href: "https://channel.omni.dev",
+      label: "Visit Website",
+      type: "website",
+    },
+    {
+      href: `${app.socials.github}/channel`,
+      label: "Visit Repository",
+      type: "repository",
+    },
+  ]}
+  alerts={[
+    {
+      title: "🚧 Early Access",
+      description:
+        "Channel is in early access. Features and supported platforms are still growing.",
+    },
+    {
+      title: "💡 Big Idea",
+      description:
+        "Write a post once, tailor it for every platform, get it reviewed, and publish it everywhere from one place.",
+    },
+  ]}
+/>
+
+**Omni Channel** is a social publishing workspace. Write one message, turn it into a version for each platform, move each version through review, and publish it to your connected accounts or track the ones you post by hand.
+
+## Getting Started
+
+1. Sign in at [channel.omni.dev](https://channel.omni.dev) with your Omni account and pick a workspace.
+2. Open **Connect** and connect the accounts Channel should post to. Connecting opens the platform's own sign-in, so Channel never sees your password. Remove an account at any time from the same page.
+3. Follow the **Get set up** checklist on the Dashboard: connect a channel, write your first post, then schedule or post it.
+
+### Platforms
+
+| Platform | How it posts |
+| --- | --- |
+| X | Channel publishes for you on Pro and Team (see [Plans](#plans)) |
+| Threads | Channel publishes for you |
+| Instagram | Channel publishes for you (Business or Creator accounts linked to a Facebook Page) |
+| LinkedIn | Channel publishes to your personal profile |
+| Bluesky | Channel publishes for you. **Connect** opens Bluesky's sign-in; for an account on another server, connect with your handle instead |
+| Facebook | Channel publishes to Facebook Pages you manage |
+| TikTok, YouTube, Pinterest, Discord, Product Hunt | Draft and review in Channel, post yourself, then mark it posted |
+| Email | Channel sends a newsletter on Team (see [Email newsletters](#email-newsletters)) |
+
+Connecting Facebook signs you in with Facebook, which asks which of your Pages Channel may use. If you pick more than one, Channel then asks which of them to connect. Each Page becomes its own account in Compose.
+
+Connecting Instagram also signs you in with Facebook, because Instagram reaches Business and Creator accounts through the Facebook Page they are linked to. Pick the Instagram accounts (and their Pages) when Facebook asks, then choose which accounts Channel connects. Link a personal Instagram account to a Page and switch it to a Business or Creator account in the Instagram app first.
+
+For platforms Channel does not publish to yet, add the account by hand with **Add account** on the **Connect** page so it shows up in Compose and Review.
+
+## Compose
+
+**Compose** turns one source message into a version per channel.
+
+- Only the channels your workspace has connected appear. Use **Add channel** to connect another.
+- Each channel gets its own version, with the platform's limits and notes alongside it. Edit any version without touching the others.
+- **Announces** records the product and features a post covers, so the **Announced** page can show what has already gone out.
+- **Add images** attaches pictures to a version. Each platform has its own limits: X up to 4, Bluesky up to 4 (JPEG, PNG, or WebP, 2 MB each), Instagram up to 10 (JPEG only, at least 1), Facebook up to 10 (JPEG, PNG, or GIF), Threads and LinkedIn up to 20. A Facebook post without images shows a preview of its first link.
+- **Tailor with AI**, powered by [Omni Synapse](/products/synapse), rewrites a version for its platform's length and conventions while keeping mentions, links, and facts. **Undo** restores the previous text. Included with Pro and Team.
+- **Fan out** copies the source message into every channel that does not have its own version yet.
+- **Save draft** sends the versions to the Review board, or pick a date and time and **Schedule** them.
+
+### Mentions
+
+`@mentions` tag accounts on X, Threads, Instagram, and Bluesky. On Bluesky, use the full handle, such as `@name.bsky.social`; links and `#hashtags` become clickable too. On LinkedIn and Facebook they post as plain text, because both only let approved partner apps tag people and pages.
+
+## Contacts
+
+{/* catalog-snapshot: channel mantle_contacts, mantle max_contacts (omni-api planConfigs.ts) */}
+
+**Contacts**, powered by [Omni Mantle](/products/mantle), keeps the people you mention with their handle on each channel. Included with Pro and Team.
+
+- Type `@` in Compose and Channel suggests matching contacts, filling in the right handle for each channel's version.
+- **Add contact** saves a person with a handle for each channel. Contacts live in your workspace's people in Omni Mantle, so each new contact counts toward your [Mantle plan's contact limit](/products/mantle/plans) (up to 100 on Mantle Free, unlimited with Mantle Pro or Team). Adding handles to an existing contact never counts.
+- Search contacts by name or handle on the **Contacts** page, and select **Open in Mantle** to see the full record.
+
+## Email newsletters
+
+The **Email** channel, powered by [Omni Herald](/products/herald), sends a post as a newsletter to a Herald audience. Included with Team.
+
+1. In Omni Herald, verify a sending domain and add an audience of subscribers.
+2. On the **Connect** page, select **Connect email**, then pick the sending domain and the audience.
+3. In Compose, write the email version and add its subject. Formatting stays simple: paragraphs, links, and **bold**.
+4. **Send now** from Review, or schedule it like any other post.
+
+Sending cannot be undone, so Send now, scheduling, and retrying an email ask for confirmation first, naming the audience and how many subscribers it reaches. Every email carries an unsubscribe link and your postal address in the footer. On other plans, Email stays a channel you track by hand.
+
+## Review
+
+The **Review** board moves each version through its lifecycle: **Draft**, **Pending**, **Approved**, **Scheduled**, **Posted**, and **Failed**.
+
+- Move a card forward with its main action: **Submit for review**, **Approve**, then **Schedule**.
+- **Post now** publishes an approved version right away on platforms Channel posts to. On other platforms, **Mark posted** records that you posted it yourself.
+- Moving a card back a step asks for confirmation first.
+- **Posted** is final. A live post cannot be moved back, so it is never published twice.
+- A **Failed** card offers **Retry**, and the Dashboard shows an alert while any post has failed.
+
+### Delete a published post
+
+A **Posted** card links to the live post with **View post**. To take a post down, select **Delete from** the platform on its card and confirm. Channel deletes the post from the platform as the account that posted it. This cannot be undone.
+
+- Deleting works for posts Channel published to X, Threads, Instagram, Facebook Pages, LinkedIn, and Bluesky. Deleting an X post does not give back one of the workspace's monthly X posts, and it does not use one either.
+- The card stays in **Posted**, marked **Deleted from** the platform, without a live link. The post drops out of Analytics.
+- Posts marked posted by hand, and posts on platforms Channel does not publish to, are deleted on the platform itself; the card says where. A sent email cannot be recalled.
+- Threads, Instagram, and Bluesky accounts connected before deleting was available need to be reconnected once on **Connect** to allow it. Until then, deleting asks you to reconnect.
+- If the account that posted is no longer connected, connect it again or delete the post on the platform.
+
+## Calendar
+
+The **Calendar** shows scheduled versions by day, in week or month view. Select a day to list its posts beside the grid. On a phone, the calendar shows an agenda list instead.
+
+When a scheduled post's time arrives, Channel publishes it automatically on platforms it posts to. If publishing fails, the card moves to **Failed** with the reason.
+
+## Announced
+
+**Announced** lists every product feature your posts have covered and where each post went out. Check it before announcing something again.
+
+## Analytics
+
+**Analytics** summarizes publishing activity across your channels: how many versions sit in each status and how they split by channel.
+
+For posts Channel published to Threads, Instagram, and Facebook, Analytics also shows engagement:
+
+- **Engagement by channel** totals the views, likes, replies, and shares of each channel's published posts.
+- **Published posts** lists each post, newest first, with its channel, account, posted date, views, likes, replies, and shares, plus a **View** link to the live post. On a phone, each post is a card.
+- Stats refresh when you open Analytics, at most once an hour for a post from the last week and once a day after that, so a number can trail the platform by up to that long.
+- A dash means the platform does not report that number. Shares on Threads count reposts and quotes. Likes on Facebook count every reaction.
+- Accounts connected before stats were available need to be reconnected once: their posts show **Reconnect to see stats** until you reconnect the account on **Connect**.
+- Stats are not shown for X, LinkedIn, the other platforms, email, or posts marked posted by hand.
+
+## Activity
+
+**Activity**, powered by [Omni Chronicle](https://chronicle.omni.dev), is the workspace's log of what happened and who did it, newest first and grouped by day. Included with Team.
+
+- It records posts being created, edited, and deleted, each version published to a platform, each one that failed to publish, and each one deleted from its platform.
+- Each entry shows the member who did it, or **Channel** for scheduled posts it published on its own, plus the post's title, the platform, and a **View post** link once a post is live.
+- **Load more** reads further back.
+
+## Automations
+
+{/* catalog-snapshot: channel max_automations (omni-api planConfigs.ts) */}
+
+**Automations**, powered by [Omni Vortex](/products/vortex), send a message to a chat or any webhook the moment something happens to a post. Included with Team, up to 25 per workspace.
+
+1. Open **Automations** and select **New automation**.
+2. Pick when it runs: **When a post goes live** or **When a post fails**.
+3. Optionally pick one channel, or leave **Any channel**.
+4. Paste the URL to send to: a chat incoming webhook, or any HTTPS endpoint. The URL is kept secret and only shown masked afterward.
+
+A chat webhook gets a short message, such as "Posted to Threads" with a link to the live post, or "Failed to post to X" with the reason. Any other endpoint gets JSON with the message, the channel, the post, and the link or failure reason. JSON endpoints also get a signing secret, shown once: the `x-channel-signature` header on each request is the HMAC-SHA256 of the request body, in hex, so the endpoint can check that it came from Channel.
+
+- **Test** sends a sample message through the automation, so you can check that it arrives. A new or changed automation takes effect within a minute.
+- The switch turns an automation off and back on without losing its setup.
+- Deleting an automation asks for confirmation first, and cannot be undone.
+- If the workspace leaves Team, its automations are paused, ready to turn back on after upgrading again.
+
+## Plans
+
+Every plan includes Compose with images, the Review board, the Calendar, automatic publishing to Threads, Instagram, LinkedIn, Bluesky, and Facebook Pages, and unlimited members. Billing runs through Omni Aether.
+
+{/* catalog-snapshot: channel monthlyPrice yearlyPrice max_x_posts_per_month max_automations features (omni-api planConfigs.ts) */}
+
+| Plan | Price | Adds |
+| --- | --- | --- |
+| Free | $0 | Everything above |
+| Pro | $15/month or $150/year | Automatic posting to X, up to 50 posts a month, AI tailoring, and [contacts](#contacts) |
+| Team | $39/month or $390/year | Automatic posting to X, up to 150 posts a month, a larger AI tailoring allowance, [email newsletters](#email-newsletters), the [activity log](#activity), and up to 25 [automations](#automations) |
+
+On Free, X posts can still be drafted, reviewed, and marked posted after you post them yourself. When a workspace reaches its monthly X posts, further X posts move to **Failed** with the reason, and **Retry** works once the next month starts or after upgrading. Compare plans on the [pricing page](https://channel.omni.dev/pricing).
+
+## Limitations
+
+- **LinkedIn**: access lasts 60 days and cannot renew automatically, so reconnect the account when Channel asks. Posts go to your personal profile, and post stats are not available.
+- **Instagram**: every post needs at least one image. Text-only posts are not possible on Instagram. Reconnect an account if you lose access to its Facebook Page, change your Facebook password, or remove Channel in your Facebook settings.
+- **Bluesky**: posts hold up to 300 characters, and images go out without alt text. Post stats show likes, replies, and reposts; Bluesky does not share views.
+- **Facebook**: posts go to Pages you manage, not personal profiles or groups. Reconnect a Page if you lose access to it, change your Facebook password, or remove Channel in your Facebook settings.
+- **Engage**, for replies and mentions, is coming soon.

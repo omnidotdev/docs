@@ -8,6 +8,8 @@ without a browser login: continuous integration, infrastructure-as-code, the
 `fractal` CLI, the [MCP server](/products/fractal/mcp), and agent-driven
 deploys. Every token starts with `ftk_`. A token acts with your own access
 across the workspace it belongs to, optionally narrowed to specific projects.
+It never does more than you can do now: see
+[When a token stops working](#when-a-token-stops-working).
 
 ## Create a token
 
@@ -73,7 +75,7 @@ returns:
 
 | Endpoint | Access | Parameters |
 |----------|--------|------------|
-| `POST /v1/services/rebuild` | `developer` role or higher | JSON body: `namespace`, `project`, `service`, and optional `env` (rebuild one environment; omit to rebuild all) |
+| `POST /v1/services/rebuild` | `developer` role or higher | JSON body: `namespace`, `project`, `service`, and optional `env` (rebuild one environment; omit to rebuild all). `env` must be one of the project's environments, or the request returns `400`. It is ignored for a project with no environments |
 | `GET /v1/services/logs` | Any project role | Query: `namespace`, `project`, `service`, and optional `tailLines` (1 to 5000, default 200), `sinceSeconds`, `timestamps` (`true`/`false`), `previous` (`true`/`false`), `job` (one scheduled-job run) |
 | `POST /v1/services/cron/run` | `developer` role or higher | JSON body: `namespace`, `project`, `service`. Runs a scheduled job now and returns the run's name as `job` |
 | `POST /v1/services/cron/suspend` | `developer` role or higher | JSON body: `namespace`, `project`, `service`, `suspend` (`true` pauses, `false` resumes) |
@@ -113,3 +115,24 @@ fractal tokens revoke <name> [--workspace <id>]
 ```
 
 `fractal logout` removes a saved token from the machine but does not revoke it.
+
+## When a token stops working
+
+A token is checked against your current place in the workspace every time it
+is used, not only when it was created:
+
+- **You leave the workspace or are removed from it**: every token you made for
+  it stops working, and it shows as revoked. Adding you back later does not
+  bring those tokens back, so create new ones.
+- **You stop being an owner or admin**: your tokens lose the actions only
+  owners and admins can take, such as deleting a project or revoking another
+  member's token. Deploys and everything else a member can do keep working.
+  Getting the role back later does not restore those actions to the old
+  tokens, so create a new token if you need them.
+
+Before you leave a workspace or change roles, have someone who stays create
+replacement tokens for any pipeline that must keep running.
+
+If Fractal cannot confirm your access when a token is used, the request is
+refused with `503` and a message to try again, rather than allowed. Retry the
+request; nothing about the token has changed.

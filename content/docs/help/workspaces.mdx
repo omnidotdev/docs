@@ -1,10 +1,10 @@
 ---
 title: Workspaces & Teams
-description: Create workspaces, invite members, assign roles, and manage teams from your Omni account
+description: Create workspaces, invite members, assign roles, manage teams, and create API keys from your Omni account
 icon: Building2
 ---
 
-Your Omni account can belong to more than one **workspace**, a shared space for a company, project, or group. This page explains how to create workspaces, invite people, give them the right roles, and group them into teams, all from [account.omni.dev](https://account.omni.dev).
+Your Omni account can belong to more than one **workspace**, a shared space for a company, project, or group. This page explains how to create workspaces, invite people, give them the right roles, group them into teams, and create API keys, all from [account.omni.dev](https://account.omni.dev).
 
 ## Personal and shared workspaces
 
@@ -37,8 +37,8 @@ Every member has one of three roles, which control what they can do:
 
 | Role | Can do |
 |------|--------|
-| **Owner** | Everything, including editing the workspace, managing all members, and deleting the workspace. |
-| **Admin** | Invite and remove members, change member roles, and manage teams. Cannot delete the workspace or manage owners. |
+| **Owner** | Everything, including editing the workspace, managing all members, creating API keys, and deleting the workspace. |
+| **Admin** | Invite and remove members, change member roles, manage teams, and create API keys. Cannot delete the workspace or manage owners. |
 | **Member** | Belong to the workspace and its teams, with no management access. |
 
 <Callout type="info">
@@ -74,6 +74,24 @@ Owners and admins can select **Edit** on a workspace to update its **name**, **h
 A workspace can carry a list of **links**, such as its website and social profiles. In the **Edit** panel, add each link as a URL with an optional label, and reorder or remove them as needed (up to 20).
 
 Links are part of the workspace's shared identity, managed once here and read across every Omni product, so they stay consistent wherever the workspace appears, including its public pages.
+
+## API keys
+
+An API key lets a script or service read a workspace through the Omni product APIs that accept keys, such as [Prism's read API](/products/prism/api). Owners and admins create keys on the workspace's page, under **API keys**.
+
+**1. Open [account.omni.dev](https://account.omni.dev)**, go to **Workspaces**, and open the workspace.
+
+**2. Under API keys, enter a name** (up to 32 characters) and choose when the key expires: **Never**, **30 days**, **90 days**, or **1 year**.
+
+**3. Select Create key.** The full key (starting `omni_`) appears once. Select **Copy** and store it somewhere safe, then select **Done**. It cannot be shown again; if it is lost, create a new key and revoke the old one.
+
+Below the form, the list shows the keys you created for the workspace, with each key's name, first characters, creation date, last use, and expiry. Expired keys are labelled **Expired**.
+
+To revoke a key, select **Revoke** next to it and confirm. Anything using the key loses access right away, and this cannot be undone.
+
+<Callout type="info">
+  A key acts as the person who created it. It stops working when it expires, when it is revoked, or when its creator leaves the workspace or is no longer an owner or admin there. Each owner or admin sees and revokes only the keys they created.
+</Callout>
 
 ## Leaving or deleting a workspace
 

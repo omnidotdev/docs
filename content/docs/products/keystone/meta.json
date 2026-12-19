@@ -1,5 +1,5 @@
 {
-  "title": "🗝️ Keystone (Coming soon)",
+  "title": "\ud83d\udddd\ufe0f Keystone (Coming soon)",
   "pages": [
     "getting-started",
     "workspaces",
@@ -8,9 +8,13 @@
     "building",
     "models",
     "preview",
+    "point-and-edit",
     "publishing",
     "forms",
+    "blog",
+    "store",
     "github-sync",
+    "mcp",
     "integrations",
     "coming-soon",
     "credits",

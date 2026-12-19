@@ -3,8 +3,10 @@ title: 🌲 Arbor
 description: A graph-UI git provider for visualizing and modeling repositories, especially multi-repo setups.
 ---
 
-import { ProductOverview } from "@/components/docs";
+import { ClosedBeta, ProductOverview } from "@/components/docs";
 import { FaCodeBranch, FaProjectDiagram, FaCubes } from "react-icons/fa";
+
+{/* catalog-snapshot: arbor status (omni-api products.ts) */}
 
 <ProductOverview
   tags={[
@@ -38,9 +40,7 @@ import { FaCodeBranch, FaProjectDiagram, FaCubes } from "react-icons/fa";
 
 **Omni Arbor** is a graph-UI git provider that helps you visualize and model your code repositories, with a focus on multi-repo configurations. Arbor is Apache-2.0 licensed and self-hostable.
 
-<Callout type="warn">
-  Arbor is in a closed beta. **[Apply for the closed beta](https://arbor.omni.dev/apply)** to get early access.
-</Callout>
+<ClosedBeta productId="arbor" />
 
 ## Move a repository to another workspace
 
@@ -51,3 +51,9 @@ To move a repository to another of your workspaces, open its settings and select
 - It counts toward the target workspace's plan
 
 Old links keep working: a link or bookmark to the repository's previous page redirects to the same page where it lives now, and its old clone URL keeps working for clone, fetch, and push. A link only redirects for people who may open the repository.
+
+## Connected products
+
+Some Omni products can work in a repository once a workspace owner or admin connects it from that product. A connected product pushes only branches under its own name and opens pull requests from them. It cannot change CI configuration, `CODEOWNERS`, or `fractal.yaml`. If a repository admin turns merging on for it in Arbor, the product also merges its own pull requests, but only when at least one required check ran on the commit being merged, every required check of that commit passed, and the branch protection rules allow the merge.
+
+To see which products are connected, open the repository's settings. **Connected products** lists each one and what it may do. To let a product merge its own pull requests, select **Turn on merging** and confirm; **Turn off merging** stops it at once. Only a repository admin can change this, from Arbor. To disconnect a product, select **Remove** and confirm. It can no longer open or merge pull requests in that repository. Moving a repository to another workspace also disconnects its products.

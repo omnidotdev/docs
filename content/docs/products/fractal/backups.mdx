@@ -26,6 +26,27 @@ setup. You can **customize the policy** from the **Backups** tab: click
 The Backups tab shows the current schedule, retention, the last backup, and the
 full history.
 
+## When a backup fails
+
+A backup that fails shows as **Failed** in the history, with a short note on
+why it failed (for example, that it took longer than its time limit), and can't
+be downloaded or restored. A failed scheduled backup is tried again about a
+minute later, with the wait doubling after each failure in a row, up to an hour
+between attempts.
+
+When the most recent backup failed, the **Last backup** line on the Backups
+tab says so: it shows when it failed and why, and when the last successful
+backup finished.
+
+Every backup has a time limit: an hour, plus time for the size of the
+database's storage. A backup that hasn't finished by then, for example because
+it never got to start, is marked **Failed** rather than left in progress, so it
+never holds up later backups.
+
+A new database takes its first backup as soon as it's ready, and that backup
+shows as **Pending** until then. If the database still isn't ready after six
+hours, the backup is marked **Failed** and another one is tried.
+
 ## Back up and restore on demand
 
 From a database service's **Backups** tab you can:

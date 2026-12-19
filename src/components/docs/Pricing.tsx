@@ -71,6 +71,10 @@ const Pricing: React.FC<PricingProps> = ({
 
   const hasFee = fee && plans.some((plan) => plan.transactionFeeBps != null);
 
+  // A product sold monthly only (no plan with a yearly price) has no annual
+  // column at all
+  const showAnnual = annual && plans.some((plan) => plan.yearlyPrice > 0);
+
   const cell = "border border-fd-border px-4 py-2 text-left align-top";
 
   return (
@@ -80,7 +84,7 @@ const Pricing: React.FC<PricingProps> = ({
           <tr className="bg-fd-muted/50">
             <th className={`${cell} font-medium`}>Plan</th>
             <th className={`${cell} font-medium`}>Monthly</th>
-            {annual && <th className={`${cell} font-medium`}>Annual</th>}
+            {showAnnual && <th className={`${cell} font-medium`}>Annual</th>}
             {hasFee && (
               <th className={`${cell} font-medium`}>Platform fee per sale</th>
             )}
@@ -92,11 +96,13 @@ const Pricing: React.FC<PricingProps> = ({
             <tr key={plan.tier}>
               <td className={cell}>{plan.name}</td>
               <td className={cell}>{formatPrice(plan.monthlyPrice)}</td>
-              {annual && (
+              {showAnnual && (
                 <td className={cell}>
-                  {plan.yearlyPrice === 0
-                    ? formatPrice(0)
-                    : `${formatPrice(plan.yearlyPrice)}/yr`}
+                  {plan.yearlyPrice > 0
+                    ? `${formatPrice(plan.yearlyPrice)}/yr`
+                    : plan.monthlyPrice === 0
+                      ? formatPrice(0)
+                      : "Monthly only"}
                 </td>
               )}
               {hasFee && (

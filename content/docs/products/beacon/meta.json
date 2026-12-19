@@ -2,12 +2,12 @@
   "title": "🗼 Beacon",
   "pages": [
     "getting-started",
-    "voice",
     "personas",
+    "voice",
     "cloud-features",
     "---Reference---",
-    "channels",
     "authentication",
+    "channels",
     "device-identity",
     "discovery",
     "skills-and-hooks"

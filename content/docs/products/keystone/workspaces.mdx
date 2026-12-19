@@ -1,6 +1,6 @@
 ---
 title: Workspaces and Sites
-description: Where your sites live, how many you can keep, and how workspace members, seats, and billing work
+description: Where your sites live, how many you can keep, and how workspace members and billing work
 ---
 
 Keystone uses your Omni workspaces, the same ones you use across every Omni
@@ -31,9 +31,9 @@ Picking a workspace is instant: nothing is created until you send your first
 prompt, which creates the site in the picked workspace. Beside the picker, the
 builder shows how many of the workspace's sites are used (for example, **1 of
 1 sites used**), and the header shows the credit balance its turns will spend.
-If the workspace has no room for another site, or has more members than its
-plan's seats, the builder says so before you type, with links to upgrade its
-plan on its billing page, open its latest site, or check its members.
+If the workspace has no room for another site, the builder says so before you
+type, with links to upgrade its plan on its billing page or open its latest
+site.
 
 The new site belongs to that workspace from the start, so the team's members
 build it on the team's credits and the team's site limit applies. Once the site
@@ -42,16 +42,19 @@ exists, **Building in** shows its workspace and links to the workspace's page.
 ### Move a site to another workspace
 
 To move a site to another workspace you belong to, select **Move to workspace**
-in its card's menu under **Your sites**. A site that is not hosted yet (a
-draft, or one shared by preview link) can also move when you pick another
-workspace while publishing it. The site moves with its chat, versions, and form
-submissions. The new workspace must have room under its site limit and a seat
-for each of its members; the site then counts toward its limit, and its turns
+in its card's menu under **Your sites**. A site that is not hosted yet can
+also move when you pick another workspace while publishing it; if Fractal then
+refuses to host it there (for example, that workspace has no Fractal plan), the
+site stays in the new workspace and the publish panel says so. The site moves
+with its chat, versions, and form submissions; its preview link stops working,
+so make a new one after the move. The new workspace must have room under its site limit; the site
+then counts toward its limit, and its turns
 spend that workspace's credits. Form notifications go to the member who moved
 it. A [GitHub Sync](/products/keystone/github-sync) link made through the old
 workspace's GitHub connection is removed, so link the repository again from the
-new workspace. In a team workspace, only owners and admins can move its sites
-out.
+new workspace. Any empty Fractal project Keystone made for the site in the old
+workspace is removed. In a team workspace, only owners and admins can move its
+sites out.
 
 #### Move a live site
 
@@ -61,9 +64,10 @@ whole time. The move dialog names the workspace it moves to and what changes:
 - The site keeps its address and any [custom domain](/products/keystone/publishing#custom-domains).
   A custom domain stays verified: the TXT record you added keeps working, so
   there is nothing to change in your DNS
-- Its service moves to the new workspace's **Keystone sites** project on
-  [Fractal](https://fractal.omni.dev), and hosting is billed by that
-  workspace's Fractal plan from the move on
+- It moves into a project of its own in the new workspace on
+  [Fractal](https://fractal.omni.dev), named after the site, and hosting is
+  billed by that workspace's Fractal plan from the move on. Its old project is
+  removed, unless you added services of your own to it
 - Its code repository moves to the new workspace on
   [Arbor](https://arbor.omni.dev) with its full history, and you become its
   owner there. Its old clone URL keeps working
@@ -74,17 +78,17 @@ domain, under the plan's custom domain limit). The move takes a few minutes
 while the site is set up in the new workspace; the dialog shows each step.
 While it runs, the site can't be published, edited with a prompt, or deleted.
 
-If the new workspace can't take the site (no Fractal plan, no room, or no owner
-or admin role for you there), the move is undone and the site stays exactly
-where it was. If a move stops partway for any other reason, the site stays live
+If the new workspace can't take the site (no Fractal plan, no room, no owner
+or admin role for you there, or the site's project there is in its trash on
+Fractal), the move is undone and the site stays exactly where it was. If a move stops partway for any other reason, the site stays live
 at its address; select **Move to workspace** and the same workspace again to
 finish it.
 
 ### Your workspace on Fractal and Arbor
 
-A site you host is your workspace's, on the Omni platform: it runs in the
-workspace's own Fractal project (**Keystone sites**) and its code lives in a
-repository the workspace owns on Arbor. Every member sees the site in the
+A site you host is your workspace's, on the Omni platform: it runs in a Fractal
+project of its own in the workspace, named after the site, and its code lives
+in a repository the workspace owns on Arbor. Every member sees the site in the
 [Fractal dashboard](https://fractal.omni.dev) with Fractal's usual roles, and
 hosting is billed by the workspace's Fractal plan, only for sites it hosts.
 Building stays on the workspace's Keystone plan. See
@@ -108,14 +112,15 @@ Signed in, Keystone opens on **What will you build?**: a prompt for a new site,
 with [example prompts](/products/keystone/starters#pick-a-starter) that fill it
 in one tap. Below it, **Your sites** lists every
 site you have built across your workspaces, each card topped with a live
-thumbnail of its home page, its status (**Draft**, **Preview**, or **Live**),
+thumbnail of its home page, its status (**Draft** or **Live**),
 and when it was last edited. Select a site's card to keep working on it in the
-builder. A published site's card also links to it with **Visit** (a hosted
-site's live address, or its preview link), and a hosted site's card links to
-**Manage in Fractal**. Describe a new site in the prompt, or
+builder. A live site's card also links to its address with **Visit**, and,
+for members of its workspace, to **Hosting on Fractal**. Describe a new site in the prompt, or
 select **Browse templates** to open the
 [template gallery](/products/keystone/templates). **Your sites** is also in the
-header and in the account menu.
+header, in the builder's header, and in the account menu, and you can
+[switch sites](/products/keystone/building#switch-sites) from the builder or
+the command palette (**⌘ K** / **Ctrl K**).
 
 With two or more sites, a search box above the cards narrows them by name or
 live address as you type, ignoring case. Every word you type must match, in any
@@ -142,6 +147,8 @@ Each card under **Your sites** (and on a workspace's page) has a menu:
 - **Move to workspace** moves the site to another of your workspaces, a live
   site with its hosting and code (see
   [Move a site to another workspace](#move-a-site-to-another-workspace))
+- **Share** gives one person access to the site without adding them to your
+  workspace (see [Share a site](#share-a-site))
 - **Delete** deletes the site after you confirm. Deleting removes the site, its
   versions, its form submissions, and its preview link, and takes a hosted site
   offline, releasing its address and any custom domain. It cannot be undone. A
@@ -149,8 +156,97 @@ Each card under **Your sites** (and on a workspace's page) has a menu:
   workspace owners can delete it, and a GitHub repository linked with
   [GitHub Sync](/products/keystone/github-sync) is left as it is
 
-In a team workspace, only owners and admins can delete or move its sites; every
-member can rename them.
+In a team workspace, only owners and admins can delete or move its sites,
+connect a [custom domain](/products/keystone/publishing#custom-domains), or
+link a site to [GitHub](/products/keystone/github-sync). Every member can
+rename, build, and publish them.
+
+### Share a site
+
+Share a single site with someone, by their @handle or email, without adding
+them to your workspace. They get that site only, never your workspace's other
+sites, billing, or settings.
+
+To share, select **Share** in the site's card menu, or **Share** beside
+**Publish** in the builder header (**Share site** below the chat on phones).
+Enter the person's @handle or email, pick a role, and optionally when their
+access ends (in 7 days, in 30 days, or on a date):
+
+| Role | Can |
+|------|-----|
+| Viewer | Open the site, see its pages and version history, and see whether it is live and at what address. The builder is read-only for them |
+| Editor | Also change and build it, and share a preview link |
+| Admin | Also share it, and delete it while it isn't live |
+
+Whatever their role, only members of the site's workspace publish it live,
+take it offline, delete it while it's live, and manage its domain, since its
+hosting runs in that workspace's Fractal project. Anyone else sees **Site
+status** in the builder header in place of **Publish**, to see where the site
+is live.
+
+Sharing by email answers the same way whether or not the address belongs to an
+Omni account: if it does, they can open the site right away and get an email
+with a link to it. A person needs an Omni account to be shared with.
+
+As you type an @handle or a name, the dialog suggests people you have shared a
+site with before, then people in your workspaces. Pick one to fill them in.
+Suggestions never search everyone on Omni and never show anyone's email; to
+share with someone else, type their full @handle or email.
+
+The same dialog lists who has access. The owners of the site's workspace come
+first, marked **Owner**, so anyone managing a site shared with them can see
+whose it is; only their name, @handle, and avatar show, never an email. Then
+come the people the site is shared with: change a person's role from their
+row, or select **Remove** and confirm to take their access away at once. Your
+own access can only be changed by another of the site's admins. Below the list,
+the dialog says what the site's other workspace members can do with it, by
+their workspace role, without listing them: owners and admins manage it, and
+every other member can edit it.
+
+Only a site's admins can share it: in your personal workspace that is you, and
+in a team workspace its owners and admins, plus anyone the site is shared with
+as an admin.
+
+### Shared with you
+
+Sites people share with you appear under **Shared with you**, below **Your
+sites**, each marked with your role on it. Select a card to open the site in
+the builder. A card offers only what your role allows: viewers just open the
+site, editors can also rename it and read its form submissions, and admins can
+also share it. Moving and deleting stay with the site's own workspace, and the
+search above **Your sites** narrows these cards too.
+
+### Work on a site together
+
+Several people can have the same site open in the builder at once: workspace
+members, and anyone it is shared with. Everyone's builder stays in step on its
+own, with no reloading.
+
+- **Who is here.** The avatars of others with the site open show beside
+  **Share**, and their tooltip names the page each person is on. While someone
+  writes a request, **Audrey is typing...** shows above the message box
+- **Changes show for everyone.** When anyone changes the site (a turn, a
+  Point and edit change, a restore, a new name, a publish, or an image added or
+  removed), every open builder shows it, along with the latest chat, version
+  history, and site images
+- **One change at a time.** A site runs one turn at a time. While someone
+  else's runs, the chat names them, for example **Audrey is making a change.
+  It will show here when it's done.**, and sending and Point and edit wait for
+  it. Anything you type stays in the message box, ready to send once it's done
+- **Nothing is overwritten.** A request, restore, publish, or new name made
+  from a view of the site that someone else has since changed is refused rather
+  than saved over their work. The builder shows their change and says so, and
+  your request goes back into the message box to send again on top of it (a
+  suggestion that made its change right away is rerun with **Try again**)
+- **Point and edit together.** If someone else changes the same page while you
+  edit it, your changes are added to their latest version wherever they touch
+  different elements, and the bar says so. Where you both changed the same
+  element, your latest changes aren't saved: select **Discard** to load their
+  version, then make your changes again. See
+  [Point and edit](/products/keystone/point-and-edit#saving-undo-and-undo-all)
+
+Viewers see every change too, but can't make any. Presence is live only while
+the builder is open, and is not stored.
 
 ## Members
 
@@ -158,33 +254,16 @@ Workspace members and their roles are managed in your Omni account, so they stay
 the same across every Omni product. A workspace's **Members** page in Keystone
 links to **Manage members in Omni**.
 
-## Seats
-
-A workspace's plan includes a number of seats, and every member of a team
-workspace takes one:
-
-| Plan | Seats |
-|------|-------|
-| Free | 1 |
-| Pro | 1 |
-| Team | 10 |
-
-While a team workspace has no more members than its plan's seats, every member
-can build in it. When it has more, starting a site and generating in that
-workspace stop with a message such as **This workspace has 12 members, but its
-plan includes 10 seats**, with links to the workspace's plan and members. To
-keep building there, remove members or upgrade the plan. Existing sites stay
-saved, and their published links keep working.
-
-Sharing a workspace with other people therefore needs the Team plan. Your
-personal workspace only ever has you in it, so seats never limit it.
+Every plan includes unlimited members, so everyone in a workspace can build in
+it, whatever its plan.
 
 ## Workspace billing
 
 Each workspace has a **Billing and credits** page in Keystone. Open it by
-selecting the credit balance in the builder header (on wider screens), or from
-the workspace's page, which you reach from **Workspaces** in the account menu or
-the command palette (**⌘ K** / **Ctrl K**).
+selecting the credit balance in the builder header (on wider screens), from
+the workspace's page (reached from **Workspaces** in the account menu), or from
+the command palette (**⌘ K** / **Ctrl K**): type "billing" and pick the
+workspace.
 
 - **AI credits** shows the workspace's balance. **Buy credits** opens billing
   in your Omni account with the workspace selected.

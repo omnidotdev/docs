@@ -536,7 +536,11 @@ The gateway includes built-in tools that the assistant can use during conversati
 | Browser | Automated browser interaction via CDP (chromiumoxide) |
 | Memory | Semantic memory storage and retrieval with vector search |
 | Command Execution | Run shell commands (sandboxable) |
-| Scheduling | Create and manage scheduled tasks (Vortex) |
+| Scheduling | Create and manage scheduled tasks (Vortex) for the signed-in user |
 | Session Tools | Access conversation history and context |
 
 Tools are governed by a **tool policy** system that controls which tools are available per persona and context.
+
+Scheduled tasks belong to the signed-in user who created them. The assistant lists, reads, and cancels only that user's tasks, and a task's result goes only to that user's chat. A scheduled run takes at most 10 tool rounds.
+
+On the hosted Beacon at [beacon.omni.dev](https://beacon.omni.dev), tools that act on the server itself are off: command execution, file tools, URL fetch, the browser, plugins, and MCP servers. They are available only on a gateway you run yourself, where they act on your own machine.

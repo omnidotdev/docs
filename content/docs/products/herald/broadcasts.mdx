@@ -13,6 +13,20 @@ Also in **Settings**, set a **default from address** so every new broadcast star
 
 To make every broadcast look like your brand, set up a [brand kit](/products/herald/brand) first: logo, colors, font, and footer note.
 
+## Send from the shared address
+
+Without a verified [sending domain](/products/herald/domains), a workspace can send broadcasts from its address on Herald's shared sending domain, such as `yourbrand@herald.omni.dev`.
+
+- **Claim the address once.** Its name (the part before the @) is 3 to 40 lowercase letters, numbers, and single hyphens, and can't be changed after it's claimed. Reserved names can't be claimed: role and account names such as `support`, `admin`, `noreply`, `postmaster`, or `password-reset` (also combined with other words, such as `support-team`), names starting with `omni` or `herald` or using `omni` as a word, Omni product names, and look-alikes of any of these (such as `0mni` or `postmaster1`). Each name belongs to one workspace only, and a deleted workspace's name is never given out again. Owners and admins claim it with the `claimSharedSender` [GraphQL mutation](/products/herald/api-reference#shared-sender), and products built on Herald, such as [Keystone](/products/keystone/blog#email-a-post), claim it for you when you first send.
+- **From and reply-to are fixed.** Every copy shows your workspace sender name as the From name, and replies go to the workspace's reply address: the email of the owner or admin who claimed it, or the workspace owner when a product claimed it. Leave **Reply-to** blank, or set it to that address. The reply address must belong to a current member: if that member leaves, shared sending waits until an owner or admin claims the address again, which sends replies to them.
+- **A plain sender name.** The sender name can't be an email or web address, or read as Omni, Herald, an Omni product, or a reserved name. Change it in **Settings** if a shared broadcast is refused for it.
+- **Confirmed subscribers only.** Only contacts who confirmed a [double opt-in sign-up](/products/herald/signup-forms#email-confirmation-double-opt-in) get a shared broadcast. Imported, API-added, and synced contacts, and contacts from a single opt-in form, are left out. A broadcast that would reach nobody confirmed is refused.
+- **Newsletters only.** [Outreach](#outreach) can't go out from the shared address.
+- **A monthly limit.** Each workspace can send 1,000 emails a month from the shared address, rising to 2,500 once it is past the [first-week warm-up](/products/herald/deliverability#shared-sending-pool-and-safeguards). Sent and queued copies both count, the count resets at the start of each month (UTC), and a broadcast that would go past it is refused with how many are left. The limit is the same on every plan.
+- **An automatic pause.** If too many recent shared emails bounce or are marked as spam, shared sending pauses for the workspace (see [deliverability](/products/herald/deliverability#the-shared-address) for the thresholds). Contact support@omni.dev to resume, or verify your own domain to keep sending. If the shared domain as a whole gets too many bounces or complaints, Herald stops giving out new addresses for a while.
+
+The sender name and postal address are required, the compliance footer and one-click unsubscribe are added, and your [suppression list](/products/herald/suppressions) applies, exactly as for any broadcast. An address that hard-bounced or complained about any workspace's shared mail is skipped too. A test copy to your own verified email address works as usual and counts toward the monthly limit.
+
 ## Write a broadcast
 
 In the dashboard, go to **Broadcasts** and select **New broadcast**. Name it, pick the audience (and optionally a segment), set **From**, and write the subject. **From** starts from your default from address and takes a sender name, the part before the @, and one of your verified domains, with a line under it showing exactly what recipients see. A blank sender name uses your workspace sender name. To email your own workspace's members, pick the [team audience](/products/herald/audiences-and-segments#team-audience).
@@ -47,6 +61,22 @@ Most email apps show the formatted email, and some show only plain text. Leave t
 
 Workspace owners and admins can switch a broadcast to **HTML** and write raw markup, which is sent exactly as written, without the branded layout or preview text. Switching back to the editor removes any markup the editor doesn't support, so you are asked to confirm first. Members can edit everything in an HTML broadcast except its body.
 
+### Reply-to
+
+**Reply-to** is optional. Set it when replies should go somewhere other than the **From** address, such as a person's own inbox.
+
+## Outreach
+
+A broadcast is a **Newsletter** by default: marketing to people who opted in, in your branded layout. Choose **Outreach** at the top of the editor to write a personal email to your [Mantle](/products/mantle) contacts instead, such as a pitch to a press list.
+
+- Outreach goes only to an audience that reads from Mantle (see [Mantle audiences](/products/herald/audiences-and-segments#mantle-audiences)). To reach one group of contacts, use an audience made from their Mantle saved view.
+- It reaches every contact in that audience with an email address, whether or not they gave **Email consent**, since outreach is one-to-one email to people you work with. Internal team members are never included.
+- It goes out without the branded layout, so it reads like an email you wrote yourself. Personalization tags work the same way.
+- It goes to at most 500 people at a time. For anything bigger, send a newsletter to people who opted in.
+- Opt-outs still apply: everyone on your [suppression list](/products/herald/suppressions) is skipped, and every copy carries the compliance footer and one-click unsubscribe.
+
+Outreach is approved like any broadcast.
+
 ## Preview
 
 The **Preview** tab shows the email exactly as recipients get it, including changes you haven't saved: the branded layout, a sample contact's details in place of personalization tags, and the compliance footer (its unsubscribe link does nothing in a preview). Switch between desktop and mobile widths, light and dark mode, and the plain-text version.
@@ -69,10 +99,32 @@ The review approves exactly the version it shows, brand included. If the broadca
 
 Rejecting sends the broadcast back to draft with an optional reason the requester sees. An approved broadcast can be unscheduled until it starts sending, and a broadcast that is going out can be stopped (copies already being delivered finish).
 
+## Results
+
+Once a broadcast starts going out, open **Results** on it to see how it did: totals for sent, delivered, opened, replied, and bounced, and every recipient with their latest state. Filter the list by state, for example to see only who replied.
+
+Each recipient shows one state, the most telling one: a reply beats everything, then a delivery problem (bounced, marked as spam, or failed), then an open, then delivered. Opens show only when the broadcast tracks them. Results cover broadcasts sent from December 2026 on.
+
+## Reply tracking
+
+Connect the inbox replies land in, and Herald marks who replied in each broadcast's results. Use the inbox your **Reply-to** address (or from address) delivers to.
+
+1. Go to **Settings** and find **Reply tracking**. Connecting is limited to owners and admins, marked **Admin**.
+2. Select **Connect mailbox** and enter the inbox's IMAP server (such as `imap.example.com`), port (993, or 143 for STARTTLS), username, and password. Use an app password if your provider offers one. Herald signs in before saving, and the password is never shown again.
+
+Herald then checks the inbox every 10 minutes, or right away with **Check now**, for replies to broadcasts and to [sequence](/products/herald/sequences) steps:
+
+- A message from a recipient after their copy went out counts as a reply. Automatic replies such as out-of-office notices don't. A reply to a sequence step also ends that contact's sequence, unless the sequence keeps going after replies.
+- A bounce notice that arrives after delivery marks that copy **Bounced** and adds the address to your [suppression list](/products/herald/suppressions).
+- Herald looks at email sent in the last 60 days and only reads the inbox; it never sends, moves, or deletes mail.
+
+If a check fails, Settings shows why, such as a rejected password. Each reply also goes to your [webhooks](/products/herald/webhooks) as a `replied` event. **Disconnect** stops the checks and removes the saved password; replies already recorded stay.
+
 ## What is excluded
 
 - Contacts who unsubscribed, and any address on your [suppression list](/products/herald/suppressions), are automatically skipped.
 - Contacts still awaiting [sign-up confirmation](/products/herald/signup-forms#email-confirmation-double-opt-in) are skipped until they confirm.
+- From the [shared address](#send-from-the-shared-address), every contact who didn't confirm a double opt-in sign-up is skipped.
 - Each recipient gets a one-click `List-Unsubscribe` header (RFC 8058) and the compliance footer.
 
 Broadcasts count toward your monthly send quota the same as any other message.

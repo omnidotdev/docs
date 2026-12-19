@@ -1,0 +1,66 @@
+---
+title: Connected Projects
+description: Projects and services another Omni product creates in your workspace, and what you can change from Fractal
+---
+
+Some Omni products host what you make with them on Fractal, in your own
+workspace. [Keystone](/products/keystone/publishing#host-on-fractal) does this
+for the sites you publish: it creates a project for each site and runs the site
+in it as a service. That project and its site are **connected** to Keystone,
+and the dashboard says so with **Connected to Keystone** on the project, on its
+card in your workspace, and on the site. Select **Open in Keystone** to go
+straight to that site in Keystone.
+
+## The site
+
+Keystone keeps its own record of each site and sends its settings again every
+time you publish. So the settings it owns are changed from Keystone, and
+Fractal shows them read-only and points you back to it:
+
+- **Source and build**: the repository, branch, and build settings
+- **Domains**: the site's address and its custom domains (see
+  [Custom domains in Keystone](/products/keystone/publishing#custom-domains))
+- **Deploy on push and storage**: webhooks and volumes
+- **Moving**: the site can't be moved to another project from Fractal. To move
+  it to another workspace, see
+  [Move a site to another workspace](/products/keystone/workspaces#move-a-site-to-another-workspace)
+
+These stay editable in Fractal:
+
+- **Env vars and scaling**: environment variables, replicas, resources, and
+  sleep
+- **Display name**, **logs**, **usage**, and **redeploys**, as for any other
+  service
+
+## The project
+
+The project is yours to work in:
+
+- **Add your own services**: add services, scheduled jobs, and object storage
+  beside the site, or import them. Keystone never changes or deletes them
+- **Move services in and out**: your own services move like any other (see
+  [Moving services](/products/fractal/moving-services))
+- **Rename it**: change the project's display name and its URL
+
+While the project holds the site, it stays in this workspace and can't be
+transferred to another one. Once the site has moved out, the project can be
+transferred like any other.
+
+## Deleting
+
+You can still delete the site or the whole project, behind a confirmation:
+
+- **The site**: this takes the site offline in Keystone. Publish it again from
+  Keystone to bring it back
+- **The project**: this takes the site in it offline in Keystone and moves the
+  project, with everything in it, to the Trash. Restore the project from the
+  Trash to bring it back. Once it is deleted for good, publish the site again
+  from Keystone
+
+When you delete or unpublish the site in Keystone, Keystone deletes its project
+for good. If you added services of your own to that project, Keystone removes
+only the site and leaves the project in your workspace with your services
+running in it, no longer connected to Keystone.
+
+Projects in the Trash don't count toward your plan's project limit. Restoring
+one needs room for it on your plan.

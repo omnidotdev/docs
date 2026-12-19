@@ -1,5 +1,11 @@
 import { createElement } from "react";
 
+import ProductMark from "@/components/docs/ProductMark";
+import {
+  productForUrl,
+  productLogoSrc,
+  stripLeadingIcon,
+} from "@/lib/catalog/productMark";
 import { REALMS } from "./sections";
 
 import type { Folder, Node, Root, Separator } from "fumadocs-core/page-tree";
@@ -90,6 +96,58 @@ const sortNodes = (nodes: Node[], respectOrder = true): Node[] => {
   });
 };
 
+/** A node name as a deserialized tree carries it, an HTML string in a span */
+interface SerializedName {
+  props?: { dangerouslySetInnerHTML?: { __html?: unknown } };
+}
+
+/**
+ * Drop the leading emoji from a sidebar node name, whatever shape it has. A
+ * serialized tree names nodes with an HTML string in a span, a fresh tree with
+ * a plain string; any other shape is left alone.
+ * @param name Node name.
+ * @returns Name without its leading emoji.
+ */
+const stripNameIcon = (name: Node["name"]): Node["name"] => {
+  if (typeof name === "string") return stripLeadingIcon(name);
+
+  const html = (name as unknown as SerializedName | null)?.props
+    ?.dangerouslySetInnerHTML?.__html;
+
+  if (typeof html !== "string") return name;
+
+  // same serialized markup Fumadocs renders, minus its leading emoji
+  return createElement("span", {
+    dangerouslySetInnerHTML: { __html: stripLeadingIcon(html) },
+  });
+};
+
+/**
+ * Swap a product root node's title emoji for the product's logo. Only the
+ * product's own entry (a page at, or a folder indexed at, `/products/<id>`)
+ * changes; a product without a logo keeps its emoji.
+ * @param item Page tree node.
+ * @returns Node with the logo as its icon, or the node unchanged.
+ */
+export const withProductLogo = <T extends Node>(item: T): T => {
+  const url =
+    item.type === "page"
+      ? item.url
+      : item.type === "folder"
+        ? item.index?.url
+        : undefined;
+
+  const product = productForUrl(url);
+
+  if (!product || !productLogoSrc(product)) return item;
+
+  return {
+    ...item,
+    icon: createElement(ProductMark, { product, className: "size-4" }),
+    name: stripNameIcon(item.name),
+  };
+};
+
 /**
  * Transform page tree.
  * @param root Root node.
@@ -151,6 +209,10 @@ const transformPageTree = (root: Root): Root => {
 
   // add lineage flag
   const mapNode = <T extends Node>(item: T, isChildOfFolder = false): T => {
+    // only the product's own entry; a folder's index page listed among its
+    // children ("Introduction") sits under the folder that already has the logo
+    if (!isChildOfFolder) item = withProductLogo(item);
+
     if (typeof item.icon === "string")
       item = {
         ...item,

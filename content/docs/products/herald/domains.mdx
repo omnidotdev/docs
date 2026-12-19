@@ -1,9 +1,15 @@
 ---
 title: Sending Domains
-description: Add and verify a sending domain so Herald can sign and send mail as your brand.
+description: Add and verify a sending domain so Herald can sign and send mail as your brand, or start with the shared address before you have one.
 ---
 
-Before Herald can send on your behalf you must verify a **sending domain**. Verification proves you control the domain and lets Herald sign your mail with DKIM.
+To send as your brand, verify a **sending domain**. Verification proves you control the domain and lets Herald sign your mail with DKIM.
+
+## No domain yet: the shared address
+
+A workspace without a verified domain can still send [broadcasts](/products/herald/broadcasts#send-from-the-shared-address) to subscribers who confirmed their email, from its own address on Herald's shared sending domain (for example `yourbrand@herald.omni.dev`). It is meant for getting started: only newsletters (and test copies of them) go out from it, up to a monthly limit, and everything else (transactional email, outreach, sequences, and broadcasts past the limit) needs a domain of your own.
+
+Verifying a domain is the upgrade. Once your workspace has a verified domain, send from it: the shared address stops working for your workspace, and the shared limit no longer applies.
 
 ## Add a domain
 
@@ -26,6 +32,26 @@ Add these records at your DNS host:
 ## Verify
 
 Click **Verify** in the dashboard once the records have propagated. Herald checks the DKIM record live and flips the domain to **verified**. Sending from an unverified domain is rejected.
+
+## Bounce handling (return path)
+
+Some mail servers accept a message and only report later that it could not be delivered, for example when a mailbox was deleted after the server checked it. That report goes to the message's return path. By default the return path is your From address, so these reports land in your own inbox: Herald never sees them, the message stays **delivered**, and the address is never suppressed.
+
+Give a verified domain its own return path to route these reports to Herald. Add these records at your DNS host, on the `herald-bounces` subdomain of your sending domain:
+
+- `herald-bounces.<domain>` **MX** `10 mail.omni.dev`
+- `herald-bounces.<domain>` **MX** `20 mail2.omni.dev`
+- `herald-bounces.<domain>` **TXT** `v=spf1 include:_spf.herald.omni.dev -all`
+
+Then click **Verify** under **Bounce handling** in the dashboard, or via the SDK:
+
+```ts
+await herald.domains.verifyReturnPath(domainId);
+```
+
+Once the return path is **active**, Herald sends each message from its own address on `herald-bounces.<domain>`, so a later report names the exact message. Herald marks it **bounced**, suppresses the address, and sends the `bounced` event to your webhooks, the same as a bounce reported during delivery. A report that blames a policy or spam block rather than a bad address is never suppressed. Your From address, and the reply address recipients see, do not change, and SPF and DKIM still align with your domain.
+
+Until the records verify, Herald keeps sending from your From address exactly as before. If you remove the records, verify again to switch back.
 
 ## Branded tracking subdomain
 

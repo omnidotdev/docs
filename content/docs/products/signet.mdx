@@ -1,0 +1,53 @@
+---
+title: 🖋 Signet
+description: Your signature, provably yours
+---
+
+import { ProductOverview } from "@/components/docs";
+import { PiSealCheckFill, PiSignatureFill } from "react-icons/pi";
+
+<ProductOverview
+  tags={[
+    {
+      label: "E-Signatures",
+      icon: <PiSignatureFill />,
+      className: "bg-amber-100 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300",
+    },
+    {
+      label: "Provenance",
+      icon: <PiSealCheckFill />,
+      className: "bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
+    },
+  ]}
+  links={[
+    {
+      href: "https://signet.omni.dev",
+      label: "Visit Website",
+      type: "website",
+    },
+  ]}
+/>
+
+**Omni Signet** is an open-source e-signature service built around provenance. Sign documents with a cryptographically verifiable signature and a tamper-evident provenance trail, send documents for signature with shareable links, and self-host the whole service.
+
+## Sensitive fields
+
+Some forms ask for a value that must stay private, such as a Social Security number (SSN) or Employer Identification Number (EIN). Mark a text field as **Sensitive** in the field editor to protect it:
+
+- **Encrypted at rest.** The value is encrypted before it is stored.
+- **Shown masked.** Everywhere in Signet the value appears with only its last four digits visible, for example `***-**-6789`.
+- **Revealed on request, with a record.** A member of the sender's workspace can reveal the full value from the document page. Each reveal is written to the document's history.
+- **Never emailed.** The value never appears in an email, and a document with a sensitive field is never attached to one. The completion email links to the document instead.
+- **Downloads are recorded.** The signed PDF carries the value, because it is the form. A workspace member downloads it while signed in, and a signer downloads it by entering a one-time code emailed to them each time. Each download is written to the document's history.
+
+A sensitive field can require a format: **SSN** (`###-##-####`) or **EIN** (`##-#######`). The signer sees a mistake before submitting, and Signet checks the format again when they sign. Sensitive fields need a signed-in sender.
+
+## W-9 template
+
+Every account includes a built-in **W-9 (Request for Taxpayer Identification Number)** template, made from the current official IRS Form W-9. Its fields are already placed: name, business name, tax classification (choose one), address, city, state, and ZIP code, the taxpayer identification number (an SSN or an EIN, as a sensitive field), and the signature and date in Part II.
+
+To request a W-9, open **Templates**, start from the W-9, add the payee's name and email, and send it.
+
+## More documentation coming soon
+
+Signet is not yet generally available. More documentation will be published here at launch.

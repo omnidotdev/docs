@@ -22,15 +22,54 @@ The page remembers the workspace you last chose on that device. A link from a pr
 - **AI credits**: the workspace's balance for AI features, shared across Omni products. Select **Buy credits** to add more. See [AI Credits](/help/ai-credits).
 - **Account credit**: shown only when the workspace has some (see below).
 - **Products**: every Omni product the workspace has a plan or usage for, with its plan, status, and renewal date.
+- **Spending limits**: the monthly cap on usage billed past each product's plan (see below).
 - **Invoices**: every invoice for the workspace, across all products, newest first. Select **View** (or **Pay** for an unpaid one) to open the invoice, or **PDF** to download it. Select **Load more invoices** to see older ones.
+
+## Free trials
+
+Some paid plans start with a free trial, such as the 14 days that come with Fractal Pro. Checkout shows the trial's length and the price that follows it.
+
+- **A trial needs a card to start.** Checkout asks for a card and saves it with Stripe. You are not charged during the trial.
+- **When the trial ends**, the plan continues on that card at the price shown at checkout. To stop before then, cancel the plan (see below) before the trial ends, and you are not charged.
+- **One trial per product.** You can start one free trial of each product, and each card can start one free trial of each product every 24 months, whichever account or workspace it is added to. A workspace that already had a plan for a product checks out without a trial. If the card you add was already used to start a trial of that product, the new trial is canceled right away without a charge; you can then choose the plan without a trial.
+
+Paid plans of products that use AI credits start without a trial. See [AI Credits](/help/ai-credits).
 
 ## Changing or canceling a plan
 
 **1. Select a product** in the Products list. Its page shows the plan, status, and usage against your plan's limits.
 
-**2. Select Change plan** to pick a different plan in Stripe.
+**2. Select Change plan** to see every plan the product sells, monthly or yearly, with your current plan marked. Pick one and confirm.
 
-**3. To cancel, select Cancel plan** and confirm. Stripe asks you to confirm once more. The plan keeps working until the end of the current billing period, and you can renew it before then.
+- **Moving to a lower plan** (for example Pro to Hobby) takes effect right away, with the new plan's features and limits. Credit for unused time on the old plan goes toward your next invoice.
+- **Moving to a higher plan** takes effect right away. The difference for the rest of the billing period is added to your next invoice.
+- **During a free trial**, the trial continues on the new plan, and you pay the new plan's price when it ends.
+
+**3. To stop paying, select Cancel plan** and confirm. The plan keeps working until the end of the current billing period (or trial), then ends. For a product with a free plan, the workspace goes back to it.
+
+### When a trial has ended without a card
+
+A trial ends with no card on file when its card was removed during the trial. What happens then depends on the product:
+
+- **Fractal** pauses the plan. Its page shows **Add payment method**: add a card and the plan starts again. You can also switch to another plan first (it starts once a card is on file) or cancel, which ends a paused plan right away.
+- **Other products** end the trial without a charge, and the workspace goes back to the product's free plan, if it has one. Choose the plan again to subscribe.
+
+A product's **Manage billing** link opens Stripe, where you can update the payment method, see invoices, switch between the product's plans, or cancel.
+
+## Spending limits
+
+Some paid plans bill usage past the plan's price as overage (for example compute, requests, or emails above what the plan includes). Each of those products has a **spending limit**: a monthly cap on that overage. The section lists every such product the workspace uses, with:
+
+- The overage spent this billing period against the cap, and when the period ends
+- The plan's default cap, which a new paid plan starts with
+- Whether usage is paused because the cap was reached
+- A total across products, so you can see the workspace's full exposure in one place
+
+The workspace's billing email gets a warning at 75% and 90% of a cap. Once a cap is reached, the product pauses usage until the cap is raised or the next billing period starts. What pauses depends on the product: Herald pauses sends above the plan's included emails, Synapse pauses requests above the plan's included allowance, and Fractal pauses the workspace's services.
+
+**To change a cap**, select **Change limit** on the product, enter an amount from $10 to $100,000, and save. Raising a cap above the spend so far resumes paused usage within about a minute. Setting a cap at or below the spend so far pauses usage within about a minute, so you are asked to confirm first. A cap cannot be removed: raising it is the only way to allow more spend.
+
+Each product also shows its own spending limit, which **Open in** links to: on the workspace **Billing** page in Fractal and Synapse, and on the **Settings** page in Herald. Only owners and admins can change a cap; members see the spend and the cap in the product.
 
 ## Account credit and AI credits
 

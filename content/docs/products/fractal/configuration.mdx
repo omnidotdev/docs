@@ -113,6 +113,14 @@ fractal env set my-api NODE_ENV=production
 fractal env set-secret my-api DATABASE_URL --secret main-db-app --key uri
 ```
 
+A project's **Secrets** page lists the secrets made in the dashboard, and only
+those can be deleted there. Names Fractal uses for its own credentials are
+reserved, so a secret can't be created under one: for example
+`fractal-registry-credentials`, `fractal-backup-s3`, and names ending in
+`-git-credentials`, `-build-secrets`, `-registry-push`, `-object-storage`,
+`-media-creds`, or `-initdb`. A database's secret names are reserved too while
+the database exists (see [Databases](#databases)).
+
 #### Required environment variables
 
 List the env vars your service cannot run without in `requiredEnv`, from the
@@ -142,6 +150,10 @@ Attach persistent storage with a mount path, size, and optional storage class:
 | `mountPath` | `/var/lib/data` |
 | `size` | `10Gi` |
 | `storageClass` | cluster default if omitted |
+
+Sizes use `Ki`, `Mi`, `Gi`, `M`, or `G` (for example `500Mi` or `10Gi`). A
+project's volumes together must fit within your plan's storage, so a new or
+larger volume that would take them past it is refused.
 
 Volume size can be increased but not shrunk. The dashboard shows live disk usage
 per volume so you can see how full each one is.
@@ -202,6 +214,14 @@ another service (here for a database named `main-db`):
 fractal env set-secret api DATABASE_URL --secret main-db-app --key uri
 ```
 
+Fractal keeps the database's other credentials and certificates in secrets
+named after it as well: `<database>-superuser`, `<database>-ca`,
+`<database>-server`, `<database>-replication`, `<database>-pooler`, and
+`<database>-initdb`. While the database exists, a secret of your own can't be
+created under any of these names or `<database>-app`. A database also can't be
+created, or a service turned into one, while a secret of your own already uses
+one of its names: delete that secret or choose another name for the database.
+
 The dashboard's **Database** option also offers Valkey, Redis, MySQL, and
 MongoDB. These run as image-based worker services on a persistent volume,
 reachable inside the project at `<name>:<port>`. They are not managed: no
@@ -210,6 +230,24 @@ connection pooler, automatic backups, or high availability.
 Backups are enabled by default and managed from the **Backups** tab. See
 [Backups](/products/fractal/backups) for scheduled backups, on-demand backups, and
 restores.
+
+## When Fractal can't add one right now
+
+Before it adds a new database, a new volume, or a game server, Fractal checks
+that it has room to place it. When it doesn't, the request is refused straight
+away, nothing is created, and the message says what could not be added:
+
+- "Fractal can't add new databases right now. Your running services aren't
+  affected. Try again later."
+- "Fractal can't add new volumes right now. Your running services aren't
+  affected. Try again later."
+- "Fractal can't add a game server of this size right now. Try a smaller size,
+  or try again later."
+
+Services that are already running are not affected, and edits that add no
+database, volume, or game server memory go through as usual. Room is added
+over time, so try again later. For a game server, a smaller memory size may
+fit now.
 
 ## fractal.yaml
 

@@ -9,6 +9,18 @@ Set up shipping from **Settings → Shipping**. Shipping applies to physical pro
 
 Set the address your orders ship from. The origin feeds tax calculation and is where your rates are measured from.
 
+## Where you ship
+
+Choose where your store ships physical goods:
+
+- **Anywhere**: Checkout takes any address. This is the default.
+- **Contiguous US and DC**: The 48 contiguous states and Washington, DC. Alaska, Hawaii, US territories, and military (APO/FPO) addresses are refused.
+- **Custom list**: Country codes such as `CA` allow the whole country. State or province codes such as `US-OR` allow only that state.
+
+Checkout refuses an address outside the list before the buyer pays. When a buyer reaches Stripe checkout without an address (for example from a buy button on a store with no shipping rates), Stripe asks for one and offers only the countries on your list. If an order still arrives with an address outside the list, Halo holds it back from your supplier instead of sending it, and you can correct the address or refund the order.
+
+Through the API, set the list with the `setStoreShippingDestinations` mutation (an empty list ships anywhere) and read it back from `currentStore { shippingDestinations }`.
+
 ## Zones
 
 A **shipping zone** is a named group of countries. Create a zone for each region you ship to, and attach rates to it. At checkout, Halo matches the buyer's country to a zone and offers that zone's rates.
@@ -22,3 +34,17 @@ Each zone can carry one or more **rates**. A rate has a name, an estimated deliv
 - **Weight-based**: Applies when the cart weight falls inside a weight window, using the per-variant weights from your inventory.
 
 Only active rates in the matching zone are offered, and only those whose value or weight window the cart satisfies.
+
+Once your store has any active rate, every physical order must ship at one of them: checkout asks the buyer to choose a rate, and refuses a cart and address that no rate covers (for example, a cart heavier than your largest weight band) with a message asking the buyer to contact you. A checkout with neither an address nor a [chosen country](#keystone-sites) (for example from a buy button) is refused too. It never ships such an order for free. Make sure your rates cover every cart you sell, with weight bands that leave no gaps and reach your heaviest likely cart. A store with no rates at all charges nothing for shipping.
+
+To offer free shipping, add a rate priced at zero (for example, a price-based rate for orders over a threshold). Checkout shows it as free.
+
+Each rate also has a **speed**: **Standard** or **Expedited**. Offer an expedited rate only when your orders can actually ship faster. A store fulfilled by a [supplier](/products/halo/orders#suppliers) that ships every order at one speed, such as Supliful, can't add or turn on an expedited rate, and checkout leaves out any expedited rates and live carrier rates it already has, so a buyer is never charged for a speed that can't be delivered.
+
+## Keystone sites
+
+On a [Keystone](/products/keystone/store#shipping) site that sells from your store, a buyer picks the country an order ships to and one of your rates before paying, so the shipping cost is known when Stripe's checkout page opens. Stripe then asks for the full address, limited to that country, and calculates tax on it.
+
+The countries a buyer can pick are those in your zones that have an active rate, that your [supplier](/products/halo/orders#suppliers) can ship at that rate's speed, that are on your [where you ship](#where-you-ship) list, and that Stripe's checkout accepts. When no country qualifies, buyers can't check out physical products until you add a rate. Halo offers the cheapest eligible rate first and charges exactly the rate the buyer chose; if the rate changes before they pay, they're asked to choose again.
+
+Stripe's checkout page can limit the country but not the state or province. When your list allows only some states of a country, the buyer is told it ships to parts of that country only, and an order to a state outside your list is held back from your supplier, as above, for you to correct or refund.

@@ -5,16 +5,18 @@ description: Keep a copy of your site's code in your own GitHub repository
 
 GitHub sync keeps your site's code in a GitHub repository you own. Once a site
 is linked, Keystone pushes the latest pages to the repository every time you
-publish, whether the publish produces a preview link or a hosted site. The
-repository is a copy only: your site stays hosted by Keystone either way, and a
-failed push never fails a publish.
+publish it live or make a [preview link](/products/keystone/publishing#preview-link).
+The repository is a copy only: it does not change where the site is hosted, and
+a failed push never fails a publish.
 
-GitHub sync is available on every plan.
+GitHub sync is available on every plan. In a team workspace, only owners and
+admins can link a site to a repository or disconnect it; once a site is
+linked, every member's publish pushes to it.
 
 ## Connect a repository
 
-1. Select **Publish** in the builder. The publish dialog has a **Sync to
-   GitHub** section.
+1. Open **Site settings** > **Publishing** in the builder (the gear button in
+   the header). It has a **Sync to GitHub** section.
 2. Select **Connect GitHub** and install the Keystone GitHub app on your
    personal account or an organization. GitHub returns you to the builder.
 3. If the app is installed on more than one account, pick one under **GitHub
@@ -46,6 +48,7 @@ as is:
 | `index.html` | The home page |
 | `<page>/index.html` | Every other page |
 | `_keystone/<page>.js` | A page's script (its animation and interactions), when it has one |
+| `assets/<image>` | An image you attached that a page shows |
 | `README.md` | A short note about how the repository is kept in sync |
 | `.keystone/manifest.json` | The list of files Keystone manages |
 

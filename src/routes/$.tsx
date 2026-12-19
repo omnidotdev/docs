@@ -25,7 +25,7 @@ import {
 } from "react";
 
 import browserCollections from "fumadocs-mdx:collections/browser";
-import { RealmTOC } from "@/components/docs";
+import { ProductMark, RealmTOC } from "@/components/docs";
 import {
   RotatingBanner,
   SidebarDrawerReveal,
@@ -35,10 +35,17 @@ import {
   SidebarSeparator,
 } from "@/components/layout";
 import { LLMCopyButton, ViewOptions } from "@/components/llm";
+import {
+  productForUrl,
+  productLogoSrc,
+  stripLeadingIcon,
+} from "@/lib/catalog/productMark";
 import { app } from "@/lib/config";
 import { useSidebarEscClose } from "@/lib/hooks/useSidebarEscClose";
 import { useSidebarScrollPersistence } from "@/lib/hooks/useSidebarScrollPersistence";
 import baseLayoutOptions from "@/lib/layout.base";
+import { getOgCardProps } from "@/lib/og/cardProps";
+import { OG_RENDERER_FINGERPRINT, ogCardVersion } from "@/lib/og/cardVersion";
 import transformPageTree, {
   getSectionIdForPath,
 } from "@/lib/pageTreeTransform";
@@ -279,6 +286,7 @@ export const Route = createFileRoute("/$")({
         description: data?.description,
         url: canonical,
         slug,
+        ogVersion: data?.ogVersion,
       }),
       links: [{ rel: "canonical", href: canonical }],
     };
@@ -299,6 +307,12 @@ const serverLoader = createServerFn({ method: "GET" })
       // mirrored product docs carry a canonical pointing at the product's own
       // docs domain; absent for first-party pages
       canonical: page.data.canonical ?? null,
+      // the share card's content version, for its `og:image` URL (the same
+      // path `seo` builds: the slug, or "index" for the homepage)
+      ogVersion: ogCardVersion(
+        getOgCardProps(`${slugs.filter(Boolean).join("/") || "index"}.png`),
+        OG_RENDERER_FINGERPRINT,
+      ),
       pageTree: await source.serializePageTree(source.getPageTree()),
     };
   });
@@ -320,9 +334,22 @@ const clientLoader = browserCollections.docs.createClientLoader<
       frontmatter.sourceUrl ??
       `${GITHUB_REPO_URL}/blob/${GITHUB_BRANCH}/${CONTENT_PATH}/${path}.mdx`;
 
+    // a product's own page leads with its logo in place of the title emoji
+    const product = productForUrl(pathname);
+    const hasLogo = !!productLogoSrc(product);
+
     return (
       <DocsPage toc={toc}>
-        <DocsTitle>{frontmatter.title}</DocsTitle>
+        <DocsTitle>
+          {product && hasLogo ? (
+            <span className="flex items-center gap-3">
+              <ProductMark product={product} className="size-9" />
+              {stripLeadingIcon(frontmatter.title)}
+            </span>
+          ) : (
+            frontmatter.title
+          )}
+        </DocsTitle>
 
         <DocsDescription>{frontmatter.description}</DocsDescription>
 

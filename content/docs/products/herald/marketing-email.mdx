@@ -7,30 +7,11 @@ Alongside transactional mail, Herald sends marketing broadcasts to audiences of 
 
 ## Audiences
 
-An audience is a named list of contacts you can broadcast to, such as an "Omni Clients" list. You can build an audience directly in Herald or keep one in sync from an external source.
+An audience is a named list of contacts you can broadcast to, such as an "Omni Clients" list. You can build an audience directly in Herald or read one live from Mantle.
 
-### Sync from Mantle
+### From Mantle
 
-Populate a Herald audience from the Mantle CRM (external, email-consented contacts) and keep it reconciled. The sync is idempotent and re-runnable.
-
-```bash
-# mint an automation API key (needs an existing full key or a Gatekeeper JWT)
-HERALD_API_KEY=hk_existing_full bun apikey:create
-
-# preview what would sync (and, with --prune, what would be removed)
-MANTLE_SERVICE_KEY=... HERALD_API_KEY=hk_... bun audience:sync-mantle --dry-run --prune
-
-# sync and reconcile into the "Omni Clients" audience
-MANTLE_SERVICE_KEY=... HERALD_API_KEY=hk_... bun audience:sync-mantle --prune
-```
-
-- `--dry-run` previews changes without applying them.
-- `--all-emails` adds every consented address for a contact; the default is the primary only.
-- `--prune` removes subscribed contacts no longer present in Mantle, and never touches contacts that have unsubscribed.
-
-<Callout type="info">
-  Only email-consented contacts sync, and pruning leaves unsubscribed contacts alone, so an audience always reflects current consent.
-</Callout>
+A workspace that keeps its people in Mantle can build an audience from a Mantle saved view, or from every contact. Herald reads the people from Mantle each time it sends, so nothing is copied and the audience never goes stale. See [Mantle audiences](/products/herald/audiences-and-segments#mantle-audiences).
 
 ## Compliance
 

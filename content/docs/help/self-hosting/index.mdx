@@ -6,10 +6,10 @@ description: Run Omni products on your own infrastructure
 import { RunPaths } from "@/components/docs";
 
 <Callout type="info">
-  These self-hosting docs are new and experimental. Have feedback or running into issues? [Join our Discord](https://discord.gg/omnidotdev) to let us know.
+  These self-hosting docs are new and experimental. Have feedback or running into issues? Report it in the [Omni Discord](https://discord.gg/omnidotdev).
 </Callout>
 
-Omni products are designed to run on your infrastructure. No vendor lock-in, no cloud dependency — your data stays yours. See our [Ethos](/ethos) for more on why sovereignty matters to us.
+Omni's open-source products are designed to run on your infrastructure. No vendor lock-in, no cloud dependency: your data stays yours. See the [Ethos](/ethos) for why sovereignty matters.
 
 ## Run it with one command
 
@@ -37,7 +37,6 @@ Every product above also runs under [raw Docker Compose](/help/self-hosting/dock
 
 | Product | Guide |
 |---------|-------|
-| [Fractal](/products/fractal) | [Kubernetes](/help/self-hosting/kubernetes) |
 | [Vortex](/products/vortex) | [Helm chart](/help/self-hosting/kubernetes#vortex-helm-chart) |
 
 ### Binary / Docker
@@ -95,7 +94,7 @@ The server starts on `https://localhost:3000` with an auto-generated self-signed
 | `-p, --port` / `PORT` | `3000` | Server listen port |
 | `--tls-cert` / `TLS_CERT` | (auto-generated) | Path to TLS certificate PEM file |
 | `--tls-key` / `TLS_KEY` | (auto-generated) | Path to TLS private key PEM file |
-| `--no-tls` | — | Serve plain HTTP (skip TLS) |
+| `--no-tls` | None | Serve plain HTTP (skip TLS) |
 
 Docker is also supported:
 
@@ -114,7 +113,7 @@ See the [Omni Terminal Web docs](/products/omni-terminal/web) for full details i
     Standard Omni Docker Compose pattern and product-specific quickstarts
   </Card>
   <Card title="Kubernetes" href="/help/self-hosting/kubernetes">
-    Fractal on your own cluster (BYOC) and the Vortex Helm chart
+    The Vortex Helm chart
   </Card>
   <Card title="Configuration" href="/help/self-hosting/configuration">
     Authentication, OAuth, URLs, and self-hosted mode flags

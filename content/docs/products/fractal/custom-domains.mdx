@@ -11,6 +11,10 @@ A custom domain is one you own. Fractal addresses (`*.fractaldeploy.app` and oth
 Fractal-issued hosts) are already served with automatic HTTPS, so the custom domain
 field does not accept them.
 
+A service in a project another Omni product manages, such as a Keystone site,
+gets its domains from that product instead (see
+[Connected projects](/products/fractal/connected-projects)).
+
 ## Add a domain
 
 1. Open the service and go to **Settings → Networking**.
@@ -57,6 +61,11 @@ serving on now and the custom domain still being set up. Once the custom domain
 is live, it replaces that address. Changing the domain starts a new
 verification for the new one, and removing it brings the `*.fractaldeploy.app`
 address back.
+
+Only an address the service already had is kept. A service that had no
+`*.fractaldeploy.app` address when the custom domain was added (for example,
+one created with the custom domain) has no public address until the custom
+domain is verified and pointed at Fractal.
 
 The code in the record is tied to your project, so the same domain needs a new
 record if you move it to a service in another project. A domain verified for
@@ -139,7 +148,8 @@ restarts it automatically, so a domain recovers on its own once the DNS records
 are correct.
 
 Your existing `*.fractaldeploy.app` URL keeps serving until the custom domain is
-live, so there is never a gap while it finishes setting up.
+live, so there is no gap while it finishes setting up (unless the service had
+no such address, as described in [Verify ownership](#verify-ownership)).
 
 ## Plan limits
 

@@ -93,6 +93,10 @@ Beacon supports a multi-agent architecture with pluggable execution backends:
 - **Agent registry**: Register multiple named agents and route messages to specific agents via routing rules
 - **Agent binding**: Route messages to the appropriate agent based on context
 
+## Personas
+
+Beacon uses configurable [personas](/products/beacon/personas) to shape how your assistant sounds and behaves. The default persona is [Orin](/products/orin), a friendly otter guide, but you can create your own or install community personas from [Manifold](https://manifold.omni.dev). Each persona has its own wake word, voice, and personality. See the [persona.json spec](/products/persona-json) for advanced customization.
+
 ## Voice
 
 Beacon supports hands-free interaction with wake word detection, speech-to-text, and text-to-speech. Say your persona's wake word, ask a question, and hear the answer spoken back. See the [Voice guide](/products/beacon/voice) for setup details.
@@ -102,10 +106,6 @@ Beacon supports hands-free interaction with wake word detection, speech-to-text,
 | Wake word detection | Yes | - |
 | Speech-to-text | - | Whisper, Deepgram |
 | Text-to-speech | - | OpenAI TTS, ElevenLabs |
-
-## Personas
-
-Beacon uses configurable [personas](/products/beacon/personas) to shape how your assistant sounds and behaves. The default persona is [Orin](/products/orin), a friendly otter guide, but you can create your own or install community personas from [Manifold](https://manifold.omni.dev). Each persona has its own wake word, voice, and personality. See the [persona.json spec](/products/persona-json) for advanced customization.
 
 ## Channels
 

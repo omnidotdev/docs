@@ -14,8 +14,10 @@ const RELOAD_GUARD_KEY = "docs:chunk-reload";
  * stale build requests a hashed chunk that a newer deploy has replaced. A full
  * reload fetches fresh HTML referencing the current chunk hashes.
  */
-const isChunkLoadError = (error: Error): boolean => {
-  const message = `${error?.name ?? ""} ${error?.message ?? ""}`;
+const isChunkLoadError = (error: unknown): boolean => {
+  if (!(error instanceof Error)) return false;
+
+  const message = `${error.name} ${error.message}`;
 
   return /dynamically imported module|Importing a module script failed|ChunkLoadError|Failed to fetch/i.test(
     message,

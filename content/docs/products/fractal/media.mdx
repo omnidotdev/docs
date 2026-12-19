@@ -46,7 +46,8 @@ rendition set.
 - **`renditions`** (optional, defaults to `[mp4]`): the output formats to produce.
   `mp4` is the progressive H.264/AAC output. `hls` is reserved for a later version
   and is not produced yet.
-- **`public`** (optional): serve the output bucket publicly (anonymous read).
+- **`public`** (optional): serve the output bucket publicly (anonymous reads of
+  objects by URL; the bucket's contents are never listed anonymously).
   Playback expects public serving; on tiers without the public-serving
   entitlement, the output is served privately instead.
 - **`cdn`** (optional): put a Cloudflare CDN edge in front of the public output.

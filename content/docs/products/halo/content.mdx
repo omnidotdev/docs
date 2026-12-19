@@ -9,9 +9,17 @@ Beyond products, Halo includes a content model so your store carries your conten
 
 Define your own **content types** under **Settings → Content model**. Each type has a set of **fields**, and every field has a type, configuration, and options such as required and localized. Group fields to organize the editor.
 
+A content type has a **name** for one entry, such as "Post", and a **plural name** for the list of them, such as "Posts" or "People". The sidebar and the list page show the plural name. Leave it empty to use the plural of the name. Its **slug** names it in the address of its entries in the dashboard, such as `/~/content/blog-post`.
+
+Deleting a content type also deletes every entry of it, along with their version history and comments, so it cannot be undone.
+
 ## Entries
 
 Create **entries** of a content type from **Content**. An entry has a status (draft or published), an optional slug and title, a locale, and SEO metadata (title, description, and social image). This is how you publish pages and articles alongside your store. Only published entries appear on your storefront; drafts and version history stay visible to your workspace only.
+
+Each entry opens at an address made from its content type's slug and its own slug, such as `/~/content/blog-post/my-first-post`. An entry without a slug opens at its ID instead. Older links keep working: a link by ID, or by a slug the entry had before it was changed, opens the entry at its current address.
+
+Saving an entry never overwrites a change made somewhere else since you opened it, such as in another tab, by someone else in your workspace, or by a connected app. Halo tells you the entry changed, keeps your edits on the page with a button to copy them, and offers to load the latest version. A slug another entry of the same content type already uses is pointed out on the slug field.
 
 ## Versions and scheduling
 
@@ -27,4 +35,6 @@ Upload and manage images and other files in the **media library**, and reference
 
 ## Comments
 
-Readers can leave **comments** on your entries. Comments arrive as pending and you approve them from **Comments** in the dashboard, so nothing appears on your storefront until you have reviewed it.
+Readers can leave **comments** on your entries. Comments arrive as pending and you approve them from **Comments** in the dashboard, so nothing appears on your storefront until you have reviewed it. Approved comments show on your storefront; pending, rejected, and spam comments never do.
+
+The email address a reader leaves with a comment stays private to your workspace. Your storefront shows the reader's name and comment, never their email.

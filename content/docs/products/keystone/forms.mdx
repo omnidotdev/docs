@@ -16,7 +16,8 @@ Ask for a form in chat, and say what it should collect, for example:
 > Add an RSVP form that asks for each guest's name and meal choice
 
 You can also select the **Add a contact form** suggestion under the chat (see
-[Building in Chat](/products/keystone/building)). Keystone builds the form to
+[Building in Chat](/products/keystone/building)), which sends that change right away
+as a chat turn. Keystone builds the form to
 match your design, with a label on every field and a confirmation message once
 it is sent.
 
@@ -31,11 +32,11 @@ form**.
 | Where | What a visitor sees |
 |-------|---------------------|
 | [Hosted site](/products/keystone/publishing#host-on-fractal) | The form sends, on every page |
-| [Preview link](/products/keystone/publishing#preview-link) | The form sends (a preview link shows only the home page) |
+| [Preview link](/products/keystone/publishing#preview-link) | The form sends while the link works |
 | Builder and template previews | Nothing is sent. The form says **Submissions arrive once your site is published.** |
 
 A site hosted on Fractal before forms were available may need one republish
-before its forms can send. Select **Republish on Fractal** in the builder.
+before its forms can send. Select **Republish** in the builder.
 
 ## Read submissions
 
@@ -43,7 +44,8 @@ Each published site has its own inbox. Open it from:
 
 - **Submissions** on the site's card in **Your sites**, which also shows how
   many submissions are unread
-- The inbox icon in the builder's header, once the site is published
+- **Form submissions** in the builder's site menu (select the site's name in
+  the header), once the site is published
 
 Submissions are listed newest first, each with the form it came from, when it
 arrived, and every answer. Unread submissions are highlighted. You can:
@@ -75,6 +77,18 @@ If a notification email fails to send, Keystone tries again a few times over the
 next hour, then waits until new submissions arrive. Submissions always reach the
 inbox, whether or not the email does.
 
+## Keep senders in Mantle
+
+[Mantle](/products/mantle) can add the people who send your forms to your
+workspace's contacts, tagged `website`. The message stays in the site's inbox,
+and the contact's page in Mantle shows it from there. Turn on
+**Site form messages** under
+[Add people from Keystone](/products/mantle/workspace-settings#add-people-from-keystone)
+in Mantle's Workspace settings, or select **Also keep these people in Mantle**
+in a site's inbox. Only messages from your published site are added, never
+from a preview link, and only those with an email address. A form message does
+not give consent to marketing email.
+
 ## Limits and spam protection
 
 - Each form carries a hidden field that people never see. Bots that fill it in
@@ -92,5 +106,11 @@ inbox, whether or not the email does.
 Omni stores your visitors' submissions on your behalf: you decide what your
 forms ask and what you do with the answers, so tell your visitors how you will
 use them. Submissions are kept until you delete them, and deleting a site
-deletes its submissions. See the [Privacy Policy](https://omni.dev/legal/privacy)
+deletes its submissions. When your workspace turns on
+[Keep senders in Mantle](#keep-senders-in-mantle), a new sender's email, name,
+and phone are also kept in your workspace's Mantle contacts until you delete
+them there. A sender who is already a contact only gains the `website` tag and,
+if the contact had none, the phone. A contact is linked to a company only when
+your workspace already has exactly one company with the name they entered. Their message stays only in the inbox, so deleting a
+submission removes it from Mantle too. See the [Privacy Policy](https://omni.dev/legal/privacy)
 and [Terms of Service](https://omni.dev/legal/terms).

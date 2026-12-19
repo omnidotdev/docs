@@ -33,9 +33,10 @@ navigation link and the preview moves to that page.
 
 | Control | What it does |
 |---------|--------------|
+| **Point and edit** | Click anything in the preview to change it yourself, with no credits. See [Point and Edit](/products/keystone/point-and-edit) |
 | **View code** | Swaps the preview for the site's code; select it again to go back |
 | **Reload preview** | Re-renders the current page |
-| **Open preview in a new tab** | Opens the current page full size in a new browser tab |
+| **Open preview in a new tab** | Opens the site full size in a new browser tab, on the current page; its links move between pages there too |
 | **Download as HTML (.zip)** | Downloads the whole site as a `.zip` of HTML files |
 
 ## View the code
@@ -67,8 +68,10 @@ defaults and are left out of the address.
 **Download as HTML (.zip)** saves the whole site as a `.zip` named after the
 site (for example `crumb-bakery.zip`), with every page
 as a standalone HTML file laid out the way a static host serves it: the home
-page at `index.html` and every other page at `<page>/index.html`. The download
-is yours to keep, edit, or host anywhere, and it never spends credits.
+page at `index.html`, every other page at `<page>/index.html`, and the images
+its pages show under `assets/`. Pages link to each other by relative path, so
+the copy also opens straight from the unzipped folder. The download is yours to
+keep, edit, or host anywhere, and it never spends credits.
 
 <Callout type="info">
   [Integration blocks](/products/keystone/integrations) (live products, posts,
@@ -85,4 +88,9 @@ Forms in the preview and in the download do not send anything: sending one shows
 ## Follow-up suggestions
 
 After each turn, one-tap suggestions such as **Add a contact form** or **Make it
-bolder** appear under the chat. See [Building in Chat](/products/keystone/building).
+bolder** appear under the chat. Keystone's own suggestions make the change right
+away as a chat turn, which uses credits and can be undone from Version history;
+ones ending in **…** fill in the prompt for you to edit first. A suggestion that uses another Omni product, such
+as **Publish your site** (Fractal), shows that product's logo. Suggestions
+skip what your site already has, such as a blog page, or a newsletter sign-up
+in the footer. See [Building in Chat](/products/keystone/building).

@@ -1,0 +1,95 @@
+---
+title: Importing an App
+description: Move an existing app to Fractal in one step by importing its GitHub repository. Fractal reads the repository's Compose file or hosting config, Dockerfile, and env template, turns Postgres into a managed database and Redis or Valkey into a Valkey service, and deploys everything after one review screen
+---
+
+Import an existing app from its GitHub repository instead of creating each
+service by hand. Fractal reads the repository, shows one review screen with
+every service it found, and deploys them all into a new project.
+
+## Start an import
+
+1. Sign in at [fractal.omni.dev](https://fractal.omni.dev), open **New
+   project**, and choose **Import an app**.
+2. Pick a repository from your connected GitHub account, or choose **Use URL
+   instead** and enter a public `github.com` repository URL and branch.
+3. Choose **Read repository**.
+4. Review what Fractal found, fill in any missing environment variables, and
+   choose **Import and deploy**.
+
+Fractal creates a new project, then creates the databases first and the apps
+last, and opens the project when every service has been created.
+
+## What Fractal reads
+
+Fractal looks at the root of the repository and uses the first config it finds,
+in this order:
+
+1. `fractal.yaml` or `fractal.yml` (see [fractal.yaml](/products/fractal/configuration#fractalyaml))
+2. A Compose file: `compose.yaml`, `compose.yml`, `docker-compose.yaml`, or
+   `docker-compose.yml`
+3. A hosting config file from another platform
+4. A `Procfile`
+
+With no config at the root, Fractal deploys the repository root as one app.
+
+It also reads:
+
+- **Dockerfiles**: an app whose folder has a `Dockerfile` is built from it, and
+  its `EXPOSE` line sets the app's port. Without one, Fractal detects the
+  language and builds the app for you.
+- **Env templates**: `.env.example`, `.env.sample`, `.env.template`, or
+  `.env.dist`. Each variable listed becomes a field on the review screen.
+
+## Databases and caches
+
+- **Postgres**: a Postgres image (for example `postgres:16`) becomes a managed
+  PostgreSQL database with automatic [backups](/products/fractal/backups), on the
+  same major version when Fractal offers it. Environment variables that pointed
+  at the old database (its URL, host, user, password, or database name) are
+  rewritten to the managed database's credentials. An app that references no
+  database variable gets the connection string as `DATABASE_URL`.
+- **Redis and Valkey**: a Redis or Valkey image becomes a Valkey service, which
+  speaks the Redis protocol. Apps get its address as both `REDIS_URL` and
+  `VALKEY_URL` (`redis://<name>:6379`). It runs without a disk by default, so its
+  data clears on restart, which suits a cache or queue. Turn on **Keep data** on
+  the review screen to give it a 1 GiB volume.
+- **Other images** run as they are, privately reachable at `<service>:<port>`
+  from the rest of the project.
+
+## Review screen
+
+The review screen lists every app, database, and Valkey service the import will
+create, and lets you rename the project. Each web service gets a public HTTPS
+URL on `*.fractaldeploy.app`.
+
+Environment variables come from the config, with two exceptions shown as fields
+to fill in:
+
+- values that are empty or reference another variable (`${SECRET_KEY}`)
+- every variable in the env template
+
+Variables whose names look like secrets (for example `API_KEY` or
+`SESSION_SECRET`) use a password field and are stored as secrets. A template
+value that is a URL or a secret is not filled in for you.
+
+Anything Fractal skipped or changed appears as a warning before you deploy.
+
+## Limits
+
+- **Compose `command` overrides** are not applied; the image or Dockerfile
+  default runs.
+- **Build targets** are not supported yet, so the Dockerfile's last stage is
+  built.
+- **Bind mounts** (a folder shared from your machine) are skipped. Each named volume
+  becomes a 1 GiB volume.
+- **Compose profiles**: only services that start by default are imported, or
+  the `default` profile when every service has a profile.
+- **Monorepos** without a config at the root import as a single app at the
+  root. Add a `fractal.yaml` that lists each app with its root directory (see
+  [Monorepos](/products/fractal/monorepos)), or create each service with its
+  **Root directory**.
+- An import counts every service it creates against the workspace's plan.
+
+Import is a one-time create. Later changes to the config file are not synced to
+the services; change a service from its **Settings** tab instead.

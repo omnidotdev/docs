@@ -23,6 +23,8 @@ including while you pick the workspace for a new site. See
 Sending a prompt spends credits, and so does **Enhance**, which rewrites a
 prompt before you send it on a small model for a small fraction of a turn's
 cost (see [Enhance a prompt](/products/keystone/building#enhance-a-prompt)).
+Drafting a blog post with **Draft with AI** spends credits like a turn too (see
+[Draft a post with AI](/products/keystone/blog#draft-a-post-with-ai)).
 A turn's cost depends on:
 
 - **The model**, more capable models cost more per turn. See [Models](/products/keystone/models)
@@ -30,8 +32,15 @@ A turn's cost depends on:
   current site but rewrites only the pages it changes, so bigger sites and
   sweeping changes spend more per turn
 
-Starting from a template, picking a starter, selecting a follow-up suggestion, previewing, downloading
-your code, publishing, and syncing to GitHub never spend credits.
+On Balanced, the default model, a new site uses about 60 credits and an edit
+about 20. See [What credits buy](/products/keystone/plans#what-credits-buy).
+A turn you [stop](/products/keystone/building#stop-a-turn) still spends the
+credits for the AI work already underway.
+
+Starting from a template, picking a starter, previewing, downloading your code,
+publishing, and syncing to GitHub never spend credits. Any suggestion or
+one-click change button that sends its change right away spends credits like
+any turn.
 
 ## Check your balance
 
@@ -46,6 +55,23 @@ credits. Buy more credits to keep generating.** and a **Buy credits** link.
 There is no automatic overage charge on any plan: buy more credits to keep
 generating, or, on a paid plan, wait for its included credits to renew.
 
+## Failed turns
+
+A turn that fails for a technical reason and saves nothing gives back the
+credits it spent. So does an answer Keystone discarded and asked for again
+inside a turn because it came back malformed. Two kinds of failure keep their
+credits spent, because the request caused them: the AI declining the request,
+and a change too large to finish in one turn (the answer runs past the model's
+output limit, even when asked again more briefly). Try a smaller or reworded request instead
+of sending the same one again. Credits for a turn you stop are not given back
+either (see [Stop a turn](/products/keystone/building#stop-a-turn)).
+
+Giving credits back also has daily limits per workspace, on every plan: once a
+workspace has been refunded for 10 failed turns, or for $5 of AI work, in a UTC
+day, further failed turns that day keep their credits spent.
+
+A request can be up to 20,000 characters. Attach longer material as a file.
+
 ## Daily limit without a paid plan
 
 A workspace that is not on a paid plan, including one spending credits it
@@ -56,6 +82,10 @@ the workspace to a paid plan, which has no daily limit.
 
 ## Get more credits
 
+{/* catalog-snapshot: keystone included_credits (omni-api planConfigs.ts) */}
+
+{/* catalog-snapshot: omni-api CARD_VERIFIED_MONTHLY_CREDITS (omni-api aiBilling.ts) */}
+
 - **Included credits**: Pro and Team include a monthly credit allowance; Free
   includes no credits. See [Plans](/products/keystone/plans#limits-by-plan),
   and [Included credits](/help/ai-credits#included-credits) for when it arrives
@@ -63,7 +93,7 @@ the workspace to a paid plan, which has no daily limit.
   free AI credits a month in your personal workspace. When generation there
   needs credits, the builder offers **Add a card to unlock 50 free AI credits a
   month**. Turns these free credits pay for run on Haiku 5.5, whatever quality you
-  pick. See [Free AI credits with a card](/help/ai-credits#free-ai-credits-with-a-card)
+  pick. Prepaid cards are not accepted. See [Free AI credits with a card](/help/ai-credits#free-ai-credits-with-a-card)
 - **Buy credits**: one-time credit packs, bought in your Omni account. Select
   **Buy credits** in the builder or on the workspace's Billing page; credits
   you buy join the workspace's shared balance

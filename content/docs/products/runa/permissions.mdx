@@ -21,9 +21,10 @@ The table below shows what each role can do for each resource type.
 | **Column** | Admin+ | Admin+ | Admin+ | Subject to tier limits |
 | **Project Column** | Admin+ | Admin+ | Admin+ | Default columns for new projects |
 | **Label** | Admin+ | Admin+ | Admin+ | Subject to tier limits |
-| **Task** | Member+ | Author or Admin+ | Author or Admin+ | Subject to tier limits |
-| **Task Label** | Member+ | Author or Admin+ | Author or Admin+ | Labels on tasks |
-| **Assignee** | Member+ | Member+ | Member+ | Subject to tier limits |
+| **Task** | Member+ | Author or Admin+ | Author or Admin+ | Subject to tier limits. Moving a task to another project needs the same right on both projects |
+| **Task Label** | Author or Admin+ | - | Author or Admin+ | Labels on a task; Author is the task's author |
+| **Attachment** | Author or Admin+ | - | Author, uploader, or Admin+ | Files on a task or comment; Author is the task's author, or the comment's author for a file dropped into a comment. Subject to tier limits |
+| **Assignee** | Member+ | - | Member+ | Subject to tier limits |
 | **Post (Comment)** | Member+ | Author or Admin+ | Author or Admin+ | Comments on tasks |
 | **Emoji (Reaction)** | Member+ | Owner or Admin+ | Owner or Admin+ | Reactions on comments |
 | **Invitation** | Admin+ | Admin+ | Admin+ or Invitee | Invitee can delete their own invitation |
@@ -39,8 +40,10 @@ The table below shows what each role can do for each resource type.
 
 ### Tier limits
 
+{/* catalog-snapshot: runa max_members (omni-api planConfigs.ts) */}
+
 Many of the actions above are "subject to tier limits": a workspace's plan caps
-how many projects, tasks, columns, labels, assignees per task, members, and
-attachments it can have. The current numbers for the Free, Pro, and Team plans are
+how many projects, tasks, columns, labels, assignees per task, and attachments
+it can have. Every plan includes unlimited members. The current numbers for the Free, Pro, and Team plans are
 on the [Runa overview](/docs/products/runa#pricing), which reads them from the Omni
 catalog so they stay accurate.

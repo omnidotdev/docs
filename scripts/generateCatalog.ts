@@ -8,10 +8,10 @@
  * build against, so a build without egress (CI, or an omni-api outage) still
  * ships the last good catalog; it re-runs on every build to keep it fresh.
  *
- * Two things are vendored: the fields the sidebar badges need (name, status,
- * releaseDate) and, per product, its pricing plans (tier, price, marketing
- * features, platform fee) so pricing tables in the docs render from the SSOT
- * instead of hardcoded numbers. Plans come from a second query since the
+ * Two things are vendored: the fields the sidebar badges and product marks need
+ * (name, status, releaseDate, emoji icon, logo kit) and, per product, its
+ * pricing plans (tier, price, marketing features, platform fee) so pricing
+ * tables in the docs render from the SSOT instead of hardcoded numbers. Plans come from a second query since the
  * providers client does not fetch them. Never hand-edit `catalog.ts`.
  */
 
@@ -45,16 +45,19 @@ if (!catalog) process.exit(0);
 
 // Plans are public (skipAuth) and filtered to public products server-side, but
 // the providers client does not query them, so fetch them here keyed by slug.
-const PLANS_QUERY = `{
-  products(first: 200) {
+// omni-api caps page sizes at 100 rows and prices each query by the rows it
+// reads (rows x nested rows), so plans are read from the top-level list a page
+// at a time; a nested products -> plans -> features query exceeds the cost
+// limit and would leave every pricing table frozen on the committed catalog
+const PLAN_PAGE_SIZE = 20;
+
+const PLANS_QUERY = `query CatalogPlans($after: Cursor) {
+  plans(first: ${PLAN_PAGE_SIZE}, after: $after) {
+    pageInfo { hasNextPage endCursor }
     nodes {
-      slug
-      plans {
-        nodes {
-          name tier description monthlyPrice yearlyPrice
-          planFeatures { nodes { kind featureKey value } }
-        }
-      }
+      product { slug }
+      name tier description monthlyPrice yearlyPrice
+      planFeatures(first: 100) { nodes { kind featureKey value } }
     }
   }
 }`;
@@ -72,39 +75,55 @@ interface RawPlan {
   yearlyPrice: number;
   planFeatures: { nodes: RawPlanFeature[] };
 }
+interface PlansPage {
+  pageInfo: { hasNextPage: boolean; endCursor: string | null };
+  nodes: (RawPlan & { product: { slug: string } | null })[];
+}
 
-const plansBySlug = await fetch(graphqlUrl, {
-  method: "POST",
-  headers: { "content-type": "application/json" },
-  body: JSON.stringify({ query: PLANS_QUERY }),
-})
-  .then((res) => {
+/** Every plan, keyed by product slug, read a page at a time */
+const fetchPlansBySlug = async (): Promise<Map<string, RawPlan[]>> => {
+  const map = new Map<string, RawPlan[]>();
+  let after: string | null = null;
+
+  // Bounded so a cursor that never advances cannot loop forever
+  for (let page = 0; page < 100; page++) {
+    const res = await fetch(graphqlUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ query: PLANS_QUERY, variables: { after } }),
+    });
     if (!res.ok)
       throw new Error(`omni-api ${graphqlUrl} returned ${res.status}`);
-    return res.json() as Promise<{
-      data?: {
-        products: { nodes: { slug: string; plans: { nodes: RawPlan[] } }[] };
-      };
-      errors?: unknown;
-    }>;
-  })
-  .then((body) => {
-    if (body.errors || !body.data)
-      throw new Error("plans query returned errors");
 
-    const map = new Map<string, RawPlan[]>();
-    for (const node of body.data.products.nodes) {
-      map.set(node.slug, node.plans.nodes);
+    const body = (await res.json()) as {
+      data?: { plans: PlansPage };
+      errors?: { message?: string }[];
+    };
+    if (body.errors || !body.data)
+      throw new Error(
+        `plans query returned errors: ${body.errors?.[0]?.message ?? "no data"}`,
+      );
+
+    for (const { product, ...plan } of body.data.plans.nodes) {
+      if (!product) continue;
+      map.set(product.slug, [...(map.get(product.slug) ?? []), plan]);
     }
-    return map;
-  })
-  .catch((error) => {
-    // biome-ignore lint/suspicious/noConsole: build script output
-    console.warn(
-      `[catalog] could not fetch plans (${error}); keeping committed generated.ts`,
-    );
-    return null;
-  });
+
+    const { hasNextPage, endCursor } = body.data.plans.pageInfo;
+    if (!hasNextPage) return map;
+    after = endCursor;
+  }
+
+  throw new Error("plans query did not finish paging");
+};
+
+const plansBySlug = await fetchPlansBySlug().catch((error) => {
+  // biome-ignore lint/suspicious/noConsole: build script output
+  console.warn(
+    `[catalog] could not fetch plans (${error}); keeping committed generated.ts`,
+  );
+  return null;
+});
 
 // Same rationale as above: without a full plans payload, keep the committed
 // catalog rather than emitting products with their pricing stripped out.
@@ -148,9 +167,13 @@ const products = [...catalog.products]
     id: p.id,
     name: p.name,
     realm: p.realm,
+    icon: p.icon,
+    // absolute, content-hashed URLs; absent until the product has a logo
+    logo: p.logo,
     status: p.status,
     releaseDate: p.releaseDate,
     license: p.license,
+    websiteUrl: p.websiteUrl,
     plans: shapePlans(p.id),
   }));
 
@@ -180,16 +203,49 @@ export interface CatalogPlan {
   transactionFeeBps?: number;
 }
 
+/**
+ * A product's generated logo kit. Every value is an absolute, content-hashed
+ * URL (a changed logo gets new URLs), so the files are safe to cache forever.
+ */
+export interface CatalogProductLogo {
+  /** Content hash of the logo master; changes whenever the logo changes. */
+  version: string;
+  /** Vector mark in the brand color (absent when the master is raster). */
+  svg?: string;
+  /** Single-color vector mark, when one exists. */
+  mono?: string;
+  /** White single-color vector mark for dark surfaces, when a mono mark exists. */
+  monoWhite?: string;
+  /** Transparent PNG renders of the mark, keyed by pixel size. */
+  png: Record<"64" | "128" | "256" | "512", string>;
+  /** Multi-size favicon (16, 32, 48). */
+  favicon: string;
+  /** 180px icon on a white tile for iOS home screens. */
+  appleTouchIcon: string;
+  /** PWA manifest icons, keyed by pixel size. */
+  pwa: Record<"192" | "512", string>;
+  /** Opaque 1024px native app icon: the mark on the \`adaptive.background\` tile. */
+  appIcon?: string;
+  /** Android adaptive icon layers, 1024px each. */
+  adaptive?: { foreground: string; monochrome?: string; background: string };
+}
+
 export interface CatalogProduct {
   id: string;
   name: string;
   realm: string | null;
+  /** Catalog emoji, the fallback mark for a product without a logo. */
+  icon?: string;
+  /** Logo kit. Absent until the product has a logo; fall back to \`icon\`. */
+  logo?: CatalogProductLogo;
   /** Lifecycle status, e.g. "active" or "coming_soon". */
   status?: string;
   /** ISO release date. Absent means the product has not launched yet. */
   releaseDate?: string;
   /** SPDX license identifier, e.g. "Apache-2.0". */
   license?: string;
+  /** Product website, e.g. "https://arbor.omni.dev". */
+  websiteUrl?: string;
   /**
    * Pricing plans, ordered cheapest first with any $0 contact-sales tier last.
    * Absent for products without any.

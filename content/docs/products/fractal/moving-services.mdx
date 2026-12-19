@@ -19,6 +19,8 @@ You need to be an owner or admin of both workspaces, and the target workspace ne
 
 Services that keep data or secrets in their project can't move yet: services with volumes, databases, secret environment variables, canaries, or per-environment copies.
 
+A service another Omni product runs, such as a Keystone site, is moved from that product. Your own services can move into and out of the project it lives in. See [Connected projects](/products/fractal/connected-projects).
+
 ## How the switch works
 
 The address never becomes free for anyone else to claim during a move: the new service takes over the original's claim on its address and custom domain before anything is removed. Traffic switches without errors: once the new service is ready, the edge sends requests to it whenever the original can't take them, and the original is only removed after every edge server has had time to pick that up.

@@ -1,0 +1,276 @@
+---
+title: People
+description: Companies, contacts, tags, custom fields, filters, saved views, import and export, and the network view
+---
+
+**People** holds the companies and contacts you work with. Quotes and invoices
+pick their client from here, so a client entered once is reused everywhere.
+
+People has three tabs, each with a count: **Companies**, **Contacts**, and
+**Network**.
+
+## Companies
+
+Select **Add company** (or **New company** from the create button on a phone).
+Only the name is required.
+
+| Section | Fields |
+| --- | --- |
+| Details | Name, website, industry, email, phone |
+| Address | Address lines 1 and 2, city, state, postal code, country |
+| Custom fields | Your workspace's [custom fields](#custom-fields) for companies, if any |
+| Notes | Free-form notes |
+
+The companies list shows each company's name and website, how many people
+belong to it, and its industry, location, email, and phone. Search matches the
+name, industry, email, phone, website, or location. See
+[Finding records](#finding-records) for filters and saved views.
+
+Select a company to open its page:
+
+- **Header**: the name, industry, and location, with **Website** and **Edit**.
+- **People**, **Paid**, and **Outstanding**: how many people belong to the
+  company, what its paid invoices add up to, and what its sent, viewed,
+  overdue, and partly paid invoices still owe.
+- **People**: everyone at the company with their title; the primary contact is
+  marked **Main contact**. **View in list** opens the contacts list filtered to
+  the company.
+- **How they found you**: who referred the company's people, when anyone did.
+- **Invoices**: the company's latest invoices, each opening the invoice.
+- **Details**: website, industry, email, phone, address, custom fields that
+  have a value, and when the company was added.
+
+Select **Edit** to change the fields above. The edit page also has:
+
+- **Members**: the contacts who belong to the company, each with an optional
+  title. Mark one as the **Primary contact**. Removing a member only removes
+  their link to the company; the contact stays in People.
+- **Invoice numbering**: an optional numbering sequence used for this client's
+  invoices. See [per-client numbering](/products/mantle/invoices#per-client-numbering).
+
+## Contacts
+
+Select **Add contact**. Only the first name is required. The last name is
+optional, for people who go by one name and for shared inboxes such as a
+newsroom tips desk. The middle name is optional too: the contact's page shows
+it with their full name, and partner agreements use it in their legal name,
+while lists, search and sorting use the first and last name only.
+
+- **Details**: first name, middle name, last name, email addresses, phone,
+  **Internal team member**, and **Email consent**. Add as many email addresses as needed,
+  pressing **Enter** after each one. Turn on Internal team member for people
+  inside your own business, so they can be told apart from clients and
+  partners. Turn on Email consent when the contact agreed to receive marketing
+  email.
+  [Herald audiences built from Mantle](/products/mantle/workspace-settings#herald-audiences)
+  only include contacts with consent, and Mantle turns it off when the contact
+  unsubscribes from one. Contacts can also be
+  [added from Keystone](/products/mantle/workspace-settings#add-people-from-keystone);
+  only confirmed newsletter subscribers come with consent.
+- **Organize**: tags and who referred the contact.
+  - **Tags**: type a tag and press **Enter** or **,** to add it; **Backspace**
+    in the empty field removes the last one. Under the field, **Your tags**
+    lists the tags your workspace already uses, most used first, so one click
+    adds one. Before your workspace has any tags, starter suggestions show
+    instead. Tags are saved in lowercase.
+  - **Referred by**: the contact who sent this one your way. Referrals show on
+    the [network view](#network-view), so you can see where your clients come
+    from.
+- **Custom fields**: your workspace's [custom fields](#custom-fields) for
+  contacts, if any.
+- **Notes**: free-form notes.
+
+The contacts list marks internal team members with an **Internal** badge, and
+once any contact is internal it adds a filter for **All**, **Internal**, and
+**External** contacts, with counts. Its **Company** column shows the contact's
+company, with **+N** when they belong to more than one. Search matches name,
+email, phone, tags, and notes.
+
+Select a contact to open their page:
+
+- **Header**: the name, their title at their main company, and their tags, with
+  **Email** and **Edit**.
+- **Paid**, **People referred**, and **Referral revenue**: what the contact's
+  own paid invoices add up to, how many people they referred, and what those
+  people have paid. Each shows only when it is above zero.
+- **Companies**: the companies the contact belongs to, with their title at
+  each, each opening the company.
+- **Referred**: the people this contact sent your way, with what each has paid.
+- **Invoices**: the latest invoices billed to the contact.
+- **Where they came from**: for contacts added
+  [from Keystone](/products/mantle/workspace-settings#add-people-from-keystone),
+  each site form they sent (such as "Contact form on Ada's Bakery") with its
+  date and message, and their newsletter sign-up. The message is shown from
+  the site's inbox in Keystone; a message deleted there reads "This message was
+  deleted from the site's inbox".
+- **Email activity**: the [Herald broadcasts](/products/herald/broadcasts) and
+  earlier Mantle [campaigns](/products/mantle/campaigns) sent to the contact,
+  newest first, with each one's status.
+- **Details**: email addresses, phone, who referred them, email consent,
+  whether they are internal or external, custom fields that have a value, and
+  when they were added.
+
+Select **Edit** to change the fields above. The edit page also has
+**Companies**: the companies the contact belongs to, with a title for each and
+an optional **Primary company**. Removing a company there only removes the
+link; the company stays in People.
+
+## Custom fields
+
+Custom fields track what matters to your business on each record, such as a
+lead's qualification or a client's budget. Workspace owners and admins manage
+them in **Settings** under **Custom fields**, separately for contacts and
+companies; every member can fill them in.
+
+Select **Add field**, give the field a name, and choose its type:
+
+| Type | Holds |
+| --- | --- |
+| Select | One choice from a list, such as Lead, Qualified, or Customer |
+| Multi-select | Any number of choices from a list |
+| Text | A line of text |
+| Number | A number |
+| Date | A calendar date |
+| Checkbox | Yes or no |
+
+A field's values appear in a **Custom fields** section on each contact's or
+company's page. Select and multi-select fields also show as a column on the
+Contacts or Companies list. Every select field also gets a filter in the toolbar
+that narrows the list to one choice. See [Finding records](#finding-records).
+
+You can rename a field and add, rename, or remove its choices later. A field's
+type is set when it is created; to change it, delete the field and add a new
+one. Removing a choice clears it from the records that had it, and deleting a
+field removes its values from every record. Mantle asks for confirmation before
+deleting a field, and it cannot be undone.
+
+## Finding records
+
+The Companies and Contacts lists show 50 rows at a time; page through longer
+lists. Search starts after a short pause in typing.
+
+### Column filters
+
+Select the funnel in a column header to filter by that column:
+
+- **By value**: **Company**, **Tags**, **Email consent** (Consented or No
+  consent), and any select custom field column.
+  Pick a value; each option shows how many records match, and long option
+  lists have a search box.
+- **By text**: the column contains the text you type. On contacts: **Name**,
+  **Email**, and **Phone**. On companies: **Name**, **Industry**, **Email**,
+  and **Phone**.
+
+Above the list, a count shows how many records match, such as "37 of 466
+contacts". When nothing matches, select **Clear filters** to reset the search
+and every filter. Select **All contacts** (or **All companies**) in the
+[saved views](#saved-views) bar to return to the full list.
+
+### Saved views
+
+A bar above each list shows **All contacts** (or **All companies**) and the
+workspace's saved views as chips. Select a chip to open the view.
+
+- **Create a view**: select **New view** and name it. The view keeps the list's
+  current search, filters, and sort. A view created from an unfiltered list
+  starts empty: filter the list, then select **Save changes**.
+- **Update a view**: when the open view's filters change, select **Save
+  changes**.
+- **Delete a view**: select the **x** on the open view's chip and confirm. The
+  records in it are not deleted.
+- **Email a view**: once [Herald is connected](/products/mantle/workspace-settings#herald-audiences),
+  select **Email this view** (or **Email all contacts** with no view open). Herald
+  opens a new [outreach email](/products/herald/broadcasts#outreach) to the
+  view's contacts, where you write it and send it for approval. Herald reads the
+  view as saved, so save any changed filters first.
+
+Everyone in the workspace sees saved views. A view is a filter, not a copy, so
+a record appears in every view it matches. A [Herald audience](/products/mantle/workspace-settings#herald-audiences) can
+be built from a saved view too, such as press contacts filtered to
+**Consented**.
+
+## Deleting
+
+Delete a company or contact from its row menu, or from the **...** menu on its
+page. Mantle asks for confirmation, and deleting cannot be undone.
+
+## Import and export
+
+Select **Import or export** on the Companies or Contacts tab. The dialog works
+on whichever tab is open.
+
+**Export** downloads exactly the rows the list shows, filters and search
+included, as **JSON** or **CSV**. When the list is filtered, the dialog says the
+file is a filtered subset; clear the filters to export everything. In CSV, list
+fields such as emails and tags are joined with a semicolon (`;`).
+
+**Import** reads a `.json` or `.csv` file and creates one record per row:
+
+- A JSON file must contain a list of records.
+- A CSV file needs a header row. Use these column names:
+
+| Importing | Columns |
+| --- | --- |
+| Contacts | `firstName`, `lastName`, `emails`, `phone`, `avatarUrl`, `tags`, `internal`, `emailConsent`, `notes`, `referredBy` |
+| Companies | `name`, `website`, `industry`, `phone`, `email`, `addressLine1`, `addressLine2`, `city`, `state`, `postalCode`, `country`, `notes` |
+
+Exports include each custom field as its own column, named after the field,
+with the values as shown in Mantle. Import does not read custom fields; fill
+them in on each record after importing.
+
+Separate multiple emails or tags in one cell with a semicolon, and write
+`true` in `internal` for internal team members and in `emailConsent` for
+contacts who agreed to marketing email. Put the referrer's email in
+`referredBy`; it is matched to a contact already in Mantle or elsewhere in the
+same file, and left empty when no contact has that email. A file exported from Mantle can
+be imported again as is. Import always adds new records; it does not update or
+merge existing ones, so importing the same file twice creates duplicates.
+
+## Network view
+
+The **Network** tab maps your contacts. Each group is a circle with its
+contacts inside as dots. Choose the groups with **Group by**: company (the
+default), tag, referrer, or any select custom field. A contact in two groups,
+such as someone who works with two companies, appears in both.
+
+Each dot is colored by how that contact has answered your
+[campaigns](./campaigns):
+
+- **Replied**: replied to a campaign email.
+- **Opened, no reply**: opened or clicked one, without replying.
+- **Hasn't opened**: received campaign email but has not opened any.
+- **Bounced**: the email could not be delivered.
+- **Not emailed in 90 days**: no campaign email in the last 90 days.
+
+A contact shows their strongest response from campaigns and Herald broadcasts
+sent in the last 90 days. To see one campaign or broadcast instead, pick it
+under **Color by**; contacts who were not on it read **Not on this campaign**. Some mail apps open every email
+automatically, so opens can run high. Replies are the surer sign.
+
+The panel beside the map counts contacts by color. Select a color to fade out
+the rest and list who is in it, for example everyone who opened without
+replying.
+
+- **Dot size**: **Same size** draws every contact the same. **Revenue** sizes
+  each contact by what their paid invoices add up to. Revenue counts the
+  currency most of your paid invoices use; a line below the map counts any
+  invoices left out.
+- **Referrals**: turn it on to draw an arrow from each contact to the people
+  they referred. Set who referred a contact on the contact's page, under
+  **Referred by**.
+- **Group by referrer**: each contact who referred someone becomes a circle
+  holding the people they sent your way.
+
+Contacts in no group are left off the map; a line below it counts them.
+
+- Hover over a dot or a circle to see its name, response, and what it has
+  paid.
+- Select a circle or its name to zoom in. The panel then shows that group's
+  counts and a link to its company, contact, or filtered contacts list. Select
+  **Everyone**, the empty space around the circles, or press Escape to zoom
+  back out.
+- Select a contact to see their response, what they have paid, who
+  referred them, and who they referred, with arrows drawn to each. Select a
+  name in the panel to jump to that contact, or **Open contact** to open their
+  page.
+

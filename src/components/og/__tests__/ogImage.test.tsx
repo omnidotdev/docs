@@ -26,10 +26,10 @@ import OgImage from "../OgImage";
 
 type Realm = (typeof realmsData.realms)[number];
 
-// Vendored copy of the same Roboto face the route fetches at runtime, so the
-// render is hermetic (no network) and deterministic.
+// The same Roboto file the route renders with, so the render is hermetic (no
+// network) and matches production
 const fontData = readFileSync(
-  new URL("./fixtures/Roboto-Regular.ttf", import.meta.url),
+  new URL("../../../assets/og/fonts/Roboto-Regular.ttf", import.meta.url),
 );
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -38,6 +38,7 @@ const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const renderOgPng = async (
   realm: Realm | null,
   label?: string,
+  logoSrc?: string,
 ): Promise<Buffer> => {
   const svg = await satori(
     <OgImage
@@ -45,6 +46,7 @@ const renderOgPng = async (
       description={realm?.tagline ?? "Documentation for the Omni ecosystem"}
       realm={realm}
       label={label}
+      logoSrc={logoSrc}
     />,
     {
       width: 1200,
@@ -91,5 +93,24 @@ describe("OG image generation", () => {
   it("renders a product card (realm + product label) as a valid PNG", async () => {
     const realm = realmsData.realms.find((r) => r.id === "grid") ?? null;
     assertValidPng(await renderOgPng(realm, "Fractal"));
+  });
+
+  // A product with a catalog logo draws that logo in place of the realm icon
+  it("renders a product card with its logo as a valid PNG", async () => {
+    const realm = realmsData.realms.find((r) => r.id === "grid") ?? null;
+    const logo = await new Resvg(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="28" fill="#3b82f6"/></svg>',
+      { font: { loadSystemFonts: false } },
+    )
+      .render()
+      .asPng();
+
+    assertValidPng(
+      await renderOgPng(
+        realm,
+        "Herald",
+        `data:image/png;base64,${Buffer.from(logo).toString("base64")}`,
+      ),
+    );
   });
 });

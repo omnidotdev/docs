@@ -1,0 +1,139 @@
+---
+title: Channel orders
+description: Pull paid orders from a connected Etsy shop, match them to your variants, and send tracking back to Etsy
+---
+
+**Channel orders** brings the orders placed on a connected sales channel into
+Mantle, so fulfillment can work from one place. Etsy is the first channel.
+Each order arrives with its lines, matched to your product variants by SKU,
+and its shipping address. When the order ships, Mantle sends the carrier and
+tracking number back to Etsy, which notifies the buyer.
+
+Orders build on the Etsy connection described in
+[Sell on Etsy](/products/mantle/inventory#sell-on-etsy): connect the shop and
+import your catalog first, so order lines can find their variants.
+
+## Grant order access
+
+Reading orders needs the Etsy `transactions_r` scope, and marking them shipped
+needs `transactions_w`. A shop connected before Mantle asked for
+`transactions_w` must be connected again once to grant it. Run the connect
+command in the `mantle-api` repository and approve the link it prints:
+
+```bash
+bun channel:connect <workspaceId> etsy
+```
+
+Until then, marking an order shipped fails with a message asking for the
+connection to be reconnected.
+
+## How orders arrive
+
+Etsy has no order notifications, so the Mantle API checks every connected Etsy
+shop for new paid orders every 5 minutes. Each check reads the orders placed
+since a day before the newest order Mantle already holds (30 days back the
+first time), and stores each order once: checking the same orders again never
+duplicates them.
+
+To pull orders by hand, for example to backfill, run:
+
+```bash
+bun sync:orders <workspaceId>
+```
+
+The command prints each order it would store or update, with any SKUs it could
+not match, and writes nothing. Add `--apply` to store them. It never prints
+addresses or buyer names.
+
+A self-hosted API checks for orders when `ETSY_API_KEY` is set. Set
+`CHANNEL_ORDER_SYNC_DISABLED=true` to turn the 5-minute check off.
+
+## Matching lines to variants
+
+Each order line carries the SKU of what was bought. Mantle links the line to
+the one variant in the workspace with exactly that SKU. A line whose SKU no
+variant holds, or several variants share, is stored without a variant, and
+the API logs the SKU. Fix the SKU in Mantle and the next check links the line.
+
+## Order status
+
+An order is **paid** (ready to fulfill), **shipped**, or **cancelled**:
+
+- An order marked shipped in Mantle, or shipped in Etsy, becomes shipped, with
+  its carrier and tracking number
+- An order canceled or fully refunded in Etsy becomes cancelled
+- An order never returns to paid, and an order canceled before Mantle first
+  sees it is not stored
+
+## Read orders
+
+Orders are part of the Mantle API and are read-only. Every workspace member
+can read `channelOrders`, each with its `channelOrderLines`. The shipping
+address (`shippingAddress`) is personal data: it is returned only to workspace
+owners and admins and to trusted services, is empty for other members, and
+cannot be filtered or sorted on.
+
+Every change to an order moves its `updatedAt`, so a fulfillment service can
+poll for paid orders that changed since its last read:
+
+```graphql
+query PaidOrders($since: Datetime!) {
+  channelOrders(
+    filter: { updatedAt: { greaterThan: $since }, status: { equalTo: "paid" } }
+    orderBy: UPDATED_AT_ASC
+  ) {
+    nodes {
+      rowId
+      externalId
+      placedAt
+      updatedAt
+      shippingAddress
+      channelOrderLines {
+        nodes {
+          externalId
+          sku
+          quantity
+          unitPrice
+          title
+          productVariant {
+            rowId
+            sku
+            supplierFileId
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Each new order also publishes a `mantle.order.created` event with the order's
+id, workspace, channel, and Etsy receipt id. The event never carries the
+address: read it from the API.
+
+## Mark an order shipped
+
+Workspace owners and admins, and trusted services, mark an order shipped with
+its carrier and tracking number:
+
+```graphql
+mutation {
+  markOrderShipped(
+    input: {
+      channelOrderId: "<order rowId>"
+      carrier: "usps"
+      trackingNumber: "9400100000000000000000"
+    }
+  ) {
+    channelOrder {
+      status
+      trackingNumber
+      shippedAt
+    }
+  }
+}
+```
+
+Mantle adds the tracking to the Etsy order first, then marks the order shipped.
+Sending the same tracking number again changes nothing, so a retry is safe. A
+cancelled order cannot be marked shipped.

@@ -28,18 +28,20 @@ Webhooks support arbitrary payloads. The secret is generated per workflow and ro
 
 ## Cron
 
-Schedule workflows using standard cron expressions. The scheduler runs on a 60-second tick with distributed locking, so only one API instance fires per interval in multi-instance deployments.
+Schedule workflows using standard cron expressions. The scheduler runs on a 60-second tick and claims each scheduled occurrence before running it, so every occurrence runs exactly once, even with several API instances.
 
 ```json
 {
   "type": "trigger",
   "trigger": {
     "type": "cron",
-    "config": {},
+    "config": { "timezone": "America/Chicago" },
     "expression": "0 9 * * 1-5"
   }
 }
 ```
+
+Set `config.timezone` to an IANA time zone (such as `America/Chicago` or `Europe/Berlin`) to read the expression in that zone. The schedule then follows local time through daylight saving changes. Without a time zone, or with one that is not recognized, the expression is read in UTC.
 
 `triggerData` includes `{ trigger: "cron", scheduledAt: "<ISO8601>" }`.
 
@@ -348,7 +350,7 @@ Fires when an inbound email is received via Herald webhook. Supports glob-patter
 | Trigger | Push/Pull | Retries | Dedup |
 |---|---|---|---|
 | Webhook | Push | No (fire-and-forget) | Via `correlationId` |
-| Cron | Pull (internal) | No | Distributed lock |
+| Cron | Pull (internal) | No | One claim per occurrence |
 | Event | Push (Iggy) | No | `correlationId` SET NX |
 | Manual | Push (API) | No | - |
 | Omni | Push (Iggy) | No | `correlationId` SET NX |

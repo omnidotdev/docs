@@ -1,0 +1,71 @@
+---
+title: Coding Agents (MCP)
+description: Connect your own coding agent to Keystone at https://api.keystone.omni.dev/mcp to read and edit the sites you can reach, signed in with your Omni account, with no credits spent
+---
+
+Keystone serves a [Model Context Protocol](https://modelcontextprotocol.io)
+server, so a coding agent you run yourself can read and edit the Keystone sites
+you can reach: your workspaces' sites and the sites
+[shared with you](/products/keystone/workspaces#shared-with-you). Your agent
+does the thinking, so Keystone runs no model for it and spends none of the
+workspace's [credits](/products/keystone/credits).
+
+## Connect
+
+Add the server to your agent's MCP configuration as a remote (HTTP) server,
+with no credentials:
+
+```json
+{
+  "mcpServers": {
+    "keystone": {
+      "type": "http",
+      "url": "https://api.keystone.omni.dev/mcp"
+    }
+  }
+}
+```
+
+The first time the agent connects, it opens your browser to Omni sign-in. Sign
+in, check the client named on the consent page, and approve it. The agent keeps
+the sign-in and refreshes it on its own. Sign-in follows the standard
+[MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)
+flow, so any client that supports it connects without extra setup. Approve only
+a sign-in your own agent started.
+
+## What your agent can do
+
+| Tool | Needs | What it does |
+|------|-------|--------------|
+| `list_sites` | | Lists the sites you can reach, with your role on each |
+| `read_site` | Viewer | Reads a site's theme, header, footer, and each page's HTML and CSS |
+| `save_site_edits` | Editor | Changes those parts |
+| `read_site_chat` | Viewer | Reads the site's recent builder chat |
+| `list_versions` | Viewer | Lists the site's saved versions |
+| `list_site_images` | Viewer | Lists the site's images and how much image storage it uses |
+| `add_site_image` | Editor | Adds an image from a link or a file and gives the path to show it on a page |
+
+A save works like [Point and edit](/products/keystone/point-and-edit):
+
+- It is kept as a version with a note in the site's chat, so everyone working
+  on the site sees the change and can undo it from the site's history. Your
+  agent's saves to one site within an hour make one version
+- It is refused if a part changed since your agent read it, so it never
+  overwrites someone else's work. Your agent reads the site again and retries
+- It is refused while the site is generating
+- It never publishes. Publish from the builder when the changes are ready
+
+An added image is checked and screened the same way as one added in the
+builder, and it counts toward the site's
+[image storage](/products/keystone/building#manage-site-images). A link can point to an image or
+to a page, whose logo is taken. Nothing on a page changes until your agent
+shows the image with `save_site_edits`, as `<img src="/assets/...">` or
+`url(/assets/...)` in CSS.
+
+Adding pages and page scripts stays in the builder chat.
+
+## Limits
+
+Each account can make 120 requests a minute, 60 saves every 10 minutes, and
+40 image adds every 10 minutes. Saving and adding images need a verified
+email.

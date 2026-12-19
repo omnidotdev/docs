@@ -2,10 +2,10 @@
  * Tests for the sidebar "New" / "Coming soon" badge rules.
  */
 
+import { NEW_PRODUCT_WINDOW_DAYS } from "@omnidotdev/providers/catalog";
 import { describe, expect, it } from "vitest";
 
 import {
-  NEW_WINDOW_DAYS,
   deriveBadges,
   labelNamesProduct,
   sidebarLabel,
@@ -32,7 +32,7 @@ describe("deriveBadges", () => {
         {
           name: "Runa",
           status: "active",
-          releaseDate: daysAgo(NEW_WINDOW_DAYS + 1),
+          releaseDate: daysAgo(NEW_PRODUCT_WINDOW_DAYS + 1),
         },
       ],
       now,

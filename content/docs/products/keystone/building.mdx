@@ -21,13 +21,14 @@ If you are not sure where to start, use a finished
 
 ### Attach images and files
 
-To show Keystone what you mean, or give it the content to use, attach files to
-your message: select the paperclip button under the prompt box, or paste a
-screenshot into it. You can attach up to 3 files to one message, in any mix:
+To put your own images on the site, show Keystone what you mean, or give it
+the content to use, attach files to your message: select the paperclip button
+under the prompt box, or paste an image into it. You can attach up to 3 files
+to one message, in any mix:
 
 | File | Use it for | Limit |
 |------|------------|-------|
-| PNG, JPEG, WebP, or GIF image | A screenshot, mockup, or sketch to match | 2 MB each (large images are scaled down in your browser first) |
+| PNG, JPEG, WebP, or GIF image | A logo, photo, or product shot to show on the site, or a screenshot, mockup, or sketch to match | 2 MB each (large images are scaled down in your browser first, keeping a transparent background) |
 | PDF | A menu, brochure, or flyer to build from | 5 MB and 30 pages each |
 | Plain text, Markdown, or CSV | Copy, an About page draft, or a product or price list | 200 KB each |
 
@@ -37,21 +38,93 @@ file by its content, not just its name, so a file that isn't really one of
 these types is refused. Word documents, audio, and video can't be attached;
 copy the text into a text file or the prompt instead.
 
-Keystone uses images as a reference for layout, colors, type, and content, and
-recreates what it needs in the site's own markup and styles. From a PDF or text
-file it reads the text (names, wording, prices, items) and puts it into your
-pages; very long files are cut at about 30,000 characters. A PDF with no
-readable text, such as a scanned page, is refused: attach a screenshot of it
-instead. The files themselves never become part of your site.
+An attached image is kept with your site as one of its images, so a page can
+show it. Say where it goes, for example "Put my logo in the header" or "Add
+this photo under the bio heading", and Keystone places it with alt text and a
+responsive size. Images stay available in later messages too ("Use the photo I
+sent earlier on the About page"). To use an image only as a reference instead,
+say so ("Match the layout of this screenshot"): Keystone then takes the layout,
+colors, type, and content from it and recreates them in the site's own markup
+and styles. A screenshot of a website or design is treated as a reference
+unless you ask for it on a page.
+
+Before an image is kept, the details embedded in the file (such as a photo's
+location, camera, and capture time) are removed. An image is published with
+the site only while one of its pages shows it, so a reference screenshot is
+never published. A site keeps up to 500 MB of images, on every plan (and at
+most 1,000 images); past that, new images are used as references only, and a notice under the chat links to
+**Site images** so you can make room. Images are deleted with the site.
+
+### Manage site images
+
+Select **Site images** (the images button in the builder's header, or the
+**Site images** link under the chat on a phone) to see every image kept with
+the site: a thumbnail, its file name and size, and whether a page shows it
+(**On a page** or **Not on any page**). The top of the list shows how much of
+the site's 500 MB the images use.
+
+To add an image without a chat message and put it on a page yourself, select
+an image or section with [Point and edit](/products/keystone/point-and-edit#set-images-videos-and-backgrounds),
+then upload a file or add one from a link.
+
+To make room, select the trash button beside an image and confirm. The
+confirmation names the image and warns when a page shows it. Removing an image
+can't be undone:
+
+- It frees its room under the site's limit straight away.
+- A page that showed it has it taken off, and the preview updates at once. The
+  change is saved as a version named **Removed image** in
+  [Version history](#version-history-and-undo), and restoring an earlier
+  version brings the page back without the removed image.
+- A hosted site keeps showing its published copy until you publish again, so
+  no image on your live site breaks in the meantime.
+
+From a PDF or text file Keystone reads the text (names, wording, prices,
+items) and puts it into your pages; very long files are cut at about 30,000
+characters. A PDF with no readable text, such as a scanned page, is refused:
+attach a screenshot of it instead. PDFs and text files themselves never become
+part of your site.
 
 Attached images are checked automatically for harmful content before they are
 sent. If an image can't be used, Keystone says so, nothing is sent, and no
 credits are charged; remove the image and send again.
 
-Everything you attach is sent to the AI model with that one message and is not
-stored, so the chat shows how many images and files were attached rather than
-the files. A message with attachments uses more
-[AI credits](/products/keystone/credits) than the same message without them.
+Everything you attach is sent to the AI model with that message. The chat
+shows how many images and files were attached, with a thumbnail of each image
+kept with the site; PDFs and text files are not stored. A message with
+attachments uses more [AI credits](/products/keystone/credits) than the same
+message without them.
+
+### Paste links to pages and images
+
+You can also point Keystone at something on the web by pasting its link into
+your message, for example "Put the logo from
+https://commons.wikimedia.org/wiki/File:Example.svg in the header" or "Write
+an About page using the details on https://example.com/about". Links work with
+or without `https://`. Keystone reads up to 5 links per message:
+
+- **A link to an image** (PNG, JPEG, WebP, GIF, or SVG) is saved to your site
+  as one of its images, the same as an attached image, so a page can show it.
+  An SVG is saved as a PNG
+- **A link to a file page on Wikimedia Commons or Wikipedia** saves the file
+  itself rather than the page around it
+- **A link to a web page** gives Keystone the page's title, description, and
+  text to work from, such as facts to quote or a layout to describe. When your
+  message asks for a logo or an image from that page, Keystone also saves the
+  page's logo or main image to your site
+
+Images saved from links are checked for harmful content like attached images,
+have their embedded details removed, appear in **Site images**, and count
+toward the site's 500 MB of images. Page text is used for that message only and
+is not stored.
+
+Keystone opens only public web addresses. A link that needs a sign-in, points
+to a private or internal address, is too large, or isn't a page or image
+can't be read; the message still goes through, and the reply and a notice
+under the chat say which link couldn't be used and why. To use something
+Keystone can't open, attach the file or paste its text instead. A message with
+links uses more [AI credits](/products/keystone/credits), since what Keystone
+reads is sent to the AI model.
 
 ### Enhance a prompt
 
@@ -80,10 +153,32 @@ did not ask to change.
 - "Switch to a dark theme"
 - "Replace the testimonials with a pricing section with three tiers"
 
-After each turn (and when you reopen a site) the builder offers up to four **follow-up suggestions**, such as
-**Add an About page**, **Add a contact form**, **Add testimonials**, **Make it
-bolder**, **Add an FAQ**, or **Polish for mobile**. Selecting one fills the prompt;
-it is sent only when you send it.
+After each turn (and when you reopen a site) the builder offers up to four **follow-up suggestions**.
+Each turn suggests next steps for your site, and Keystone adds its own for what
+the site lacks, such as **Add an About page**, **Add a contact form**, **Add
+testimonials**, **Make it bolder**, **Add an FAQ**, or **Polish for mobile**.
+Keystone's own suggestions make their change right away when selected, as a
+normal chat turn: it shows in the chat, uses
+[AI credits](/products/keystone/credits), and can be undone from Version
+history. The preview comes forward so you can watch it, and a message says when
+it is done. Suggestions written for your site after a turn end in **…** and
+fill in the prompt instead, so you can read and edit them (some ask for details
+such as your store's address) before you send. **Publish your
+site** sits before them and opens the [publish panel](/products/keystone/publishing);
+asking the chat to publish or go live does the same, without using credits.
+
+A suggestion that uses another Omni product shows that product's logo, and
+hovering it names the product (for example, **Uses Halo**):
+
+| Logo | Suggestions |
+|------|-------------|
+| Fractal | **Publish your site**: sites go live on Fractal, billed by the workspace's Fractal plan |
+| Halo | A store: products, a buy button, shopper sign-in, or orders |
+| Crystal | A sponsor or support button |
+| Arbor | A showcase of a code repo |
+
+Suggestions without a logo are changes Keystone makes on its own. See
+[Integrations](/products/keystone/integrations).
 
 While a turn runs, the chat panel shows **Designing your site** (or **Revising
 your site**) with a running timer. Larger sites take longer, since every turn
@@ -95,22 +190,33 @@ back.
 ## Stop a turn
 
 While a turn runs, the send button becomes **Stop** (on phones, **Stop
-generating** also shows over the preview). Stopping ends the turn on Keystone's
-side too, so the model stops working on it, and the site stays exactly as it
-was. A turn stopped before the model answers spends no credits. Your request
-goes back into the prompt, ready to send again or edit.
+generating** also shows over the preview). Stopping ends the turn at once, on
+Keystone's side too, and the site stays exactly as it was. The builder shows
+**Stopped. Nothing was changed. Credits for the AI work already underway are
+still used.** The model finishes the work it had started, and those
+[credits](/products/keystone/credits) are spent. Your request goes back into the
+prompt, ready to send again or edit. A suggestion that made its change right
+away leaves the prompt as it was; select it again to rerun it.
 
-A site runs one turn at a time. A request sent while another turn is running on
-the site (from another tab, or by another member) shows **This site is still
-generating. Wait for it to finish, then try again.** Only the member who
-started a turn can stop it.
+A site runs one turn at a time. While a turn someone else started is running
+(or one of yours, in another tab), the chat names who is making it, for example
+**Audrey is making a change. It will show here when it's done.**, and sending
+waits until it finishes; what you type stays in the message box. Only the
+person who started a turn can stop it. If someone else changed the site since
+your builder last showed it, your request is refused before anything is spent,
+the builder shows their change, and your request goes back into the message
+box to send again (for a suggestion that made its change right away, **Try
+again** reruns it on top of their change). See
+[Work on a site together](/products/keystone/workspaces#work-on-a-site-together).
 
 ## Try again after a failed turn
 
 If a turn fails for a reason that may pass, such as a dropped connection or a
 busy moment, the message under the chat offers **Try again**. The failed turn
 is taken off the chat (nothing was saved for it) and your request is back in
-the prompt, so **Try again** sends it again, or you can edit it first. Failures
+the prompt, so **Try again** sends it again, or you can edit it first. A
+suggestion that made its change right away stays out of the prompt: **Try
+again**, under the chat or in the message on screen, runs it again. Failures
 that a retry cannot fix, such as running out of credits, show their own action
 instead. See [Troubleshooting](/products/keystone/troubleshooting).
 
@@ -129,7 +235,9 @@ and notes the restore in the chat. The restore is saved as a version too, so you
 can switch back the same way. The 50 most recent versions are kept per site.
 Restoring spends no credits, and it is unavailable while a turn is running. A
 preview link shows the restored version right away; a hosted site shows it once
-you republish.
+you republish. If someone else changed the site after you opened its history,
+the restore is refused so their change isn't lost: the list shows their
+version, and you can restore again if you still want to.
 
 ## Motion, 3D, and scripts
 
@@ -158,9 +266,36 @@ link previews on social media. To change them, ask, for example "Set the site
 title to Ember & Bean" or "Give the About page its own description".
 
 To rename the site in Keystone itself (its name under **Your sites** and in the
-builder header), select the rename button beside its name in the builder
-header, or **Rename** on its card. See
-[Manage your sites](/products/keystone/workspaces#manage-your-sites).
+builder header), select its name in the builder header, then **Rename site**
+(on phones, select the Keystone logo first), or select **Rename** on its card.
+See [Manage your sites](/products/keystone/workspaces#manage-your-sites).
+
+## Switch sites
+
+The builder header shows where you are: **Your sites / site name**, with the
+workspace between them when the site belongs to a team workspace. Select
+**Your sites** to go back to your site list, or the workspace to open its page.
+
+Select the site's name (on phones, the Keystone logo) to open the site menu:
+
+- **Rename site**, and **Form submissions** once the site is published
+- Your most recently edited sites, each marked with its team workspace or
+  **Shared with you**. Select one to open it in the builder
+- **All sites** for your full site list, **New site** to start a blank one, and
+  **Search all sites** for the command palette
+
+Use the arrow keys to move through the menu, Enter to open an entry, and
+Escape to close it.
+
+### Jump anywhere with the command palette
+
+Press **⌘ K** on a Mac or **Ctrl K** elsewhere, on any Keystone page, to open
+the command palette. Type part of a site's name and press Enter to open it in
+the builder, or jump to **Your sites**, **New site**, **Templates**,
+**Workspaces**, **Pricing**, a workspace's **Billing**, or **Profile**. Sites
+with the same name are told apart by their workspace. Outside the builder, the
+**Search** button in the header opens it too (on phones, **Search sites and
+pages** in the menu).
 
 ## Choose the quality
 
@@ -174,9 +309,11 @@ remembers your choice on that device. See [Models](/products/keystone/models).
 
 Every turn you send spends [AI credits](/products/keystone/credits) from the
 site's workspace. A turn's cost depends on the model, the size of the site, and
-how many pages the change rewrites. Starting from a template, picking a starter, selecting a
-follow-up suggestion, switching preview sizes, viewing the code, and downloading your code never
-spend credits. Only sending a prompt does, and Enhance, which uses a small
+how many pages the change rewrites. Starting from a template, picking a starter,
+switching preview sizes, viewing the code, and downloading your code never
+spend credits. Only a turn does (sending a prompt, or selecting any suggestion
+or one-click change button that sends its change right away), and Enhance,
+which uses a small
 fraction of a turn.
 
 ## Fair use

@@ -3,10 +3,14 @@ title: Cloud Features
 description: Optional cloud sync and remote access
 ---
 
+import { Pricing } from "@/components/docs";
+
 Beacon is designed to work completely offline, but you can optionally connect your Omni account to unlock additional features.
 
+{/* catalog-snapshot: beacon features (omni-api planConfigs.ts) */}
+
 <Callout type="warning">
-  Cloud features are **planned** and not yet available. This page describes the intended design. BYOK (Bring Your Own Key) mode is fully functional today.
+  AI credits and BYOK (Bring Your Own Key) mode are available today. Memory sync, the persona marketplace, and remote access are **planned** and not yet available; their sections describe the intended design.
 </Callout>
 
 ## Local vs Cloud
@@ -58,7 +62,7 @@ Browse and install personas created by the community.
 **Access:**
 Navigate to the Persona Marketplace in the Beacon app, or visit [personas.omni.dev](https://personas.omni.dev).
 
-## AI Credits <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
+## AI Credits
 
 Use Omni-hosted AI models with pay-per-use [AI credits](/help/ai-credits), one balance per workspace shared across Omni products, instead of bringing your own API keys.
 
@@ -68,13 +72,7 @@ Use Omni-hosted AI models with pay-per-use [AI credits](/help/ai-credits), one b
 - Usage tracking and budgets
 - Access to premium models
 
-**Configure:**
-```toml
-[cloud]
-use_omni_credits = true
-# Optional: set a monthly budget
-monthly_budget = 20.00
-```
+**Configure:** go to **Settings → Cloud → Connect Omni Account** (see [Getting Started](/products/beacon/getting-started#ai-credits)).
 
 **BYOK (Bring Your Own Key):**
 If you prefer to use your own API keys, Beacon works without AI credits:
@@ -142,7 +140,7 @@ Beacon is designed with privacy in mind:
 - **Local by default**: Everything works without cloud
 - **Opt-in sync**: You choose what to sync
 - **Encrypted data**: Cloud-synced data is encrypted
-- **No tracking**: We don't track your conversations
+- **No tracking**: Conversations are not tracked
 - **Data export**: Export all your cloud data anytime
 - **Delete anytime**: Remove all cloud data with one click
 
@@ -156,12 +154,11 @@ Configure in your Omni account settings.
 
 ## Pricing
 
-| Feature | Free | Pro |
-|---------|------|-----|
-| Memory sync | 1 gateway | Unlimited |
-| Remote access | 10 hrs/month | Unlimited |
-| Persona marketplace | Browse | Publish |
-| AI Credits | - | Pay-per-use |
+<Pricing productId="beacon" features />
+
+{/* catalog-snapshot: beacon max_conversations (omni-api planConfigs.ts) */}
+
+On Free, a new conversation past the fifth is refused with a notice to delete a conversation or upgrade. Reopening an existing conversation always works, and deleting one frees its place.
 
 See [omni.dev/pricing](https://omni.dev/pricing) for current pricing.
 
@@ -195,3 +192,7 @@ Beacon supports multiple AI providers for LLM, voice, and transcription:
 | Deepgram | STT | `DEEPGRAM_API_KEY` |
 
 Requests are automatically routed to the correct provider based on the model name.
+
+## Default Model
+
+Chats do not ask which model to use. Beacon runs every conversation on your default model, set once in the app under **Settings → Chat → Default model**. The list shows the models from the providers you have connected, with the recommended one marked; it stays selected until you choose another. With AI credits, the recommended model follows your plan, so picking it again returns you to the plan default.

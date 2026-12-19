@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
@@ -14,10 +16,32 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import * as mdxConfig from "./source.config";
 
 /**
+ * Short sha256 of source files, so a share card's URL changes whenever the
+ * code that draws it does (see `src/lib/og/cardVersion.ts`)
+ */
+const fingerprint = (...paths: string[]) =>
+  paths
+    .reduce(
+      (hash, path) => hash.update(readFileSync(new URL(path, import.meta.url))),
+      createHash("sha256"),
+    )
+    .digest("hex")
+    .slice(0, 12);
+
+/**
  * Vite configuration.
  * @see https://vite.dev/config
  */
 const viteConfig = defineConfig({
+  define: {
+    "import.meta.env.OG_RENDERER_FINGERPRINT": JSON.stringify(
+      fingerprint(
+        "./src/components/og/OgImage.tsx",
+        "./src/routes/og/$.tsx",
+        "./src/assets/og/fonts/Roboto-Regular.ttf",
+      ),
+    ),
+  },
   server: {
     port: 3000,
     host: "0.0.0.0",
@@ -66,7 +90,9 @@ const viteConfig = defineConfig({
     // Fleet standard: the nitro v2 vite plugin. Nitro v3 (nitro/vite) is still an
     // untested alpha whose dev server strips the content-type header off server
     // function responses, which breaks all client-side navigation in dev
-    nitroV2Plugin({ preset: "node-server" }),
+    // No server source maps: the server bundle carries every page in one
+    // ~19 MB chunk, and mapping it pushed the build past its 9.5 GiB memory
+    nitroV2Plugin({ preset: "node-server", sourceMap: false }),
   ],
 });
 

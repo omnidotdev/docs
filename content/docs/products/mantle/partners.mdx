@@ -1,0 +1,584 @@
+---
+title: Partners
+description: Run a partner program, give each partner a code and link, credit their Etsy sales, and record what you pay them
+---
+
+**Partners** runs a partner program: creators and other businesses share your
+shop with their audience through their own discount code, and earn a
+commission on the sales it brings in. Mantle keeps the program's terms, each
+partner's code and link, the sales credited to them, what they have earned, and
+the payments you made. It never holds or sends money: you pay partners outside
+Mantle and record each payment.
+
+Partners is in **Beta**. Etsy is the first sales channel it credits.
+
+## Turn Partners on
+
+Partners is off for every workspace until an owner or admin turns it on. Open
+[Settings](/products/mantle/workspace-settings#modules), find the **Modules**
+card, and switch on **Turn on Partners**. Partners then appears in the sidebar for
+every member of the workspace.
+
+Turning Partners off hides it again and keeps its data. Turning it back on
+shows everything as it was.
+
+## Set up the program
+
+The first visit to Partners shows **Set up your partner program** with the
+program's terms. Each workspace has one
+program (more on Team, see [Limits](#limits)).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Name | Your workspace name followed by "Partners" | Shown on the program and the agreement |
+| Etsy shop | | The shop name in your Etsy address, used to build each partner's link |
+| Commission rate | 15% | The share of each sale a partner earns |
+| Buyer discount | 10% | The discount a partner's code gives their audience, used in the agreement and the Etsy steps |
+| Hold | 30 days | How long a sale waits before its commission can be paid, so returns and refunds settle first |
+| Minimum payment | $25 | Balances below this carry over to the next payment |
+| Terms | The standard partner agreement | The agreement each partner accepts, filled in for each partner (see [The partner agreement](#the-partner-agreement)) |
+| Version | 1, dated the day the program is set up | The agreement's version, stated in it |
+
+A commission is a share of the item total after the partner's discount.
+Shipping and sales tax never earn commission.
+
+The commission can also step up with a partner's sales. Select **Add levels**
+and enter each level's rate and the sales it starts at, for example 10%, then
+15% from $500 of sales. Levels start at $0 and go up. **Use one rate** switches
+back to a single rate.
+
+### Change the rate
+
+A change to the commission rate or levels asks when it **Takes effect on**,
+30 days from today by default, which gives partners the 30 days' notice the
+partner agreement promises. Orders made before that day keep the rate they were
+made under; orders from that day on earn the new one. The day can be today or
+later. Until it arrives, the program shows the scheduled change, and **Cancel
+change** drops it (after confirming). Setting another change replaces the one still
+scheduled. Tell partners about a change yourself: Mantle does not email them
+about it.
+
+Only owners and admins can change the program. Other members see it read-only.
+
+### The partner agreement
+
+A new program starts from the standard partner agreement. It is a starting
+point, not legal advice: review it for your business before partners sign it.
+**Use the standard agreement** puts it back after edits.
+
+The agreement holds blanks in square brackets that Mantle fills in for each
+partner when it is sent:
+
+| Blank | Filled from |
+| --- | --- |
+| `[COMPANY NAME]`, `[BRAND]` | The company name in [Settings](/products/mantle/workspace-settings#workspace-profile), and the same name without "LLC" or "Inc." |
+| `[STATE OF FORMATION]`, `[ENTITY TYPE]`, `[PRIVACY URL]` | The state of formation, entity type and privacy policy URL in Settings |
+| `[DISCOUNT]` | The buyer discount, for example 10% |
+| `[RATE]` | The partner's custom deal, else the program's rate, for example 15% |
+| `[HOLD DAYS]`, `[MINIMUM]` | The hold and the minimum payment, for example 30 and $25 |
+| `[SHOP]`, `[LINK]` | The Etsy shop, as "the Northwind Goods Etsy shop", and the partner's coupon link |
+| `[VERSION]` | The program's version and its date, for example 2 (January 5, 2027) |
+| `[PARTNER NAME]`, `[CODE]`, `[START DATE]`, `[PAYMENT METHOD]` | The partner's full legal name, code, start date and payout method |
+
+An agreement written before these blanks existed may use `[10]` for the
+discount's number, which still works. An agreement is never sent with a blank
+left: the partner page names each one, and **Send onboarding** waits until
+they are filled in.
+
+### Agreement versions
+
+Each partner's copy is kept with the version they were sent. Once any partner
+has the current version, a change to what the agreement says (its text, the
+buyer discount, the hold, the minimum payment or the Etsy shop) must be saved
+as a new version: Mantle refuses the save, raises **Version** by one, and asks
+you to save again. Until then the current version can still be edited in
+place. A version never goes back once a partner was sent the agreement.
+
+The partners list shows the version each partner was sent and flags **Older
+agreement** for anyone on an earlier one. Their partner page says so too. Give
+them the changes with the agreement's 30 days' notice; Mantle does not email
+them about it.
+
+## Recruit partners
+
+Mantle takes someone from interested to signed up in a few steps, and nothing
+reaches them until an owner or admin chooses to send it:
+
+1. **Prospects**: contacts you would like as partners, invited by a Herald
+   campaign you send.
+2. **Applications**: people who ask to join through a form on your site.
+3. **Dispatch**: one click sends a new partner their welcome email (their code
+   and link) and their agreement and W-9 to sign.
+
+### Invite prospects
+
+Tag the contacts you would like to invite with `partner prospect` on
+[People](/products/mantle/people). Then, on Partners, select **Invite
+prospects**. Mantle gets the invite ready in Herald and sends nothing:
+
+- a **Partner prospects** contact view, listing everyone with the tag
+- the Herald audience that reads that view
+- a **Partner invite** template in Herald, with your program's deal filled in
+  (the buyer discount, the commission, the payment minimum and hold) and each
+  contact's first name
+
+Write and send the campaign in Herald as you would any other: pick the
+**Partner invite** template, review it, and send it through Herald's approval.
+Herald's reply tracking shows who answered. If you edit the template in Herald,
+**Invite prospects** keeps your version.
+
+When a prospect says yes, add them as a partner (see [Add a partner](#add-a-partner))
+and [dispatch](#dispatch-a-partner) them.
+
+### Applications from your site
+
+A "Become a partner" form on your site can post applications straight into
+Mantle: the applicant's name, email, where they post (links), their audience
+size, and why they want to join. The site uses a workspace API key whose only
+permission is submitting applications (`partners:apply`), kept on the site's
+server. That key cannot read anything, including the applications.
+
+Mantle checks each application, takes at most 30 an hour per workspace, and
+keeps one open application per email: applying again while one waits updates
+it. Applications are never approved on their own. While Partners is off, or no
+program is active, the form is told applications are closed.
+
+Open **Partners**, then **Applications**, to review them. New ones are listed
+first, and the Partners page shows how many are waiting. Owners and admins can:
+
+- **Approve**: adds them as a partner on the program's terms, with a code
+  named after them (for example `AUDREY`, or `AUDREYH` if that is taken), or a
+  code you enter. An existing contact with the same email is used, and tagged
+  `partner`. **Approving sends nothing**: dispatch them from their partner page
+  when you are ready.
+- **Decline**: closes the application. Nothing is sent, and they can apply
+  again later.
+- **Delete**: removes a spam application, after confirming.
+
+Approving needs room on your plan for another contact and partner (see
+[Limits](#limits)).
+
+## Add a partner
+
+Select **Add partner** and fill in:
+
+- **Contact**: an existing contact, or a new one created on the spot. A contact
+  who is a partner cannot be deleted until they are removed from Partners.
+- **Code**: the code their audience enters at checkout, in capital letters and
+  digits, up to 20 characters. Name it after the partner rather than the
+  discount (for example `JANE`), so it keeps working if the discount changes.
+- **Start date**: sales from this day on count.
+- **Last day sales count** (optional): the partner's end date. Orders placed on
+  that day still earn.
+- **Payout method**: how you pay them, for example PayPal. Payment details stay
+  outside Mantle.
+- **Tax form**: whether you have their W-9 (or W-8BEN). A payment cannot be
+  recorded until it is marked received. [Send onboarding](#send-onboarding)
+  marks it for you once the agreement is signed and countersigned.
+- **Agreement signed**: the day they signed the partner agreement. Leave it
+  empty until they sign. Only owners and admins can set it.
+  [Send onboarding](#send-onboarding) records it for you.
+- **Custom rate** (optional): a commission rate just for this partner,
+  replacing the program's rate and levels. Changing or removing it later works
+  like [changing the program's rate](#change-the-rate): it takes effect on the
+  day you choose, and earlier orders keep their rate.
+- **Their own Etsy buyer ids** (optional): orders they place themselves are
+  held for review instead of earning commission.
+
+### The signed agreement
+
+Until a partner's agreement is signed, Mantle sends them no email and no
+payment can be recorded for them. Their page says **Agreement not signed: no
+emails and no payments until it is**. Use [Send onboarding](#send-onboarding)
+to have them sign it online, or send them the agreement yourself and, once
+they sign, select **Edit** and enter the date under **Agreement signed**.
+
+### Send onboarding
+
+**Send onboarding** asks Signet, Omni's e-signature service, to email the
+partner one signing request: the program's agreement, followed by a W-9 to fill
+in. Nothing is sent until an owner or admin selects **Send onboarding** on the
+partner's page and confirms. The confirmation names the partner and the email
+it goes to, for example "Signet will email Jane Doe at jane@example.com the
+partner agreement and a W-9 to sign. Once they sign, Signet emails you to
+countersign the agreement."
+
+The request is signed in order:
+
+1. The partner signs the agreement and fills in and signs the W-9.
+2. The person who selected **Send onboarding** countersigns the agreement for
+   the company. Their signature line is labeled with the company name from
+   your workspace settings, for example "MatterForge LLC, by Jane Doe". They
+   never sign the W-9.
+
+When it is your turn, Signet emails you its usual request to sign, and the
+partner's **Onboarding** card shows a **Countersign in Signet** link that opens
+the agreement in Signet, signed in as you.
+
+What the partner receives:
+
+- An email from Signet, sent on behalf of the person who selected **Send
+  onboarding**, with a link to sign.
+- A one-time code by email to confirm it is them before signing.
+- The agreement exactly as the partner page shows it, with every blank filled
+  in (see [The partner agreement](#the-partner-agreement)), ending with a line
+  for their signature and the date, followed by the company's countersignature
+  line.
+- The W-9, where they enter their tax ID and sign.
+
+What Mantle records:
+
+- **Not sent**: no request has gone out.
+- **Sent on**: the day the request went out, shown in the partner's
+  **Onboarding** card. A partner has at most one request out at a time.
+- **Waiting for your countersignature**: the partner has signed, and the
+  agreement waits for the countersignature, with the **Countersign in Signet**
+  link.
+- **Signed on**: once both have signed, the agreement is recorded as signed on
+  that day, and the tax form as received.
+- **Tax form on file**: the day the request was completed, with a **View in
+  Signet** link to the signed document. Only members of the workspace can open
+  it in Signet. The W-9 is recorded only once the agreement is countersigned,
+  since until then the request can still be cancelled or declined.
+- **The agreement sent**: the partner's **Agreement** card shows the agreement
+  exactly as it was sent, with the day it went out and its version (from the
+  line reading `Version ...` in the agreement, when there is one). It
+  stays as sent even after you change the program's terms, and the card notes
+  when the terms have changed since. Before anything is sent, the card shows
+  the program's current terms, labelled **Current program terms, not yet
+  sent**.
+
+Mantle never stores the tax ID or anything else entered on the W-9. Those stay
+in Signet.
+
+If Signet does not answer in time when you select **Send onboarding**, select
+it again: the retry repeats the same request, and Signet hands back the one it
+already created instead of emailing the partner twice. Mantle also checks with
+Signet every hour on each request still out, so a signature or a cancellation
+is recorded even if an update from Signet is missed.
+
+If the request is cancelled, declined, or expires in Signet before it is
+signed and countersigned, the card shows **Not sent** again and **Send
+onboarding** comes back. Once both have signed, Signet emails each of you a
+link to the signed copy, which asks the partner for a one-time code before it
+downloads. Recording the signature sends nothing from Mantle.
+
+**Send onboarding** needs an email on the partner's contact and an agreement in
+the program, and every blank in the agreement filled in (for example a code
+for `[CODE]`, or the state of formation in Settings for `[STATE OF
+FORMATION]`). It is not offered once the agreement is signed or while a
+request is out, and a removed partner has to be brought back first.
+
+## Dispatch a partner
+
+**Dispatch** on a partner's page brings them into the program in one step.
+Nothing is sent until an owner or admin selects **Dispatch** and confirms. The
+confirmation names the partner and the email it goes to, and lists what will be
+sent:
+
+1. If they have no code yet, Mantle gives them one named after them (or the
+   code you enter).
+2. Their [onboarding](#send-onboarding) goes out through Signet: the agreement
+   and a W-9, which you countersign after they sign.
+3. Their **welcome email** goes out through Herald: their code, their link,
+   how they earn and get paid, and that the agreement is on its way.
+
+On an Etsy program, a code Mantle just made does not exist in Etsy yet. The
+dispatch is then **held** and nothing is sent, so a partner never gets a code
+that does not work. Create the code in Etsy (see [Create the code on
+Etsy](#create-the-code-on-etsy)), then mark it live: **Mark live and send to
+Audrey** sends the held welcome and onboarding in the same step, and **Mark
+live** alone sends nothing.
+
+Dispatch is refused, before anything is sent, when the partner is paused or
+removed, has no email, was already dispatched, or when partner emails cannot be
+sent (see [Emails](#emails)). If Signet cannot take the onboarding, the welcome
+is not sent either. A partner whose onboarding went out earlier gets only the
+welcome.
+
+### The welcome email
+
+Each program has its own welcome email under **Partner emails** in the
+program's settings. Until you write one, Mantle's own is used. The subject and
+message can hold these blanks, filled in for each partner:
+
+| Blank | Filled with |
+| --- | --- |
+| `[NAME]` | Their first name |
+| `[FULL NAME]` | Their full name |
+| `[CODE]` | Their code |
+| `[LINK]` | Their Etsy link with the code applied |
+| `[DISCOUNT]` | The buyer discount, for example 10% |
+| `[RATE]` | Their commission, for example 10%, or 10% and up with levels |
+| `[MINIMUM]` | The minimum payment, for example $25 (cents shown only when there are some) |
+| `[HOLD DAYS]` | The hold, in days |
+| `[BRAND]` | Your company name, without "LLC" or "Inc." |
+| `[SENDER]` | The name of the owner or admin who dispatched them |
+
+A blank with nothing to fill it (for example `[LINK]` on a program with no
+Etsy shop) stops the dispatch, so no partner gets an email with a gap in it.
+**Use Mantle's default** clears your version.
+
+## Create the code on Etsy
+
+Etsy has no way for Mantle to create a coupon code, so each partner's code is
+created in Etsy. Codes Mantle makes (when you approve an application or
+dispatch a partner) are listed on the Partners page under **Codes to create in
+Etsy**, and marked **Create in Etsy** on the partner's page, until you select
+**Mark live** and confirm. The partner page lists the exact steps with the code
+and discount filled in:
+
+1. In Shop Manager, open **Marketing**, then **Sales and discounts**.
+2. Select **New special offer**, then **Create a promo code**.
+3. Choose a percentage off (the program's buyer discount) and enter the
+   partner's code.
+4. Leave the end date empty, then publish.
+
+No other offer in the shop should give a bigger discount than a partner code,
+or buyers skip the code and the sale is not credited.
+
+The partner's link applies the code for their audience automatically. It uses
+Etsy's own link format, for example
+`https://yourshop.etsy.com?coupon=JANE`. Copy the code and the link from the
+partner page.
+
+The partner page also shows their agreement, filled in with their details,
+ready to copy or download, or to send through [Send onboarding](#send-onboarding).
+
+## Credit sales from Etsy
+
+Etsy does not share coupon codes through its connection, so sales are credited
+from Etsy's order export:
+
+1. In Etsy, open Shop Manager, then **Settings**, **Options**, and
+   **Download Data**.
+2. Choose the CSV type **Orders** (not Order Items) and a date range, and
+   download it. Overlapping ranges are fine.
+3. In Mantle, open **Partners**, then **Import orders**, and choose one or more
+   downloaded files.
+
+Mantle reads the files in your browser and shows a preview before anything is
+saved: the new orders and commission per partner, orders held for review, codes
+that are not partner codes (such as shop-wide sales, which are ignored), orders
+from before a partner's start date, codes used after they stopped earning (see
+[Codes after a partner stops earning](#codes-after-a-partner-stops-earning)),
+refunded orders, and orders already imported. Select **Import** (for example
+**Import 12 orders**) to save them. If the program has no commission rate yet,
+the preview says so and links to set one. Importing the same orders again
+changes nothing.
+
+Mantle never stores buyer names, emails, or addresses from the export.
+
+### Coupon orders waiting to be imported
+
+When the shop's Etsy orders sync into Mantle (see
+[Channel orders](/products/mantle/channel-orders)), the Partners page counts the
+synced orders that used a coupon after the latest sale your last import
+covered, for example **5 coupon orders since your last import**, with a link to
+**Import orders**. Etsy does not say which code an order used, so the count can
+include shop-wide promotions. Importing the latest export clears it.
+
+### Refunds
+
+Mantle settles refunds on its own when the facts are clear:
+
+- **Full refund or cancellation**: the order never counts, and its commission
+  is reversed. If the commission was already paid, the amount comes off the
+  partner's next payment (see [Clawbacks and write-offs](#clawbacks-and-write-offs)).
+- **Partial refund**: the order counts on its reduced item total when the
+  export shows it had no shipping and no sales tax. Otherwise it is held for
+  review.
+
+Before a commission is approved, Mantle checks the order once more. With Etsy
+[connected](/products/mantle/channel-orders), it asks Etsy for the order's
+current state; otherwise it uses the order as last synced from Etsy, when there
+is one. A cancelled or fully refunded order is reversed instead of approved, and
+a partly refunded one is held for review. If Etsy cannot be reached, the
+commission is not approved that day and is checked again the next day.
+
+### Orders held for review
+
+An order is held for review, and earns nothing until someone decides, when:
+
+- Etsy shows an adjusted total that Mantle cannot work out on its own (for
+  example a partial refund on an order with shipping or tax)
+- the buyer is the partner themselves
+- the order is in a different currency from the program
+- the partner was paused on the day of the sale (shown as **Partner paused**)
+
+For each held order, owners and admins choose **Count** (optionally with a
+corrected amount, which an order in another currency needs) or **Exclude**,
+which asks for confirmation and reverses its commission.
+
+## Pay partners
+
+Commissions approve themselves: once a day, Mantle approves every commission
+whose hold has ended. To approve due commissions right away, for example just
+before paying, owners and admins can select **Approve now** under
+**Approvals** on the **Payouts** page.
+
+To pay a partner, open **Partners**, then **Payouts**:
+
+1. The **Owed** list shows each partner with a balance, their tax form status,
+   whether their agreement is signed, and **Pay now** once the balance reaches
+   the program's minimum. A removed partner, or one past their end date, shows
+   **Final payment** once none of their orders is still on hold or held for
+   review: their remaining balance is paid even below the minimum, as the
+   partner agreement promises.
+2. Pay the partner outside Mantle, then select **Record payment** and enter the
+   date, method, and reference (for example a transaction ID). Leave the
+   amount empty to pay their whole balance. A balance below the minimum can
+   still be paid by typing an amount.
+
+Recording a payment needs three things:
+
+- their [agreement signed](#the-signed-agreement)
+- their tax form marked received on the partner
+- confirmation that their recent posts sharing the code say they earn from it,
+  as US endorsement rules require
+
+A recorded payment marks the commissions it covers as paid, oldest first, and
+emails the partner a statement (see [Emails](#emails)). If the statement could
+not be sent (for example the partner had no email yet), the payment shows
+**Statement not sent** on the partner's page; select **Send statement** to send
+it again. If a payment was
+recorded by mistake, **Void** it from the payment history (after confirming),
+and its commissions return to unpaid.
+
+**Export approved** downloads the approved, unpaid commissions as a CSV file
+(partner, order, date, base, rate, and commission).
+
+To take back a single commission, for example for a fraudulent order, open the
+partner and select **Reverse** on the order. The sale stops counting, and if the
+commission was already paid, the amount comes off the next payment.
+
+### Clawbacks and write-offs
+
+When a paid commission is reversed later (a refund, or by hand), the amount is
+clawed back: it comes out of what the partner earned and off their next
+payment. Nobody is asked to pay it back. The partner's page and the
+**Clawbacks and write-offs** list on **Payouts** show the amount clawed back,
+and how much comes off the next payment when it is more than they have earned
+since.
+
+If a removed partner still has a clawback left, it is written off rather than
+asked back, and shown as written off on their page and on **Payouts**.
+
+## Emails
+
+Mantle sends three emails through the workspace's Herald:
+
+- **Welcome**, to a partner when you [dispatch](#dispatch-a-partner) them:
+  their code, their link, and how the program works. Sent once, only when you
+  select **Dispatch** (or **Mark live and send**).
+- **Monthly digest**, on the 1st of each month, to the workspace email in
+  Settings: partners ready to pay and what still blocks the rest, agreements
+  not signed, orders to review, coupon orders waiting to be imported, Etsy
+  coupons to turn off, and codes used after they stopped earning. It also lists
+  final payments due to ended partners and payment statements that were not
+  sent, and, while commissions are on hold, asks for an Etsy Orders export
+  covering at least the hold plus 15 days so refunds are imported before those
+  commissions are approved. In January it also lists the partners whose
+  payments in the previous year reached the 1099-NEC threshold for that year
+  ($600 for payments through 2025, $2,000 for payments from 2026), for their
+  forms. A month with nothing to report sends nothing.
+- **Payment statement**, to the partner, each time a payment is recorded: the
+  orders it covers (date, order number, sale, rate, and commission) and any paid
+  commissions refunded since their previous payment. It goes only to partners
+  whose agreement is signed and whose contact has an email.
+
+Neither email includes buyer names, emails, or addresses.
+
+The digest comes from the workspace email in
+[Settings](/products/mantle/workspace-settings#workspace-profile). The welcome
+and statements come from the program's **partner sender** (for example
+`partners@yourshop.com`, under **Partner emails** in the program's settings),
+or the workspace email when none is set, and replies go to that address. Every
+email needs Herald [connected](/products/mantle/workspace-settings#email) and
+its address on a domain verified in Herald. Otherwise nothing is sent, and
+Mantle tells owners and admins what to fix.
+
+## Pause or remove a partner
+
+- **Pause**: select **Edit**, set the status to **Paused**, and say why. The
+  reason is required and shows on the partner's page, so you can tell the
+  partner, as the partner agreement promises. Mantle does not email them. While
+  paused, their orders from the day of the pause are held for review as
+  **Partner paused**, and their pending commissions are held instead of being
+  approved. Nothing is dropped: setting them back to **Active** ends the pause
+  and releases the held commissions to approve as usual, and you decide each
+  held order with **Count** or **Exclude**, or take back a commission with
+  **Reverse**.
+- **Remove**: select **Remove** and confirm. Their end date is set to that day,
+  which is the last day their sales count: orders placed that day still earn,
+  and orders after it are not credited. They are still paid for earlier orders
+  once those clear the hold (see [Pay partners](#pay-partners)). **Bring back**
+  makes them a partner again.
+
+An end date you set on a partner works the same way: sales on that day still
+count.
+
+Either way, their Etsy coupon is listed to turn off (see below).
+
+## Codes after a partner stops earning
+
+### Codes are kept
+
+A code that orders used stays with its partner for good, even switched off, so
+a buyer's code never credits someone else. Mantle refuses to give it to another
+partner and says why. A used code cannot be deleted, only switched off. A code
+no order used yet can be deleted, after confirming, which frees it for another
+partner.
+
+### Etsy coupons to turn off
+
+Etsy has no way for Mantle to switch a coupon off, so the Partners page lists
+each Etsy coupon whose code stopped earning: its code was switched off, or its
+partner was paused, removed, or is past their end date. Turn the coupon off in
+Etsy (in **Sales and discounts**), then select **Turned off in Etsy** next to
+it and confirm. The coupon leaves the list.
+
+### Codes used after they stopped earning
+
+Buyers can keep using a coupon that is still on in Etsy. Those orders are not
+credited. The import preview reports them, and the Partners page lists each
+such code with the number of orders and the latest date, until its coupon is
+marked off in Etsy, and again if orders use it after that.
+
+## How commissions are worked out
+
+- Each sale earns the program's rate (or the partner's custom deal) in force on
+  its sale date, on its item total after the discount. A rate change never
+  reaches orders made before it took effect.
+- A commission waits through the hold, then is approved (automatically, once a
+  day) and can be paid. Approved commissions never change.
+- With levels, only approved sales count toward the next level, and a new
+  level applies from the partner's next sale. A level once reached is kept,
+  even if a later refund lowers their sales.
+- Refunded, cancelled, and excluded orders never earn commission. A partly
+  refunded order earns on its reduced item total when Mantle can work it out.
+  If a commission was already paid when its order is refunded, the amount comes
+  off the partner's next payment.
+
+## Who can do what
+
+Every member of the workspace can see Partners, including applications, and
+export approved commissions. Only owners and admins can change the program,
+invite prospects, approve, decline or delete applications, dispatch partners,
+mark codes live in Etsy, send onboarding,
+record when a partner signed their agreement, import orders, decide held
+orders, approve commissions early, reverse commissions, and record or void
+payments.
+
+## Limits
+
+{/* catalog-snapshot: mantle max_partner_programs max_partners (omni-api planConfigs.ts) */}
+
+| Plan | Programs | Partners |
+| --- | --- | --- |
+| **Free** | 1 | Up to 5 |
+| **Pro** | 1 | Unlimited |
+| **Team** | Unlimited | Unlimited |
+
+Removed partners do not count toward the Free limit. See
+[Plans](/products/mantle/plans).
