@@ -187,14 +187,14 @@ const User = v.object({
 | `z.number()` | `float64` |
 | `z.number().int()` | `safeint` (`int32` when both a min and a max are set and fit in 32 bits) |
 | `z.boolean()` | `boolean` |
-| `z.date()` | `unknown` on Zod 4, `string` with the `date-time` format on Zod 3 (use `z.string().datetime()` for a timestamp) |
+| `z.date()` | `unknown` on Zod 4, `string` with the `date-time` format on Zod 3 (use `z.iso.datetime()` on Zod 4, or `z.string().datetime()` on Zod 3, for a timestamp) |
 | `z.array(T)` | `T[]` |
 | `z.object({})` | `model` |
 | `z.enum([])` | `enum` when it is a named schema, a union of literals when inline |
 | `z.union([])` | `union` |
 | `.optional()` | `?` modifier |
-| `.nullable()` | `T \| null` |
-| `.default(x)` | `?` modifier with `= x` (the `= x` is left out when TypeSpec cannot write the value as a literal, such as `NaN` or a value that is not a member of the referenced enum) |
+| `.nullable()` | `T \| null` on an object field |
+| `.default(x)` | `?` modifier with `= x` (the `= x` is left out when TypeSpec cannot write the value as a literal, such as `NaN` or an enum member whose value is not a valid identifier, like `"high-res"`) |
 | `.describe("...")` | `@doc("...")` |
 
 ## Constraints
@@ -263,7 +263,7 @@ const User = z.object({
   email: z.string().email(),
   username: z.string().min(3).max(32),
   role: UserRole,
-  createdAt: z.date(),
+  createdAt: z.iso.datetime(),
 });
 
 const Post = z.object({
