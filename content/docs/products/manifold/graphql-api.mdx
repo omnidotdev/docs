@@ -232,7 +232,7 @@ mutation {
 
 ```graphql
 mutation {
-  deleteArtifactById(input: { rowId: "..." }) {
+  deleteArtifact(input: { rowId: "..." }) {
     deletedArtifactId
   }
 }
@@ -262,7 +262,7 @@ Parameters:
 - `first` / `last`: page size, at most 100. A larger value is refused with a `PAGE_SIZE_LIMIT` error, and a list queried with neither returns its first 100 rows
 - `after` / `before`: cursor from `pageInfo`
 - `condition`: exact field matching
-- `filter`: advanced filtering
+- `filter`: advanced filtering on a row's own fields (filters cannot reach through to related rows)
 
 ## Authentication
 

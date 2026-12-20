@@ -59,7 +59,7 @@ Tokens can be scoped to different levels:
 
 Tokens are managed through the `/api/tokens` routes, not the GraphQL API. Each route requires a signed-in user's JWT; an API token cannot create, list or revoke tokens.
 
-Create a token with `POST /api/tokens`. Add `repositoryId` to scope it to one repository of the namespace:
+Create a token with `POST /api/tokens`. Only an owner or admin of the namespace's workspace can create one; other members get `403`. Add `repositoryId` to scope it to one repository of the namespace:
 
 ```bash
 curl -X POST https://api.manifold.omni.dev/api/tokens \
@@ -79,7 +79,7 @@ The response includes the full token in `plaintextToken`.
   The full token is only returned once at creation time. Store it securely, since it cannot be retrieved later.
 </Callout>
 
-List tokens with `GET /api/tokens`: by default the tokens you created, or with `?organizationId=<id>` every token of a workspace you own or administer. Revoke a token with `DELETE /api/tokens/<id>`.
+List tokens with `GET /api/tokens`: by default the tokens you created, or with `?organizationId=<id>` every token of a workspace you own or administer. Revoke a token with `DELETE /api/tokens/<id>`. A token can be revoked by the person who created it or by an owner or admin of its workspace.
 
 ### Using Tokens
 
