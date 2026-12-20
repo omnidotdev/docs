@@ -80,7 +80,8 @@ Omni platform integrations (optional, omit to run Vortex standalone):
 | Variable | Description |
 |----------|-------------|
 | `MANTLE_API_URL`, `MANTLE_SERVICE_KEY` | Mantle notification service |
-| `HERALD_API_URL`, `HERALD_API_KEY` | Sending email through Herald, from email steps and platform emails. Set both: with either unset, email steps send nothing but still report success |
+| `HERALD_API_URL`, `HERALD_API_KEY` | Sending the platform workspace's own email through Herald. Set both: with either unset, platform email steps send nothing but still report success |
+| `HERALD_WORKFLOW_EMAIL_KEY` | Sending every other workspace's email steps as that workspace, from its own verified Herald domain. Must match Herald's `WORKFLOW_EMAIL_SERVICE_KEY` and needs `HERALD_API_URL`. With either unset, those email steps fail |
 | `AUTH_API_URL`, `EMAIL_RENDER_SECRET` | Rendering platform emails through the HIDRA identity provider. Set both. Email steps do not use them |
 
 ### Architecture

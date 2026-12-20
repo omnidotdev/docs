@@ -236,7 +236,11 @@ Execute SQL through an MCP database server. `operation` is `query`, `insert`, `u
 
 ### `email`
 
-Send an email through Herald (or another configured provider). Supports `to`/`cc`/`bcc` (single or array), a `replyTo` address, HTML or text body, and attachments.
+Send an email through [Herald](/products/herald). Supports `to`/`cc`/`bcc` (single or array), a `from` address, a `replyTo` address, and an HTML or text body.
+
+The email is sent as your workspace, from one of your workspace's own [verified sending domains](/products/herald/domains) in Herald. Your workspace needs at least one: without a verified sending domain, the step fails with an error saying so. Set `from` to an address on a verified domain, or leave it out to send from the workspace's default from address. A `from` on any other domain, including Omni's own sending domains, is refused.
+
+Herald applies your workspace's plan limits, rate limits, content checks, and [suppressions](/products/herald/suppressions) to every message, the same as any email your workspace sends. Each address in `to` gets its own message, and `cc` and `bcc` (up to 50 each) are added to the first one.
 
 With `"contentType": "html"`, every `{{ }}` value inserted into the body is HTML-escaped, so event data such as a store or product name shows as text and cannot add markup or links. When the body is complete HTML that an earlier step built and escaped itself, set `"trustedHtml": true` to send it as written. Only use it for HTML your workflow builds, never for raw event data. The subject is always sent on one line, and an address containing a line break is refused.
 
