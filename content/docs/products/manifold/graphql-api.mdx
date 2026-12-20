@@ -27,7 +27,6 @@ type Namespace {
   createdAt: Datetime
   updatedAt: Datetime
   repositories: RepositoryConnection!
-  apiTokens: ApiTokenConnection!
 }
 ```
 
@@ -48,7 +47,6 @@ type Repository {
   namespace: Namespace
   artifacts: ArtifactConnection!
   tags: TagConnection!
-  apiTokens: ApiTokenConnection!
 }
 ```
 
