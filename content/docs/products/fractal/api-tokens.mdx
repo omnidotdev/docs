@@ -26,8 +26,9 @@ Or create one from the CLI after `fractal login`:
 fractal tokens create --name github-actions-ci --expires-in-days 90
 ```
 
-You can have up to 50 active tokens at a time. Revoked and expired tokens don't
-count, so revoke one you no longer use to make room.
+You can have up to 50 tokens at a time, expired ones included. Revoke one you
+no longer use to make room. Expired tokens are removed a week after they
+expire.
 
 The token's secret is shown **once**, at creation. Copy it then and store it
 somewhere safe (your CI provider's secret store, a password manager). It is
@@ -112,8 +113,8 @@ The **API Tokens** tab lists every token in the workspace with its status
 **Revoke** a token to stop it working immediately, for example when a secret
 leaks or a pipeline is retired. Revocation cannot be undone: anything using
 that token stops working at once, so issue a replacement first if the workload
-still needs access. A revoked token is kept (not deleted) so it stays in the
-audit trail.
+still needs access. A revoked token is deleted, so it no longer appears in the
+list.
 
 ```bash
 fractal tokens list [--workspace <id>]
@@ -128,8 +129,8 @@ A token is checked against your current place in the workspace every time it
 is used, not only when it was created:
 
 - **You leave the workspace or are removed from it**: every token you made for
-  it stops working, and it shows as revoked. Adding you back later does not
-  bring those tokens back, so create new ones.
+  it stops working, and it shows as revoked for a week before it is removed.
+  Adding you back later does not bring those tokens back, so create new ones.
 - **You stop being an owner or admin**: your tokens lose the actions only
   owners and admins can take, such as deleting a project or revoking another
   member's token. Deploys and everything else a member can do keep working.
