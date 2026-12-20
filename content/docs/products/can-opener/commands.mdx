@@ -30,7 +30,7 @@ audit for an existing run.
 | --- | --- |
 | `--name <NAME>` | Name of the rebuild. Required, and must differ from the original's names |
 | `--license <SPDX>` | License of the rebuild. Default `Apache-2.0` |
-| `--stack <STACK>` | `mirror`, `typescript`, `rust`, `python`, `go`, or a description. See [Stacks](/docs/products/can-opener/stacks) |
+| `--stack <STACK>` | `mirror`, `typescript`, `rust`, `python`, `go`, or a description. See [Stacks](/products/can-opener/stacks) |
 | `--toggle <LIST>` | Comma-separated behavior changes: `no-telemetry`, `offline`, `self-host`, or `none`. Default is all three, and `none` turns them all off |
 | `--sample-export <FILE>` | A sample data export from the original, used to build an importer |
 
@@ -44,7 +44,7 @@ access, and make hosted dependencies self-hostable.
 | `--stop-after <STAGE>` | `open`, `resume` | Stop after `scout`, `study`, `filter`, `build`, or `verify` |
 | `--sign-off <NAME>` | `open`, `resume` | Sign off the report with this name once the audit passes |
 | `--yes` | `open`, `spec`, `resume` | Accept defaults for the pickers. Never skips terms, attestations, review, or sign-off |
-| `--yes-review` | `open`, `spec`, `resume` | Skip review for targets whose license was detected as closed |
+| `--yes-review` | `open`, `spec`, `resume` | Skip review for targets whose license was detected as closed. Refused right after Scout for open source, unknown-license, and web targets |
 | `--attest` | `open`, `spec`, `resume` | Confirm the standard attestation without a prompt (the text is printed) |
 | `--attest-open-source` | `open`, `spec`, `resume` | Confirm the open source target attestation without a prompt |
 

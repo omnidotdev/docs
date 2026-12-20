@@ -41,7 +41,7 @@ Can Opener reads model credentials from the environment only, never from a flag
 or file.
 
 ```bash
-export SYNAPSE_API_KEY=...      # an Omni Synapse key
+export SYNAPSE_API_KEY=...      # an Omni Synapse key (create one at https://synapse.omni.dev/dashboard/keys)
 # or
 export ANTHROPIC_API_KEY=...    # your own Anthropic key
 ```
@@ -77,7 +77,7 @@ can open https://github.com/acme/widget --name gizmo
 The `--name` flag is required, and the new name must differ from the original's
 names. Along the way, the run asks you to:
 
-1. Confirm the standard attestation by typing `yes` (see [Review and Attestations](/docs/products/can-opener/review-and-attestations)).
+1. Confirm the standard attestation by typing `yes` (see [Review and Attestations](/products/can-opener/review-and-attestations)).
 2. Pick a license, behavior toggles, and stack, unless you pass flags or `--yes`.
 3. Approve any items Filter left for review.
 4. Type your name to sign off the audit report.
@@ -93,5 +93,5 @@ Press Ctrl-C to stop. The run stays resumable with `can resume <run>`.
 
 ## Next Steps
 
-- [How It Works](/docs/products/can-opener/how-it-works) explains the clean-room wall and the run folder.
-- [Commands](/docs/products/can-opener/commands) lists every command and flag.
+- [How It Works](/products/can-opener/how-it-works) explains the clean-room wall and the run folder.
+- [Commands](/products/can-opener/commands) lists every command and flag.
