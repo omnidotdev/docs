@@ -325,6 +325,10 @@ A higher-level trigger that subscribes to structured events from any Omni produc
 
 ## Email
 
+<Callout type="warn">
+  Email triggers are not yet available: Vortex does not receive inbound email yet. This section describes how they will work once it does.
+</Callout>
+
 Fires when an inbound email reaches Vortex's inbound email webhook and is addressed to the trigger's address. Supports glob-pattern filters on sender address and subject line.
 
 ```json
@@ -372,5 +376,5 @@ Fires when an inbound email reaches Vortex's inbound email webhook and is addres
 | AMQP | Pull | Via nack/requeue | Delivery tag |
 | gRPC Stream | Push | On reconnect | - |
 | SSE | Push | On reconnect | Last event ID |
-| Email | Push (webhook) | No | `messageId` |
+| Email (not yet available) | Push (webhook) | No | - |
 | GraphQL Subscription | Push (WebSocket) | On reconnect | - |
