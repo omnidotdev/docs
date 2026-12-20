@@ -46,7 +46,7 @@ Example: `mf_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklm`
 |-------|------------|
 | `read` | Pull artifacts, list repositories and tags |
 | `write` | Push artifacts, create tags (includes `read`) |
-| `admin` | Manage tokens, delete artifacts, modify settings (includes `write`) |
+| `admin` | Delete namespaces, repositories and artifacts through GraphQL (includes `write`) |
 
 ### Scope Targets
 
@@ -55,31 +55,31 @@ Tokens can be scoped to different levels:
 - **Namespace-scoped**: Access all repositories within a namespace
 - **Repository-scoped**: Access a single repository only
 
-### Creating Tokens
+### Managing Tokens
 
-Create tokens through the GraphQL API:
+Tokens are managed through the `/api/tokens` routes, not the GraphQL API. Each route requires a signed-in user's JWT; an API token cannot create, list or revoke tokens.
 
-```graphql
-mutation {
-  createApiToken(input: {
-    apiToken: {
-      name: "ci-pipeline"
-      namespaceId: "..."
-      scope: "write"
-      description: "CI/CD push access"
-    }
-  }) {
-    apiToken {
-      rowId
-      tokenPrefix
-    }
-  }
-}
+Create a token with `POST /api/tokens`. Only an owner or admin of the namespace's workspace can create one; other members get `403`. Add `repositoryId` to scope it to one repository of the namespace:
+
+```bash
+curl -X POST https://api.manifold.omni.dev/api/tokens \
+  -H "Authorization: Bearer <jwt>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "ci-pipeline",
+    "namespaceId": "...",
+    "scope": "write",
+    "description": "CI/CD push access"
+  }'
 ```
 
+The response includes the full token in `plaintextToken`.
+
 <Callout type="warning">
-  The full token is only returned once at creation time. Store it securely — it cannot be retrieved later.
+  The full token is only returned once at creation time. Store it securely, since it cannot be retrieved later.
 </Callout>
+
+List tokens with `GET /api/tokens`: by default the tokens you created, or with `?organizationId=<id>` every token of a workspace you own or administer. Revoke a token with `DELETE /api/tokens/<id>`. A token can be revoked by the person who created it or by an owner or admin of its workspace.
 
 ### Using Tokens
 
@@ -103,20 +103,19 @@ echo "mf_..." | docker login api.manifold.omni.dev --username token --password-s
 ### Token Lifecycle
 
 - **Expiration**: Tokens can optionally have an `expiresAt` date
-- **Deactivation**: Set `isActive` to `false` to disable without deleting
+- **Revocation**: `DELETE /api/tokens/<id>` deactivates the token (`isActive` becomes `false`), so it stops working immediately
 - **Last used**: `lastUsedAt` is updated on each use for auditing
-- **Deletion**: Remove permanently via the GraphQL API
 
 ## Scope Enforcement
 
 API token scopes are enforced at both the OCI and GraphQL layers:
 
-- **OCI API**: Token scope is checked against the operation type (pull requires `read`, push requires `write`)
+- **OCI API**: Token scope is checked against the operation type (pull requires `read`; push and delete require `write`)
 - **GraphQL queries**: Require `read` scope
 - **GraphQL mutations**: Require `write` scope
-- **Destructive mutations** (delete namespace, repository, or artifact): Require `admin` scope
+- **Destructive GraphQL mutations** (delete namespace, repository, or artifact): Require `admin` scope
 
-Namespace and repository-scoped tokens are additionally restricted to their bound resources. A token scoped to namespace `myorg` cannot access artifacts in other namespaces, even with `admin` scope.
+Every token is also restricted to the resources it is bound to, on both the OCI API and GraphQL. A token scoped to namespace `myorg` cannot write to other namespaces or read their private repositories, artifacts and tags, even namespaces of the same workspace and even with `admin` scope. A repository-scoped token is limited the same way to its one repository, so it cannot create repositories either. Public repositories stay readable to any token, and no token can create a namespace.
 
 <Callout type="info">
 JWT-authenticated users bypass token scope enforcement and use organization-level role-based access control instead.

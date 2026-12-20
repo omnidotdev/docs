@@ -27,7 +27,6 @@ type Namespace {
   createdAt: Datetime
   updatedAt: Datetime
   repositories: RepositoryConnection!
-  apiTokens: ApiTokenConnection!
 }
 ```
 
@@ -48,7 +47,6 @@ type Repository {
   namespace: Namespace
   artifacts: ArtifactConnection!
   tags: TagConnection!
-  apiTokens: ApiTokenConnection!
 }
 ```
 
@@ -193,10 +191,13 @@ query {
 
 ### Create a namespace
 
+`organizationId` is the workspace the namespace belongs to; you must be a member of it. Namespaces are created by signed-in users only, not with API tokens.
+
 ```graphql
 mutation {
   createNamespace(input: {
     namespace: {
+      organizationId: "..."
       name: "myorg"
       description: "My organization"
     }
@@ -234,7 +235,7 @@ mutation {
 
 ```graphql
 mutation {
-  deleteArtifactById(input: { rowId: "..." }) {
+  deleteArtifact(input: { rowId: "..." }) {
     deletedArtifactId
   }
 }
@@ -264,7 +265,7 @@ Parameters:
 - `first` / `last`: page size, at most 100. A larger value is refused with a `PAGE_SIZE_LIMIT` error, and a list queried with neither returns its first 100 rows
 - `after` / `before`: cursor from `pageInfo`
 - `condition`: exact field matching
-- `filter`: advanced filtering
+- `filter`: advanced filtering on a row's own fields (filters cannot reach through to related rows)
 
 ## Authentication
 
