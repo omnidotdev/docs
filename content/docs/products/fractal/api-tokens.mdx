@@ -26,9 +26,10 @@ Or create one from the CLI after `fractal login`:
 fractal tokens create --name github-actions-ci --expires-in-days 90
 ```
 
-You can have up to 50 tokens at a time, expired ones included. Revoke one you
-no longer use to make room. Expired tokens are removed a week after they
-expire.
+You can have up to 50 tokens at a time, counted across all your workspaces,
+expired ones included. Revoke one you no longer use to make room. Expired
+tokens are removed a week after they expire. Tokens revoked because you left a
+workspace don't count.
 
 The token's secret is shown **once**, at creation. Copy it then and store it
 somewhere safe (your CI provider's secret store, a password manager). It is
@@ -73,8 +74,12 @@ curl https://api.fractal.omni.dev/graphql \
   -d '{"query":"{ fractalProjects { metadata { name namespace } spec { slug } } }"}'
 ```
 
-One GraphQL request can select up to 10 top-level fields and use up to 10
-aliases. Send larger batches as separate requests.
+One GraphQL request can include up to nine top-level fields that read or
+change projects, services, tokens, or other resources, and up to 10 aliases. A
+request's query text may hold up to 500 lexical units (names, punctuation,
+and values), expand to at most 10,000 fields and fragments once its fragments
+are spread, and nest at most 32 levels deep. Send larger batches as separate
+requests.
 
 REST endpoints cover deploys, logs, and scheduled jobs. Each takes the service's
 `namespace`, which `fractalService(project: "...", name: "...") { metadata { namespace } }`
