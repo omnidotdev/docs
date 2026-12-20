@@ -146,6 +146,29 @@ window = "1h"
   Cache-backed rate limiting is recommended for multi-instance deployments where limits should be shared across replicas.
 </Callout>
 
+### Client address
+
+The per-IP limit applies to requests without an API key identity, and keys each one on its client address. Set how many reverse proxies sit in front of Synapse with `[server.client_ip]`:
+
+```toml
+[server.client_ip]
+trusted_hops = 1
+```
+
+Synapse counts back through `X-Forwarded-For` from the connection it receives. With `1`, the right-most entry is the client, and entries to its left are ignored because a client can write them. Set it to the number of reverse proxies in front of Synapse that append to the header. With `0`, the header is ignored and the connecting address is the client, which is right when Synapse is exposed directly. If the header has fewer entries than `trusted_hops`, the left-most entry is used. If the header is missing or the chosen entry is not an IP address, the connecting address is used. `X-Real-IP` is not read.
+
+When `trusted_hops` is unset, Synapse trusts one hop only for connections from a private or loopback address, the way a proxy on the same network connects, and logs a warning at startup. Set it explicitly to match your deployment.
+
+An IPv6 client is limited per /64, since one client is usually given a whole /64, and an IPv4 address written as IPv6 (`::ffff:192.0.2.1`) counts as the IPv4 address.
+
+<Callout type="warn">
+  If Synapse is exposed directly with no proxy, set `trusted_hops = 0`, or clients can choose their own rate-limit key.
+</Callout>
+
+| Field | Description | Default |
+|-------|-------------|---------|
+| `trusted_hops` | Reverse proxies in front of Synapse that append to `X-Forwarded-For` | `1` from a private or loopback peer, otherwise `0` |
+
 ## Failover
 
 ### Equivalence Groups
@@ -312,6 +335,9 @@ methods = ["GET", "POST", "OPTIONS"]
 headers = ["Content-Type", "Authorization", "X-Api-Key"]
 credentials = true
 max_age = 3600
+
+[server.client_ip]
+trusted_hops = 1
 
 [server.rate_limit]
 [server.rate_limit.storage]
