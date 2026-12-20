@@ -86,7 +86,6 @@ import {
   grpcStreamTrigger,
   graphqlSubscriptionTrigger,
   sseTrigger,
-  omniTrigger,
 } from "@omnidotdev/vortex-sdk";
 
 // Webhook trigger
@@ -125,9 +124,6 @@ workflow.trigger(sqsTrigger({ queueUrl: "https://sqs.us-east-1.amazonaws.com/123
 
 // SSE trigger
 workflow.trigger(sseTrigger({ url: "https://api.example.com/events", eventTypes: ["order.created"] }))
-
-// Omni platform event trigger
-workflow.trigger(omniTrigger({ eventType: "aether.subscription.created" }))
 
 // String-based alternative
 workflow.trigger("webhook", { method: "POST" })
