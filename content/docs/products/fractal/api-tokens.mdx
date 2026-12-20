@@ -75,10 +75,10 @@ curl https://api.fractal.omni.dev/graphql \
 
 One GraphQL request can include up to nine top-level fields that read or
 change projects, services, tokens, or other resources, and up to 10 aliases. A
-request's query text may hold up to 500 lexical units (names, punctuation,
-and values), expand to at most 10,000 fields and fragments once its fragments
-are spread, and nest at most 32 levels deep. Send larger batches as separate
-requests.
+request's query text may be up to 64 KB long and hold up to 500 lexical units
+(names, punctuation, and values), expand to at most 10,000 fields and
+fragments once its fragments are spread, and nest at most 32 levels deep. A
+request body may be up to 2 MiB. Send larger batches as separate requests.
 
 REST endpoints cover deploys, logs, and scheduled jobs. Each takes the service's
 `namespace`, which `fractalService(project: "...", name: "...") { metadata { namespace } }`
