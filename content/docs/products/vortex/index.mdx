@@ -6,7 +6,7 @@ description: Workflow automation and orchestration engine
 import { ProductOverview, Pricing, RunPaths } from "@/components/docs";
 import app from "@/lib/config/app.config";
 import { FaNetworkWired } from "react-icons/fa";
-import { SiApachekafka, SiTypescript, SiWebassembly } from "react-icons/si";
+import { SiApachekafka, SiWebassembly } from "react-icons/si";
 import { TbWorldBolt } from "react-icons/tb";
 import { VscWorkspaceTrusted } from "react-icons/vsc";
 
@@ -21,11 +21,6 @@ import { VscWorkspaceTrusted } from "react-icons/vsc";
       label: "Event-Driven",
       icon: <SiApachekafka />,
       className: "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300",
-    },
-    {
-      label: "TypeScript SDK",
-      icon: <SiTypescript />,
-      className: "bg-sky-100 text-sky-800 dark:bg-sky-900/20 dark:text-sky-300",
     },
     {
       label: "WASM Plugins",
@@ -58,7 +53,7 @@ import { VscWorkspaceTrusted } from "react-icons/vsc";
   alerts={[
     {
       title: "Big Idea",
-      description: "A workflow automation engine with a visual editor, JSON DSL, and TypeScript SDK with full round-trip between all three",
+      description: "A workflow automation engine with a visual editor and a JSON DSL, with full round-trip between the two",
     },
     {
       title: "Universal Workflow Hub",
@@ -67,7 +62,7 @@ import { VscWorkspaceTrusted } from "react-icons/vsc";
   ]}
 />
 
-**Vortex** is a workflow automation and orchestration engine. Define workflows visually in the UI, as JSON, or programmatically with the TypeScript SDK, and move freely between all three.
+**Vortex** is a workflow automation and orchestration engine. Define workflows visually in the UI or as JSON, and move freely between the two.
 
 ## Key Features
 
@@ -75,23 +70,21 @@ import { VscWorkspaceTrusted } from "react-icons/vsc";
 
 - **Visual editor**, drag-and-drop node canvas powered by React Flow with 80+ step types across 10 categories
 - **JSON DSL**, portable `v1.0` definition format stored as JSONB
-- **TypeScript SDK**, fluent builder API (`@omnidotdev/vortex-sdk`)
 - **600+ integrations**, Slack, GitHub, Stripe, Google Sheets, and more
 - **Built-in plugins**, cache, rate limiting, queues, LLM, code execution, and more, plus your own WASM plugins with Pro
-- **Import / Export**, drag JSON into the editor, export as JSON or TypeScript
+- **Import / Export**, drag JSON into the editor, export as JSON
 - **Distributed execution**, Hatchet-backed workers with retry, parallelism, and cron scheduling
 - **Execution monitoring**, real-time run status, step traces, and aggregate stats
 - **Events catalog**, browse and inspect all event schemas across the platform
 
 ## Workflow Authoring
 
-Vortex workflows can be authored three ways, and every format round-trips to the others:
+Vortex workflows can be authored two ways, and each format round-trips to the other:
 
 | Authoring mode | Format | Round-trip |
 |---|---|---|
 | **UI** | React Flow nodes/edges | UI -> JSON -> UI |
 | **JSON** | DSL v1.0 | JSON -> UI -> JSON |
-| **SDK** | TypeScript builder | SDK `.build()` -> JSON -> TypeScript export |
 
 ### Visual Editor
 
@@ -101,7 +94,7 @@ Workflows built in the editor are automatically converted to the JSON DSL for st
 
 ### JSON DSL
 
-The DSL is a JSON-based workflow definition format. Every workflow, whether built in the UI, SDK, or hand-written, is stored and executed as this format:
+The DSL is a JSON-based workflow definition format. Every workflow, whether built in the UI or hand-written, is stored and executed as this format:
 
 ```json
 {
@@ -135,37 +128,23 @@ The DSL is a JSON-based workflow definition format. Every workflow, whether buil
 
 ### TypeScript SDK
 
-The SDK (`@omnidotdev/vortex-sdk`) provides a type-safe, fluent builder API:
-
-```typescript
-import { workflow, webhookTrigger } from "@omnidotdev/vortex-sdk";
-
-export default workflow
-  .name("Order Processor")
-  .trigger(webhookTrigger({ path: "/orders" }))
-  .step("action", "Validate Order")
-    .config({ integration: "validator", operation: "check", inputs: { id: "$.orderId" } })
-  .end()
-  .step("action", "Charge Payment")
-    .config({ integration: "stripe", operation: "charge", inputs: { amount: "$.total" } })
-  .build();
-```
+A TypeScript SDK with a fluent builder API is planned, but its package is not published, so it cannot be installed. The [TypeScript SDK](/grid/vortex/sdk) page describes the planned interface.
 
 ## Import / Export
 
-The editor supports full round-trip between all formats:
+The editor round-trips between the canvas and JSON:
 
 ```
-UI canvas ──reactFlowToDsl()──► JSON DSL ──dslToTypeScript()──► TypeScript SDK
+UI canvas ──reactFlowToDsl()──► JSON DSL
     ▲                               │
     │                               │
     └────── dslToReactFlow() ───────┘
 ```
 
 - Build a workflow visually, export as JSON, hand-edit, re-import
-- Build with the SDK, `.build()` to JSON, import into the editor to visualize
-- Export from the editor as TypeScript, iterate in code, deploy via API
 - Drag a `.json` file directly onto the import dialog
+
+The editor can also export TypeScript builder code for the planned SDK. The SDK is not published, so that code cannot run yet. See [Visual Editor](/grid/vortex/editor#typescript).
 
 ## Architecture
 
@@ -267,7 +246,7 @@ Compose or Kubernetes, see the [self-hosting guide](/grid/vortex/self-hosting).
 
 ## Plans and Pricing
 
-All plans include the visual editor, JSON DSL, and TypeScript SDK.
+All plans include the visual editor and JSON DSL.
 
 <Pricing productId="vortex" features />
 
@@ -289,7 +268,7 @@ Visit [vortex.omni.dev/pricing](https://vortex.omni.dev/pricing) for current pri
     JSON definition format, step types, and schema reference
   </Card>
   <Card title="TypeScript SDK" href="/grid/vortex/sdk">
-    Programmatic workflow builder with fluent API
+    Planned programmatic workflow builder, not yet published
   </Card>
   <Card title="Visual Editor" href="/grid/vortex/editor">
     UI canvas, import/export, and drag-and-drop

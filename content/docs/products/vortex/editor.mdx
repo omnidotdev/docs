@@ -55,7 +55,7 @@ Export workflows from the editor in two formats:
 
 ### TypeScript
 
-Generate copy-pasteable `@omnidotdev/vortex-sdk` code:
+Generate builder code for the planned `@omnidotdev/vortex-sdk`. The SDK is not published, so it cannot be installed and the exported code cannot run yet. To move a workflow between tools today, export it as JSON.
 
 ```typescript
 import { workflow, webhookTrigger } from "@omnidotdev/vortex-sdk";
@@ -72,18 +72,17 @@ The TypeScript export topologically sorts steps for logical ordering and generat
 
 ## Round-tripping
 
-The editor supports full round-trip between all formats:
+The editor round-trips between the canvas and JSON:
 
 ```
-UI canvas ──reactFlowToDsl()──► JSON DSL ──dslToTypeScript()──► TypeScript SDK
+UI canvas ──reactFlowToDsl()──► JSON DSL
     ▲                               │
     │                               │
     └────── dslToReactFlow() ───────┘
 ```
 
 - Build a workflow visually, export as JSON, hand-edit, re-import
-- Build with the SDK, `.build()` to JSON, import into the editor to visualize
-- Export from the editor as TypeScript, iterate in code, deploy via API
+- Drag a `.json` file onto the import dialog to load it into the canvas
 
 ## Conversion Functions
 
