@@ -120,6 +120,18 @@ ingress:
         - vortex.example.com
 ```
 
+### Client IP
+
+On Kubernetes, an unset `TRUSTED_PROXY_HEADERS` trusts `cf-connecting-ip`, the header hosted Omni's edge sets. On your own cluster without Cloudflare in front, any client can send that header and choose its own address for rate limits, so set `TRUSTED_PROXY_HEADERS=none` in every product container's `env`:
+
+```yaml
+env:
+  - name: TRUSTED_PROXY_HEADERS
+    value: "none"
+```
+
+If your ingress controller appends to `X-Forwarded-For` instead of replacing it, also set `TRUSTED_PROXY_HOPS` and `TRUSTED_PROXIES` as described in [Client IP Behind a Reverse Proxy](/help/self-hosting/configuration#client-ip-behind-a-reverse-proxy). Behind Cloudflare, set `TRUSTED_PROXY_HEADERS=cf-connecting-ip` explicitly.
+
 ### Health Probes
 
 All deployments include liveness and readiness probes:
