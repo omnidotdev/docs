@@ -22,7 +22,7 @@ herald.emails.list({ first: 20 });                            // -> { messages }
 herald.emails.get(rowId);
 ```
 
-`send` is idempotent when you pass an `idempotencyKey`. Use `{{variable}}` placeholders and supply `variables`. A future `sendAt` schedules the send. Pass `attachments` to send files; see [attach files](/products/herald/transactional-email#attach-files) for the shape and limits.
+`send` takes `cc` and `bcc` arrays, with at most 50 recipients per message across `to`, `cc`, and `bcc` (`too_many_recipients` past that). Each recipient counts as one email toward the plan, the warm-up daily cap, and the sending rate limit. `send` is idempotent when you pass an `idempotencyKey`. Use `{{variable}}` placeholders and supply `variables`. A future `sendAt` schedules the send. Pass `attachments` to send files; see [attach files](/products/herald/transactional-email#attach-files) for the shape and limits.
 
 ### Domains, suppressions, webhooks
 
