@@ -191,10 +191,13 @@ query {
 
 ### Create a namespace
 
+`organizationId` is the workspace the namespace belongs to; you must be a member of it. Namespaces are created by signed-in users only, not with API tokens.
+
 ```graphql
 mutation {
   createNamespace(input: {
     namespace: {
+      organizationId: "..."
       name: "myorg"
       description: "My organization"
     }
