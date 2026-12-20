@@ -1,9 +1,9 @@
 ---
 title: Configuration
-description: Authentication, URLs, and self-hosted mode configuration
+description: Authentication, URLs, client IP, and self-hosted mode configuration
 ---
 
-This page covers configuration patterns common across self-hosted Omni products: URL setup, authentication, OAuth providers, and self-hosted mode flags.
+This page covers configuration patterns common across self-hosted Omni products: URL setup, authentication, OAuth providers, client IP trust, and self-hosted mode flags.
 
 ## URL Configuration
 
@@ -61,6 +61,33 @@ OIDC_CLIENT_SECRET=your-client-secret
 ```
 
 The issuer URL should support OIDC discovery (`/.well-known/openid-configuration`).
+
+## Client IP Behind a Reverse Proxy
+
+Omni products key per-IP rate limits (sign-in, sign-up, forms) and session IPs on the client's address. Put a reverse proxy in front of every product, or set `TRUSTED_PROXY_HOPS=0` if clients reach it directly: otherwise a client can write its own address into `X-Forwarded-For`.
+
+Any client can send a header such as `CF-Connecting-IP`, `X-Real-IP` or `True-Client-IP`, so a self-hosted install believes one only when you name it in `TRUSTED_PROXY_HEADERS`. Otherwise the address comes from `X-Forwarded-For`, read from the right: entries further left were written by the client.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `TRUSTED_PROXY_HEADERS` | none (`cf-connecting-ip` on Kubernetes) | Headers to read the client IP from first, comma-separated. `none` or a blank value trusts no header, in every product. Name a header only when the proxy in front of the product always overwrites it. `X-Forwarded-For` is never listed here: a product ignores it with a warning and reads it through the settings below |
+| `TRUSTED_PROXY_HOPS` | `1` | Proxies in front of the product that each append to `X-Forwarded-For`. The client IP is read that many entries from the right. `0` means no proxy: no forwarded header is read. APIs and Gatekeeper then use the connection's own address; the apps' own sign-in limits cannot see it and share one bucket per endpoint, so a reverse proxy is the better setup. Read by every product that takes `TRUSTED_PROXY_HEADERS` |
+| `TRUSTED_PROXIES` | none | Apps and Gatekeeper: IPs or CIDR ranges of the proxies in front, comma-separated, so a multi-hop `X-Forwarded-For` chain is walked right to left past them to the client |
+
+How your proxy writes `X-Forwarded-For` decides what to set:
+
+- **A proxy that replaces it**, such as a default Caddy, sends a single address. The defaults work.
+- **A proxy that appends to it**, such as nginx with `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`, keeps whatever the client sent and adds the address it saw on the right. Leave `TRUSTED_PROXY_HOPS=1` (one appending proxy), raise it when more than one appending proxy sits in front, and set `TRUSTED_PROXIES` to those proxies' addresses so apps and Gatekeeper walk the chain too. Without `TRUSTED_PROXIES`, apps and Gatekeeper read only a single-address `X-Forwarded-For`, and every client behind an appending proxy shares one rate-limit bucket.
+
+Behind Cloudflare, set:
+
+```bash
+TRUSTED_PROXY_HEADERS=cf-connecting-ip
+```
+
+Make sure the origin is reachable only through Cloudflare, or a client that reaches it directly can still choose its own address. Without Cloudflare, leave `TRUSTED_PROXY_HEADERS` unset or set it to `none`.
+
+On Kubernetes, an unset `TRUSTED_PROXY_HEADERS` trusts `cf-connecting-ip`, matching hosted Omni. If you run a product on your own Kubernetes cluster without Cloudflare in front, set `TRUSTED_PROXY_HEADERS=none` (see [Kubernetes](/help/self-hosting/kubernetes#client-ip)).
 
 ## Self-Hosted Mode Flags
 
