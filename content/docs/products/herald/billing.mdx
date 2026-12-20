@@ -12,7 +12,7 @@ Each recipient counts toward the month's included emails: a message to one perso
 {/* catalog-snapshot: herald max_emails_per_month overageRates.emails_sent (omni-api planConfigs.ts) */}
 
 - **Free plan:** sending stops at the included emails until the next month. A refused send returns `quota_exceeded` (HTTP 429 over REST, `QUOTA_EXCEEDED` over GraphQL)
-- **Paid plans:** sending continues past the included emails, and each additional 1,000 emails is billed as overage at the end of the billing period
+- **Paid plans:** sending continues past the included emails, and each additional 1,000 emails is billed as overage at the end of the billing period. Overage is counted per recipient too, so a message to three people is three emails
 
 ## Spending limit
 
