@@ -46,7 +46,7 @@ The API handles GraphQL/REST requests, cron scheduling, event routing, and workf
 | `AUTHZ_API_URL` | - | Warden AuthZ API URL (enables AuthZ when set) |
 | `AUTHZ_WEBHOOK_SECRET` | - | Warden AuthZ webhook HMAC secret |
 | `AUTH_WEBHOOK_SECRET` | - | Auth service webhook HMAC secret |
-| `EMAIL_WEBHOOK_SECRET` | - | Email service webhook HMAC secret |
+| `EMAIL_WEBHOOK_SECRET` | - | Secret in the inbound email webhook path (`/webhooks/email/<secret>`), not an HMAC key. Email triggers are not yet available |
 | `STRIPE_API_KEY` | - | Stripe secret key |
 | `STRIPE_WEBHOOK_SECRET` | - | Stripe webhook signing secret |
 | `TEMPORAL_ADDRESS` | - | Temporal server address (when using Temporal backend) |
@@ -164,9 +164,10 @@ The worker executes workflow DSL definitions, manages trigger adapters, and runs
 | `CHRONICLE_API_URL` | Chronicle audit logging URL |
 | `MANTLE_API_URL` | Mantle notification service URL |
 | `MANTLE_SERVICE_KEY` | Mantle service key |
-| `HERALD_API_KEY` | Herald API key (for email trigger adapter) |
-| `AUTH_API_URL` | Auth API URL (for email rendering) |
-| `EMAIL_RENDER_SECRET` | Email rendering secret |
+| `HERALD_API_URL` | Herald API URL, for sending email from email steps and platform emails. Needs `HERALD_API_KEY` too |
+| `HERALD_API_KEY` | Herald API key. Needs `HERALD_API_URL` too: with either unset, email steps send nothing but still report success |
+| `AUTH_API_URL` | Auth API URL, for rendering platform emails. Needs `EMAIL_RENDER_SECRET` too |
+| `EMAIL_RENDER_SECRET` | Secret for rendering platform emails through the Auth API. Needs `AUTH_API_URL` too. Email steps do not use it |
 | `MEILISEARCH_URL` | Meilisearch URL |
 | `MEILISEARCH_MASTER_KEY` | Meilisearch master key |
 
