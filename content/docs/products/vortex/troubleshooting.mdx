@@ -131,7 +131,7 @@ For a workflow that runs frequently, wrap the action in a [`try_catch`](./step-t
 | Event | Check the routing rule matches the expected `typePattern` and `sourcePattern` |
 | Polling | Worker logs show the polling adapter starting; confirm the URL is reachable |
 | Kafka/SQS/AMQP/MQTT/NATS/Redis/SSE/WebSocket | Worker logs show the adapter connecting; confirm broker credentials |
-| Email | Confirm the Herald webhook is configured to point at Vortex's email endpoint |
+| Email | Email triggers are not yet available: Vortex does not receive inbound email yet |
 | Omni / Event | Confirm the publishing service is emitting; query the event log |
 
 Streaming triggers (MQTT, NATS, Kafka, AMQP, WebSocket, Redis, SSE, gRPC) require the worker process to be running. If the worker is restarted, adapters reconnect automatically on startup.

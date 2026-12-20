@@ -86,7 +86,6 @@ import {
   grpcStreamTrigger,
   graphqlSubscriptionTrigger,
   sseTrigger,
-  emailTrigger,
   omniTrigger,
 } from "@omnidotdev/vortex-sdk";
 
@@ -126,9 +125,6 @@ workflow.trigger(sqsTrigger({ queueUrl: "https://sqs.us-east-1.amazonaws.com/123
 
 // SSE trigger
 workflow.trigger(sseTrigger({ url: "https://api.example.com/events", eventTypes: ["order.created"] }))
-
-// Email trigger
-workflow.trigger(emailTrigger({ address: "workflows@omni.dev", filters: { from: "*@stripe.com" } }))
 
 // Omni platform event trigger
 workflow.trigger(omniTrigger({ eventType: "aether.subscription.created" }))
