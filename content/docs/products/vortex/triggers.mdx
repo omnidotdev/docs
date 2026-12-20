@@ -3,7 +3,7 @@ title: Triggers
 description: All trigger types for starting workflow execution
 ---
 
-A **trigger** is the entry point for a workflow run. Vortex supports 19 trigger types, all producing a consistent `triggerData` payload available to every subsequent step.
+A **trigger** is the entry point for a workflow run. Every trigger type below produces a consistent `triggerData` payload available to every subsequent step. Email triggers are not available yet.
 
 ## Webhook
 
@@ -326,7 +326,7 @@ A higher-level trigger that subscribes to structured events from any Omni produc
 ## Email
 
 <Callout type="warn">
-  Email triggers are not yet available: Vortex does not receive inbound email yet. This section describes how they will work once it does.
+  Email triggers are not available yet, since Vortex does not receive inbound email. This section describes how they will work once it does.
 </Callout>
 
 Fires when an inbound email reaches Vortex's inbound email webhook and is addressed to the trigger's address. Supports glob-pattern filters on sender address and subject line.
@@ -339,7 +339,7 @@ Fires when an inbound email reaches Vortex's inbound email webhook and is addres
     "config": {
       "address": "invoices@example.com",
       "filters": {
-        "from": "*@stripe.com",
+        "from": "*@example.com",
         "subject": "Invoice*"
       }
     }
@@ -349,7 +349,7 @@ Fires when an inbound email reaches Vortex's inbound email webhook and is addres
 
 - `config.address` is required. A trigger without an address never fires.
 - An address belongs to one workspace. If workflows in more than one workspace name the same address, mail to it starts no workflow in any of them, so pick an address only your workspace uses.
-- Matching ignores case and reads every recipient of the message, including `Name <user@host>` forms and comma-separated lists.
+- Matching ignores case and reads only the message's `to` field, not `cc` or `bcc`. Every address in `to` counts, including `Name <user@host>` forms and comma-separated lists.
 - A paused workflow keeps its address: mail to it starts nothing until the workflow is active again, and it is not passed to another workspace.
 - `config.filters.from` and `config.filters.subject` narrow which messages start the workflow, after the address has matched.
 
