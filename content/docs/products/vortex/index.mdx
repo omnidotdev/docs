@@ -126,9 +126,9 @@ The DSL is a JSON-based workflow definition format. Every workflow, whether buil
 }
 ```
 
-### TypeScript SDK
+### No SDK
 
-A TypeScript SDK with a fluent builder API is planned, but its package is not published, so it cannot be installed. The [TypeScript SDK](/grid/vortex/sdk) page describes the planned interface.
+There is no TypeScript SDK: its package was never published and its repository is archived. Write workflows as JSON and manage them through the [API](/grid/vortex/api). See [TypeScript SDK](/grid/vortex/sdk).
 
 ## Import / Export
 
@@ -143,8 +143,6 @@ UI canvas ──reactFlowToDsl()──► JSON DSL
 
 - Build a workflow visually, export as JSON, hand-edit, re-import
 - Drag a `.json` file directly onto the import dialog
-
-The editor can also export TypeScript builder code for the planned SDK. The SDK is not published, so that code cannot run yet. See [Visual Editor](/grid/vortex/editor#typescript).
 
 ## Architecture
 
@@ -268,7 +266,7 @@ Visit [vortex.omni.dev/pricing](https://vortex.omni.dev/pricing) for current pri
     JSON definition format, step types, and schema reference
   </Card>
   <Card title="TypeScript SDK" href="/grid/vortex/sdk">
-    Planned programmatic workflow builder, not yet published
+    Why there is no SDK, and how to work in JSON and the API
   </Card>
   <Card title="Visual Editor" href="/grid/vortex/editor">
     UI canvas, import/export, and drag-and-drop

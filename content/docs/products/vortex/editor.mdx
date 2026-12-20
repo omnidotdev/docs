@@ -46,29 +46,10 @@ The `dslToReactFlow()` conversion uses dagre (directed acyclic graph layout) to 
 
 ## Export
 
-Export workflows from the editor in two formats:
-
-### JSON
+Export a workflow from the editor as JSON:
 
 - **Copy to clipboard**, the raw DSL definition, 2-space indented
 - **Download as `.json`**, save to disk for version control, sharing, or re-import
-
-### TypeScript
-
-Generate builder code for the planned `@omnidotdev/vortex-sdk`. The SDK is not published, so it cannot be installed and the exported code cannot run yet. To move a workflow between tools today, export it as JSON.
-
-```typescript
-import { workflow, webhookTrigger } from "@omnidotdev/vortex-sdk";
-
-export default workflow
-  .name("My Workflow")
-  .trigger(webhookTrigger({ path: "/orders" }))
-  .step("action", "Validate Order")
-    .config({ integration: "validator", operation: "check", inputs: { id: "$.orderId" } })
-  .build();
-```
-
-The TypeScript export topologically sorts steps for logical ordering and generates proper builder calls for each step type.
 
 ## Round-tripping
 
@@ -90,5 +71,4 @@ UI canvas ──reactFlowToDsl()──► JSON DSL
 |---|---|---|
 | `reactFlowToDsl()` | `vortex-app` + `vortex-worker` | Canvas nodes/edges -> DSL |
 | `dslToReactFlow()` | `vortex-app` | DSL -> Canvas nodes/edges |
-| `dslToTypeScript()` | `vortex-app` | DSL -> SDK code string |
 
