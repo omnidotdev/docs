@@ -23,6 +23,8 @@ await herald.emails.send({
 
 Use `{{variable}}` placeholders in the subject and body and pass their values in `variables`; Herald substitutes them at send time.
 
+Add copies with `cc` and `bcc` (each an array of addresses). A message can have at most 50 recipients across `to`, `cc`, and `bcc`; more fails with `too_many_recipients` (HTTP 422 over REST, `TOO_MANY_RECIPIENTS` over GraphQL). Send to more people with a [batch](#send-a-batch) or a [broadcast](/products/herald/broadcasts). Every recipient counts as one email toward your [plan](/products/herald/billing), the [warm-up daily cap](/products/herald/deliverability#shared-sending-pool-and-safeguards), and the sending rate limit, so a message to one person with two Cc copies counts as three. A suppressed copy is dropped and doesn't count.
+
 <Callout type="info">
   Sending a one-off marketing email rather than a receipt or notification? Pass `marketing: true` so Herald adds a one-click unsubscribe and a CAN-SPAM footer. See [one-off marketing sends](/products/herald/marketing-email#one-off-marketing-sends).
 </Callout>
