@@ -93,7 +93,7 @@ Returns the current status of a workflow run including step-by-step progress, ou
 POST /api/v1/runs/:runId/cancel
 ```
 
-Attempts to cancel a running workflow. Steps currently executing may complete before cancellation takes effect.
+Attempts to cancel a running workflow. Steps currently executing may complete before cancellation takes effect. A run that is `waiting` on a [collect step](./step-types#collect) can be cancelled too, and it does not resume afterwards.
 
 ### Stream run events (SSE)
 
