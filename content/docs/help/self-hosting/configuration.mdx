@@ -1,9 +1,9 @@
 ---
 title: Configuration
-description: Authentication, URLs, and self-hosted mode configuration
+description: Authentication, URLs, client IP, and self-hosted mode configuration
 ---
 
-This page covers configuration patterns common across self-hosted Omni products: URL setup, authentication, OAuth providers, and self-hosted mode flags.
+This page covers configuration patterns common across self-hosted Omni products: URL setup, authentication, OAuth providers, client IP trust, and self-hosted mode flags.
 
 ## URL Configuration
 
@@ -61,6 +61,26 @@ OIDC_CLIENT_SECRET=your-client-secret
 ```
 
 The issuer URL should support OIDC discovery (`/.well-known/openid-configuration`).
+
+## Client IP Behind a Reverse Proxy
+
+Omni products key per-IP rate limits (sign-in, sign-up, forms) and session IPs on the client's address. Any client can send a header such as `CF-Connecting-IP`, `X-Real-IP` or `True-Client-IP`, so a self-hosted install believes one only when you name it in `TRUSTED_PROXY_HEADERS`. Otherwise the address comes from `X-Forwarded-For`, which Caddy (and most reverse proxies) replace with the address they saw.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `TRUSTED_PROXY_HEADERS` | none (`cf-connecting-ip` on Kubernetes) | Headers to read the client IP from first, comma-separated, or `none`. Name a header only when the proxy in front of the product always overwrites it |
+| `TRUSTED_PROXIES` | none | Apps and Gatekeeper: IPs or CIDR ranges of the proxies in front of the app, comma-separated, so a multi-hop `X-Forwarded-For` chain resolves |
+| `TRUSTED_PROXY_HOPS` | `1` | APIs that support it (see each product page): proxies that each append to `X-Forwarded-For`. The client IP is read that many entries from the right |
+
+Behind Cloudflare, set:
+
+```bash
+TRUSTED_PROXY_HEADERS=cf-connecting-ip
+```
+
+Make sure the origin is reachable only through Cloudflare, or a client that reaches it directly can still choose its own address. Without Cloudflare, leave `TRUSTED_PROXY_HEADERS` unset.
+
+On Kubernetes, an unset `TRUSTED_PROXY_HEADERS` trusts `cf-connecting-ip`, matching hosted Omni. If you run a product on your own Kubernetes cluster without Cloudflare in front, set `TRUSTED_PROXY_HEADERS=none`.
 
 ## Self-Hosted Mode Flags
 
