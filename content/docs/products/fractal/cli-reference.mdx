@@ -140,7 +140,7 @@ says what to use instead:
 | `rollback`, `destroy`, `restore`, `canary` | The service's page in the dashboard |
 | `db-connect` | Copy the connection string from the database's page in the dashboard |
 | `secrets-sync` | `fractal env list <service>` |
-| `tokens delete` | `fractal tokens revoke` (keeps an audit trail) |
+| `tokens delete` | `fractal tokens revoke` (revoking deletes the token) |
 | `port-forward` | No hosted equivalent; it needs direct cluster access |
 
 ## Authentication
@@ -452,7 +452,7 @@ fractal tokens delete <name>   # kube transport only; prefer revoke
 |------|-------------|
 | `--name <label>` | Label for the token (for example `github-actions-ci`) |
 | `--scope <project>` | Restrict the token to a project, by its name from `fractal projects list` (not its slug). Repeat for several projects. Omit (or pass `*`) for every project you can access |
-| `--expires-in-days <n>` | Lifetime in days. Omit for a non-expiring token |
+| `--expires-in-days <n>` | Lifetime in days, up to 365 on hosted workspaces. Omit for 90 days on hosted workspaces, or a token that never expires over the `kube` transport |
 
 `tokens create` prints the secret once; copy it then. `tokens revoke` revokes
 the newest active token with that label. On hosted workspaces, a token always
