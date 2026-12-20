@@ -45,6 +45,8 @@ A line under the field shows exactly what recipients see, such as `Acme <hello@s
 
 **To** takes one recipient, as a plain address or with a name (`Ada Lovelace <ada@example.com>`), and the address is checked before you can send. Select **Add Cc, Bcc, Reply-To** to add **Cc**, **Bcc**, and **Reply-To**.
 
+A message can have at most 50 recipients across To, Cc, and Bcc. More fails with `too_many_recipients` (HTTP 422 over REST, `TOO_MANY_RECIPIENTS` over GraphQL); send to more people with a batch or a [broadcast](/products/herald/broadcasts). Every recipient counts as one email toward your [plan](/products/herald/billing).
+
 ### Write the message
 
 The body is written in the same rich text editor as [broadcasts](/products/herald/broadcasts#write-a-broadcast): headings, bold and italic text, lists, links, and images. Images are uploaded to your workspace's media library, and every image needs alt text. An image hosted on another site can't be sent; replace it with an upload.
