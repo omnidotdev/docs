@@ -46,7 +46,7 @@ Example: `mf_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklm`
 |-------|------------|
 | `read` | Pull artifacts, list repositories and tags |
 | `write` | Push artifacts, create tags (includes `read`) |
-| `admin` | Delete artifacts, modify settings (includes `write`) |
+| `admin` | Delete namespaces, repositories and artifacts (includes `write`) |
 
 ### Scope Targets
 
@@ -115,7 +115,7 @@ API token scopes are enforced at both the OCI and GraphQL layers:
 - **GraphQL mutations**: Require `write` scope
 - **Destructive mutations** (delete namespace, repository, or artifact): Require `admin` scope
 
-Namespace and repository-scoped tokens are additionally restricted to their bound resources. A token scoped to namespace `myorg` cannot access artifacts in other namespaces, even with `admin` scope.
+Every token is also restricted to the resources it is bound to, on both the OCI API and GraphQL. A token scoped to namespace `myorg` cannot write to other namespaces or read their private repositories, artifacts and tags, even namespaces of the same workspace and even with `admin` scope. A repository-scoped token is limited the same way to its one repository, so it cannot create repositories either. Public repositories stay readable to any token, and no token can create a namespace.
 
 <Callout type="info">
 JWT-authenticated users bypass token scope enforcement and use organization-level role-based access control instead.
