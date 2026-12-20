@@ -9,7 +9,11 @@ description: Lattice gateway configuration reference
 server:
   listen: "0.0.0.0:4000"
   playground: true  # Enable GraphiQL at GET /
+  client_ip:
+    trusted_hops: 1  # Proxies in front of Lattice that append to X-Forwarded-For
 ```
+
+`client_ip.trusted_hops` tells the rate limiter which `X-Forwarded-For` entry is the client. Lattice counts back from the connection it receives: with `1`, the right-most entry is the client, and entries to its left are ignored because a client can write them. Set it to the number of reverse proxies in front of Lattice that append to the header. With `0`, the header is ignored and the connecting address is the client. If the header has fewer entries than `trusted_hops`, the left-most entry is used. If the header is missing or the chosen entry is not an IP address, the connecting address is used. Unset means `1`.
 
 ## Subgraphs
 
@@ -99,7 +103,7 @@ cache:
 
 ## Rate Limiting
 
-Request rate limiting via Valkey/Redis:
+Request rate limiting via Valkey/Redis. Each client gets its own limit, keyed on the address chosen by [`server.client_ip`](#server):
 
 ```yaml
 rate_limit:
