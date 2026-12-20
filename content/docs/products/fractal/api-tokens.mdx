@@ -18,7 +18,7 @@ one with:
 
 - **Name**: a label so you can recognize it later (for example
   `github-actions-ci`).
-- **Expiry**: no expiry, 30 days, 90 days, or 1 year.
+- **Expiry**: 30 days, 90 days (the default), or 1 year. Every token expires.
 
 Or create one from the CLI after `fractal login`:
 
@@ -28,8 +28,7 @@ fractal tokens create --name github-actions-ci --expires-in-days 90
 
 You can have up to 50 tokens at a time, counted across all your workspaces,
 expired ones included. Revoke one you no longer use to make room. Expired
-tokens are removed a week after they expire. Tokens revoked because you left a
-workspace don't count.
+tokens are removed a week after they expire.
 
 The token's secret is shown **once**, at creation. Copy it then and store it
 somewhere safe (your CI provider's secret store, a password manager). It is
@@ -134,7 +133,7 @@ A token is checked against your current place in the workspace every time it
 is used, not only when it was created:
 
 - **You leave the workspace or are removed from it**: every token you made for
-  it stops working, and it shows as revoked for a week before it is removed.
+  it stops working and is deleted at once, freeing its place in your 50.
   Adding you back later does not bring those tokens back, so create new ones.
 - **You stop being an owner or admin**: your tokens lose the actions only
   owners and admins can take, such as deleting a project or revoking another
