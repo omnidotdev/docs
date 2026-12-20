@@ -81,25 +81,7 @@ Paste or import a JSON definition into the editor's import dialog:
 
 ### TypeScript SDK
 
-Install the SDK and define workflows programmatically:
-
-```bash
-bun add @omnidotdev/vortex-sdk
-```
-
-```typescript
-import { workflow, webhookTrigger } from "@omnidotdev/vortex-sdk";
-
-export default workflow
-  .name("Order Processor")
-  .trigger(webhookTrigger({ path: "/orders" }))
-  .step("action", "Validate Order")
-    .config({ integration: "validator", operation: "check", inputs: { id: "$.orderId" } })
-  .end()
-  .step("action", "Charge Payment")
-    .config({ integration: "stripe", operation: "charge", inputs: { amount: "$.total" } })
-  .build();
-```
+A TypeScript SDK is planned, but its package is not published, so it cannot be installed. Use the visual editor or JSON for now. The [TypeScript SDK](/grid/vortex/sdk) page describes the planned interface.
 
 ## 3. Trigger a run
 
@@ -143,7 +125,7 @@ The dashboard shows real-time workflow run status, step-by-step execution traces
     JSON definition format and step type reference
   </Card>
   <Card title="TypeScript SDK" href="/grid/vortex/sdk">
-    Programmatic workflow builder with fluent API
+    Planned programmatic workflow builder, not yet published
   </Card>
   <Card title="Configuration" href="/grid/vortex/configuration">
     Environment variables and service configuration
