@@ -1,0 +1,109 @@
+---
+title: Partner Products
+description: Show the products a brand picked for you as its partner, with Etsy links that carry your code
+---
+
+<Callout type="info">**Beta.** Partner products is new, so details can still change. Tell us what you find at [support@omni.dev](mailto:support@omni.dev).</Callout>
+
+When a brand runs a partner program in [Mantle Partners](/products/mantle/partners),
+it can pick products for you to feature. A **Partner products** section on your
+Keystone site shows those picks, always in step with the brand's catalog: a
+product the brand reprices or stops selling changes on your site within a few
+minutes. Each product links to its Etsy listing with your code, so buyers get
+your discount and the sale is credited to you.
+
+Partner products is for products you promote for a brand. To sell your own
+products, use the [Store](/products/keystone/store).
+
+## Get your site key
+
+The brand creates a **site key** for you in Mantle and sends it to you
+privately. It starts with `mk_`. The key reads only the products the brand
+picked for you, and nothing else in the brand's workspace.
+
+Treat the key like a password: don't post it or put it in your site's code.
+Keystone keeps it sealed and never shows it again once it is saved.
+
+## Add the key to your site
+
+1. Open your site in the builder, then **Site settings** > **Partner products**.
+2. Paste the whole key under **Site key**.
+3. Select **Save key**. Keystone checks the key with Mantle before saving it.
+
+Once saved, the panel shows how many products the brand picked and which
+**Collections** and **Categories** they come in, for example a Zodiac
+collection and a Desk decor category.
+
+Adding, replacing, or removing the key takes an owner or admin of the site's
+workspace with a verified email address. Other members of the workspace see
+whether the site has a key and how the last check went.
+
+### Replace or remove the key
+
+- To replace the key, for example when the brand sends a new one, paste it
+  under **Replace site key** and select **Replace key**.
+- To remove it, select **Remove key** and confirm. Your Partner products
+  sections hide until a key is added again. Keep the key the brand sent you if
+  you may need it again, since Keystone can't show it.
+
+## Add your picks to a page
+
+Ask in chat, for example:
+
+- "Add a section with my partner products"
+- "Add a Zodiac section and a Desk decor section with my partner products"
+- "Show only my Zodiac keychains, 6 at most"
+
+A section can show all your picks, one **collection**, or one **category**,
+using the names listed in **Site settings** > **Partner products** (in any
+letter case). A collection can span several categories: a Zodiac collection can
+hold both keychains and wall art.
+
+Partner products sections work like any other section. Ask chat to move one to
+another page, retitle it, restyle it, or split it into one section per
+collection or category. Changes like these keep the section connected to your
+picks.
+
+## What visitors see
+
+Each product shows its photo, name, price (written for your site's language,
+with "From" when its versions are priced differently), and a **Shop on Etsy** link
+that opens in a new tab. The link carries your code, for example
+`?coupon=AUDREY`.
+
+The line "I earn from purchases with my code" always shows with your picks, so
+visitors know you earn from these links. It can't be removed.
+
+A section with nothing to show hides itself, heading and all. That happens when:
+
+- the site has no key yet, or the key was removed
+- the brand revoked the key
+- the partnership is paused or has ended, or the brand's program is off
+- your code isn't live on Etsy yet
+- a collection or category the section names has no products
+
+When the brand turns your partnership back on or picks more products, the
+section shows again on its own.
+
+## Status messages
+
+The status line in **Site settings** > **Partner products** says how the last
+check of your picks went.
+
+| Status | What it means | What to do |
+|--------|---------------|------------|
+| **No site key yet.** | The site has no key | Ask the brand for a site key and add it |
+| **Connected. Showing 39 products.** | Your picks are showing | Nothing |
+| **Connected. The brand hasn't picked any products yet.** | The key works, and the brand picked nothing for you yet | Ask the brand to pick products for you |
+| **Connected, but the partnership is paused or has ended, so the block is hidden.** | Mantle has nothing live for you: the partnership is paused or ended, the program is off, or your code isn't live yet | Check with the brand |
+| **This key is no longer accepted. Ask the brand for a new one.** | The brand revoked the key | Ask the brand for a new key and replace it |
+| **Connected. The picks couldn't be read on the last check, so the last 39 products keep showing.** | Mantle couldn't be reached on the last check, so the products from the last good check keep showing | Nothing; Keystone tries again shortly |
+
+When saving a key:
+
+| Message | What it means | What to do |
+|---------|---------------|------------|
+| **That doesn't look like a site key. Paste the whole key, starting with mk_.** | What was pasted isn't shaped like a site key | Copy the whole key from the brand's message and paste it again |
+| **Mantle didn't accept that key. Check you pasted the whole site key, or ask the brand for a new one.** | Mantle refused the key, so it wasn't saved | Paste it again, or ask the brand for a new key |
+| **Partner products can't be set up just now. Try again later.** | Keys can't be saved at the moment | Try again later |
+| **Too many tries. Wait a few minutes and try again.** | Several keys were tried in a short time | Wait a few minutes |
