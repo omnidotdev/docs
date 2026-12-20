@@ -414,7 +414,7 @@ Pause the run until matching cross-service events arrive, then continue with the
 - `events` lists the expected events. Each has a `name` and glob patterns for the event's source and type.
 - `correlationKey` is a field in each event's `data`. An event counts only when that field matches the run's value and the event comes from the run's workspace. The run's value is read from `trigger.data.<correlationKey>`, or, when the trigger data has no such field, from the template `{{<correlationKey>}}` (for example a variable set earlier in the run). With neither, the step fails.
 - `mode` is `all` (every event), `any` (the first one), or `n_of_m` (at least `minRequired` of them).
-- `timeout` is how long to wait, `5m` by default. It is a number with a unit: `ms`, `s`, `m`, or `h` (such as `500ms`, `30s`, `5m`, or `2h`). A number with no unit is milliseconds. Any other unit, such as `1d`, is refused when the workflow is saved.
+- `timeout` is how long to wait, `5m` by default. It is a number with a unit: `ms`, `s`, `m`, or `h` (such as `500ms`, `30s`, `5m`, or `2h`). A number with no unit is milliseconds. Any other unit, such as `1d`, is refused when the workflow is saved. A workflow saved earlier with such a unit now fails at that step when it runs, so change the timeout to `ms`, `s`, `m`, or `h` (`1d` is `24h`).
 
 Only events that arrive after the run reaches the collect step count. An event sent before then is not held for the step.
 
