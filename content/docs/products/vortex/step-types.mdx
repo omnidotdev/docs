@@ -236,7 +236,13 @@ Execute SQL through an MCP database server. `operation` is `query`, `insert`, `u
 
 ### `email`
 
-Send an email through Herald (or another configured provider). Supports `to`/`cc`/`bcc` (single or array), a `replyTo` address, HTML or text body, and attachments.
+Send an email through [Herald](/products/herald). Supports `to`/`cc`/`bcc` (single or array), a `from` address, a `fallbackFrom` address, a `replyTo` address, and an HTML or text body.
+
+The email is sent as your workspace, from one of your workspace's own [verified sending domains](/products/herald/domains) in Herald. Your workspace needs at least one: without a verified sending domain, the step fails with an error saying so. Set `from` to an address on a verified domain, or leave it out to send from the workspace's default from address. If the step has no `from` and the workspace has no default from address, the step fails and asks you to set one. A `from` on any other domain, including Omni's own sending domains, is refused.
+
+Set `fallbackFrom` to give the step a second sender. When Herald refuses `from` because its domain is not verified for your workspace, or because the address is malformed, the step retries once from `fallbackFrom`. It does not retry when `fallbackFrom` is empty or matches `from`, and every other failure fails the step without a retry: no verified sending domain at all, a `from` on one of Omni's own domains, a suppressed recipient, or a plan limit. Point `fallbackFrom` at an address on a domain you know is verified, such as the workspace's default from address, so a domain that is still being verified never costs the recipient the email. Like `from`, it accepts `{{ }}` values.
+
+Herald applies your workspace's plan limits, rate limits, content checks, and [suppressions](/products/herald/suppressions) to every message, the same as any email your workspace sends. Each address in `to` gets its own message, and the `cc` and `bcc` copies go on the first one, within Herald's [limit on recipients per message](/products/herald/transactional-email#recipients). A step with an empty `to` fails. Attachments are not supported: a step that sets `attachments` fails rather than send the email without them.
 
 With `"contentType": "html"`, every `{{ }}` value inserted into the body is HTML-escaped, so event data such as a store or product name shows as text and cannot add markup or links. When the body is complete HTML that an earlier step built and escaped itself, set `"trustedHtml": true` to send it as written. Only use it for HTML your workflow builds, never for raw event data. The subject is always sent on one line, and an address containing a line break is refused.
 
