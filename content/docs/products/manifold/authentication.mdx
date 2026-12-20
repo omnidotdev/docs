@@ -46,7 +46,7 @@ Example: `mf_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklm`
 |-------|------------|
 | `read` | Pull artifacts, list repositories and tags |
 | `write` | Push artifacts, create tags (includes `read`) |
-| `admin` | Delete namespaces, repositories and artifacts (includes `write`) |
+| `admin` | Delete namespaces, repositories and artifacts through GraphQL (includes `write`) |
 
 ### Scope Targets
 
@@ -110,10 +110,10 @@ echo "mf_..." | docker login api.manifold.omni.dev --username token --password-s
 
 API token scopes are enforced at both the OCI and GraphQL layers:
 
-- **OCI API**: Token scope is checked against the operation type (pull requires `read`, push requires `write`)
+- **OCI API**: Token scope is checked against the operation type (pull requires `read`; push and delete require `write`)
 - **GraphQL queries**: Require `read` scope
 - **GraphQL mutations**: Require `write` scope
-- **Destructive mutations** (delete namespace, repository, or artifact): Require `admin` scope
+- **Destructive GraphQL mutations** (delete namespace, repository, or artifact): Require `admin` scope
 
 Every token is also restricted to the resources it is bound to, on both the OCI API and GraphQL. A token scoped to namespace `myorg` cannot write to other namespaces or read their private repositories, artifacts and tags, even namespaces of the same workspace and even with `admin` scope. A repository-scoped token is limited the same way to its one repository, so it cannot create repositories either. Public repositories stay readable to any token, and no token can create a namespace.
 
