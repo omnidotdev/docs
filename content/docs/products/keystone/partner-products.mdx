@@ -35,15 +35,17 @@ Once saved, the panel shows how many products the brand picked and which
 collection and a Desk decor category.
 
 Adding, replacing, or removing the key takes an owner or admin of the site's
-workspace with a verified email address. Other members of the workspace see
-whether the site has a key and how the last check went.
+workspace with a verified email address. An owner or admin who hasn't verified
+their email address is asked to verify it first. Other members of the
+workspace see whether the site has a key and how the last check went.
 
 ### Replace or remove the key
 
 - To replace the key, for example when the brand sends a new one, paste it
   under **Replace site key** and select **Replace key**.
 - To remove it, select **Remove key** and confirm. Your Partner products
-  sections hide until a key is added again. Keep the key the brand sent you if
+  sections hide until a key is added again. Removing a key works even when
+  new keys can't be added at the moment. Keep the key the brand sent you if
   you may need it again, since Keystone can't show it.
 
 ## Add your picks to a page
@@ -72,9 +74,14 @@ that opens in a new tab. The link carries your code, for example
 `?coupon=AUDREY`.
 
 The line "I earn from purchases with my code" always shows with your picks, so
-visitors know you earn from these links. It can't be removed.
+visitors know you earn from these links. It can't be removed, hidden, or made
+unreadable: chat won't do it, and the site's styles can't hide it. It takes
+the color of the text around it.
 
-A section with nothing to show hides itself, heading and all. That happens when:
+A section stays hidden, heading and all, until its picks have loaded. A
+section with nothing to show stays hidden. When a section holds more than one
+Partner products block, it shows while any of them has products, and an empty
+block in it hides on its own. A section with nothing to show hides when:
 
 - the site has no key yet, or the key was removed
 - the brand revoked the key
@@ -97,7 +104,8 @@ check of your picks went.
 | **Connected. The brand hasn't picked any products yet.** | The key works, and the brand picked nothing for you yet | Ask the brand to pick products for you |
 | **Connected, but the partnership is paused or has ended, so the block is hidden.** | Mantle has nothing live for you: the partnership is paused or ended, the program is off, or your code isn't live yet | Check with the brand |
 | **This key is no longer accepted. Ask the brand for a new one.** | The brand revoked the key | Ask the brand for a new key and replace it |
-| **Connected. The picks couldn't be read on the last check, so the last 39 products keep showing.** | Mantle couldn't be reached on the last check, so the products from the last good check keep showing | Nothing; Keystone tries again shortly |
+| **Connected. The picks couldn't be read on the last check, so the last 39 products keep showing for up to a day. Keystone tries again shortly.** | Mantle couldn't be reached on the last check, so the products from the last good check keep showing, for up to a day after that check | Nothing; Keystone tries again shortly |
+| **Connected. The picks couldn't be read on the last check, so the block is hidden for now. Keystone tries again shortly.** | Mantle couldn't be reached, and there are no recent products to show in the meantime | Nothing; the section shows again once a check succeeds |
 
 When saving a key:
 
