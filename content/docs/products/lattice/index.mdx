@@ -101,6 +101,8 @@ docker run -p 4000:4000 \
   manifold.omni.dev/omnidotdev/lattice
 ```
 
+If Lattice is exposed directly with no proxy, set `trusted_hops: 0`, or clients can choose their own rate-limit key. See [Configuration](/products/lattice/configuration#server).
+
 ## Key Features
 
 - **GraphQL Federation v2**: Query planning and execution across subgraphs
