@@ -88,9 +88,12 @@ part of your site.
 Attached images are checked automatically for harmful content before they are
 sent. Non-explicit nudity, such as a classical painting or a statue, is
 allowed, and an image with nudity may be reviewed afterwards; explicit sexual
-content is not. If an image can't be used,
-Keystone says so, nothing is sent, and no credits are charged; remove the image
-and send again.
+content is not. If an image doesn't pass Omni's content check, Keystone says so
+above the message box until you dismiss it, nothing is sent, and no credits are
+charged; remove the image and send again. If the check can't run just then,
+Keystone says so instead: select **Try again** in a moment, or send without the
+images. If you think a refusal is a mistake, write to
+[support@omni.dev](mailto:support@omni.dev).
 
 Everything you attach is sent to the AI model with that message. The chat
 shows how many images and files were attached, with a thumbnail of each image
@@ -265,8 +268,19 @@ a preview link.
 
 Keystone gives the site a title, a one-sentence description, and a content
 language on the first turn. They appear in browser tabs, search results, and
-link previews on social media. To change them, ask, for example "Set the site
-title to Ember & Bean" or "Give the About page its own description".
+link previews on social media. To change them yourself, open
+**Site settings** > [**Search and sharing**](/products/keystone/publishing#search-and-sharing).
+You can also ask in chat, for example "Set the site title to Ember & Bean",
+"Give the About page its own description", or "Use my portrait as the share
+image".
+
+When the description repeats a line of the home page word for word, such as its
+tagline, it usually follows that line. Change the line in chat, with
+[Point and edit](/products/keystone/point-and-edit), or with
+[your own coding agent over MCP](/products/keystone/mcp), and the description
+changes with it; the chat notes its new text. A description you write yourself
+in **Search and sharing** never follows the tagline, and the chat is asked to
+keep it as you wrote it unless you ask for a change.
 
 To rename the site in Keystone itself (its name under **Your sites** and in the
 builder header), select its name in the builder header, then **Rename site**

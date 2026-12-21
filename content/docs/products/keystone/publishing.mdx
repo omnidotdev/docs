@@ -45,6 +45,7 @@ takes you back to the chat. Its sections are:
 | Section | What it holds |
 |---|---|
 | **Publishing** | Where the site is live and its status, its connected apps, **Take offline**, its [icon and link previews](#icon-and-link-previews), the preview link, and GitHub sync |
+| **Search and sharing** | The site's [title, description, and share image](#search-and-sharing), and each page's own title and description |
 | **Domain** | The site's [custom domain](#custom-domains) (asks you to publish first if the site isn't live) |
 | **Newsletter** | The blog's [newsletter](/products/keystone/blog#newsletter), its sender details, and sending from your own domain |
 | **Subscribers** | The people who signed up for the newsletter |
@@ -221,12 +222,59 @@ logo mark in its header. You don't need to upload anything.
 
 The previews follow every change: rename a page or retitle a post, and the next
 publish draws a new image. To see what the next publish draws, open **Site
-settings** > **Publishing**.
+settings** > **Publishing**, which also shows the title and description a
+shared link to the home page carries. To show one of your own images instead
+of the drawn card, or to change the title and description, use
+[Search and sharing](#search-and-sharing).
 
 The logo mark is the small drawing beside the site's name in the header's home
 link. If the header has none, select **Add a logo mark** in the Publishing
 settings, or the suggestion under the chat, and Keystone draws one in the
 site's style. A logo image doesn't become the icon, only a drawn mark does.
+
+## Search and sharing
+
+Every page carries a title and a description in its code, which search results
+and shared links show, with a preview image. Keystone writes them on the first
+turn, and you can set them yourself in **Site settings** > **Search and
+sharing** (or select **Edit title, description, and share image** under the
+link previews in **Publishing**):
+
+- **Title**: shown in browser tabs, search results, and shared links. About 60
+  characters show in full in search results. Leave it empty to use the site's
+  name
+- **Description**: a sentence or two shown under the title. About 155
+  characters show in full. Pages without their own description use it too
+- **Share image**: by default each publish draws a card for every page (see
+  [Icon and link previews](#icon-and-link-previews)). Select **Choose an
+  image** to show one of your site's images instead, or upload one or add one
+  from a link. A wide image, 1200 by 630 pixels, shows without cropping. It
+  shows for every page except the blog's: blog posts keep their cover or their
+  own card. **Use the drawn card** goes back to the drawn card, and **Undo**
+  brings your image back before you save (after saving, restore it from the
+  version history)
+- **Other pages**: open a page to give it its own title (shown before the
+  site's, such as **About | Ember & Bean**) and description
+
+The counters beside each field show its length against what search results
+show, and the previews below show the page as a search result and as a shared
+link while you type. Pick another page in the **Page** list beside the previews
+to see it. The drawn card shows your new words once you save.
+
+Each field is kept on one line, so line breaks become spaces. Select **Save**
+to keep your changes in the site's draft, like any other edit: they are kept in
+the [version history](/products/keystone/building#version-history-and-undo)
+with a note in the chat, and they go live the next time you publish. If the
+site is live, the panel offers **Republish**.
+
+If a detail changes elsewhere while you edit it, for example in the chat or in
+another tab, the panel keeps what you typed, shows the other value, and offers
+**Use that instead**. Details you didn't touch take the new value on their own.
+
+You can also set these details in chat: ask for a new title or description, or
+name one of your site's images as the share image. A description you set in
+**Search and sharing** no longer follows the home page's tagline, and the chat
+is asked to keep it as you wrote it unless you ask for a change.
 
 ## Scripts on hosted sites
 
