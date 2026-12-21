@@ -33,7 +33,7 @@ Schema introspection is turned off in production. Common operations:
 - `customDomainSettings(profileId)`, `addCustomDomain(profileId, hostname)`, `checkCustomDomain(profileId)`, `removeCustomDomain(profileId)`: a page's custom domain, its DNS records and status, a DNS check on demand, and removal. Owner only; adding one needs a plan that includes a custom domain, and checks are limited to one every 10 seconds per domain and 20 every 10 minutes per account
 - `previewLinkImport(url: String!)`: reads another link page at a public `https://` address and returns the links on it as `{ links: [{ title, url, platform }] }`, where `platform` names the socials-row icon for a social profile (or is null). Saves nothing. Signed-in users only, 10 per account every 10 minutes
 
-Every write checks your access to the workspace and your plan's limits. Writes that set a page's name or bio, or a block's text, are also checked for content that is not allowed; a refused write fails with the error code `CONTENT_REFUSED` in `extensions.code`, the field in `extensions.field`, and a message naming it.
+Every write checks your access to the workspace and your plan's limits. Writes that set a page's name or bio, or a block's text, are also checked for content that is not allowed; a refused write fails with the error code `CONTENT_REFUSED` in `extensions.code`, the field in `extensions.field`, and the message "This text didn't pass Omni's content check. Try different wording. If you think this is a mistake, contact support@omni.dev."
 
 ## REST routes
 
@@ -43,7 +43,7 @@ Every write checks your access to the workspace and your plan's limits. Writes t
 | `GET` | `/q/:shortCode` | none | Redirects a QR code to its destination and counts the scan |
 | `GET` | `/api/short-links/resolve/:handle/:slug` | none | Returns a short link's destination as `{ url }` and counts the click |
 | `GET` | `/api/sitemap/pages?page=` | none | Lists the pages that allow search engines, as `{ pages: [{ handle, updatedAt }], pageCount }`, 45,000 per page. Feeds `blink.omni.dev/sitemap.xml` |
-| `POST` | `/api/uploads` | bearer | Uploads an avatar or block image (multipart field `file`, JPEG, PNG, WebP, GIF, HEIC, or AVIF, up to 5 MB). The image is re-encoded to WebP with location and camera metadata removed, and `{ url }` is returned |
+| `POST` | `/api/uploads` | bearer | Uploads an avatar or block image (multipart field `file`, JPEG, PNG, WebP, GIF, HEIC, or AVIF, up to 5 MB). The image is re-encoded to WebP with location and camera metadata removed, and `{ url }` is returned. An image that doesn't pass Omni's content check is not stored and answers `422` with `{ code: "content_refused", error }` |
 | `POST` | `/api/tree-node/:id/click`, `/api/profile/:username/view` | none | Click and view counts |
 | `GET` | `/api/profile/by-username/:username/branding` | none | Whether a page shows the Blink footer |
 | `GET` | `/api/custom-domains/host/:hostname`, `/api/custom-domains/handle/:handle` | none | The page a connected custom domain shows (`{ handle }`), or the domain a page shows at (`{ hostname }`). Cacheable for 60 seconds |
