@@ -1,0 +1,79 @@
+---
+title: Custom Domains
+description: Show your Blink page at a domain you own, like links.yourname.com.
+---
+
+Your Blink page can open at a domain you own, such as `yourname.com` or `links.yourname.com`, over HTTPS. Your page stays at `blink.omni.dev/@<handle>` too, and link previews and search engines use your domain as its address.
+
+Custom domains come with Pro: Pro includes one custom domain per workspace, and Team up to 5, one per page.
+
+## Before you start
+
+- A domain you own, and access to its DNS settings at your registrar or DNS provider
+- A workspace on Pro or Team
+- One domain per page. To use both `yourname.com` and `www.yourname.com`, pick one for Blink
+
+## Connect your domain
+
+1. Open **Settings** in the dashboard and find **Custom domain**.
+2. Enter your domain, for example `links.yourname.com`, and click **Connect**.
+3. Blink lists the DNS records to add, with a copy button beside each name and value.
+
+## Add the DNS records
+
+Add two records where you manage your domain's DNS. Use the exact values **Settings** shows.
+
+| Type | Name | Value | What it does |
+|------|------|-------|--------------|
+| TXT | `_blink-challenge.<your domain>` | `blink-domain-verification=` and a code unique to your domain | Proves you control the domain |
+| CNAME, for a subdomain like `links.yourname.com` | `<your domain>` | `domains.blink.omni.dev` | Sends visitors to Blink |
+| A, for a root domain like `yourname.com` | `<your domain>` | Blink's address, shown in **Settings** | Sends visitors to Blink |
+
+A few things that trip people up:
+
+- **Names:** many DNS providers add your domain to the name for you. If yours does, enter only the part before it, such as `_blink-challenge.links` or `links`
+- **Other records:** remove any other A, AAAA, or CNAME records on the same name. An old AAAA record, common on parked domains, stops the secure connection from being set up
+- **CAA records:** if your domain has CAA records, one of them must allow `letsencrypt.org`, which issues the certificate
+- **Cloudflare DNS:** set the records to DNS only (the grey cloud), not proxied
+- **No CNAME for a subdomain?** Use an A record to Blink's address instead. For a root domain, an ALIAS, ANAME, or flattened CNAME to `domains.blink.omni.dev` works too
+
+## Check DNS
+
+New records can take a few minutes to show up, sometimes longer. Click **Check DNS** to look them up right away; **Settings** marks each record found or not found yet and says what is missing. You can close the tab: Blink keeps checking a new domain on its own for two weeks.
+
+| Status | What it means | Does your domain show your page? |
+|--------|---------------|----------------------------------|
+| Waiting for DNS | The records are not all in place yet | No |
+| Live | Your page is at your domain | Yes |
+| Records missing | Blink's daily check stopped finding the records | Yes, while you fix them |
+| Plan ended | Your plan no longer includes a custom domain | Yes, for 14 days |
+| Paused | The 14 days have passed | No, until your plan includes a custom domain again |
+
+The very first visit to a newly live domain can take a few seconds while Blink sets up its certificate. Visits after that are instant.
+
+## What your domain serves
+
+- **Your page** at `https://yourdomain.com`
+- **Your short links** at `https://yourdomain.com/<name>`, as well as their usual address
+
+Sign-in, the dashboard, and everything else stay on `blink.omni.dev`. Any other address on your domain shows a plain not found page.
+
+Certificates come from Let's Encrypt and renew automatically. Like every public certificate, yours is listed in public Certificate Transparency logs, which show your domain name.
+
+## If your plan changes
+
+When your workspace leaves Pro or Team, your domain keeps showing your page for 14 days, and **Settings** shows the date it stops. After that it is paused: your domain and its records are kept, and your page shows there again as soon as your workspace is back on Pro or Team. A domain whose records first check out while your workspace is not on Pro or Team starts out paused.
+
+## If the records go missing
+
+Blink looks your records up once a day. If it stops finding them, your page keeps showing at your domain while you fix them. After seven failed checks in a row over at least six days, Blink lets the domain go, so a domain you sold or let lapse cannot keep pointing at your page. To use it again, check DNS once the records are back.
+
+## Remove a domain
+
+In **Settings**, click **Remove** next to your domain and confirm. Your page stops showing there within a minute. Then delete the DNS records at your provider. To connect the domain again later, add it and verify it with the new TXT value **Settings** shows.
+
+## Troubleshooting
+
+- **"That domain is already connected to another Blink page."** Someone else's page holds the domain. If you own it, change its DNS records to the ones **Settings** shows you. The other page lets go of it after a week of failed checks
+- **"That domain can't be used with Blink."** Omni's own domains and private names such as `.local` or `.test` cannot be connected
+- **Still waiting after an hour:** check the records with a DNS lookup tool, look for leftover A or AAAA records, and make sure Cloudflare records are DNS only

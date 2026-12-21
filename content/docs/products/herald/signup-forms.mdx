@@ -34,6 +34,10 @@ The form works without JavaScript. After a successful sign-up the visitor is sen
 
 The hidden `website` field is a honeypot. People never fill it in, automated sign-up bots usually do, and a submission with it filled in is accepted silently without adding anyone.
 
+## Forms set up by other Omni products
+
+Some Omni products set up a sign-up form for you. Adding an **Email signup** block to a [Blink](/products/blink) page creates a **Blink signups** audience in your workspace with a **Blink page** key, and visitors who subscribe on your page land in that audience. Confirmation, unsubscribes, and suppressions work as for any other form, and you email the audience from Herald.
+
 ## Email confirmation (double opt-in)
 
 With **Require email confirmation** on (the default), a new subscriber is added as **Awaiting confirmation** and receives an email with a confirmation link. The link opens a page with a **Confirm subscription** button, and they are subscribed only after they select it. That proves they own the inbox, keeps typos and fake addresses off your list, and means an email scanner or link preview that opens the link can't subscribe anyone. Links expire after 7 days.
@@ -57,7 +61,7 @@ An address that unsubscribed from the audience, or that is on your [suppression 
 
 - **Rotate** replaces the key with a new value. The old value stops working immediately, so update every form that uses it.
 - **Disable** stops a key from accepting sign-ups without deleting it; **Enable** turns it back on.
-- **Delete** removes the key permanently. Existing contacts stay in the audience. A key another Omni product set up for you, such as the sign-up form on your Keystone sites, can't be deleted, since that product relies on it to keep unsubscribes and removals in sync. Disable it to stop new sign-ups.
+- **Delete** removes the key permanently. Existing contacts stay in the audience. A key another Omni product set up for you, such as the sign-up form on your Keystone sites or your Blink page, can't be deleted, since that product relies on it to keep unsubscribes and removals in sync. Disable it to stop new sign-ups.
 
 Rotate a key if it ends up on a site you no longer control. Keys are managed by workspace owners and admins (or a full-access API key).
 
