@@ -161,9 +161,9 @@ Vortex is the event backbone for the entire Omni platform. Every product publish
 |---|---|---|
 | `synapse.*` | Synapse (AI router) | `synapse.provider.error`, `synapse.usage.threshold` |
 | `beacon.*` | Beacon (voice/messaging) | `beacon.conversation.started`, `beacon.conversation.ended`, `beacon.tool.executed` |
-| `gatekeeper.*` | HIDRA (identity) | `gatekeeper.user.created`, `gatekeeper.member.role_changed` |
+| `gatekeeper.*` | HIDRA (identity) | `gatekeeper.user.created`, `gatekeeper.user.referred`, `gatekeeper.member.role_changed` |
 | `warden.*` | Warden (authZ) | `warden.policy.created`, `warden.role.updated` |
-| `aether.*` | Aether (billing) | `aether.subscription.created`, `aether.entitlement.deleted` |
+| `aether.*` | Aether (billing) | `aether.subscription.created`, `aether.entitlement.deleted`, `aether.invoice.paid`, `aether.invoice.refunded` |
 | `vortex.*` | Vortex (workflows) | `vortex.workflow.started`, `vortex.workflow.completed` |
 
 Any workflow can subscribe to any of these event types via routing rules. Omni product teams can trigger cross-product automation without any direct service coupling.
