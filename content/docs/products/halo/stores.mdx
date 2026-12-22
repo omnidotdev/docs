@@ -67,21 +67,28 @@ A storefront you build yourself talks to the Halo API with `X-Storefront-Domain`
 
 ### Newsletter signups
 
-Sign shoppers up for your store's newsletter with the `signUpForNewsletter` mutation:
+Your store's newsletter list is your workspace's **Halo store signups** audience in [Herald](/products/herald), Omni's email service. Herald emails each new subscriber a link to confirm, and keeps unsubscribes, suppressions, and consent records. Manage the list and send newsletters from Herald. Every store in a workspace collects into the same audience.
+
+Read your store's sign-up form with the `newsletterSignupForm` query:
 
 ```graphql
-mutation {
-  signUpForNewsletter(input: { email: "shopper@example.com", source: "footer" }) {
-    subscribed
+query {
+  newsletterSignupForm {
+    signupKey
+    signupUrl
   }
 }
 ```
 
-The answer is `{ "subscribed": true }` whether the email is new or already on your list, so show your usual thank-you message either way. Emails are matched without regard to case, and an email that unsubscribed stays unsubscribed. An address that isn't a valid email gets a `BAD_USER_INPUT` error, and too many signups from one visitor in a short time get `RATE_LIMITED`.
+Post the form from the shopper's browser to `signupUrl`, with the shopper's `email`, `key` set to `signupKey`, and an empty hidden `website` field (a honeypot: people never fill it in, sign-up bots usually do). Use `method="post"` so a page that hasn't loaded its scripts still posts the form, and Herald shows its own confirmation page. Sent with `accept: application/json`, the answer is `{ "ok": true, "status": "pending" }` whether the email is new or already on your list, so ask shoppers to check their email either way. An invalid address answers `{ "ok": false, "error": "invalid_email" }`, and too many tries `rate_limited`. The key can only add addresses to your list, so it is safe to put in the page.
+
+`newsletterSignupForm` is null while your store isn't taking sign-ups (for example, when the form is turned off in Herald). Show no form then.
+
+The **Subscribers** page in **Marketing** lists only the people who signed up before sign-ups moved to Herald. They never confirmed by email, so they are not in your Herald audience. You can still export or remove them there.
 
 ### Storefront key
 
-Halo limits how many requests, checkouts, and newsletter signups each visitor makes. A storefront that calls Halo from its own server, rather than from the shopper's browser, reaches Halo as one visitor, so all of its shoppers share those limits. A storefront key lets the server name each shopper, so each counts on their own.
+Halo limits how many requests and checkouts each visitor makes. A storefront that calls Halo from its own server, rather than from the shopper's browser, reaches Halo as one visitor, so all of its shoppers share those limits. A storefront key lets the server name each shopper, so each counts on their own.
 
 1. In **Settings → Store**, under **Storefront key**, select **Create storefront key**. Only workspace owners and admins can create or replace the key.
 2. Copy the key. It is shown once: Halo keeps only a hash of it, and afterwards shows only its last four characters.
