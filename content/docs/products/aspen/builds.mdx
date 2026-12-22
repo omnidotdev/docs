@@ -1,0 +1,36 @@
+---
+title: Builds
+description: Turn a project into a web game you can download and host anywhere
+---
+
+{/* catalog-snapshot: aspen priority_builds (omni-api planConfigs.ts) */}
+
+A build packages a project as a standalone web game: a zip with the play
+runtime and your scene, ready to upload to any static web host. Builds are
+available on every plan.
+
+## Build a project
+
+1. Open [aspen.omni.dev](https://aspen.omni.dev) and find the project
+2. Select the build button (the package icon) on the project card
+3. Select **Build web game**
+
+The build list shows each build's status while it waits and runs. When a build
+is ready, select **Download** to save the zip.
+
+A project can have up to 3 builds waiting or running at once. Downloads stay
+available for 7 days, then the build is removed. Build again any time to get a
+fresh copy.
+
+## Priority builds
+
+Builds for **Aspen Pro** and **Aspen Studio** workspaces start ahead of the
+standard queue, so they finish sooner when many builds are waiting. On Free,
+builds run in the standard queue. Priority builds show a **Priority** badge in
+the build list.
+
+## Host the game
+
+Unzip the download and upload the `aspen-game` folder to any static web host.
+Open its `index.html` through the host to play. The game runs in the browser,
+so it needs to be served over HTTP rather than opened as a local file.
