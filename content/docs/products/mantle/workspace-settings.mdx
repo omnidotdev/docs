@@ -1,12 +1,12 @@
 ---
 title: Workspace settings
-description: Business details, branding, your plan, modules, fields, people from Keystone, document numbering, and email sending
+description: Business details, branding, your plan, modules, fields, people from Keystone and Blink, document numbering, and email sending
 ---
 
 Open **Settings** from the bottom of the sidebar (or from the
 [command palette](/products/mantle/keyboard-shortcuts)). Settings covers the
 workspace profile, your plan, standard and custom fields, people from
-Keystone, document numbering, and email. All of them apply to the whole workspace.
+Keystone and Blink, document numbering, and email. All of them apply to the whole workspace.
 
 Only workspace owners and admins can change workspace settings, including the
 profile, fields, document numbering, and email. Other members see them
@@ -163,6 +163,36 @@ its own switch, and both start off. Only owners and admins can change them.
 
 Turning a switch off stops new people from being added. Contacts already added
 stay.
+
+## Add people from Blink
+
+If your workspace has [Blink](/products/blink) pages with an email signup
+block, Mantle can keep the people who sign up through them in your contacts.
+**Email signups** has its own switch, separate from the Keystone ones, and
+starts off. Only owners and admins can change it.
+
+| Switch | Who is added | Tag | Email consent |
+| --- | --- | --- | --- |
+| Email signups | People who sign up through an email signup block on one of your Blink pages and confirm by email | `blink` | Yes |
+
+It follows the same rules as
+[Keystone newsletter subscribers](#add-people-from-keystone):
+
+- Only a signup the person confirmed by email adds them, with **Email
+  consent** on as of when they confirmed. A contact with the same email
+  address gets the `blink` tag instead of a second contact.
+- When your plan's contact limit is reached, new people are not added, and the
+  setting shows how many Blink signups were left out, counted apart from
+  Keystone.
+- When someone unsubscribes, or you remove them from the Blink signup list in
+  Blink or [Herald](/products/herald) (or delete the list), Mantle turns off
+  email consent for your contacts with that address, even while **Email
+  signups** is off.
+- A late or repeated signup never turns consent back on after an unsubscribe,
+  a removal, or a consent change made in Mantle, and never adds back a contact
+  you deleted.
+- The contact's page shows "Email signup on Blink" under **Where they came
+  from**.
 
 ## Document numbering
 
