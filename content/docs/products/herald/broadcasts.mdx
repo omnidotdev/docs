@@ -51,7 +51,15 @@ Only images uploaded to your workspace are sent, so a broadcast never loads a tr
 
 ### Personalization
 
-Personalization tags fill in each recipient's details, such as `{{first_name}}`. Open **Insert personalization** to see the contact attributes your audience has and add one where your cursor is. Use a tag name without spaces, and close each `{{#if}}` block with `{{/if}}`. A contact without a value for a tag gets an empty space where the tag was.
+Personalization tags fill in each recipient's details, such as `{{first_name}}`. Open **Insert personalization** to see the contact attributes your audience has and add one where your cursor is. Use a tag name without spaces, and close each `{{#if}}` block with `{{/if}}`.
+
+Give a tag a fallback for contacts without that detail, so nobody gets a blank where it was:
+
+```
+Hi {{#if first_name}}{{first_name}}{{else}}there{{/if}},
+```
+
+A broadcast with a tag that has no fallback can't be approved while any contact it would reach has no value for it, and the message names the tag and how many contacts are missing it. To show the braces themselves as text, put a backslash before them: `\{{first_name}}`.
 
 ### Plain-text version
 
@@ -88,6 +96,8 @@ The preview warns you when your sender name or postal address is missing, since 
 ## Request approval
 
 Every broadcast is approved by a workspace owner or admin before it goes out. On a saved draft, select **Request approval** and pick when it should send. The date and time picker names your timezone and explains daylight-saving changes; pick a time between 5 minutes and 90 days from now. The dialog also shows how many subscribed contacts it would reach right now.
+
+Herald checks every personalization tag before the request goes through, and again when it is approved and when it sends. A broadcast can't go out while a tag would show as written, or while a tag without a fallback would come out blank for someone it would reach. If someone without that detail subscribes after approval, the broadcast goes back to draft at its send time with the reason, so you can add a fallback and request approval again.
 
 While the request waits, you can edit the broadcast (which returns it to draft) or cancel the request. Until a broadcast starts going out, you can send a test copy to your own verified email address.
 
