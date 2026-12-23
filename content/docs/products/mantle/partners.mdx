@@ -76,7 +76,8 @@ partner when it is sent:
 | `[DISCOUNT]` | The buyer discount, for example 10% |
 | `[RATE]` | The partner's custom deal, else the program's rate, for example 15% |
 | `[HOLD DAYS]`, `[MINIMUM]` | The hold and the minimum payment, for example 30 and $25 |
-| `[SHOP]`, `[LINK]` | The Etsy shop, as "the Northwind Goods Etsy shop", and the partner's coupon link |
+| `[SHOP]`, `[LINK]` | The Etsy shop, as "the Northwind Goods Etsy shop", and the partner's coupon link. A program with a link site instead names the site (for example omni.dev) and the partner's referral link to its home page |
+| `[MONTHS]` | How many months a referred customer earns commission, for example 12 |
 | `[VERSION]` | The program's version and its date, for example 2 (January 5, 2027) |
 | `[PARTNER NAME]`, `[CODE]`, `[START DATE]`, `[PAYMENT METHOD]` | The partner's full legal name, code, start date and payout method |
 
@@ -308,16 +309,17 @@ message can hold these blanks, filled in for each partner:
 | `[NAME]` | Their first name |
 | `[FULL NAME]` | Their full name |
 | `[CODE]` | Their code |
-| `[LINK]` | Their Etsy link with the code applied |
+| `[LINK]` | Their Etsy link with the code applied, or their referral link on a program with a link site |
 | `[DISCOUNT]` | The buyer discount, for example 10% |
 | `[RATE]` | Their commission, for example 10%, or 10% and up with levels |
+| `[MONTHS]` | How many months a referred customer earns commission, for example 12 |
 | `[MINIMUM]` | The minimum payment, for example $25 (cents shown only when there are some) |
 | `[HOLD DAYS]` | The hold, in days |
 | `[BRAND]` | Your company name, without "LLC" or "Inc." |
 | `[SENDER]` | The name of the owner or admin who dispatched them |
 
 A blank with nothing to fill it (for example `[LINK]` on a program with no
-Etsy shop) stops the dispatch, so no partner gets an email with a gap in it.
+Etsy shop or link site) stops the dispatch, so no partner gets an email with a gap in it.
 **Use Mantle's default** clears your version.
 
 ## Create the code on Etsy
