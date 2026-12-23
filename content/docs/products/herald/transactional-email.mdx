@@ -33,12 +33,13 @@ Add copies with `cc` and `bcc` (each an array of addresses). A message can have 
 
 Pass an `idempotencyKey` (or an `Idempotency-Key` header over REST) to make a send safe to retry. A second request with the same key returns the first message instead of sending another copy, so a retry after a timeout or a network error never emails the recipient twice.
 
-A retry sends again only when the first attempt clearly never went out:
+A retry sends again only when the first attempt clearly never went out, or its key was cleared:
 
 - **The mail server refused the message or could not be reached:** the first attempt stays in your message log as `failed`, and the retry sends a new message under the same key.
 - **The outcome is unknown:** when the connection to the mail server dropped or timed out after the message was handed off, Herald can't tell whether it went out. The retry returns the original message with status `failed`, and nothing is sent a second time. Herald then checks the mail server's events for the message. If any arrive, the message counts as sent and is billed, and its status follows the events. If none arrive within 2 hours, it stays `failed` and doesn't count toward your plan. Check the message's status before sending it again with a new key.
 - **The mail server accepted only some recipients:** the message counts as sent and is not sent again. Only the recipients the mail server accepted count toward your [plan](/products/herald/billing) and are billed.
 - **The first attempt is still in progress:** the retry fails with `send_in_progress` (HTTP 409). Wait a moment and retry with the same key.
+- **The key was cleared:** a key that contains a recipient's email address is cleared when that address is erased at your workspace's request, and, once message retention is enforced, when the message passes the workspace's message retention period. A retry under a cleared key sends again.
 
 The hand-off to the mail server has a timeout, so a stalled mail server fails the send instead of holding the request open.
 
