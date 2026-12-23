@@ -1,6 +1,6 @@
 ---
 title: Partners
-description: Run a partner program, give each partner a code and link, credit their Etsy sales, and record what you pay them
+description: Run a partner program, give each partner a code and link, credit their Etsy and Halo sales, and record what you pay them
 ---
 
 **Partners** runs a partner program: creators and other businesses share your
@@ -10,7 +10,8 @@ partner's code and link, the sales credited to them, what they have earned, and
 the payments you made. It never holds or sends money: you pay partners outside
 Mantle and record each payment.
 
-Partners is in **Beta**. Etsy is the first sales channel it credits.
+Partners is in **Beta**. It credits sales from Etsy and from
+[Halo](/products/halo) stores.
 
 ## Turn Partners on
 
@@ -32,8 +33,10 @@ program (more on Team, see [Limits](#limits)).
 | --- | --- | --- |
 | Name | Your workspace name followed by "Partners" | Shown on the program and the agreement |
 | Etsy shop | | The shop name in your Etsy address, used to build each partner's link |
+| Halo store | | The Halo store whose orders credit partner codes, for a program that sells on Halo (see [Credit sales from Halo](#credit-sales-from-halo)) |
+| Halo storefront | | The store's web address, for example `https://example.com`. Partner links open it with the partner's code |
 | Commission rate | 15% | The share of each sale a partner earns |
-| Buyer discount | 10% | The discount a partner's code gives their audience, used in the agreement and the Etsy steps |
+| Buyer discount | 10% | The discount a partner's code gives their audience, used in the agreement and the Etsy and Halo steps |
 | Hold | 30 days | How long a sale waits before its commission can be paid, so returns and refunds settle first |
 | Minimum payment | $25 | Balances below this carry over to the next payment |
 | Terms | The standard partner agreement | The agreement each partner accepts, filled in for each partner (see [The partner agreement](#the-partner-agreement)) |
@@ -76,7 +79,7 @@ partner when it is sent:
 | `[DISCOUNT]` | The buyer discount, for example 10% |
 | `[RATE]` | The partner's custom deal, else the program's rate, for example 15% |
 | `[HOLD DAYS]`, `[MINIMUM]` | The hold and the minimum payment, for example 30 and $25 |
-| `[SHOP]`, `[LINK]` | The Etsy shop, as "the Northwind Goods Etsy shop", and the partner's coupon link. A program with a link site instead names the site (for example omni.dev) and the partner's referral link to its home page |
+| `[SHOP]`, `[LINK]` | The Etsy shop, as "the Northwind Goods Etsy shop", and the partner's coupon link. A program with a link site instead names the site (for example omni.dev) and the partner's referral link to its home page. On a Halo program, `[LINK]` is their storefront link |
 | `[MONTHS]` | How many months a referred customer earns commission, for example 12 |
 | `[VERSION]` | The program's version and its date, for example 2 (January 5, 2027) |
 | `[PARTNER NAME]`, `[CODE]`, `[START DATE]`, `[PAYMENT METHOD]` | The partner's full legal name, code, start date and payout method |
@@ -285,10 +288,11 @@ sent:
 3. Their **welcome email** goes out through Herald: their code, their link,
    how they earn and get paid, and that the agreement is on its way.
 
-On an Etsy program, a code Mantle just made does not exist in Etsy yet. The
-dispatch is then **held** and nothing is sent, so a partner never gets a code
-that does not work. Create the code in Etsy (see [Create the code on
-Etsy](#create-the-code-on-etsy)), then mark it live: **Mark live and send to
+On an Etsy or Halo program, a code Mantle just made does not exist in the shop
+yet. The dispatch is then **held** and nothing is sent, so a partner never gets
+a code that does not work. Create the code in Etsy (see [Create the code on
+Etsy](#create-the-code-on-etsy)) or in Halo (see [Create the code in
+Halo](#create-the-code-in-halo)), then mark it live: **Mark live and send to
 Audrey** sends the held welcome and onboarding in the same step, and **Mark
 live** alone sends nothing.
 
@@ -309,7 +313,7 @@ message can hold these blanks, filled in for each partner:
 | `[NAME]` | Their first name |
 | `[FULL NAME]` | Their full name |
 | `[CODE]` | Their code |
-| `[LINK]` | Their Etsy link with the code applied, or their referral link on a program with a link site |
+| `[LINK]` | Their Etsy link with the code applied, their referral link on a program with a link site, or their storefront link on a Halo program |
 | `[DISCOUNT]` | The buyer discount, for example 10% |
 | `[RATE]` | Their commission, for example 10%, or 10% and up with levels |
 | `[MONTHS]` | How many months a referred customer earns commission, for example 12 |
@@ -319,7 +323,12 @@ message can hold these blanks, filled in for each partner:
 | `[SENDER]` | The name of the owner or admin who dispatched them |
 
 A blank with nothing to fill it (for example `[LINK]` on a program with no
-Etsy shop or link site) stops the dispatch, so no partner gets an email with a gap in it.
+Etsy shop, link site or Halo storefront) stops the dispatch, so no partner gets an email with a gap in it.
+On a Halo program, `[LINK]` is the program's Halo storefront with the
+partner's code in lowercase, for example `https://example.com/?code=jane`. A
+storefront that reads the code from the link puts it on the buyer's cart and
+fills it in at checkout. Without a storefront in the program settings, write
+the program's own welcome without `[LINK]`.
 **Use Mantle's default** clears your version.
 
 ## Create the code on Etsy
@@ -347,6 +356,24 @@ partner page.
 
 The partner page also shows their agreement, filled in with their details,
 ready to copy or download, or to send through [Send onboarding](#send-onboarding).
+
+## Create the code in Halo
+
+Mantle does not create discount codes in [Halo](/products/halo) yet, so on a
+Halo program each partner's code is created in Halo by hand, the same way as on
+Etsy: codes Mantle makes are listed as codes to create until you select **Mark
+live** and confirm. To create one:
+
+1. In Halo, open the store, then **Marketing → Discounts**, and create a
+   discount.
+2. Set its **Type** to percentage and enter the program's buyer discount.
+3. Enter the partner's code as Mantle shows it. Halo matches codes in any
+   case, so a buyer who types it in lowercase still gets the discount.
+4. Leave the end date and the usage limit empty, and make it active.
+
+No other code in the store should give a bigger discount than a partner code,
+or buyers use that one instead and the sale is not credited (see
+[Discounts](/products/halo/discounts)).
 
 ## Feature products on their site
 
@@ -443,13 +470,44 @@ An order is held for review, and earns nothing until someone decides, when:
 
 - Etsy shows an adjusted total that Mantle cannot work out on its own (for
   example a partial refund on an order with shipping or tax)
-- the buyer is the partner themselves
+- the buyer is the partner themselves (Etsy, from their buyer ids)
 - the order is in a different currency from the program
 - the partner was paused on the day of the sale (shown as **Partner paused**)
 
 For each held order, owners and admins choose **Count** (optionally with a
 corrected amount, which an order in another currency needs) or **Exclude**,
 which asks for confirmation and reverses its commission.
+
+## Credit sales from Halo
+
+On a program that names its Halo store, sales are credited on their own as
+[Halo](/products/halo) confirms each order, with no export to import. The store
+must belong to the same workspace as the program.
+
+- An order that used a partner's code earns on the products the code covers,
+  after the discount, without shipping or sales tax, on the day Halo confirmed
+  it, and waits the program's hold like any other sale. Mantle matches the code
+  whatever its capitals.
+- A code [scoped in Halo](/products/halo/discounts#scope) to some products or
+  collections (on Halo's Pro and Team plans) earns only on those: other items
+  in the same cart earn nothing. A code for the whole order earns on every
+  item.
+- Codes that are not partner codes, such as store-wide sales, are ignored.
+- A code that was switched off, or used after its partner's end date, earns
+  nothing and is listed under [Codes used after they stopped
+  earning](#codes-used-after-they-stopped-earning).
+- An order in a different currency from the program, or placed while the
+  partner is paused, is held for review.
+- **Cancellation or full refund**: the order no longer counts, and its
+  commission is reversed. If the commission was already paid, the amount comes
+  off the partner's next payment (see [Clawbacks and
+  write-offs](#clawbacks-and-write-offs)).
+- **Partial refund**: the order is held for review, as **Refunded**.
+
+Orders confirmed before the program named its store are not credited. Mantle
+receives each order's code and amounts, and for each item only its product,
+quantity, and discount, never the buyer's name, email, or address. A partner buying with their own code is not caught on Halo: the
+partner agreement covers it.
 
 ## Pay partners
 
@@ -516,9 +574,11 @@ Mantle sends three emails through the workspace's Herald:
 - **Monthly digest**, on the 1st of each month, to the workspace email in
   Settings: partners ready to pay and what still blocks the rest, agreements
   not signed, orders to review, coupon orders waiting to be imported, Etsy
-  coupons to turn off, and codes used after they stopped earning. It also lists
+  coupons and Halo discount codes to turn off, and codes used after they
+  stopped earning. It also lists
   final payments due to ended partners and payment statements that were not
-  sent, and, while commissions are on hold, asks for an Etsy Orders export
+  sent, and, while commissions are on hold (on a program that does not sell on
+  Halo), asks for an Etsy Orders export
   covering at least the hold plus 15 days so refunds are imported before those
   commissions are approved. In January it also lists the partners whose
   payments in the previous year reached the 1099-NEC threshold for that year
@@ -560,7 +620,8 @@ Mantle tells owners and admins what to fix.
 An end date you set on a partner works the same way: sales on that day still
 count.
 
-Either way, their Etsy coupon is listed to turn off (see below).
+Either way, their Etsy coupon or Halo discount code is listed to turn off (see
+below).
 
 ## Codes after a partner stops earning
 
@@ -580,9 +641,13 @@ partner was paused, removed, or is past their end date. Turn the coupon off in
 Etsy (in **Sales and discounts**), then select **Turned off in Etsy** next to
 it and confirm. The coupon leaves the list.
 
+A Halo program's codes are listed the same way: turn the discount off in Halo
+(**Marketing → Discounts**), then mark it off in Mantle.
+
 ### Codes used after they stopped earning
 
-Buyers can keep using a coupon that is still on in Etsy. Those orders are not
+Buyers can keep using a coupon that is still on in Etsy, or a discount code
+that is still on in Halo. Those orders are not
 credited. The import preview reports them, and the Partners page lists each
 such code with the number of orders and the latest date, until its coupon is
 marked off in Etsy, and again if orders use it after that.
@@ -608,7 +673,7 @@ Every member of the workspace can see Partners, including applications,
 choose a partner's featured products, and export approved commissions. Only
 owners and admins can change the program,
 invite prospects, approve, decline or delete applications, dispatch partners,
-mark codes live in Etsy, create or revoke a site key, send onboarding,
+mark codes live in Etsy or Halo, create or revoke a site key, send onboarding,
 record when a partner signed their agreement, import orders, decide held
 orders, approve commissions early, reverse commissions, and record or void
 payments.
