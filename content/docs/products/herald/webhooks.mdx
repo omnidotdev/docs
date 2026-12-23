@@ -26,6 +26,32 @@ A **signing secret** is returned once at creation. Store it to verify incoming p
 - `clicked`: the recipient clicked a tracked link (requires click tracking).
 - `replied`: the recipient replied to a broadcast (requires [reply tracking](/products/herald/broadcasts#reply-tracking)).
 
+## Message payload
+
+Message events post a JSON body with the event type, the message id, the recipient in `to`, and when it happened:
+
+```json
+{
+  "event": "delivered",
+  "messageId": "6f1c2a9e-0b7d-4c55-9a3e-2d8f1e4b7c10",
+  "to": "jane@example.org",
+  "timestamp": "2026-12-23T15:04:05.000Z"
+}
+```
+
+A message whose content has been removed no longer names its recipient. Its events omit `to` and carry `contentPruned: true` instead:
+
+```json
+{
+  "event": "opened",
+  "messageId": "6f1c2a9e-0b7d-4c55-9a3e-2d8f1e4b7c10",
+  "contentPruned": true,
+  "timestamp": "2026-12-23T15:04:05.000Z"
+}
+```
+
+This happens when a recipient's address is erased at your workspace's request (an owner or admin can ask through [support@omni.dev](mailto:support@omni.dev)): events about email sent to that address before the erasure omit it. Once message retention is enforced, it also happens for email older than the workspace's message retention period. Handle both shapes, and match events to your records by `messageId` rather than by `to`.
+
 ## Verifying and replaying
 
 Each delivery is signed with your endpoint's secret; verify the signature before trusting a payload. Deliveries are retried with backoff, and you can **replay** a past delivery from the webhook log in the dashboard if your endpoint was down.
