@@ -54,4 +54,6 @@ This happens when a recipient's address is erased at your workspace's request (a
 
 ## Verifying and replaying
 
-Each delivery is signed with your endpoint's secret; verify the signature before trusting a payload. Deliveries are retried with backoff, and you can **replay** a past delivery from the webhook log in the dashboard if your endpoint was down. Each delivery is kept for 30 days after it is delivered or its retries run out, then deleted, so replay a missed delivery within that window.
+Each delivery is signed with your endpoint's secret; verify the signature before trusting a payload. Deliveries are retried with backoff, and you can **replay** a past delivery if your endpoint was down. The webhook log in the dashboard lists the 50 most recent deliveries, with a **Replay** button on each one that failed. To replay an older one, find its `rowId` with the `webhookDeliveries` query in the [GraphQL API](/products/herald/api-reference#graphql-api) (it accepts `filter`, `orderBy`, and pagination) and pass it to the `replayWebhookDelivery(id:)` mutation, using a `full` [API key](/products/herald/api-keys).
+
+Each delivery is kept for 30 days after it is delivered or its retries run out, then deleted, so replay a missed delivery within that window. Deletion runs hourly, so a delivery can remain for a short time past 30 days.
