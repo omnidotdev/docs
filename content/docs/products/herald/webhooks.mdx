@@ -54,4 +54,4 @@ This happens when a recipient's address is erased at your workspace's request (a
 
 ## Verifying and replaying
 
-Each delivery is signed with your endpoint's secret; verify the signature before trusting a payload. Deliveries are retried with backoff, and you can **replay** a past delivery from the webhook log in the dashboard if your endpoint was down.
+Each delivery is signed with your endpoint's secret; verify the signature before trusting a payload. Deliveries are retried with backoff, and you can **replay** a past delivery from the webhook log in the dashboard if your endpoint was down. Each delivery is kept for 30 days after it is delivered or its retries run out, then deleted, so replay a missed delivery within that window.
