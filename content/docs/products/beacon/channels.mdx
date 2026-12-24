@@ -22,8 +22,8 @@ Beacon connects your AI assistant to messaging platforms through a unified chann
 | Google Chat | Service account (Webhook) | `GOOGLE_CHAT_SERVICE_ACCOUNT`, `GOOGLE_CHAT_AUDIENCE` |
 | Gmail | OAuth2 polling | `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN` |
 | IRC | IRC client | `IRC_SERVER`, `IRC_NICK`, `IRC_CHANNELS` |
-| Twilio | SMS Webhook | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE` |
-| Feishu/Lark | Webhook | `FEISHU_APP_ID`, `FEISHU_APP_SECRET` |
+| Twilio | SMS Webhook | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`, `TWILIO_WEBHOOK_URL` |
+| Feishu/Lark | Webhook | `FEISHU_APP_ID`, `FEISHU_APP_SECRET`, `FEISHU_VERIFICATION_TOKEN`, optional `FEISHU_ENCRYPT_KEY` |
 | Line | Webhook | `LINE_CHANNEL_SECRET`, `LINE_CHANNEL_TOKEN` |
 
 Webhook channels only take deliveries their service signed. See [Webhooks](/products/beacon/authentication#webhooks) for what each one checks.
