@@ -48,7 +48,7 @@ With a key set, every other route needs it too, including chat, voice, personas 
 - `/api/webhooks/*`, since they come from other services rather than callers holding the key (see [Webhooks](#webhooks))
 - The web UI's static files, when the gateway serves them
 
-Routes default to closed, so a route added later needs the key as well. Both sockets, chat (`/ws/chat/{id}`) and node (`/ws/node`), take the key in their upgrade's `Authorization` header or as their first frame's token, `{ "type": "auth", "token": "<key>" }`, and close without it. A browser cannot set headers on a socket, so the app sends the first frame.
+Routes default to closed, so a route added later needs the key as well. Both sockets, chat (`/ws/chat/{id}`) and node (`/ws/node`), take the key in their upgrade's `Authorization` header or as their first frame's token, `{ "type": "auth", "token": "<key>" }`, and close without it. A browser cannot set headers on a socket, so a browser client sends it in the first frame.
 
 <Callout type="info">
   The Beacon app cannot send a gateway key yet, so it cannot use a self-hosted gateway that has `BEACON_API_KEY` set. Tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46).
