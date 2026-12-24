@@ -50,7 +50,7 @@ A message whose content has been removed no longer names its recipient. Its even
 }
 ```
 
-This happens when a recipient's address is erased at your workspace's request (an owner or admin can ask through [support@omni.dev](mailto:support@omni.dev)): events about email sent to that address before the erasure omit it. Once message retention is enforced, it also happens for email older than the workspace's message retention period. Handle both shapes, and match events to your records by `messageId` rather than by `to`.
+This happens when a recipient's address is erased at your workspace's request (an owner or admin can ask through [support@omni.dev](mailto:support@omni.dev)): events about email sent to that address before the erasure omit it. It also happens once [message retention](/products/herald/transactional-email#message-retention) has removed a message's content. Handle both shapes, and match events to your records by `messageId` rather than by `to`.
 
 ## Verifying and replaying
 

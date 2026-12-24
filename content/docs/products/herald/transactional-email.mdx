@@ -39,7 +39,7 @@ A retry sends again only when the first attempt clearly never went out, or its k
 - **The outcome is unknown:** when the connection to the mail server dropped or timed out after the message was handed off, Herald can't tell whether it went out. The retry returns the original message with status `failed`, and nothing is sent a second time. Herald then checks the mail server's events for the message. If any arrive, the message counts as sent and is billed, and its status follows the events. If none arrive within 2 hours, it stays `failed` and doesn't count toward your plan. Check the message's status before sending it again with a new key.
 - **The mail server accepted only some recipients:** the message counts as sent and is not sent again. Only the recipients the mail server accepted count toward your [plan](/products/herald/billing) and are billed.
 - **The first attempt is still in progress:** the retry fails with `send_in_progress` (HTTP 409). Wait a moment and retry with the same key.
-- **The key was cleared:** a key that contains a recipient's email address is cleared when that address is erased at your workspace's request, and, once message retention is enforced, when the message passes the workspace's message retention period. A retry under a cleared key sends again.
+- **The key was cleared:** a key that contains a recipient's email address is cleared when that address is erased at your workspace's request, and when [message retention](#message-retention) removes the message's content. A retry under a cleared key sends again.
 
 The hand-off to the mail server has a timeout, so a stalled mail server fails the send instead of holding the request open.
 
@@ -159,6 +159,18 @@ Every message and its lifecycle (delivered, bounced, complained, opened, clicked
 const { messages } = await herald.emails.list({ first: 20 });
 const detail = await herald.emails.get(messages.nodes[0].rowId);
 ```
+
+### Message retention
+
+By default, Herald keeps each sent message's recipient, subject, and content until the workspace is deleted. To remove them sooner, set **Message retention (days)** in **Settings**, from 1 to 36,500. Herald then removes the recipient, subject, content, and event details of each message that many days after it was sent. Removal runs hourly in batches, so it can lag behind the period, longer when there are many messages to remove at once. A scheduled send that failed, was skipped, or stalled before it could be confirmed loses its recipient and content the same number of days after it was due. The message stays in the log without them, so usage, billing, and totals stay accurate, and its links keep working unless they contained the recipient's address.
+
+Some messages are kept longer:
+
+- A message whose sending is not settled yet, for example while its delivery is still being confirmed, until it settles (up to 14 days after it was sent)
+- A sequence message, while the recipient is still enrolled in that sequence
+- With a reply mailbox set up, a broadcast or sequence message until it is 60 days old, so a reply can still be matched to it
+
+Removed content cannot be restored.
 
 ## React to delivery events
 
