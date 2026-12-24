@@ -56,11 +56,16 @@ Routes default to closed, so a route added later needs the key as well. The chat
 
 ### Webhooks
 
-Webhook routes do not take the API key. Each one either verifies its sender or does not:
+Webhook routes do not take the API key. Each one verifies its sender instead, and answers every delivery with `503 Service Unavailable` until its channel is set up:
 
 - **Vortex** (`/api/webhooks/vortex`) and **account deletion** (`/api/webhooks/idp`): verify an HMAC signature over the body with `VORTEX_WEBHOOK_SECRET` and `IDP_WEBHOOK_SECRET`, and refuse everything when the secret is not set
-- **Telegram** (`/api/webhooks/telegram`): checks the `X-Telegram-Bot-Api-Secret-Token` header against `TELEGRAM_WEBHOOK_SECRET` when it is set, and accepts any request when it is not, so set it
-- **Microsoft Teams** (`/api/webhooks/teams`) and **Google Chat** (`/api/webhooks/google-chat`): not verified yet, so anyone who can reach the gateway can send them messages. Do not expose these routes until verification ships (tracked in [beacon#49](https://github.com/omnidotdev/beacon/issues/49))
+- **Telegram** (`/api/webhooks/telegram`): checks the `X-Telegram-Bot-Api-Secret-Token` header. The gateway registers its webhook with `TELEGRAM_WEBHOOK_SECRET`, or with a secret it makes at boot when that is not set. Gateways that share a bot must set the same `TELEGRAM_WEBHOOK_SECRET`. So must any webhook you register with Telegram by hand (default or per-account route, `/api/webhooks/telegram/{account_id}`), so you can give Telegram the same secret
+- **Microsoft Teams** (`/api/webhooks/teams`): checks the Bot Framework token in `Authorization`: signed with a key Bot Framework publishes, issued by `https://api.botframework.com`, and for the bot's app ID, `TEAMS_CLIENT_ID`. The activity's `serviceUrl` must be the one the token names and a Bot Framework host, since the reply goes there with the bot's access token
+- **Google Chat** (`/api/webhooks/google-chat`): checks Google's token in `Authorization` for `GOOGLE_CHAT_AUDIENCE`, which must match the Chat app's authentication audience. With the project number, the token must come from `chat@system.gserviceaccount.com`. With the endpoint URL, it must be a Google ID token for that account's verified email
+
+Line receives on its own port (`LINE_WEBHOOK_PORT`), not under `/api/webhooks`:
+
+- **Line** (`/line/webhook`): checks the `X-Line-Signature` header, an HMAC of the body with `LINE_CHANNEL_SECRET`
 
 ## Sign-In Tokens
 

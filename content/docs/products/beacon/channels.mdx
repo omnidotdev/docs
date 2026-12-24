@@ -13,18 +13,20 @@ Beacon connects your AI assistant to messaging platforms through a unified chann
 |---------|------------------|-----------------|
 | Discord | WebSocket (Serenity) | `DISCORD_TOKEN` |
 | Slack | WebSocket | `SLACK_BOT_TOKEN` |
-| Telegram | Long polling | `TELEGRAM_BOT_TOKEN` |
-| Teams | Microsoft Bot Framework | `TEAMS_TENANT_ID`, `TEAMS_CLIENT_ID`, `TEAMS_CLIENT_SECRET`, `TEAMS_BOT_ID` |
+| Telegram | Long polling, or a webhook when `BEACON_PUBLIC_URL` is set | `TELEGRAM_BOT_TOKEN`, optional `TELEGRAM_WEBHOOK_SECRET` |
+| Teams | Microsoft Bot Framework (Webhook) | `TEAMS_TENANT_ID`, `TEAMS_CLIENT_ID`, `TEAMS_CLIENT_SECRET`, `TEAMS_BOT_ID` |
 | Signal | Signal CLI bridge | `SIGNAL_API_URL`, `SIGNAL_PHONE` |
 | iMessage | AppleScript bridge (macOS) | `IMESSAGE_ENABLED=true` |
 | WhatsApp | Cloud API (Webhook) | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` |
 | Matrix | Matrix client SDK | `MATRIX_HOMESERVER`, `MATRIX_ACCESS_TOKEN`, `MATRIX_USER_ID` |
-| Google Chat | Service account | `GOOGLE_CHAT_SERVICE_ACCOUNT` |
+| Google Chat | Service account (Webhook) | `GOOGLE_CHAT_SERVICE_ACCOUNT`, `GOOGLE_CHAT_AUDIENCE` |
 | Gmail | OAuth2 polling | `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN` |
 | IRC | IRC client | `IRC_SERVER`, `IRC_NICK`, `IRC_CHANNELS` |
 | Twilio | SMS Webhook | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE` |
 | Feishu/Lark | Webhook | `FEISHU_APP_ID`, `FEISHU_APP_SECRET` |
-| Line | Webhook | `LINE_CHANNEL_SECRET`, `LINE_CHANNEL_TOKEN` |
+| Line | Webhook | `LINE_CHANNEL_SECRET`, `LINE_CHANNEL_ACCESS_TOKEN` |
+
+The Telegram, Teams, Google Chat and Line webhooks only take verified deliveries. Twilio and Feishu deliveries are not verified yet ([#51](https://github.com/omnidotdev/beacon/issues/51)). See [Webhooks](/products/beacon/authentication#webhooks) for what each one checks.
 
 ## Channel Capabilities
 
@@ -46,13 +48,13 @@ Channels may support optional capabilities beyond basic messaging:
 
 Every channel implements a common trait:
 
-- **connect** — Establish connection to the platform
-- **disconnect** — Close the connection
-- **send** — Send a message to a channel
-- **is_connected** — Check connection status
-- **capabilities** — Declare supported capabilities
-- **send_typing** — Show typing indicator (optional)
-- **add_reaction** / **remove_reaction** — Emoji reactions (optional)
+- **connect**: establish the connection to the platform
+- **disconnect**: close the connection
+- **send**: send a message to a channel
+- **is_connected**: check the connection status
+- **capabilities**: declare supported capabilities
+- **send_typing**: show a typing indicator (optional)
+- **add_reaction** / **remove_reaction**: emoji reactions (optional)
 
 ## Message Model
 
@@ -92,9 +94,9 @@ BEACON_DM_POLICY=pairing
 
 In addition to messaging channels, Beacon supports local voice interaction:
 
-- **Wake word detection** — Trigger listening with configurable wake words
-- **Speech-to-text** — Whisper (OpenAI) or Deepgram
-- **Text-to-speech** — OpenAI TTS or ElevenLabs
-- **Local audio capture** — Direct microphone input via CPAL
+- **Wake word detection**: trigger listening with configurable wake words
+- **Speech-to-text**: Whisper (OpenAI) or Deepgram
+- **Text-to-speech**: OpenAI TTS or ElevenLabs
+- **Local audio capture**: direct microphone input via CPAL
 
 Voice settings are configured per-persona in the `voice` section of [persona.json](/products/persona-json).
