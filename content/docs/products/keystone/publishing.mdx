@@ -293,6 +293,16 @@ sources, so nothing in a page, not even its own script, can load code from
 anywhere else. Markup is cleaned on publish as before: scripts and event
 handlers written into the HTML are removed.
 
+## Fonts on hosted sites
+
+Hosted sites and preview links load fonts only from the site itself, never
+from another host such as a web font service, so visitors' IP addresses are
+not shared with one. Keystone sets type with font stacks of fonts already on
+your visitors' devices. A stylesheet or font a page links from another host,
+such as a web font or an icon stylesheet, is blocked, and the page shows the
+next font in its stack instead. A site published before this rule keeps its
+earlier policy until it is published again.
+
 ## Choose a workspace
 
 If you belong to more than one workspace, the publish panel for a site that is
