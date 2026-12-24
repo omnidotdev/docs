@@ -3,7 +3,7 @@ title: Personas
 description: Customize your AI assistant's personality and voice
 ---
 
-Personas define how your AI assistant sounds, behaves, and responds. Each persona has its own name, wake word, voice, and personality — so switching personas changes the entire experience.
+Personas define how your AI assistant sounds, behaves, and responds. Each persona has its own name, wake word, voice, and personality, so switching personas changes the entire experience.
 
 ## What Is a Persona?
 
@@ -15,7 +15,7 @@ A persona is a configuration file ([persona.json](/products/persona-json)) that 
 
 ## Meet Orin
 
-[Orin](/products/orin) is Beacon's default persona — a friendly otter guide. Orin comes pre-installed with every gateway.
+[Orin](/products/orin) is Beacon's default persona, a friendly otter guide. Orin comes pre-installed with every gateway.
 
 ```json
 {
@@ -101,6 +101,8 @@ Browse and install community-created personas from [Manifold](https://manifold.o
 <Callout type="info">
   Manifold access requires an Omni account. See [Cloud Features](/products/beacon/cloud-features) for setup.
 </Callout>
+
+On a self-hosted gateway with `BEACON_API_KEY` set, the marketplace needs the key (`Authorization: Bearer <key>`) for browsing and searching as well as installing and uninstalling, like every other API route. With no key set, it needs none, since the gateway only listens on this machine unless you set `BEACON_API_HOST`. In cloud mode, browsing and searching need a sign-in, and installing and uninstalling need the key, since a marketplace persona is installed for every user of the gateway.
 
 ## Persona Storage
 

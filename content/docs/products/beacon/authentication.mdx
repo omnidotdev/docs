@@ -1,196 +1,88 @@
 ---
 title: Authentication
-description: Gateway authentication modes
+description: How the gateway decides who can use it
 ---
 
-Beacon supports multiple authentication modes to fit different security requirements and deployment scenarios.
+The gateway checks callers in one of three ways, depending on how it runs.
 
-## Auth Modes
+| Setup | Who can use it | Listens on |
+|-------|----------------|------------|
+| Self-hosted, no `BEACON_API_KEY` | Anyone who can reach it; operator routes are refused | `127.0.0.1` unless `BEACON_API_HOST` is set |
+| Self-hosted with `BEACON_API_KEY` | Only callers that send the key, on every route but health checks, webhooks and the web UI's files | `0.0.0.0` unless `BEACON_API_HOST` is set |
+| Cloud mode (`BEACON_CLOUD_MODE=true`) | Signed-in Omni users; operator routes need the key | `0.0.0.0` unless `BEACON_API_HOST` is set |
 
-| Mode | Security | Use Case |
-|------|----------|----------|
-| `Open` | None | Trusted home network, development |
-| `Token` | Medium | Programmatic access, scripts |
-| `Password` | Medium | Shared devices, simple setup |
-| `DeviceOnly` | High | Production, maximum security |
-
-## Configuration
-
-Set the auth mode in your gateway config:
-
-```toml
-[auth]
-mode = "device_only"  # open, token, password, device_only
-allow_local_bypass = true
-```
-
-Or via environment variable:
-
-```bash
-BEACON_AUTH_MODE=device_only
-```
-
-## Open Mode
-
-No authentication required. Any client can connect.
-
-```toml
-[auth]
-mode = "open"
-```
+See [Reach the Gateway from Other Devices](/products/beacon/getting-started#reach-the-gateway-from-other-devices) for the listening address and browser origins.
 
 <Callout type="warning">
-  Only use Open mode on trusted networks or for development
+  A config file `[auth]` section is ignored entirely. The `BEACON_AUTH_MODE`, `BEACON_AUTH_TOKEN`, `BEACON_AUTH_PASSWORD_HASH` and `BEACON_AUTH_ALLOW_LOCAL_BYPASS` variables are read, but nothing uses them, so setting them does not protect the gateway. Use `BEACON_API_KEY` or the listening address instead. Tracked in [beacon#47](https://github.com/omnidotdev/beacon/issues/47).
 </Callout>
 
-## Token Mode
+## API Key
 
-Static bearer token for authentication.
-
-```toml
-[auth]
-mode = "token"
-token = "your-secret-token-here"
-```
-
-Clients authenticate with the token:
-
-```typescript
-// HTTP
-fetch("/api/...", {
-  headers: { Authorization: "Bearer your-secret-token-here" }
-})
-
-// WebSocket
-ws.send(JSON.stringify({ type: "auth", token: "your-secret-token-here" }))
-```
-
-Generate a secure token:
+Set an operator key with `BEACON_API_KEY`:
 
 ```bash
-openssl rand -base64 32
+BEACON_API_KEY="$(openssl rand -base64 32)"
 ```
 
-## Password Mode
-
-Password-based authentication with secure hashing.
-
-```toml
-[auth]
-mode = "password"
-password_hash = "$argon2id$v=19$m=65536,t=3,p=4$..."
-```
-
-Generate a password hash using an external tool:
+Send it on HTTP requests as a bearer token:
 
 ```bash
-# Using openssl
-echo -n "your-password" | argon2 $(openssl rand -base64 16) -id -e
+curl -H "Authorization: Bearer $BEACON_API_KEY" http://localhost:18790/api/...
 ```
 
-Set the hash via environment variable or config:
+The operator routes need the key on every gateway, and a gateway with no key set refuses them:
 
-```bash
-BEACON_AUTH_PASSWORD_HASH="$argon2id$v=19$m=65536,t=3,p=4$..."
-```
+- `/api/admin`, `/api/knowledge`, `/api/usage`
+- `/api/plugins`, `/api/hooks`, `/api/canvas` and `/ws/canvas`, `/api/browser`, `/api/nodes`
+- Skill snapshot export and import, local skill installs and dependency installs
 
-Clients authenticate with the password:
+In cloud mode, these are operator routes too, so a signed-in user cannot use them and a cloud gateway with no key refuses them:
 
-```typescript
-ws.send(JSON.stringify({ type: "auth", password: "user-password" }))
-```
+- `/api/memories` and the node socket, `/ws/node`
+- Installing, updating and removing skills, and installing and uninstalling marketplace personas
 
-## DeviceOnly Mode
+With a key set, every other route needs it too, including chat, voice, personas and persona switching, skills, memories, providers and both sockets. Only these stay open:
 
-Only paired devices can connect. This is the most secure mode.
+- `/health` and `/ready`
+- `/api/webhooks/*`, since they come from other services rather than callers holding the key (see [Webhooks](#webhooks))
+- The web UI's static files, when the gateway serves them
 
-```toml
-[auth]
-mode = "device_only"
-```
-
-New devices must complete the pairing flow before they can authenticate. See [Device Identity](/products/beacon/device-identity) for details.
-
-## Local Network Bypass
-
-Allow unauthenticated access from the local network:
-
-```toml
-[auth]
-mode = "device_only"
-allow_local_bypass = true
-local_networks = ["127.0.0.1", "192.168.0.0/16", "10.0.0.0/8"]
-```
-
-This is useful for:
-- Desktop apps running on the same machine as the gateway
-- Trusted home network devices
-- Development environments
+Routes default to closed, so a route added later needs the key as well. The chat socket (`/ws/chat/{id}`) takes the key in its upgrade's `Authorization` header or as its first frame's token, `{ "type": "auth", "token": "<key>" }`, and closes without it. The node socket (`/ws/node`) takes it in the header.
 
 <Callout type="info">
-  Local bypass only skips authentication, not authorization. Bypassed connections have limited permissions by default.
+  The Beacon app cannot send a gateway key yet, so it cannot use a self-hosted gateway that has `BEACON_API_KEY` set. Tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46).
 </Callout>
 
-## WebSocket Authentication Flow
+### Webhooks
 
-```
-Client                          Gateway
-  │                                │
-  │─────── Connect ───────────────>│
-  │                                │
-  │<────── { type: "challenge",    │
-  │          nonce: "..." } ───────│
-  │                                │
-  │─────── Auth Response ─────────>│
-  │        (varies by mode)        │
-  │                                │
-  │<────── { type: "authenticated",│
-  │          deviceId: "..." } ────│
-```
+Webhook routes do not take the API key. Each one either verifies its sender or does not:
 
-### Auth Response by Mode
+- **Vortex** (`/api/webhooks/vortex`) and **account deletion** (`/api/webhooks/idp`): verify an HMAC signature over the body with `VORTEX_WEBHOOK_SECRET` and `IDP_WEBHOOK_SECRET`, and refuse everything when the secret is not set
+- **Telegram** (`/api/webhooks/telegram`): checks the `X-Telegram-Bot-Api-Secret-Token` header against `TELEGRAM_WEBHOOK_SECRET` when it is set, and accepts any request when it is not, so set it
+- **Microsoft Teams** (`/api/webhooks/teams`) and **Google Chat** (`/api/webhooks/google-chat`): not verified yet, so anyone who can reach the gateway can send them messages. Do not expose these routes until verification ships (tracked in [beacon#49](https://github.com/omnidotdev/beacon/issues/49))
 
-**Open**:
+## Sign-In Tokens
+
+In cloud mode, the gateway requires an Omni sign-in token on user routes and checks it against the identity service. HTTP requests send it as `Authorization: Bearer <token>`. The chat socket (`/ws/chat/{id}`) takes it in its first frame, never in the URL:
+
 ```json
-{ "type": "auth" }
+{ "type": "auth", "token": "<sign-in token>" }
 ```
 
-**Token**:
-```json
-{ "type": "auth", "token": "your-token" }
-```
+A cloud gateway closes a chat socket that sends no valid token. Operator routes do not accept sign-in tokens: they need the API key.
 
-**Password**:
-```json
-{ "type": "auth", "password": "your-password" }
-```
+## Node Socket
 
-**DeviceOnly**:
-```json
-{ "type": "auth", "deviceId": "...", "signature": "..." }
-```
-
-## HTTP Authentication
-
-For HTTP endpoints, use the `Authorization` header:
-
-```bash
-# Token mode
-curl -H "Authorization: Bearer your-token" http://gateway:18789/api/...
-
-# Device mode
-curl -H "X-Device-Id: ..." -H "X-Signature: ..." http://gateway:18789/api/...
-```
+On a self-hosted gateway with no key, `/ws/node`, where devices register as nodes, takes no credential yet. With a key set, it needs the key. In cloud mode it is an operator route: it needs the key, and a cloud gateway with no key refuses it. Browsers can open it only from allowed origins, and the gateway caps how many nodes it holds (see [Node limits](/products/beacon/discovery#node-limits)). Tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43).
 
 ## Security Best Practices
 
-1. **Use DeviceOnly in production**: Cryptographic auth is stronger than passwords
-2. **Enable local bypass carefully**: Only on trusted networks
-3. **Rotate tokens periodically**: If using token mode
-4. **Use strong passwords**: If using password mode, use a password manager
-5. **Revoke unused devices**: Regularly audit paired devices
-6. **Use TLS**: Enable HTTPS for remote access
+1. **Keep a keyless gateway local**: only set `BEACON_API_HOST=0.0.0.0` without a key on a network you trust
+2. **Use a long random key**: generate `BEACON_API_KEY` with `openssl rand -base64 32` and keep it out of shared files
+3. **Use TLS for remote access**: put the gateway behind a reverse proxy that serves HTTPS
+4. **List only the origins you use**: set `BEACON_CORS_ORIGINS` only when the app is served from somewhere other than the defaults
 
 ## Timing-Safe Comparison
 
-Beacon uses constant-time comparison for tokens and passwords to prevent timing attacks. This prevents attackers from guessing tokens by measuring response times.
+The gateway hashes both sides before comparing the API key, a webhook secret or a channel's webhook signature, so the time a check takes reveals neither how much of a guess was right nor how long the secret is. The Vortex and account deletion webhook signatures are checked by the HMAC library instead, which compares them in constant time. A blank key counts as no key.

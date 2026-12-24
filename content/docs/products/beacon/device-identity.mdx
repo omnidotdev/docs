@@ -1,26 +1,19 @@
 ---
 title: Device Identity
-description: Cryptographic device identity with Ed25519
+description: The Ed25519 identity each Beacon app instance keeps
 ---
 
-Beacon uses cryptographic device identity instead of traditional username/password authentication. Each device generates a unique Ed25519 keypair that serves as its identity.
+Each Beacon app instance generates an Ed25519 keypair on first run and keeps it as its device identity. Today the gateway uses the device ID to tell the devices connected to it apart: when a device registers as a node again, its new connection replaces its old one (see [Node limits](/products/beacon/discovery#node-limits)).
+
+<Callout type="warning">
+  Device pairing, challenge-response sign-in and trust levels are not available yet: the gateway does not serve the pairing or device routes, and it does not check device signatures. A device ID is not a credential, so the gateway does not rely on it for access. Signed sign-in for the node socket is tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43), and per-device credentials for self-hosted gateways in [beacon#46](https://github.com/omnidotdev/beacon/issues/46). See [Authentication](/products/beacon/authentication) for what the gateway checks today.
+</Callout>
 
 ## How It Works
 
-```
-┌─────────────────┐     ┌─────────────────┐
-│     Device      │     │     Gateway     │
-├─────────────────┤     ├─────────────────┤
-│ Private Key     │     │ Public Keys     │
-│ Public Key      │────>│ (paired devices)│
-│ Device ID       │     │ Trust Levels    │
-└─────────────────┘     └─────────────────┘
-```
-
-1. **Keypair Generation**: Device generates Ed25519 keypair on first run
-2. **Device ID**: SHA-256 hash of public key, truncated to 32 hex characters
-3. **Pairing**: Device shares public key with gateway during pairing
-4. **Authentication**: Device proves identity by signing challenges
+1. **Keypair generation**: the app generates an Ed25519 keypair on first run, on the device
+2. **Device ID**: the SHA-256 hash of the public key, truncated to 32 hex characters
+3. **Node registration**: the app sends its device ID when it registers with the gateway as a node
 
 ## Device ID Format
 
@@ -30,95 +23,29 @@ Device ID = SHA256(public_key)[0:32]
 Example: a7b3c9d2e1f4a8b6c3d9e2f1a4b7c8d9
 ```
 
-The device ID is derived deterministically from the public key, so it's consistent across sessions and can be used for identification.
+The device ID is derived from the public key, so it stays the same across sessions.
 
-## Trust Levels
+## Gateway Identity
 
-Paired devices have one of three trust levels:
+The gateway describes itself at `/api/pair/gateway`. It needs no key on a gateway without `BEACON_API_KEY`; on a keyed gateway, send the key like on any other route:
 
-| Level | Description | Capabilities |
-|-------|-------------|--------------|
-| `Paired` | Basic paired device | Chat, voice, read data |
-| `Trusted` | Elevated trust | Execute tools, write data |
-| `Admin` | Full access | Manage devices, configure gateway |
-
-Trust levels can be changed by admin devices through the gateway API.
-
-## Challenge-Response Authentication
-
-When a device connects via WebSocket:
-
-```
-Device                          Gateway
-  │                                │
-  │─────── Connect ───────────────>│
-  │                                │
-  │<────── Challenge (nonce) ──────│
-  │                                │
-  │─────── Sign(nonce, privkey) ──>│
-  │                                │
-  │<────── Authenticated ──────────│
+```bash
+curl http://localhost:18790/api/pair/gateway
 ```
 
-1. Gateway generates random nonce (32 bytes)
-2. Device signs nonce with private key
-3. Gateway verifies signature against stored public key
-4. Connection is authenticated
-
-## Device Pairing
-
-New devices pair using a 6-digit code:
-
+```json
+{
+  "device_id": "beacon-orin",
+  "name": "Beacon Gateway",
+  "version": "0.1.0",
+  "persona": "orin",
+  "voice": true
+}
 ```
-1. Gateway: POST /api/pair/request
-   Response: { "code": "482719", "expiresAt": "..." }
-
-2. User: Enters code on new device
-
-3. Device: POST /api/pair/confirm
-   Body: { "code": "482719", "publicKey": "...", "name": "iPhone", "platform": "ios" }
-   Response: { "deviceId": "a7b3c9d2...", "trustLevel": "paired" }
-```
-
-Pairing codes expire after 10 minutes for security.
 
 ## Storage
 
-### Gateway (Rust)
-
-Paired devices are stored in SQLite:
-
-```sql
-CREATE TABLE devices (
-    id TEXT PRIMARY KEY,           -- SHA-256(public_key)[0:32]
-    public_key BLOB NOT NULL UNIQUE,
-    name TEXT NOT NULL,
-    platform TEXT,                 -- ios, android, macos, linux, windows, web
-    trust_level TEXT NOT NULL DEFAULT 'paired',
-    paired_at TEXT NOT NULL,
-    last_seen TEXT NOT NULL
-);
-```
-
-The gateway also tracks DM-level pairing for messaging channels:
-
-```sql
-CREATE TABLE paired_users (
-    id TEXT PRIMARY KEY,
-    sender_id TEXT NOT NULL,       -- Platform user ID
-    channel TEXT NOT NULL,         -- discord, slack, etc
-    paired_at TEXT NOT NULL,
-    pairing_code TEXT,
-    code_expires_at TEXT,
-    UNIQUE(sender_id, channel)
-);
-```
-
-### Device (TypeScript)
-
-Device identity is stored in:
-- **Web**: localStorage (encrypted)
-- **Native**: Tauri secure storage
+The app stores its identity, private key included, in `localStorage`, on the web and in the desktop and mobile apps alike. Keeping it in the operating system's keychain on native apps is tracked in [beacon-app#81](https://github.com/omnidotdev/beacon-app/issues/81).
 
 ```typescript
 type DeviceIdentity = {
@@ -133,28 +60,6 @@ type DeviceIdentity = {
 
 ## Security Considerations
 
-- **Private key never leaves device**: Only the public key is shared during pairing
-- **Keys are generated locally**: No server involvement in key generation
-- **Signatures are non-replayable**: Each challenge uses a unique nonce
-- **Trust can be revoked**: Admin devices can remove paired devices
-
-## Revoking Devices
-
-Remove a paired device:
-
-```bash
-DELETE /api/devices/{device_id}
-```
-
-The device's public key is removed from the gateway. The device will need to re-pair to connect again.
-
-## Migration from Password Auth
-
-If you're migrating from password-based auth:
-
-1. Generate device identity on each client
-2. Pair devices using the pairing flow
-3. Switch gateway to `DeviceOnly` mode
-4. Remove password from config
-
-This provides stronger security without the need to remember passwords.
+- **Keys are generated locally**: the gateway takes no part in key generation
+- **The private key stays on the device**: the app never sends it to the gateway
+- **The key is as safe as the app's storage**: on the web and in the native apps, anything that can read the app's `localStorage` can read the private key

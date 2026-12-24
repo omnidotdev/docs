@@ -150,7 +150,7 @@ discovery.subscribe((state) => {
 })
 
 // Manually connect to a known URL
-discovery.connect("http://192.168.1.100:18789")
+discovery.connect("http://192.168.1.100:18790")
 ```
 
 ## Multiple Gateways
@@ -173,6 +173,16 @@ discovery.subscribe((state) => {
 ```
 
 ## Network Considerations
+
+### Listening address
+
+Other devices can only find and reach a gateway that listens beyond this machine. Unless `BEACON_API_KEY` or `BEACON_CLOUD_MODE` is set, the gateway, including its Twilio, Feishu and Line webhook servers, listens on `127.0.0.1` only. To make it reachable from the Beacon app on another device, set `BEACON_API_HOST=0.0.0.0`, on a trusted network only. A gateway with `BEACON_API_KEY` set is reachable too, but the app cannot use a keyed gateway yet. See [Reach the Gateway from Other Devices](/products/beacon/getting-started#reach-the-gateway-from-other-devices).
+
+### Node limits
+
+A gateway holds at most 32 connected devices (nodes), and at most 8 from one address. A device that reconnects replaces its own earlier connection instead of taking a second slot, and the gateway closes a node connection that has been silent for 90 seconds. IPv6 devices count by their /64 network. When a gateway is full, it refuses the device with a `too_many_nodes` error, and the app stops retrying until you connect again.
+
+The gateway counts the address each connection comes from, and does not read forwarded-for headers. Behind a reverse proxy, every device arrives from the proxy's address, so together they get 8 slots. Devices that reach a remote gateway through one shared public address, such as a home router or carrier NAT, share those 8 slots the same way.
 
 ### Firewall
 

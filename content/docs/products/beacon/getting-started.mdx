@@ -27,8 +27,60 @@ cargo run -- --foreground -v
 When you run Beacon for the first time:
 
 1. Your device generates a unique cryptographic identity (no account needed)
-2. The gateway starts listening on `http://localhost:18789`
+2. The gateway starts listening on `http://localhost:18790`
 3. Connect via the WebSocket API or a client app
+
+## Reach the Gateway from Other Devices
+
+Unless `BEACON_API_KEY` or `BEACON_CLOUD_MODE` is set, the gateway listens on this machine only (`127.0.0.1`), so nothing else on your network can use it. To connect the Beacon app from a phone or another computer, set `BEACON_API_HOST=0.0.0.0` (or `host` under `[server]` in `config.toml`). The Twilio, Feishu and Line webhook servers listen on the same address as the API:
+
+```bash
+BEACON_API_HOST=0.0.0.0
+```
+
+The gateway then listens on every interface with no key, so anyone who can reach it can use it, and it logs a warning at startup saying so. Only do this on a network you trust.
+
+Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but it locks every route to callers that send the key, except health checks, webhooks and the web UI's files (see [API Key](/products/beacon/authentication#api-key)). The Beacon app cannot send a gateway key yet, so it cannot use a keyed gateway (tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46)).
+
+`BEACON_API_HOST` always wins when set. The Docker image sets it to `0.0.0.0`, since publishing the container's port is already a choice to expose it.
+
+### Browser origins
+
+The gateway trusts browser pages from the Beacon app (`https://beacon.omni.dev` and the desktop and mobile apps) and from `localhost`, `127.0.0.1` or `[::1]`, on any port. For a page from any other origin:
+
+- The browser does not let it read the gateway's answers
+- The gateway refuses any request from it that is not a `GET`, `HEAD` or `OPTIONS`, so it cannot change anything. Webhooks (`/api/webhooks/*`) are exempt, since they come from other services rather than browser pages; which of them verify the sender is listed under [Webhooks](/products/beacon/authentication#webhooks)
+- The gateway refuses to open a chat or node socket for it
+
+A page the gateway serves itself is trusted like the app, for both requests and sockets, when the gateway is reached by IP address, `localhost` or an allowed host name. Under any other name it is not, since a page can point its own domain name at the gateway.
+
+A gateway that listens on loopback also refuses requests whose `Host` is anything but `localhost`, `127.0.0.1`, `[::1]`, the address it listens on, or an allowed host name, so a page cannot reach it through a domain name that points at 127.0.0.1. When a tunnel or a reverse proxy on the same machine forwards a public name to the gateway, allow that name:
+
+```bash
+BEACON_ALLOWED_HOSTS=beacon.example.com
+```
+
+The host of `BEACON_PUBLIC_URL` is always allowed. The gateway logs a warning for each request it refuses this way.
+
+A reverse proxy that rewrites `Host` to the gateway's own address (as a default `proxy_pass` does) makes pages under the public name look cross-site, so the gateway refuses their changes and sockets. Have the proxy keep the original `Host` and allow that name, or list the page's origin in `BEACON_CORS_ORIGINS`.
+
+None of this limits clients outside a browser, such as scripts on your network, which send no origin: the listening address and `BEACON_API_KEY` decide who can reach those.
+
+To serve the web app from somewhere else, list its origins:
+
+```bash
+BEACON_CORS_ORIGINS=https://beacon.example.com,http://192.0.2.10:3000
+```
+
+Or under `[server]` in `config.toml`:
+
+```toml
+[server]
+host = "0.0.0.0"
+cors_origins = ["https://beacon.example.com"]
+```
+
+A configured list replaces the defaults, so include any default you still use, and `*` allows any origin. An empty value counts as unset. When developing the app against a gateway over the LAN (for example with `tauri android dev`), the app loads from your machine's LAN address, so add that origin (such as `http://192.0.2.10:1420`) to `BEACON_CORS_ORIGINS`.
 
 ## Set Up Your AI Provider
 
