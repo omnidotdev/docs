@@ -24,9 +24,9 @@ Beacon connects your AI assistant to messaging platforms through a unified chann
 | IRC | IRC client | `IRC_SERVER`, `IRC_NICK`, `IRC_CHANNELS` |
 | Twilio | SMS Webhook | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE` |
 | Feishu/Lark | Webhook | `FEISHU_APP_ID`, `FEISHU_APP_SECRET` |
-| Line | Webhook | `LINE_CHANNEL_SECRET`, `LINE_CHANNEL_TOKEN` |
+| Line | Webhook | `LINE_CHANNEL_SECRET`, `LINE_CHANNEL_ACCESS_TOKEN` |
 
-Webhook channels only take deliveries their service signed. See [Webhooks](/products/beacon/authentication#webhooks) for what each one checks.
+The Telegram, Teams, Google Chat and Line webhooks only take deliveries their service signed. Twilio and Feishu deliveries are not verified yet ([#51](https://github.com/omnidotdev/beacon/issues/51)). See [Webhooks](/products/beacon/authentication#webhooks) for what each one checks.
 
 ## Channel Capabilities
 
