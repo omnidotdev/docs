@@ -537,8 +537,9 @@ referral, and their paid subscription invoices earn the partner commission. On
 other workspaces, a link site builds the partners' links, and sales are
 credited through [Etsy](#credit-sales-from-etsy) or [Halo](#credit-sales-from-halo).
 
-- A customer counts as referred when they sign up through the link. The first
-  partner whose link they used keeps them.
+- A customer counts as referred when they sign up through the link. If they
+  followed more than one partner's link, the last one they followed before
+  signing up gets the credit, and that partner keeps them.
 - Each invoice they pay for a plan, on their own account or on a workspace they
   own, earns on the plan price they actually pay after discounts and credits,
   without tax. Usage charges (such as overage, bandwidth and credit purchases)
@@ -565,6 +566,11 @@ credited through [Etsy](#credit-sales-from-etsy) or [Halo](#credit-sales-from-ha
 - **Partial refund**: the invoice keeps counting on what is left (see
   [Partial refunds](#partial-refunds)).
 - **Chargeback**: see [Chargebacks](#chargebacks).
+- **Deleted account**: when a referred customer deletes their Omni account,
+  their referral is deleted if it never earned anything. A referral that
+  earned commission is kept, with its sales and commissions, but no longer
+  holds anything that identifies the customer. Commissions already earned
+  stay as they are.
 
 ### Partial refunds
 
@@ -595,6 +601,15 @@ follows the dispute:
 
 A sale held for another reason, such as a different currency, stays held for
 that reason after the dispute closes.
+
+### Refunds that arrive before the sale
+
+A refund, chargeback, or Halo cancellation can reach Mantle before the sale it
+is for, for example while a payment is still being confirmed. Mantle keeps it
+and applies it as soon as the sale arrives, so the sale ends up as if they had
+arrived in order: a refunded sale still earns only on what is left, and a
+disputed one is still held. On its own it never credits anything, and one whose
+sale has not arrived within 30 days is dropped.
 
 ## Pay partners
 
@@ -651,6 +666,30 @@ since.
 If a removed partner still has a clawback left, it is written off rather than
 asked back, and shown as written off on their page and on **Payouts**.
 
+### Free products and plan access
+
+Free products you send a partner, and free access to a paid plan, can count as
+taxable income at their regular price, and the partner agreements say their
+value is included when you report what you paid. Record each one on the
+partner's page under **Free products and plan access**: select **Add** and
+enter what it was (**Free products** or **Free plan access**), a description,
+its retail value in the program's currency, the date you gave it, and an
+optional note. The section shows each year's total.
+
+Owners and admins can add, edit, and remove items (removing one asks you to
+confirm). Members see the list. A partner with items, like one with payments,
+cannot be deleted.
+
+### Tax forms
+
+In January the [monthly digest](#emails) lists who needs a 1099-NEC for the
+previous year: everyone whose payments that year, plus the retail value of the
+free products and plan access they were given that year, reached the 1099-NEC
+threshold ($600 for payments through 2025, $2,000 for payments from 2026). A
+person who is a partner in more than one of the workspace's programs is added
+up across all of them, on one line. Each line shows the total and how much of
+it was free products or plan access.
+
 ## Emails
 
 Mantle sends three emails through the workspace's Herald:
@@ -668,9 +707,11 @@ Mantle sends three emails through the workspace's Herald:
   Halo), asks for an Etsy Orders export
   covering at least the hold plus 15 days so refunds are imported before those
   commissions are approved. In January it also lists the partners whose
-  payments in the previous year reached the 1099-NEC threshold for that year
-  ($600 for payments through 2025, $2,000 for payments from 2026), for their
-  forms. A month with nothing to report sends nothing.
+  payments in the previous year, counting free products and plan access they
+  were given, reached the 1099-NEC threshold for that year ($600 for payments
+  through 2025, $2,000 for payments from 2026), for their
+  forms (see [Tax forms](#tax-forms)). A month with nothing to report sends
+  nothing.
 - **Payment statement**, to the partner, each time a payment is recorded: the
   orders it covers (date, order number, sale, rate, and commission), or on a
   link site program the invoices it covers, and any paid commissions refunded
@@ -709,7 +750,8 @@ An end date you set on a partner works the same way: sales on that day still
 count.
 
 Either way, their Etsy coupon or Halo discount code is listed to turn off (see
-below).
+below). On a link site program there is nothing to turn off: their code stops
+earning in Mantle right away.
 
 ## Codes after a partner stops earning
 
@@ -721,7 +763,7 @@ partner and says why. A used code cannot be deleted, only switched off. A code
 no order used yet can be deleted, after confirming, which frees it for another
 partner.
 
-### Etsy coupons to turn off
+### Coupons and discount codes to turn off
 
 Etsy has no way for Mantle to switch a coupon off, so the Partners page lists
 each Etsy coupon whose code stopped earning: its code was switched off, or its
@@ -731,6 +773,11 @@ it and confirm. The coupon leaves the list.
 
 A Halo program's codes are listed the same way: turn the discount off in Halo
 (**Marketing → Discounts**), then mark it off in Mantle.
+
+Codes on a link site program are never listed, since they do not live in Etsy
+or Halo: switching one off, or removing or ending its partner, stops it
+earning in Mantle on its own (pausing the partner holds its invoices for
+review, as above).
 
 ### Codes used after they stopped earning
 
