@@ -27,7 +27,7 @@ The device ID is derived from the public key, so it stays the same across sessio
 
 ## Gateway Identity
 
-The gateway describes itself at a public endpoint:
+The gateway describes itself at `/api/pair/gateway`. It needs no key on a gateway without `BEACON_API_KEY`; on a keyed gateway, send the key like on any other route:
 
 ```bash
 curl http://localhost:18790/api/pair/gateway
@@ -45,10 +45,7 @@ curl http://localhost:18790/api/pair/gateway
 
 ## Storage
 
-The app stores its identity in:
-
-- **Web**: `localStorage`
-- **Native**: Tauri secure storage, falling back to `localStorage` when secure storage is not available
+The app stores its identity, private key included, in `localStorage`, on the web and in the desktop and mobile apps alike. Keeping it in the operating system's keychain on native apps is tracked in [beacon-app#81](https://github.com/omnidotdev/beacon-app/issues/81).
 
 ```typescript
 type DeviceIdentity = {
@@ -65,4 +62,4 @@ type DeviceIdentity = {
 
 - **Keys are generated locally**: the gateway takes no part in key generation
 - **The private key stays on the device**: the app never sends it to the gateway
-- **On the web, the key is as safe as the page's storage**: anything that can read the app's `localStorage` can read the private key
+- **The key is as safe as the app's storage**: on the web and in the native apps, anything that can read the app's `localStorage` can read the private key

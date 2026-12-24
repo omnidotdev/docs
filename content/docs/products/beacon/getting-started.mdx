@@ -49,10 +49,16 @@ Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but i
 The gateway trusts browser pages from the Beacon app (`https://beacon.omni.dev` and the desktop app) and from `localhost`, `127.0.0.1` or `[::1]`, on any port. For a page from any other origin:
 
 - The browser does not let it read the gateway's answers
-- The gateway refuses any request from it that is not a `GET`, `HEAD` or `OPTIONS`, so it cannot change anything
+- The gateway refuses any request from it that is not a `GET`, `HEAD` or `OPTIONS`, so it cannot change anything. Webhooks (`/api/webhooks/*`) are exempt, since each checks its service's own secret or signature, and so is a page the gateway serves itself when it is reached by IP address, `localhost` or an allowed host name
 - The gateway refuses to open a chat or node socket for it
 
-A gateway that listens on loopback also refuses requests whose `Host` is anything but `localhost`, `127.0.0.1`, `[::1]` or the address it listens on, so a page cannot reach it through a domain name that points at 127.0.0.1. A reverse proxy on the same machine therefore has to send one of those as the `Host`.
+A gateway that listens on loopback also refuses requests whose `Host` is anything but `localhost`, `127.0.0.1`, `[::1]`, the address it listens on, or an allowed host name, so a page cannot reach it through a domain name that points at 127.0.0.1. When a tunnel or a reverse proxy on the same machine forwards a public name to the gateway, allow that name:
+
+```bash
+BEACON_ALLOWED_HOSTS=beacon.example.com
+```
+
+The host of `BEACON_PUBLIC_URL` is always allowed. The gateway logs a warning for each request it refuses this way.
 
 None of this limits clients outside a browser, such as scripts on your network, which send no origin: the listening address and `BEACON_API_KEY` decide who can reach those.
 
