@@ -48,7 +48,7 @@ With a key set, every other route needs it too, including chat, voice, personas 
 - `/api/webhooks/*`, since they come from other services rather than callers holding the key (see [Webhooks](#webhooks))
 - The web UI's static files, when the gateway serves them
 
-Routes default to closed, so a route added later needs the key as well. The chat socket (`/ws/chat/{id}`) takes the key in its upgrade's `Authorization` header or as its first frame's token, `{ "type": "auth", "token": "<key>" }`, and closes without it. The node socket (`/ws/node`) takes it in the header.
+Routes default to closed, so a route added later needs the key as well. Both sockets, chat (`/ws/chat/{id}`) and node (`/ws/node`), take the key in their upgrade's `Authorization` header or as their first frame's token, `{ "type": "auth", "token": "<key>" }`, and close without it. A browser cannot set headers on a socket, so a browser client sends it in the first frame.
 
 <Callout type="info">
   The Beacon app cannot send a gateway key yet, so it cannot use a self-hosted gateway that has `BEACON_API_KEY` set. Tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46).
@@ -83,7 +83,7 @@ A cloud gateway closes a chat socket that sends no valid token. Operator routes 
 
 ## Node Socket
 
-On a self-hosted gateway with no key, `/ws/node`, where devices register as nodes, takes no credential yet. With a key set, it needs the key. In cloud mode it is an operator route: it needs the key, and a cloud gateway with no key refuses it. Browsers can open it only from allowed origins, and the gateway caps how many nodes it holds (see [Node limits](/products/beacon/discovery#node-limits)). Tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43).
+On a self-hosted gateway with no key, `/ws/node`, where devices register as nodes, takes no credential yet. With a key set, it needs the key, in the upgrade's header or as the first frame's token (see [API Key](#api-key)). In cloud mode it is an operator route: it needs the key, and a cloud gateway with no key refuses it. Browsers can open it only from allowed origins, and the gateway caps how many nodes it holds (see [Node limits](/products/beacon/discovery#node-limits)). Tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43).
 
 ## Security Best Practices
 
