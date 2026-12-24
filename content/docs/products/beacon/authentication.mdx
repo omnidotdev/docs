@@ -52,7 +52,7 @@ Routes default to closed, so a route added later needs the key as well. Both soc
 
 ### Connect the Beacon app to a keyed gateway
 
-In the app's setup screen, choose **Enter gateway URL manually** and enter the gateway's address and its API key. The app sends the key only to a gateway that asks for one, and forgets a key entered for a gateway that has none. When a gateway refuses the app for lacking its key, the app returns to setup from any screen you reach after signing in, and opens that form to ask for it. If you choose **Skip for now**, the app stays open and does not ask for that gateway's key again until the app restarts or a key you enter later is refused. The app sends the key in the `Authorization` header and as each socket's first frame, never in a URL, and never logs it. It keeps one key per gateway:
+In the app's setup screen, choose **Enter gateway URL manually** and enter the gateway's address and its API key. The app sends the key only to a gateway that asks for one, and forgets a key entered for a gateway that has none. When a gateway refuses the app for lacking its key, the app returns to setup from any screen of the app, and opens that form to ask for it. If you choose **Skip for now**, the app stays open and does not ask for that gateway's key again until the app restarts or next connects to a gateway. The app sends the key in the `Authorization` header and as each socket's first frame, never in a URL, and never logs it. It keeps one key per gateway:
 
 - **macOS, iOS, Windows and Linux apps**: in the operating system's keychain: the Keychain on macOS and iOS, Credential Manager on Windows, and the Secret Service on Linux (see [Device Identity](/products/beacon/device-identity#storage)). Without a usable keychain (for example on a Linux desktop with no Secret Service running), the key is kept until the app quits
 - **Android app**: in memory only, until the app quits, so the app asks for it again on the next launch
@@ -60,7 +60,7 @@ In the app's setup screen, choose **Enter gateway URL manually** and enter the g
 
 On a keyed gateway, the app acts as the gateway's operator: the key replaces an Omni sign-in on that gateway. To register as a [node](#node-socket), the app sends the key as the node socket's first frame. If the gateway refuses a stored key (for example after you change `BEACON_API_KEY`), whether on a request, a voice transcription, the chat socket or the node socket, the app forgets it, stops retrying with it (it never falls back to an Omni sign-in there), and asks for it again in setup.
 
-This needs a gateway that requires the key on every route, which gateways have done since [beacon#45](https://github.com/omnidotdev/beacon/pull/45). An older gateway answers without the key, so the app connects to it without asking for one.
+This needs a gateway from [beacon#57](https://github.com/omnidotdev/beacon/pull/57) or later, which takes the key from the app on every route and as the node socket's first frame. A gateway older than [beacon#45](https://github.com/omnidotdev/beacon/pull/45) answers without the key, so the app connects to it without asking for one.
 
 <Callout type="warn">
   Over plain `http://`, the key crosses the network in the clear, so anyone on the path can read it and act as the operator. Serve the gateway over `https://`, or reach it only over a network you trust (such as loopback or a private VPN).
