@@ -30,6 +30,33 @@ When you run Beacon for the first time:
 2. The gateway starts listening on `http://localhost:18789`
 3. Connect via the WebSocket API or a client app
 
+## Reach the Gateway from Other Devices
+
+A gateway with no API key and no sign-in check listens on this machine only (`127.0.0.1`), so nothing else on your network can use it. To connect from a phone or another computer, do one of these:
+
+- Set `BEACON_API_KEY`. The gateway then listens on every interface, and its admin and host-control routes need the key
+- Set `BEACON_API_HOST=0.0.0.0` (or `host` under `[server]` in `config.toml`) to listen on every interface without a key. Anyone who can reach the gateway can then use it, and it logs a warning at startup saying so
+
+`BEACON_API_HOST` always wins when set. The Docker image sets it to `0.0.0.0`, since publishing the container's port is already a choice to expose it.
+
+### Browser origins
+
+The gateway answers browser requests from other sites only for the Beacon app (`https://beacon.omni.dev` and the desktop app) and pages on `localhost`, so a web page you happen to visit cannot use your gateway. To serve the web app from somewhere else, list its origins:
+
+```bash
+BEACON_CORS_ORIGINS=https://beacon.example.com,http://192.168.1.20:3000
+```
+
+Or under `[server]` in `config.toml`:
+
+```toml
+[server]
+host = "0.0.0.0"
+cors_origins = ["https://beacon.example.com"]
+```
+
+A configured list replaces the defaults, and `*` allows any origin.
+
 ## Set Up Your AI Provider
 
 Beacon includes [Synapse](/products/synapse) as an embedded AI router, so there is no separate service to install or manage. Configure your provider and API key via `beacon setup` or by editing `~/.config/omni/beacon/config.toml` directly.

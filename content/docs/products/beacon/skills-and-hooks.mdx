@@ -279,7 +279,7 @@ curl -X POST http://localhost:18789/api/skills/snapshot \
   -d @snapshot.json
 ```
 
-A snapshot captures each skill's name, version, source, enabled state, priority, API key, and custom env vars. On import, only Manifold-sourced skills can be fetched automatically — local and bundled skills are skipped. Already-installed skills are not overwritten.
+A snapshot captures each skill's name, version, source, enabled state and priority, and which API key and custom env vars it has set. Their values are replaced with `<hidden>`, so a snapshot never carries secrets: import skips hidden values, so set them again on the new instance. On import, only Manifold-sourced skills can be fetched automatically; local and bundled skills are skipped. Already-installed skills are not overwritten.
 
 ### Configuration reference
 
@@ -322,7 +322,7 @@ Priority: env vars override TOML, TOML overrides defaults.
 
 ### API reference
 
-All skill endpoints live under `/api/skills` and require an `Authorization: Bearer <key>` header (set via `BEACON_API_KEY`).
+Skill endpoints live under `/api/skills`. When `BEACON_API_KEY` is set, each one needs an `Authorization: Bearer <key>` header. Snapshot export and import, local installs and dependency installs need the key on every gateway, so a gateway with no key set refuses them.
 
 **List installed skills**
 
@@ -424,7 +424,7 @@ Selects the best install spec for the current platform and executes it. Returns 
 GET /api/skills/snapshot
 ```
 
-Returns `{ version, created_at, skills: [...] }`.
+Returns `{ version, created_at, skills: [...] }`, with secret values replaced by `<hidden>`.
 
 **Import snapshot**
 
