@@ -1,6 +1,6 @@
 ---
 title: Partners
-description: Run a partner program, give each partner a code and link, credit their Etsy and Halo sales, and record what you pay them
+description: Run a partner program, give each partner a code and link, credit their Etsy and Halo sales or referred subscriptions, and record what you pay them
 ---
 
 **Partners** runs a partner program: creators and other businesses share your
@@ -11,7 +11,9 @@ the payments you made. It never holds or sends money: you pay partners outside
 Mantle and record each payment.
 
 Partners is in **Beta**. It credits sales from Etsy and from
-[Halo](/products/halo) stores.
+[Halo](/products/halo) stores, and, on Omni's own partner program, the
+subscriptions of customers who sign up through a partner's referral link (see
+[Credit subscriptions from referral links](#credit-subscriptions-from-referral-links)).
 
 ## Turn Partners on
 
@@ -35,15 +37,18 @@ program (more on Team, see [Limits](#limits)).
 | Etsy shop | | The shop name in your Etsy address, used to build each partner's link |
 | Halo store | | The Halo store whose orders credit partner codes, for a program that sells on Halo (see [Credit sales from Halo](#credit-sales-from-halo)) |
 | Halo storefront | | The store's web address, for example `https://example.com`. Partner links open it with the partner's code |
+| Link site | | The site partners send people to, for example `https://omni.dev`, for a program that credits referral links instead of a shop. Each partner page builds their links to it |
+| Recurring months | Empty | On a link site program, how many months a referred customer's invoices keep earning, counted from their first paid invoice. Empty means only their first paid invoice earns |
 | Commission rate | 15% | The share of each sale a partner earns |
 | Buyer discount | 10% | The discount a partner's code gives their audience, used in the agreement and the Etsy and Halo steps |
 | Hold | 30 days | How long a sale waits before its commission can be paid, so returns and refunds settle first |
 | Minimum payment | $25 | Balances below this carry over to the next payment |
 | Terms | The standard partner agreement | The agreement each partner accepts, filled in for each partner (see [The partner agreement](#the-partner-agreement)) |
-| Version | 1, dated the day the program is set up | The agreement's version, stated in it |
+| Version | 1, dated the day the program is set up | The agreement's version, kept in Mantle so each partner's copy stays tied to the version they were sent (see [Agreement versions](#agreement-versions)). The standard agreement does not print it; an agreement of your own can show it with the `[VERSION]` blank |
 
-A commission is a share of the item total after the partner's discount.
-Shipping and sales tax never earn commission.
+A commission is a share of the item total after the partner's discount (on a
+link site program, of the plan price the customer pays). Shipping and sales tax
+never earn commission.
 
 The commission can also step up with a partner's sales. Select **Add levels**
 and enter each level's rate and the sales it starts at, for example 10%, then
@@ -171,6 +176,9 @@ Select **Add partner** and fill in:
 - **Code**: the code their audience enters at checkout, in capital letters and
   digits, up to 20 characters. Name it after the partner rather than the
   discount (for example `JANE`), so it keeps working if the discount changes.
+  On a program with a link site, a code needs at least 2 characters, since
+  their referral link carries it: Mantle refuses a shorter one, and a link site
+  cannot be added while a partner's active code is shorter.
 - **Start date**: sales from this day on count.
 - **Last day sales count** (optional): the partner's end date. Orders placed on
   that day still earn.
@@ -454,8 +462,9 @@ Mantle settles refunds on its own when the facts are clear:
   is reversed. If the commission was already paid, the amount comes off the
   partner's next payment (see [Clawbacks and write-offs](#clawbacks-and-write-offs)).
 - **Partial refund**: the order counts on its reduced item total when the
-  export shows it had no shipping and no sales tax. Otherwise it is held for
-  review.
+  export shows it had no shipping and no sales tax. If its commission was
+  already approved or paid, only the difference is taken back (see [Partial
+  refunds](#partial-refunds)). Otherwise it is held for review.
 
 Before a commission is approved, Mantle checks the order once more. With Etsy
 [connected](/products/mantle/channel-orders), it asks Etsy for the order's
@@ -492,6 +501,10 @@ must belong to the same workspace as the program.
   collections (on Halo's Pro and Team plans) earns only on those: other items
   in the same cart earn nothing. A code for the whole order earns on every
   item.
+- An order that does not say which items the code covers, such as an order
+  from a sales channel, is held for review on its whole item total after the
+  discount, so it earns nothing until you count it (with a corrected amount
+  when some items should not earn).
 - Codes that are not partner codes, such as store-wide sales, are ignored.
 - A code that was switched off, or used after its partner's end date, earns
   nothing and is listed under [Codes used after they stopped
@@ -502,12 +515,86 @@ must belong to the same workspace as the program.
   commission is reversed. If the commission was already paid, the amount comes
   off the partner's next payment (see [Clawbacks and
   write-offs](#clawbacks-and-write-offs)).
-- **Partial refund**: the order is held for review, as **Refunded**.
+- **Partial refund**: the order keeps counting on what is left (see
+  [Partial refunds](#partial-refunds)).
+- **Chargeback**: see [Chargebacks](#chargebacks).
 
 Orders confirmed before the program named its store are not credited. Mantle
 receives each order's code and amounts, and for each item only its product,
 quantity, and discount, never the buyer's name, email, or address. A partner buying with their own code is not caught on Halo: the
 partner agreement covers it.
+
+## Credit subscriptions from referral links
+
+A program with a **Link site** credits subscriptions instead of shop orders.
+Each partner shares links to the site with their code, for example
+`https://omni.dev/?ref=jane`. The **Referral links** card on the partner's page
+builds a link to any page of the site.
+
+Omni runs its own partner program this way: a customer who signs up for an
+Omni account after following a partner's link is recorded as that partner's
+referral, and their paid subscription invoices earn the partner commission. On
+other workspaces, a link site builds the partners' links, and sales are
+credited through [Etsy](#credit-sales-from-etsy) or [Halo](#credit-sales-from-halo).
+
+- A customer counts as referred when they sign up through the link. The first
+  partner whose link they used keeps them.
+- Each invoice they pay for a plan, on their own account or on a workspace they
+  own, earns on the plan price they actually pay after discounts and credits,
+  without tax. Usage charges (such as overage, bandwidth and credit purchases)
+  earn nothing.
+- Invoices earn for the program's **Recurring months**, counted from the
+  customer's first paid invoice. With **Recurring months** empty, only that
+  first invoice earns. A $0 invoice, such as a trial, earns nothing and does
+  not start the count.
+- Each invoice earns on the day it was paid, in your workspace's
+  [time zone](/products/mantle/workspace-settings#workspace-profile), and waits
+  the program's hold like any other sale.
+- A sign-up earns nothing when the email is one of the partner's own, the code
+  is switched off, or the partner was not an active partner that day (not
+  approved yet, removed, or outside their dates). Omni's own workspaces never
+  earn a partner anything.
+- A sign-up while the partner is paused still counts as their referral. Its
+  invoices paid during the pause are held for review as **Partner paused**, and
+  invoices after the pause ends earn as usual.
+- An invoice in a different currency from the program is held for review. An
+  invoice paid after the partner's end date earns nothing.
+- **Full refund**: the invoice no longer counts, and its commission is
+  reversed. If the commission was already paid, the amount comes off the
+  partner's next payment (see [Clawbacks and write-offs](#clawbacks-and-write-offs)).
+- **Partial refund**: the invoice keeps counting on what is left (see
+  [Partial refunds](#partial-refunds)).
+- **Chargeback**: see [Chargebacks](#chargebacks).
+
+### Partial refunds
+
+A partly refunded invoice or Halo order keeps earning on what is left after
+the refund. Its amount shrinks in the same share as the payment: for example,
+a $10.00 refund on a $31.90 payment for a $29.00 plan leaves it earning on
+$19.91. Another refund later is worked out the same way from the original
+amount, and a refund of the whole payment works like a full refund.
+
+If the commission was already approved or paid, only the difference is taken
+back. A paid difference comes off the partner's next payment and shows as a
+clawback (see [Clawbacks and write-offs](#clawbacks-and-write-offs)). An Etsy
+order counted on its reduced item total is settled the same way.
+
+### Chargebacks
+
+When a customer disputes a payment for an invoice or a Halo order, the sale
+follows the dispute:
+
+- **While the dispute is open**, the sale is held for review, so its
+  commission cannot be approved or paid, and it cannot be counted by hand. A
+  commission already paid stays paid, but comes off what the partner is owed
+  until the dispute closes.
+- **Lost**: the sale earns nothing, like a full refund. If its commission was
+  already paid, the amount comes off the partner's next payment.
+- **Won**, or closed without a dispute: a sale held only for the dispute counts
+  again.
+
+A sale held for another reason, such as a different currency, stays held for
+that reason after the dispute closes.
 
 ## Pay partners
 
@@ -554,8 +641,8 @@ commission was already paid, the amount comes off the next payment.
 
 ### Clawbacks and write-offs
 
-When a paid commission is reversed later (a refund, or by hand), the amount is
-clawed back: it comes out of what the partner earned and off their next
+When a paid commission is reversed later (a refund, a lost chargeback, or by
+hand), the amount is clawed back: it comes out of what the partner earned and off their next
 payment. Nobody is asked to pay it back. The partner's page and the
 **Clawbacks and write-offs** list on **Payouts** show the amount clawed back,
 and how much comes off the next payment when it is more than they have earned
@@ -585,8 +672,9 @@ Mantle sends three emails through the workspace's Herald:
   ($600 for payments through 2025, $2,000 for payments from 2026), for their
   forms. A month with nothing to report sends nothing.
 - **Payment statement**, to the partner, each time a payment is recorded: the
-  orders it covers (date, order number, sale, rate, and commission) and any paid
-  commissions refunded since their previous payment. It goes only to partners
+  orders it covers (date, order number, sale, rate, and commission), or on a
+  link site program the invoices it covers, and any paid commissions refunded
+  since their previous payment. It goes only to partners
   whose agreement is signed and whose contact has an email.
 
 Neither email includes buyer names, emails, or addresses.
@@ -655,16 +743,20 @@ marked off in Etsy, and again if orders use it after that.
 ## How commissions are worked out
 
 - Each sale earns the program's rate (or the partner's custom deal) in force on
-  its sale date, on its item total after the discount. A rate change never
+  its sale date, on its item total after the discount (or, for a subscription
+  invoice, the plan price paid). A rate change never
   reaches orders made before it took effect.
 - A commission waits through the hold, then is approved (automatically, once a
-  day) and can be paid. Approved commissions never change.
+  day) and can be paid. Approved commissions keep their rate, and change only
+  when a partial refund lowers them.
 - With levels, only approved sales count toward the next level, and a new
   level applies from the partner's next sale. A level once reached is kept,
   even if a later refund lowers their sales.
-- Refunded, cancelled, and excluded orders never earn commission. A partly
-  refunded order earns on its reduced item total when Mantle can work it out.
-  If a commission was already paid when its order is refunded, the amount comes
+- Refunded, cancelled, charged-back, and excluded orders never earn
+  commission. A partly refunded invoice or Halo order earns on what is left
+  after the refund, and an Etsy order on its reduced item total when Mantle can
+  work it out. If a commission was already paid when its order is refunded or
+  charged back, the amount (or, for a partial refund, the difference) comes
   off the partner's next payment.
 
 ## Who can do what
