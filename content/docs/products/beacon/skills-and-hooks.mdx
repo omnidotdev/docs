@@ -544,3 +544,45 @@ Tools are governed by a **tool policy** system that controls which tools are ava
 Scheduled tasks belong to the signed-in user who created them. The assistant lists, reads, and cancels only that user's tasks, and a task's result goes only to that user's chat. A scheduled run takes at most 10 tool rounds.
 
 On the hosted Beacon at [beacon.omni.dev](https://beacon.omni.dev), tools that act on the server itself are off: command execution, file tools, URL fetch, the browser, plugins, and MCP servers. They are available only on a gateway you run yourself, where they act on your own machine.
+
+### MCP servers
+
+On a gateway you run yourself, add tool servers that speak the Model Context Protocol in `config.toml`. Their tools are offered in every conversation, named `mcp_<server>__<tool>`:
+
+```toml
+[[mcp_servers]]
+name = "heimdall"
+command = "bun"
+args = ["run", "--cwd", "/path/to/heimdall-api", "mcp"]
+
+[mcp_servers.env]
+HEIMDALL_GRAPHQL_URL = "https://api.heimdall.omni.dev/graphql"
+```
+
+In Discord, Slack, Telegram and the other chat channels, the channel's tool policy decides which tools the assistant sees, and it does not include MCP tools. To use MCP tools there, name the servers on the agent that answers (below). The web chat offers every server's tools, and a scheduled run offers those of the agent it runs as (every server when it names no agent).
+
+## Agents
+
+One gateway can run several agents. Each `[[agents]]` entry can have its own persona, skills, model and tool servers:
+
+```toml
+[[agents]]
+id = "moderator"
+persona_id = "moderator"
+model_override = "anthropic/claude-sonnet-5-5"
+skill_filter = ["review-*"]
+mcp_servers = ["heimdall"]
+```
+
+| Field | Effect |
+|-------|--------|
+| `persona_id` | The persona the agent answers as. The gateway does not start if it cannot load it |
+| `skill_filter` | Skill name patterns the agent may use (same syntax as above). An empty list gives it no skills |
+| `mcp_servers` | The `[[mcp_servers]]` names whose tools the agent may use. Unset gives it every server |
+| `model_override` | The model the agent uses instead of the gateway's |
+
+A tool from a server outside an agent's `mcp_servers` is neither offered nor run, even if the model asks for it by name.
+
+### Scheduled agent runs
+
+Without Vortex, a self-hosted gateway keeps schedules in memory and runs them itself until it restarts. Ask the assistant to schedule an `agent_run` with a `prompt` and, optionally, an `agent` to run as. The run acts for the person who scheduled it and answers in the chat they asked from, the same as a Vortex schedule. A schedule that does not record who created it never runs.
