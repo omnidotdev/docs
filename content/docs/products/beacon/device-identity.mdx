@@ -147,14 +147,3 @@ DELETE /api/devices/{device_id}
 ```
 
 The device's public key is removed from the gateway. The device will need to re-pair to connect again.
-
-## Migration from Password Auth
-
-If you're migrating from password-based auth:
-
-1. Generate device identity on each client
-2. Pair devices using the pairing flow
-3. Switch gateway to `DeviceOnly` mode
-4. Remove password from config
-
-This provides stronger security without the need to remember passwords.

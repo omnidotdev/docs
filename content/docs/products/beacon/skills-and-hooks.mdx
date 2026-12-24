@@ -57,11 +57,11 @@ You are a git expert. When the user asks about git operations, provide
 clear commands and explain what each flag does.
 ````
 
-Most fields are optional — only `name` and `description` are required.
+Most fields are optional; only `name` and `description` are required.
 
 ### OpenClaw compatibility
 
-Beacon can consume skills authored in [OpenClaw](https://clawhub.dev) format. OpenClaw skills use a nested `metadata.openclaw` structure for runtime fields — Beacon automatically maps these to flat frontmatter fields at parse time. The aliases `metadata.clawdbot` and `metadata.clawdis` are also recognized.
+Beacon can consume skills authored in [OpenClaw](https://clawhub.dev) format. OpenClaw skills use a nested `metadata.openclaw` structure for runtime fields, and Beacon automatically maps these to flat frontmatter fields at parse time. The aliases `metadata.clawdbot` and `metadata.clawdis` are also recognized.
 
 If both flat Beacon fields and nested OpenClaw fields are present, flat fields always take precedence.
 
@@ -83,21 +83,21 @@ If both flat Beacon fields and nested OpenClaw fields are present, flat fields a
 |-------|------|---------|-------------|
 | `name` | string | **required** | Skill display name |
 | `description` | string | **required** | Short purpose description |
-| `version` | string | — | Semantic version |
-| `author` | string | — | Author name |
+| `version` | string | None | Semantic version |
+| `author` | string | None | Author name |
 | `tags` | string[] | `[]` | Classification tags |
 | `permissions` | string[] | `[]` | Required permissions |
 | `always` | bool | `false` | Always include in prompt regardless of budget |
 | `user_invocable` | bool | `true` | Register as a `/command` |
 | `disable_model_invocation` | bool | `false` | Exclude from system prompt (command-only) |
-| `emoji` | string | — | Emoji shown in command listings |
+| `emoji` | string | None | Emoji shown in command listings |
 | `requires_env` | string[] | `[]` | Env vars that must be set for eligibility |
 | `os` | string[] | `[]` | OS restrictions (`linux`, `darwin`, `windows`). Empty = all |
 | `requires_bins` | string[] | `[]` | **All** listed binaries must be on PATH |
 | `requires_any_bins` | string[] | `[]` | **At least one** listed binary must be on PATH |
-| `primary_env` | string | — | Env var name for API key injection |
-| `command-dispatch` | string | — | Set to `tool` to dispatch slash command to a tool |
-| `command-tool` | string | — | Target tool name for dispatch (used with `command-dispatch`) |
+| `primary_env` | string | None | Env var name for API key injection |
+| `command-dispatch` | string | None | Set to `tool` to dispatch slash command to a tool |
+| `command-tool` | string | None | Target tool name for dispatch (used with `command-dispatch`) |
 | `install` | object[] | `[]` | Install automation specs (see [install automation](#install-automation)) |
 | `requires_config` | string[] | `[]` | Config paths for eligibility (e.g. `voice.enabled`) |
 
@@ -121,7 +121,7 @@ Each root scans subdirectories looking for `SKILL.md` files. Safety limits preve
 |-------|---------|---------|
 | Max candidate dirs per root | 1,000 | `BEACON_MAX_CANDIDATES_PER_ROOT` |
 | Max skills per source | 200 | `BEACON_MAX_SKILLS_PER_SOURCE` |
-| Max skill file size | 256 KB | — |
+| Max skill file size | 256 KB | None |
 
 Discovered skills are synced into the SQLite registry. Bundled skills are upserted (preserving your enabled/priority settings), while local skills are only installed if not already present by name.
 
@@ -129,13 +129,13 @@ Discovered skills are synced into the SQLite registry. Bundled skills are upsert
 
 A skill must pass **all** of the following checks to be included in the system prompt:
 
-1. **Enabled** — `enabled` is `true` in the registry
-2. **Model invocation** — `disable_model_invocation` is `false`
-3. **Environment** — every var in `requires_env` is set (or satisfied by `api_key` for `primary_env`)
-4. **OS** — `os` is empty or includes the current platform
-5. **Binaries (all)** — every binary in `requires_bins` exists on PATH with execute permission
-6. **Binaries (any)** — at least one binary in `requires_any_bins` exists on PATH (empty = pass)
-7. **Config** — all paths in `requires_config` are satisfied at runtime (e.g. `voice.enabled`)
+1. **Enabled**: `enabled` is `true` in the registry
+2. **Model invocation**: `disable_model_invocation` is `false`
+3. **Environment**: every var in `requires_env` is set (or satisfied by `api_key` for `primary_env`)
+4. **OS**: `os` is empty or includes the current platform
+5. **Binaries (all)**: every binary in `requires_bins` exists on PATH with execute permission
+6. **Binaries (any)**: at least one binary in `requires_any_bins` exists on PATH (empty = pass)
+7. **Config**: all paths in `requires_config` are satisfied at runtime (e.g. `voice.enabled`)
 
 <Callout type="info">
   Use `GET /api/skills/status` to see a per-skill eligibility breakdown including which requirements are missing.
@@ -147,11 +147,11 @@ Each skill has a **priority tier** that controls where it appears in the system 
 
 | Priority | Placement | Purpose |
 |----------|-----------|---------|
-| `override` | Before persona | Behavioral overrides — highest authority |
+| `override` | Before persona | Behavioral overrides, highest authority |
 | `standard` (default) | After persona | Capability extensions |
 | `supplementary` | End of prompt | Background context / reference |
 
-Skills with `always: true` or `override` priority are **must-include** — they bypass the budget. All other skills are filled in order: standard first, then supplementary.
+Skills with `always: true` or `override` priority are **must-include**: they bypass the budget. All other skills are filled in order: standard first, then supplementary.
 
 **Budget limits:**
 
@@ -185,9 +185,9 @@ When the user runs this skill's slash command, Beacon invokes the specified tool
 
 You can configure environment context per skill through the API:
 
-- **`primary_env`** — declares which env var the skill's API key maps to. When you set an `api_key` via `PATCH /api/skills/{id}`, it satisfies `primary_env` in eligibility checks without requiring the actual env var to be set
-- **`api_key`** — stored per-skill API key value (set via the update endpoint)
-- **`skill_env`** — arbitrary key-value environment overrides per skill (set via the `env` field in the update endpoint)
+- **`primary_env`**: declares which env var the skill's API key maps to. When you set an `api_key` via `PATCH /api/skills/{id}`, it satisfies `primary_env` in eligibility checks without requiring the actual env var to be set
+- **`api_key`**: stored per-skill API key value (set via the update endpoint)
+- **`skill_env`**: arbitrary key-value environment overrides per skill (set via the `env` field in the update endpoint)
 
 ```bash
 # Inject an API key for a skill's primary_env
@@ -289,14 +289,14 @@ A snapshot captures each skill's name, version, source, enabled state and priori
 |----------|-------------|---------|
 | `BEACON_SKILLS_DIR` | Managed skills directory | `~/.config/omni/beacon/skills/` |
 | `BEACON_SKILLS_PERSONAL_DIR` | Personal agent skills directory | `~/.agents/skills/` |
-| `BEACON_SKILLS_EXTRA_DIRS` | Additional scan directories (comma-separated) | — |
-| `BEACON_ALLOW_BUNDLED` | Bundled skill allowlist (comma-separated, empty = all) | — |
+| `BEACON_SKILLS_EXTRA_DIRS` | Additional scan directories (comma-separated) | None |
+| `BEACON_ALLOW_BUNDLED` | Bundled skill whitelist (comma-separated, empty = all) | None |
 | `BEACON_MAX_SKILLS_PROMPT` | Max skills in system prompt | `50` |
 | `BEACON_MAX_SKILLS_CHARS` | Max total skill chars in prompt | `30000` |
 | `BEACON_MAX_CANDIDATES_PER_ROOT` | Max candidate dirs per root | `1000` |
 | `BEACON_MAX_SKILLS_PER_SOURCE` | Max skills per source dir | `200` |
-| `BEACON_SKILLS_INCLUDE` | Include filter patterns (comma-separated) | — |
-| `BEACON_SKILLS_EXCLUDE` | Exclude filter patterns (comma-separated) | — |
+| `BEACON_SKILLS_INCLUDE` | Include filter patterns (comma-separated) | None |
+| `BEACON_SKILLS_EXCLUDE` | Exclude filter patterns (comma-separated) | None |
 | `BEACON_SKILLS_PREFER_BREW` | Prefer Homebrew for installs | `true` |
 | `BEACON_SKILLS_NODE_MANAGER` | Node package manager (`npm`, `pnpm`, `yarn`, `bun`) | `npm` |
 
@@ -408,7 +408,7 @@ Body: `{ "enabled": true }`
 PATCH /api/skills/{skill_id}/priority
 ```
 
-Body: `{ "priority": "override" }` — one of `override`, `standard`, `supplementary`.
+Body: `{ "priority": "override" }`, one of `override`, `standard`, `supplementary`.
 
 **Install dependencies**
 
@@ -498,7 +498,7 @@ Hook patterns support wildcards for matching multiple events:
 | `channel:*` | All channel events |
 | `*` | All events |
 
-Custom event names are also supported — any string not matching a built-in event is treated as a custom event.
+Custom event names are also supported: any string not matching a built-in event is treated as a custom event.
 
 ### Hook Results
 
@@ -512,9 +512,9 @@ Hook scripts can return JSON to control processing:
 }
 ```
 
-- **reply** — Send a custom response instead of (or before) the LLM
-- **skip_agent** — Skip LLM processing for this message
-- **skip_processing** — Stop executing further hooks
+- **reply**: Send a custom response instead of (or before) the LLM
+- **skip_agent**: Skip LLM processing for this message
+- **skip_processing**: Stop executing further hooks
 
 ### Configuration
 

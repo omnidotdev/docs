@@ -32,16 +32,23 @@ When you run Beacon for the first time:
 
 ## Reach the Gateway from Other Devices
 
-A gateway with no API key and no sign-in check listens on this machine only (`127.0.0.1`), so nothing else on your network can use it. To connect from a phone or another computer, do one of these:
+Unless `BEACON_API_KEY` or `BEACON_CLOUD_MODE` is set, the gateway listens on this machine only (`127.0.0.1`), so nothing else on your network can use it. To connect the Beacon app from a phone or another computer, set `BEACON_API_HOST=0.0.0.0` (or `host` under `[server]` in `config.toml`):
 
-- Set `BEACON_API_KEY`. The gateway then listens on every interface, and its admin and host-control routes need the key
-- Set `BEACON_API_HOST=0.0.0.0` (or `host` under `[server]` in `config.toml`) to listen on every interface without a key. Anyone who can reach the gateway can then use it, and it logs a warning at startup saying so
+```bash
+BEACON_API_HOST=0.0.0.0
+```
+
+The gateway then listens on every interface with no key, so anyone who can reach it can use it, and it logs a warning at startup saying so. Only do this on a network you trust.
+
+Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but it locks the API to tools that send the key: the operator routes always need it, and with a key set, chat, memory, skill and persona changes need it too. The Beacon app cannot send a gateway key yet, so it cannot use a keyed gateway (tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46)).
 
 `BEACON_API_HOST` always wins when set. The Docker image sets it to `0.0.0.0`, since publishing the container's port is already a choice to expose it.
 
 ### Browser origins
 
-The gateway answers browser requests from other sites only for the Beacon app (`https://beacon.omni.dev` and the desktop app) and pages on `localhost`, so a web page you happen to visit cannot use your gateway. To serve the web app from somewhere else, list its origins:
+Browsers can call the gateway's API and open its sockets only from the Beacon app (`https://beacon.omni.dev` and the desktop app) and from pages on `localhost`, `127.0.0.1` or `[::1]`, on any port. A page on another site that you happen to visit cannot use the gateway from your browser. This does not limit clients outside a browser, such as scripts on your network: the listening address and `BEACON_API_KEY` decide who can reach those.
+
+To serve the web app from somewhere else, list its origins:
 
 ```bash
 BEACON_CORS_ORIGINS=https://beacon.example.com,http://192.0.2.10:3000
@@ -55,7 +62,7 @@ host = "0.0.0.0"
 cors_origins = ["https://beacon.example.com"]
 ```
 
-A configured list replaces the defaults, and `*` allows any origin.
+A configured list replaces the defaults, so include any default you still use, and `*` allows any origin. An empty value counts as unset. When developing the app against a gateway over the LAN (for example with `tauri android dev`), the app loads from your machine's LAN address, so add that origin (such as `http://192.0.2.10:1420`) to `BEACON_CORS_ORIGINS`.
 
 ## Set Up Your AI Provider
 

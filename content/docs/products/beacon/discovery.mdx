@@ -176,7 +176,11 @@ discovery.subscribe((state) => {
 
 ### Listening address
 
-Other devices can only find and reach a gateway that listens beyond this machine. A gateway with no API key and no sign-in check listens on `127.0.0.1` only: set `BEACON_API_KEY`, or `BEACON_API_HOST=0.0.0.0`, to make it reachable. See [Reach the Gateway from Other Devices](/products/beacon/getting-started#reach-the-gateway-from-other-devices).
+Other devices can only find and reach a gateway that listens beyond this machine. Unless `BEACON_API_KEY` or `BEACON_CLOUD_MODE` is set, the gateway listens on `127.0.0.1` only. To make it reachable from the Beacon app on another device, set `BEACON_API_HOST=0.0.0.0`, on a trusted network only. A gateway with `BEACON_API_KEY` set is reachable too, but the app cannot use a keyed gateway yet. See [Reach the Gateway from Other Devices](/products/beacon/getting-started#reach-the-gateway-from-other-devices).
+
+### Node limits
+
+A gateway holds at most 32 connected devices (nodes), and at most 8 from one address. A device that reconnects replaces its own earlier connection instead of taking a second slot, and the gateway closes a node connection that has been silent for 90 seconds. When a gateway is full, it refuses the device with a `too_many_nodes` error, and the app stops retrying until you connect again.
 
 ### Firewall
 
