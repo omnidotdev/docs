@@ -54,6 +54,8 @@ Where the app keeps its identity, private key included, depends on the platform:
 
 A native app that kept its identity in `localStorage` before moves it into the keychain the first time it starts, so the device keeps its ID. When the platform has no usable keychain (Android, or a Linux desktop with no Secret Service running), the native app keeps the identity in `localStorage` instead, so the device does not get a new identity on every launch.
 
+If the keychain fails to answer during a launch (for example while it is locked), the app does not write to it, since the keychain may still hold the device's identity. It uses the `localStorage` copy if there is one, or keeps a new identity there for that launch. Once the keychain answers again, the app uses the identity it holds and removes the `localStorage` copy, or, when the keychain holds none, moves the `localStorage` copy into it.
+
 ```typescript
 type DeviceIdentity = {
   deviceId: string
