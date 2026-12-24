@@ -49,7 +49,7 @@ Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but i
 The gateway trusts browser pages from the Beacon app (`https://beacon.omni.dev` and the desktop and mobile apps) and from `localhost`, `127.0.0.1` or `[::1]`, on any port. For a page from any other origin:
 
 - The browser does not let it read the gateway's answers
-- The gateway refuses any request from it that is not a `GET`, `HEAD` or `OPTIONS`, so it cannot change anything. Webhooks (`/api/webhooks/*`) are exempt, since they come from other services rather than browser pages; which of them verify the sender is listed under [API Key](/products/beacon/authentication#api-key)
+- The gateway refuses any request from it that is not a `GET`, `HEAD` or `OPTIONS`, so it cannot change anything. Webhooks (`/api/webhooks/*`) are exempt, since they come from other services rather than browser pages; which of them verify the sender is listed under [Webhooks](/products/beacon/authentication#webhooks)
 - The gateway refuses to open a chat or node socket for it
 
 A page the gateway serves itself is trusted like the app, for both requests and sockets, when the gateway is reached by IP address, `localhost` or an allowed host name. Under any other name it is not, since a page can point its own domain name at the gateway.

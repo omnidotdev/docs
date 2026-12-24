@@ -14,7 +14,7 @@ The gateway checks callers in one of three ways, depending on how it runs.
 See [Reach the Gateway from Other Devices](/products/beacon/getting-started#reach-the-gateway-from-other-devices) for the listening address and browser origins.
 
 <Callout type="warning">
-  The `[auth]` section (`mode`, `token`, `password_hash`, `allow_local_bypass`, `local_networks`) and the `BEACON_AUTH_*` variables are read but not enforced: setting a mode does not protect the gateway. Use `BEACON_API_KEY` or the listening address instead. Tracked in [beacon#47](https://github.com/omnidotdev/beacon/issues/47).
+  A config file `[auth]` section is ignored entirely. The `BEACON_AUTH_MODE`, `BEACON_AUTH_TOKEN`, `BEACON_AUTH_PASSWORD_HASH` and `BEACON_AUTH_ALLOW_LOCAL_BYPASS` variables are read, but nothing uses them, so setting them does not protect the gateway. Use `BEACON_API_KEY` or the listening address instead. Tracked in [beacon#47](https://github.com/omnidotdev/beacon/issues/47).
 </Callout>
 
 ## API Key
@@ -36,6 +36,11 @@ The operator routes need the key on every gateway, and a gateway with no key set
 - `/api/admin`, `/api/knowledge`, `/api/usage`
 - `/api/plugins`, `/api/hooks`, `/api/canvas` and `/ws/canvas`, `/api/browser`, `/api/nodes`
 - Skill snapshot export and import, local skill installs and dependency installs
+
+In cloud mode, these are operator routes too, so a signed-in user cannot use them and a cloud gateway with no key refuses them:
+
+- `/api/memories` and the node socket, `/ws/node`
+- Installing, updating and removing skills, and installing and uninstalling marketplace personas
 
 With a key set, every other route needs it too, including chat, voice, personas and persona switching, skills, memories, providers and both sockets. Only these stay open:
 
@@ -69,7 +74,7 @@ A cloud gateway closes a chat socket that sends no valid token. Operator routes 
 
 ## Node Socket
 
-On a gateway with no key, `/ws/node`, where devices register as nodes, takes no credential yet (with a key set, it needs the key). Browsers can open it only from allowed origins, and the gateway caps how many nodes it holds (see [Node limits](/products/beacon/discovery#node-limits)). Tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43).
+On a self-hosted gateway with no key, `/ws/node`, where devices register as nodes, takes no credential yet. With a key set, it needs the key. In cloud mode it is an operator route: it needs the key, and a cloud gateway with no key refuses it. Browsers can open it only from allowed origins, and the gateway caps how many nodes it holds (see [Node limits](/products/beacon/discovery#node-limits)). Tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43).
 
 ## Security Best Practices
 
