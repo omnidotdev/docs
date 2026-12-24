@@ -6,7 +6,7 @@ description: The Ed25519 identity each Beacon app instance keeps
 Each Beacon app instance generates an Ed25519 keypair on first run and keeps it as its device identity. Today the gateway uses the device ID to tell the devices connected to it apart: when a device registers as a node again, its new connection replaces its old one (see [Node limits](/products/beacon/discovery#node-limits)).
 
 <Callout type="warning">
-  Device pairing, challenge-response sign-in and trust levels are not available yet: the gateway does not serve the pairing or device routes, and it does not check device signatures. A device ID is not a credential, so the gateway does not rely on it for access. Signed sign-in for the node socket is tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43), and per-device credentials for self-hosted gateways in [beacon#46](https://github.com/omnidotdev/beacon/issues/46). See [Authentication](/products/beacon/authentication) for what the gateway checks today.
+  Device pairing, challenge-response sign-in and trust levels are not available yet: the gateway does not serve the pairing or device routes, and it does not check device signatures. A device ID is not a credential, so the gateway does not rely on it for access. Signed sign-in for the node socket is tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43). See [Authentication](/products/beacon/authentication) for what the gateway checks today.
 </Callout>
 
 ## How It Works
