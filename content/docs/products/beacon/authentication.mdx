@@ -63,3 +63,7 @@ A cloud gateway closes a chat socket that sends no valid token. Operator routes 
 2. **Use a long random key**: generate `BEACON_API_KEY` with `openssl rand -base64 32` and keep it out of shared files
 3. **Use TLS for remote access**: put the gateway behind a reverse proxy that serves HTTPS
 4. **List only the origins you use**: set `BEACON_CORS_ORIGINS` only when the app is served from somewhere other than the defaults
+
+## Timing-Safe Comparison
+
+The gateway compares the API key, webhook secrets and webhook signatures in constant time, after hashing both sides, so the time a check takes reveals neither how much of a guess was right nor how long the secret is.
