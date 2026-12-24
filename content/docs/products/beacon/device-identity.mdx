@@ -45,7 +45,14 @@ curl http://localhost:18790/api/pair/gateway
 
 ## Storage
 
-The app stores its identity, private key included, in `localStorage`, on the web and in the desktop and mobile apps alike. Keeping it in the operating system's keychain on native apps is tracked in [beacon-app#81](https://github.com/omnidotdev/beacon-app/issues/81).
+Where the app keeps its identity, private key included, depends on the platform:
+
+- **macOS and iOS**: the Keychain
+- **Windows**: Credential Manager
+- **Linux**: the Secret Service (for example GNOME Keyring or KWallet)
+- **Web**: the browser's `localStorage`
+
+A native app that kept its identity in `localStorage` before moves it into the keychain the first time it starts, so the device keeps its ID. When the platform has no usable keychain (Android, or a Linux desktop with no Secret Service running), the native app keeps the identity in `localStorage` instead, so the device does not get a new identity on every launch.
 
 ```typescript
 type DeviceIdentity = {
@@ -62,4 +69,4 @@ type DeviceIdentity = {
 
 - **Keys are generated locally**: the gateway takes no part in key generation
 - **The private key stays on the device**: the app never sends it to the gateway
-- **The key is as safe as the app's storage**: on the web and in the native apps, anything that can read the app's `localStorage` can read the private key
+- **The key is as safe as the app's storage**: in the native apps it is protected by the operating system's keychain. On the web, and wherever the native app falls back to `localStorage`, anything that can read the app's `localStorage` can read the private key
