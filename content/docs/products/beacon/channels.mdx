@@ -48,13 +48,13 @@ Channels may support optional capabilities beyond basic messaging:
 
 Every channel implements a common trait:
 
-- **connect** — Establish connection to the platform
-- **disconnect** — Close the connection
-- **send** — Send a message to a channel
-- **is_connected** — Check connection status
-- **capabilities** — Declare supported capabilities
-- **send_typing** — Show typing indicator (optional)
-- **add_reaction** / **remove_reaction** — Emoji reactions (optional)
+- **connect**: establish the connection to the platform
+- **disconnect**: close the connection
+- **send**: send a message to a channel
+- **is_connected**: check the connection status
+- **capabilities**: declare supported capabilities
+- **send_typing**: show a typing indicator (optional)
+- **add_reaction** / **remove_reaction**: emoji reactions (optional)
 
 ## Message Model
 
@@ -94,9 +94,9 @@ BEACON_DM_POLICY=pairing
 
 In addition to messaging channels, Beacon supports local voice interaction:
 
-- **Wake word detection** — Trigger listening with configurable wake words
-- **Speech-to-text** — Whisper (OpenAI) or Deepgram
-- **Text-to-speech** — OpenAI TTS or ElevenLabs
-- **Local audio capture** — Direct microphone input via CPAL
+- **Wake word detection**: trigger listening with configurable wake words
+- **Speech-to-text**: Whisper (OpenAI) or Deepgram
+- **Text-to-speech**: OpenAI TTS or ElevenLabs
+- **Local audio capture**: direct microphone input via CPAL
 
 Voice settings are configured per-persona in the `voice` section of [persona.json](/products/persona-json).
