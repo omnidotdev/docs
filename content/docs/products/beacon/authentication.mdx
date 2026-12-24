@@ -58,7 +58,9 @@ In the app's setup screen, choose **Enter gateway URL manually** and enter the g
 - **Android app**: in memory only, until the app quits, so the app asks for it again on the next launch
 - **Web app**: in the tab's session storage, so a new tab or browser session asks for it again
 
-On a keyed gateway, the app acts as the gateway's operator: the key replaces an Omni sign-in on that gateway. If the gateway refuses a stored key (for example after you change `BEACON_API_KEY`), whether on a request, a voice transcription or the chat socket, the app forgets it, stops retrying with it, and asks for it again in setup.
+On a keyed gateway, the app acts as the gateway's operator: the key replaces an Omni sign-in on that gateway. If the gateway refuses a stored key (for example after you change `BEACON_API_KEY`), whether on a request, a voice transcription, the chat socket or the node socket, the app forgets it, stops retrying with it (it never falls back to an Omni sign-in there), and asks for it again in setup.
+
+This needs a gateway that requires the key on every route, which gateways have done since [beacon#45](https://github.com/omnidotdev/beacon/pull/45). An older gateway answers without the key, so the app connects to it without asking for one.
 
 <Callout type="warn">
   Over plain `http://`, the key crosses the network in the clear, so anyone on the path can read it and act as the operator. Serve the gateway over `https://`, or reach it only over a network you trust (such as loopback or a private VPN).
