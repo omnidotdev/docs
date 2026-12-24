@@ -14,7 +14,7 @@ The gateway checks callers in one of three ways, depending on how it runs.
 See [Reach the Gateway from Other Devices](/products/beacon/getting-started#reach-the-gateway-from-other-devices) for the listening address and browser origins.
 
 <Callout type="warning">
-  A config file `[auth]` section is ignored entirely. The `BEACON_AUTH_MODE`, `BEACON_AUTH_TOKEN`, `BEACON_AUTH_PASSWORD_HASH` and `BEACON_AUTH_ALLOW_LOCAL_BYPASS` variables are read, but nothing uses them, so setting them does not protect the gateway. Use `BEACON_API_KEY` or the listening address instead. Tracked in [beacon#47](https://github.com/omnidotdev/beacon/issues/47).
+  The gateway has no other auth modes. A config file `[auth]` section and the `BEACON_AUTH_MODE`, `BEACON_AUTH_TOKEN`, `BEACON_AUTH_PASSWORD_HASH` and `BEACON_AUTH_ALLOW_LOCAL_BYPASS` variables are not read, and the gateway logs a warning at startup when any of them is set. Remove them, and use `BEACON_API_KEY` or the listening address instead.
 </Callout>
 
 ## API Key
