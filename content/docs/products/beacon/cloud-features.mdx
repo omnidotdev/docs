@@ -31,23 +31,7 @@ Beacon is designed to work completely offline, but you can optionally connect yo
 
 ## Memory Sync <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
-Sync your memories and preferences across all your devices.
-
-**How it works:**
-1. Memories are stored locally on your gateway
-2. With cloud sync enabled, memories are encrypted and synced to Omni
-3. Other gateways you own can pull synced memories
-4. End-to-end encryption ensures only you can read your memories
-
-**Enable:**
-```toml
-[cloud]
-memory_sync = true
-```
-
-<Callout type="info">
-  Memory sync requires an Omni account. Your memories are encrypted before leaving your device.
-</Callout>
+Memory sync is planned and not yet available. The intended design is to keep the memories on each of your gateways in step: memories stay stored locally on your gateway, a copy syncs to your Omni account, other gateways you own pull those changes, and a memory you delete on one gateway is deleted on the others. Memory sync will require an Omni account. This page will document how to turn it on once it ships.
 
 ## Persona Marketplace <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
@@ -139,7 +123,6 @@ Beacon is designed with privacy in mind:
 
 - **Local by default**: Everything works without cloud
 - **Opt-in sync**: You choose what to sync
-- **Encrypted data**: Cloud-synced data is encrypted
 - **No tracking**: Conversations are not tracked
 - **Data export**: Export all your cloud data anytime
 - **Delete anytime**: Remove all cloud data with one click
