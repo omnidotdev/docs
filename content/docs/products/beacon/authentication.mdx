@@ -52,12 +52,17 @@ Routes default to closed, so a route added later needs the key as well. The chat
 
 ### Connect the Beacon app to a keyed gateway
 
-In the app's setup screen, choose **Enter gateway URL manually** and enter the gateway's address and its API key. When a gateway refuses the app for lacking its key, the app opens that form and asks for it. The app sends the key in the `Authorization` header and as the chat socket's first frame, never in a URL, and never logs it. It keeps one key per gateway:
+In the app's setup screen, choose **Enter gateway URL manually** and enter the gateway's address and its API key. When a gateway refuses the app for lacking its key, on any screen, the app returns to setup and opens that form to ask for it. The app sends the key in the `Authorization` header and as the chat socket's first frame, never in a URL, and never logs it. It keeps one key per gateway:
 
-- **Desktop app**: in the operating system's keychain (see [Device Identity](/products/beacon/device-identity#storage)). Without a usable keychain, the key is kept until the app quits
+- **macOS, iOS, Windows and Linux apps**: in the operating system's keychain: the Keychain on macOS and iOS, Credential Manager on Windows, and the Secret Service on Linux (see [Device Identity](/products/beacon/device-identity#storage)). Without a usable keychain (for example on a Linux desktop with no Secret Service running), the key is kept until the app quits
+- **Android app**: in memory only, until the app quits, so the app asks for it again on the next launch
 - **Web app**: in the tab's session storage, so a new tab or browser session asks for it again
 
-On a keyed gateway, the app acts as the gateway's operator: the key replaces an Omni sign-in on that gateway. If the gateway refuses a stored key (for example after you change `BEACON_API_KEY`), the app forgets it and asks again.
+On a keyed gateway, the app acts as the gateway's operator: the key replaces an Omni sign-in on that gateway. If the gateway refuses a stored key (for example after you change `BEACON_API_KEY`), whether on a request, a voice transcription or the chat socket, the app forgets it, stops retrying with it, and asks for it again in setup.
+
+<Callout type="warn">
+  Over plain `http://`, the key crosses the network in the clear, so anyone on the path can read it and act as the operator. Serve the gateway over `https://`, or reach it only over a network you trust (such as loopback or a private VPN).
+</Callout>
 
 <Callout type="info">
   The node socket takes the key only in its upgrade header, which the app cannot send, so a device does not register as a [node](#node-socket) on a keyed gateway. Chat, voice and everything else work.
