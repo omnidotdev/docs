@@ -1,6 +1,6 @@
 ---
 title: Stores
-description: Brand your store, publish your policies, set your customer contact emails, add social links, sell on your own domain, and connect a storefront you build yourself.
+description: Brand your store, set how it appears in search results and link previews, open with a coming-soon page, publish your policies, set your customer contact emails, add social links, sell on your own domain, and connect a storefront you build yourself.
 ---
 
 Halo is multi-tenant: each merchant signs up and gets a store. Every store has its own storefront, catalog, content, and settings, backed by its own currency, timezone, and default locale.
@@ -8,6 +8,27 @@ Halo is multi-tenant: each merchant signs up and gets a store. Every store has i
 ## Branding
 
 Theme your storefront from **Settings → Store**. Set your primary, secondary, background, foreground, and accent colors, choose a light or dark surface, and add a logo. The storefront reads these settings directly so your store carries your brand.
+
+## Search and sharing
+
+Your storefront describes your store, not Halo, in search results and in the preview a link gets when it's shared in a message or post. Set these details under **Search and sharing** in **Settings → Store**:
+
+- **Title**: shown for your home page, up to 70 characters. Without one, your store name is used. Other pages read like `Cart | Your store`, and product pages use the product's name.
+- **Description**: one or two sentences, up to 200 characters. Without one, the storefront writes one from your store: while it's [coming soon](#coming-soon-page), that it opens soon and shoppers can sign up, and after that, `Shop <your store name>.`
+- **Share image URL**: the image shown with your link, an `https://` address. A 1200 by 630 pixel PNG or JPEG works everywhere. Without one, previews show your logo when it's a PNG or JPEG, and no image otherwise. Product links show the product's first photo.
+- **X handle**: your store's account, like `@yourstore`, credited on previews shown on X.
+
+Leave a field blank to go back to the default. Your logo is also used as the browser tab icon.
+
+Sites that show link previews keep a copy of each preview for a while. When you change your share image, use an image at a new address so previews pick it up sooner.
+
+## Coming-soon page
+
+Until you publish your first product, your storefront's home page is a coming-soon page instead of an empty catalog. It shows your logo (or your store name when you haven't added one), a short line saying the store opens soon, and a sign-up form for shoppers who want to hear when it does. Other pages show only your store name in the header, with no shop, cart, orders, or account links, until then.
+
+The form adds each address to your workspace's audience in [Herald](/products/herald/signup-forms), which emails the shopper a link to confirm before they are subscribed. Send the opening announcement from Herald when you're ready. The form is hidden while your workspace takes no sign-ups.
+
+The coming-soon page goes away on its own once a product is published, and your storefront shows your catalog from then on.
 
 ## Policies
 
@@ -64,6 +85,8 @@ Invite people to help run a store and assign each a role. Every plan includes un
 ## Custom storefronts
 
 A storefront you build yourself talks to the Halo API with `X-Storefront-Domain` set to your store's domain, so every request is about your store. For shopper sign-in, see [Shopper accounts](/products/halo/shopper-accounts#custom-storefronts).
+
+The `currentStore` query returns your [search and sharing](#search-and-sharing) details as `seoTitle`, `seoDescription`, `seoImageUrl`, and `seoXHandle`, each null when unset. Render them into each page's HTML on the server, since link-preview crawlers don't run scripts.
 
 ### Newsletter signups
 
