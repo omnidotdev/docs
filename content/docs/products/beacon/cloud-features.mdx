@@ -68,13 +68,12 @@ OPENAI_API_KEY=your-key
 
 ## Remote Access <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
-Access your gateway from anywhere via Omni relay.
+Remote access is planned and not yet available. The intended design lets you reach your gateway from anywhere through an Omni relay:
 
-**How it works:**
-1. Your gateway establishes an outbound connection to Omni relay
-2. Remote clients connect to Omni relay
-3. Relay forwards traffic to your gateway
-4. Your gateway never exposes ports to the internet
+1. Your gateway opens an outbound connection to the relay
+2. Remote clients connect to the relay
+3. The relay forwards traffic to your gateway
+4. Your gateway exposes no ports to the internet
 
 ```
 ┌─────────────┐     outbound     ┌─────────────┐
@@ -89,17 +88,7 @@ Access your gateway from anywhere via Omni relay.
                                  └─────────────┘
 ```
 
-**Enable:**
-```toml
-[cloud]
-remote_access = true
-```
-
-**Security:**
-- All traffic is encrypted end-to-end
-- Device authentication still required
-- Gateway never accepts inbound connections
-- You control which devices can connect remotely
+In that design, devices still authenticate with your gateway, the gateway accepts no inbound connections, and you choose which devices can connect remotely. This page will document how to turn it on once it ships.
 
 ## Connecting Your Account
 
@@ -122,18 +111,11 @@ remote_access = true
 Beacon is designed with privacy in mind:
 
 - **Local by default**: Everything works without cloud
-- **Opt-in sync**: You choose what to sync
 - **No tracking**: Conversations are not tracked
-- **Data export**: Export all your cloud data anytime
-- **Delete anytime**: Remove all cloud data with one click
 
 ## Data Residency
 
-Cloud data is stored in:
-- **US**: Default for most users
-- **EU**: Available for EU users (GDPR compliant)
-
-Configure in your Omni account settings.
+Cloud data is stored in the US.
 
 ## Pricing
 
