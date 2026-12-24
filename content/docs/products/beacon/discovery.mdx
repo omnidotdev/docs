@@ -176,7 +176,7 @@ discovery.subscribe((state) => {
 
 ### Listening address
 
-Other devices can only find and reach a gateway that listens beyond this machine. Unless `BEACON_API_KEY` or `BEACON_CLOUD_MODE` is set, the gateway listens on `127.0.0.1` only. To make it reachable from the Beacon app on another device, set `BEACON_API_HOST=0.0.0.0`, on a trusted network only. A gateway with `BEACON_API_KEY` set is reachable too, but the app cannot use a keyed gateway yet. See [Reach the Gateway from Other Devices](/products/beacon/getting-started#reach-the-gateway-from-other-devices).
+Other devices can only find and reach a gateway that listens beyond this machine. Unless `BEACON_API_KEY` or `BEACON_CLOUD_MODE` is set, the gateway, including its Twilio, Feishu and Line webhook servers, listens on `127.0.0.1` only. To make it reachable from the Beacon app on another device, set `BEACON_API_HOST=0.0.0.0`, on a trusted network only. A gateway with `BEACON_API_KEY` set is reachable too, but the app cannot use a keyed gateway yet. See [Reach the Gateway from Other Devices](/products/beacon/getting-started#reach-the-gateway-from-other-devices).
 
 ### Node limits
 

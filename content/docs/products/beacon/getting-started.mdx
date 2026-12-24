@@ -32,7 +32,7 @@ When you run Beacon for the first time:
 
 ## Reach the Gateway from Other Devices
 
-Unless `BEACON_API_KEY` or `BEACON_CLOUD_MODE` is set, the gateway listens on this machine only (`127.0.0.1`), so nothing else on your network can use it. To connect the Beacon app from a phone or another computer, set `BEACON_API_HOST=0.0.0.0` (or `host` under `[server]` in `config.toml`):
+Unless `BEACON_API_KEY` or `BEACON_CLOUD_MODE` is set, the gateway listens on this machine only (`127.0.0.1`), so nothing else on your network can use it. To connect the Beacon app from a phone or another computer, set `BEACON_API_HOST=0.0.0.0` (or `host` under `[server]` in `config.toml`). The Twilio, Feishu and Line webhook servers listen on the same address as the API:
 
 ```bash
 BEACON_API_HOST=0.0.0.0

@@ -85,4 +85,4 @@ On a self-hosted gateway with no key, `/ws/node`, where devices register as node
 
 ## Timing-Safe Comparison
 
-The API key, webhook secrets and webhook signatures are checked in constant time: the gateway hashes both sides before comparing them, so the time a check takes reveals neither how much of a guess was right nor how long the secret is. A blank key counts as no key.
+The gateway hashes both sides before comparing the API key, a webhook secret or a channel's webhook signature, so the time a check takes reveals neither how much of a guess was right nor how long the secret is. The Vortex and account deletion webhook signatures are checked by the HMAC library instead, which compares them in constant time. A blank key counts as no key.
