@@ -40,7 +40,7 @@ BEACON_API_HOST=0.0.0.0
 
 The gateway then listens on every interface with no key, so anyone who can reach it can use it, and it logs a warning at startup saying so. Only do this on a network you trust.
 
-Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but it locks every route to callers that send the key, except health checks, webhooks and the web UI's files (see [API Key](/products/beacon/authentication#api-key)). The Beacon app cannot send a gateway key yet, so it cannot use a keyed gateway (tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46)).
+Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but it locks every route to callers that send the key, except health checks, webhooks and the web UI's files (see [API Key](/products/beacon/authentication#api-key)). To reach a keyed gateway from the Beacon app, enter its address and key in the app's setup screen (see [Connect the Beacon app to a keyed gateway](/products/beacon/authentication#connect-the-beacon-app-to-a-keyed-gateway)). This is the safer way to use a gateway from other devices.
 
 `BEACON_API_HOST` always wins when set. The Docker image sets it to `0.0.0.0`, since publishing the container's port is already a choice to expose it.
 
