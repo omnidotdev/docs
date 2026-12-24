@@ -44,7 +44,7 @@ A gateway with no API key and no sign-in check listens on this machine only (`12
 The gateway answers browser requests from other sites only for the Beacon app (`https://beacon.omni.dev` and the desktop app) and pages on `localhost`, so a web page you happen to visit cannot use your gateway. To serve the web app from somewhere else, list its origins:
 
 ```bash
-BEACON_CORS_ORIGINS=https://beacon.example.com,http://192.168.1.20:3000
+BEACON_CORS_ORIGINS=https://beacon.example.com,http://192.0.2.10:3000
 ```
 
 Or under `[server]` in `config.toml`:
