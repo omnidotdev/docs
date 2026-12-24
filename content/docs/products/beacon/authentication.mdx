@@ -40,7 +40,7 @@ The operator routes need the key on every gateway, and a gateway with no key set
 With a key set, every other route needs it too, including chat, voice, personas and persona switching, skills, memories, providers and both sockets. Only these stay open:
 
 - `/health` and `/ready`
-- `/api/webhooks/*`, which check each service's own secret or signature
+- `/api/webhooks/*`, since they come from other services rather than callers holding the key (see [Webhooks](#webhooks))
 - The web UI's static files, when the gateway serves them
 
 Routes default to closed, so a route added later needs the key as well. The chat socket (`/ws/chat/{id}`) takes the key in its upgrade's `Authorization` header or as its first frame's token, `{ "type": "auth", "token": "<key>" }`, and closes without it. The node socket (`/ws/node`) takes it in the header.
@@ -48,6 +48,14 @@ Routes default to closed, so a route added later needs the key as well. The chat
 <Callout type="info">
   The Beacon app cannot send a gateway key yet, so it cannot use a self-hosted gateway that has `BEACON_API_KEY` set. Tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46).
 </Callout>
+
+### Webhooks
+
+Webhook routes do not take the API key. Each one either verifies its sender or does not:
+
+- **Vortex** (`/api/webhooks/vortex`) and **account deletion** (`/api/webhooks/idp`): verify an HMAC signature over the body with `VORTEX_WEBHOOK_SECRET` and `IDP_WEBHOOK_SECRET`, and refuse everything when the secret is not set
+- **Telegram** (`/api/webhooks/telegram`): checks the `X-Telegram-Bot-Api-Secret-Token` header against `TELEGRAM_WEBHOOK_SECRET` when it is set, and accepts any request when it is not, so set it
+- **Microsoft Teams** (`/api/webhooks/teams`) and **Google Chat** (`/api/webhooks/google-chat`): not verified yet, so anyone who can reach the gateway can send them messages. Do not expose these routes until verification ships (tracked in [beacon#49](https://github.com/omnidotdev/beacon/issues/49))
 
 ## Sign-In Tokens
 
