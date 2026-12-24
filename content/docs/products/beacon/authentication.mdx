@@ -8,7 +8,7 @@ The gateway checks callers in one of three ways, depending on how it runs.
 | Setup | Who can use it | Listens on |
 |-------|----------------|------------|
 | Self-hosted, no `BEACON_API_KEY` | Anyone who can reach it; operator routes are refused | `127.0.0.1` unless `BEACON_API_HOST` is set |
-| Self-hosted with `BEACON_API_KEY` | Callers that send the key | `0.0.0.0` unless `BEACON_API_HOST` is set |
+| Self-hosted with `BEACON_API_KEY` | Only callers that send the key, on every route but health checks, webhooks and the web UI's files | `0.0.0.0` unless `BEACON_API_HOST` is set |
 | Cloud mode (`BEACON_CLOUD_MODE=true`) | Signed-in Omni users; operator routes need the key | `0.0.0.0` unless `BEACON_API_HOST` is set |
 
 See [Reach the Gateway from Other Devices](/products/beacon/getting-started#reach-the-gateway-from-other-devices) for the listening address and browser origins.
@@ -37,7 +37,13 @@ The operator routes need the key on every gateway, and a gateway with no key set
 - `/api/plugins`, `/api/hooks`, `/api/canvas` and `/ws/canvas`, `/api/browser`, `/api/nodes`
 - Skill snapshot export and import, local skill installs and dependency installs
 
-With a key set, the other skill routes, marketplace persona installs and uninstalls, and the local chat and memory routes need it too.
+With a key set, every other route needs it too, including chat, voice, personas and persona switching, skills, memories, providers and both sockets. Only these stay open:
+
+- `/health` and `/ready`
+- `/api/webhooks/*`, which check each service's own secret or signature
+- The web UI's static files, when the gateway serves them
+
+Routes default to closed, so a route added later needs the key as well. The chat socket (`/ws/chat/{id}`) takes the key in its upgrade's `Authorization` header or as its first frame's token, `{ "type": "auth", "token": "<key>" }`, and closes without it. The node socket (`/ws/node`) takes it in the header.
 
 <Callout type="info">
   The Beacon app cannot send a gateway key yet, so it cannot use a self-hosted gateway that has `BEACON_API_KEY` set. Tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46).
@@ -55,7 +61,7 @@ A cloud gateway closes a chat socket that sends no valid token. Operator routes 
 
 ## Node Socket
 
-`/ws/node`, where devices register as nodes, takes no credential yet. Browsers can open it only from allowed origins, and the gateway caps how many nodes it holds (see [Node limits](/products/beacon/discovery#node-limits)). Tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43).
+On a gateway with no key, `/ws/node`, where devices register as nodes, takes no credential yet (with a key set, it needs the key). Browsers can open it only from allowed origins, and the gateway caps how many nodes it holds (see [Node limits](/products/beacon/discovery#node-limits)). Tracked in [beacon#43](https://github.com/omnidotdev/beacon/issues/43).
 
 ## Security Best Practices
 
@@ -66,4 +72,4 @@ A cloud gateway closes a chat socket that sends no valid token. Operator routes 
 
 ## Timing-Safe Comparison
 
-The gateway compares the API key, webhook secrets and webhook signatures in constant time, after hashing both sides, so the time a check takes reveals neither how much of a guess was right nor how long the secret is.
+The API key, webhook secrets and webhook signatures are checked in constant time: the gateway hashes both sides before comparing them, so the time a check takes reveals neither how much of a guess was right nor how long the secret is. A blank key counts as no key.

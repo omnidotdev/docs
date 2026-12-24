@@ -40,13 +40,21 @@ BEACON_API_HOST=0.0.0.0
 
 The gateway then listens on every interface with no key, so anyone who can reach it can use it, and it logs a warning at startup saying so. Only do this on a network you trust.
 
-Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but it locks the API to tools that send the key: the operator routes always need it, and with a key set, chat, memory, skill and persona changes need it too. The Beacon app cannot send a gateway key yet, so it cannot use a keyed gateway (tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46)).
+Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but it locks every route to callers that send the key, except health checks, webhooks and the web UI's files (see [API Key](/products/beacon/authentication#api-key)). The Beacon app cannot send a gateway key yet, so it cannot use a keyed gateway (tracked in [beacon#46](https://github.com/omnidotdev/beacon/issues/46)).
 
 `BEACON_API_HOST` always wins when set. The Docker image sets it to `0.0.0.0`, since publishing the container's port is already a choice to expose it.
 
 ### Browser origins
 
-Browsers can call the gateway's API and open its sockets only from the Beacon app (`https://beacon.omni.dev` and the desktop app) and from pages on `localhost`, `127.0.0.1` or `[::1]`, on any port. A page on another site that you happen to visit cannot use the gateway from your browser. This does not limit clients outside a browser, such as scripts on your network: the listening address and `BEACON_API_KEY` decide who can reach those.
+The gateway trusts browser pages from the Beacon app (`https://beacon.omni.dev` and the desktop app) and from `localhost`, `127.0.0.1` or `[::1]`, on any port. For a page from any other origin:
+
+- The browser does not let it read the gateway's answers
+- The gateway refuses any request from it that is not a `GET`, `HEAD` or `OPTIONS`, so it cannot change anything
+- The gateway refuses to open a chat or node socket for it
+
+A gateway that listens on loopback also refuses requests whose `Host` is anything but `localhost`, `127.0.0.1`, `[::1]` or the address it listens on, so a page cannot reach it through a domain name that points at 127.0.0.1. A reverse proxy on the same machine therefore has to send one of those as the `Host`.
+
+None of this limits clients outside a browser, such as scripts on your network, which send no origin: the listening address and `BEACON_API_KEY` decide who can reach those.
 
 To serve the web app from somewhere else, list its origins:
 
