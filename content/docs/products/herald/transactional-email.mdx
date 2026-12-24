@@ -162,11 +162,11 @@ const detail = await herald.emails.get(messages.nodes[0].rowId);
 
 ### Message retention
 
-By default, Herald keeps each sent message's recipient, subject, and content until the workspace is deleted. To remove them sooner, set **Message retention (days)** in **Settings**, from 1 to 36,500. Herald then removes the recipient, subject, content, and event details of each message that many days after it was sent, in an hourly pass. The message stays in the log without them, so usage, billing, and totals stay accurate, and its links keep working unless they contained the recipient's address.
+By default, Herald keeps each sent message's recipient, subject, and content until the workspace is deleted. To remove them sooner, set **Message retention (days)** in **Settings**, from 1 to 36,500. Herald then removes the recipient, subject, content, and event details of each message that many days after it was sent. Removal runs hourly in batches, so it can lag slightly behind the period. The message stays in the log without them, so usage, billing, and totals stay accurate, and its links keep working unless they contained the recipient's address.
 
 Some messages are kept longer:
 
-- A message whose delivery is still being confirmed, until it is confirmed (up to 14 days after it was sent)
+- A message whose sending is not settled yet, for example while its delivery is still being confirmed, until it settles (up to 14 days after it was sent)
 - A sequence message, while the recipient is still enrolled in that sequence
 - With a reply mailbox set up, a broadcast or sequence message until it is 60 days old, so a reply can still be matched to it
 
