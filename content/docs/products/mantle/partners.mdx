@@ -38,7 +38,7 @@ program (more on Team, see [Limits](#limits)).
 | Halo store | | The Halo store whose orders credit partner codes, for a program that sells on Halo (see [Credit sales from Halo](#credit-sales-from-halo)) |
 | Halo storefront | | The store's web address, for example `https://example.com`. Partner links open it with the partner's code |
 | Link site | | The site partners send people to, for example `https://omni.dev`, for a program that credits referral links instead of a shop. Each partner page builds their links to it |
-| Recurring months | Empty | On a link site program, how many months a referred customer's invoices keep earning, counted from their first paid invoice. Empty means only their first paid invoice earns |
+| Recurring months | Empty | How many months a referred customer's invoices keep earning, counted from their first paid invoice. Required, from 1 to 120, on a program whose partners share a link (a link site, with no Etsy shop and no Halo store) |
 | Commission rate | 15% | The share of each sale a partner earns |
 | Buyer discount | 10% | The discount a partner's code gives their audience, used in the agreement and the Etsy and Halo steps |
 | Hold | 30 days | How long a sale waits before its commission can be paid, so returns and refunds settle first |
@@ -147,11 +147,9 @@ prospects**. Mantle gets the invite ready in Herald and sends nothing:
   first name
 
 A program whose partners share a link (a link site, with no Etsy shop and no
-Halo store) gets the link invite; any other program gets the code invite. On a
-link program with no recurring months, the invite says the customer's first
-payment earns. Mantle does not prepare
-the invite while a detail it needs is missing, such as the commission rate,
-and names what to add.
+Halo store) gets the link invite; any other program gets the code invite.
+Mantle does not prepare the invite while a detail it needs is missing, such as
+the commission rate, and names what to add.
 
 Write and send the campaign in Herald as you would any other: pick the
 **Partner invite** template, review it, and send it through Herald's approval.
@@ -569,9 +567,9 @@ its partners share their [Etsy](#credit-sales-from-etsy) coupon link or
   without tax. Usage charges (such as overage, bandwidth and credit purchases)
   earn nothing.
 - Invoices earn for the program's **Recurring months**, counted from the
-  customer's first paid invoice. With **Recurring months** empty, only that
-  first invoice earns. A $0 invoice, such as a trial, earns nothing and does
-  not start the count.
+  customer's first paid invoice. A link program needs **Recurring months**
+  (at least 1) to be saved, since its agreement states them. A $0 invoice,
+  such as a trial, earns nothing and does not start the count.
 - Each invoice earns on the day it was paid, in your workspace's
   [time zone](/products/mantle/workspace-settings#workspace-profile), and waits
   the program's hold like any other sale.
