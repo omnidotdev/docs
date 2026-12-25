@@ -191,6 +191,8 @@ Same as the API (for worker-side OAuth flows):
 | `OTEL_EXPORTER_OTLP_HEADERS` | - | OTLP headers |
 | `OTEL_SERVICE_NAME` | `vortex-worker` | Service name in traces |
 | `SENTRY_DSN` | - | Sentry error tracking DSN |
+| `ALERT_EMAIL_TO` | - | Inbox that gets an email when the worker gives up on a subscription delivery, at most one an hour per subscription. Sent through Herald with `HERALD_API_URL` and `HERALD_API_KEY`. Unset, a give-up is only logged |
+| `ALERT_EMAIL_FROM` | - | Sender for those alerts, on a domain the Herald key's workspace has verified |
 
 ## Iggy (event streaming)
 
