@@ -103,7 +103,7 @@ they are filled in.
 Each partner's copy is kept with the version they were sent. Once any partner
 has the current version, a change to what the agreement says (its text, the
 buyer discount, the hold, the minimum payment, the currency, the Etsy shop, the
-Halo storefront, the link site or the months a link program pays for) must be
+Halo store or storefront, the link site or the months a link program pays for) must be
 saved as a new version: Mantle refuses the save, raises **Version** by
 one, and asks you to save again. Until then the current version can still be
 edited in place. A version never goes back once a partner was sent the
@@ -146,8 +146,10 @@ prospects**. Mantle gets the invite ready in Herald and sends nothing:
   code program or the months a link program pays for) and each contact's
   first name
 
-A program whose partners share a link (a link site and no Etsy shop) gets the
-link invite; any other program gets the code invite. Mantle does not prepare
+A program whose partners share a link (a link site, with no Etsy shop and no
+Halo store) gets the link invite; any other program gets the code invite. On a
+link program with no recurring months, the invite says the customer's first
+payment earns. Mantle does not prepare
 the invite while a detail it needs is missing, such as the commission rate,
 and names what to add.
 
@@ -196,9 +198,10 @@ Select **Add partner** and fill in:
 - **Code**: the code their audience enters at checkout, in capital letters and
   digits, up to 20 characters. Name it after the partner rather than the
   discount (for example `JANE`), so it keeps working if the discount changes.
-  On a program with a link site, a code needs at least 2 characters, since
-  their referral link carries it: Mantle refuses a shorter one, and a link site
-  cannot be added while a partner's active code is shorter.
+  On a link program (a link site, with no Etsy shop and no Halo store), a code
+  needs at least 2 characters, since their referral link carries it: Mantle
+  refuses a shorter one, and a link site cannot be added while a partner's
+  active code is shorter.
 - **Start date**: sales from this day on count.
 - **Last day sales count** (optional): the partner's end date. Orders placed on
   that day still earn.
@@ -553,9 +556,10 @@ builds a link to any page of the site.
 
 Omni runs its own partner program this way: a customer who signs up for an
 Omni account after following a partner's link is recorded as that partner's
-referral, and their paid subscription invoices earn the partner commission. On
-other workspaces, a link site builds the partners' links, and sales are
-credited through [Etsy](#credit-sales-from-etsy) or [Halo](#credit-sales-from-halo).
+referral, and their paid subscription invoices earn the partner commission. A
+program that also has an Etsy shop or a Halo store is a code program instead:
+its partners share their [Etsy](#credit-sales-from-etsy) coupon link or
+[Halo](#credit-sales-from-halo) storefront link, and sales are credited there.
 
 - A customer counts as referred when they sign up through the link. If they
   followed more than one partner's link, the last one they followed before
