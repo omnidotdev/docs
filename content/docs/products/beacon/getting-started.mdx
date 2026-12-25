@@ -97,6 +97,17 @@ Synapse dispatches requests to the appropriate provider based on your config:
 | Deepgram | Voice transcription (STT) |
 | ElevenLabs | Speech (TTS) |
 
+### Your Own Model Server
+
+Beacon can also use a model server you run yourself, on your machine or your network. Point it at the server's OpenAI-compatible address in `~/.config/omni/beacon/config.toml`:
+
+```toml
+[llm]
+base_url = "http://127.0.0.1:8080/v1"
+```
+
+Or set `BEACON_LLM_BASE_URL` instead. Pick the server's models as `local/<model>`. No API key is sent to it.
+
 ### AI Credits
 
 Don't want to manage API keys? Sign in with your Omni account and use pay-per-use [AI credits](/help/ai-credits) instead: in the hosted app, go to **Settings → AI Providers** and choose **Use** on the AI credits card. See [Cloud Features](/products/beacon/cloud-features) for details.
