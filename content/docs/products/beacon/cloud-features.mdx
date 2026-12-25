@@ -25,17 +25,17 @@ Beacon works without an Omni account when you self-host the gateway and bring yo
 | Messaging channels | ✅ | - |
 | Skills | ✅ | - |
 | Memory sync | - | Planned |
-| Persona marketplace | - | Planned |
+| Persona marketplace in the app | - | Planned |
 | AI Credits | - | ✅ |
 | Remote access | - | Planned |
 
 ## Memory Sync <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
-Memory sync is planned and not yet available. The intended design is to keep the memories on each of your gateways in step: memories stay stored locally on your gateway, a copy syncs to your Omni account, other gateways you own pull those changes, and a memory you delete on one gateway is deleted on the others, along with any copy of it another gateway learned. Clearing a chat deletes only the memories learned in that chat. Memory sync will require an Omni account. This page will document how to turn it on once it ships.
+Memory sync is planned and not yet available. The intended design is to keep the memories on each of your gateways in step: memories stay stored locally on your gateway, a copy syncs to your Omni account, other gateways you own pull those changes, and a memory you delete on one gateway is deleted on the others, along with any copy of it another gateway learned. Deleting a conversation deletes only the memories learned in that conversation. Memory sync will require an Omni account. This page will document how to turn it on once it ships.
 
 ## Persona Marketplace <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
-The persona marketplace is planned and not yet available. The intended design lets you browse personas created by the community, with different personalities and capabilities, install one on your gateway, rate and review them, and share your own. This page will document how to use it once it ships.
+Browsing the persona marketplace in the app is planned and not yet available. A self-hosted gateway already exposes marketplace routes in its API (see [Personas](/products/beacon/personas)). The intended design lets you browse personas created by the community, with different personalities and capabilities, install one on your gateway, rate and review them, and share your own. This page will document how to use it once it ships.
 
 ## AI Credits
 
@@ -43,8 +43,7 @@ Use Omni-hosted AI models with pay-per-use [AI credits](/help/ai-credits) instea
 
 **Benefits:**
 - No API key management
-- Automatic model selection
-- Usage tracking and budgets
+- Usage and spending limits
 - Access to premium models
 
 **Configure:** in the hosted app, sign in with your Omni account, then go to **Settings → AI Providers** and choose **Use** on the AI credits card (see [Getting Started](/products/beacon/getting-started#ai-credits)).
@@ -88,7 +87,7 @@ Beacon is designed with privacy in mind:
 - **No Omni account needed**: A self-hosted gateway with your own API keys works without one
 - **No analytics**: Neither the app nor the gateway sends usage analytics
 - **Where conversations live**: On your device and on your gateway. With the hosted app, the gateway runs on Omni's servers
-- **Where messages go**: Each message goes to your AI provider. Memory features also send excerpts of your conversations to an embedding model and a small memory model through [Synapse](/products/synapse) (Omni's, or your own when you self-host), to find and save memories. Voice audio goes to your speech-to-text and text-to-speech providers, and the gateway fetches the pages you link to show their previews
+- **Where messages go**: Each message goes to your AI provider. Memory features also send excerpts of your conversations to an embedding model and a small memory model through [Synapse](/products/synapse) (Omni's, or your own when you self-host), to find and save memories. Voice audio goes to your speech-to-text provider, and spoken replies go to your text-to-speech provider. For messages from messaging channels, the gateway fetches the pages you link and adds their title and description to what your AI provider receives
 - **Images**: Images attached in the web app are safety-screened by [See Less](/products/see-less) before they reach a model; images received through messaging channels are not
 
 ## Data Residency
