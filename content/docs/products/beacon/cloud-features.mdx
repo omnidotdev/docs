@@ -5,7 +5,7 @@ description: AI credits with your Omni account, and the cloud features planned f
 
 import { Pricing } from "@/components/docs";
 
-Beacon works without an Omni account when you self-host the gateway and bring your own API keys. Signing in with an Omni account adds AI credits, with more cloud features planned.
+Beacon works without an Omni account when you self-host the gateway and bring your own API keys. Signing in with an Omni account lets you use AI credits, with more cloud features planned.
 
 {/* catalog-snapshot: beacon features (omni-api planConfigs.ts) */}
 
@@ -31,7 +31,7 @@ Beacon works without an Omni account when you self-host the gateway and bring yo
 
 ## Memory Sync <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
-Memory sync is planned and not yet available. The intended design is to keep the memories on each of your gateways in step: memories stay stored locally on your gateway, a copy syncs to your Omni account, other gateways you own pull those changes, and a memory you delete on one gateway is deleted on the others. Memory sync will require an Omni account. This page will document how to turn it on once it ships.
+Memory sync is planned and not yet available. The intended design is to keep the memories on each of your gateways in step: memories stay stored locally on your gateway, a copy syncs to your Omni account, other gateways you own pull those changes, and a memory you delete on one gateway is deleted on the others, along with any copy of it another gateway learned. Clearing a chat deletes only the memories learned in that chat. Memory sync will require an Omni account. This page will document how to turn it on once it ships.
 
 ## Persona Marketplace <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
@@ -88,7 +88,8 @@ Beacon is designed with privacy in mind:
 - **No Omni account needed**: A self-hosted gateway with your own API keys works without one
 - **No analytics**: Neither the app nor the gateway sends usage analytics
 - **Where conversations live**: On your device and on your gateway. With the hosted app, the gateway runs on Omni's servers
-- **Where messages go**: Each message goes to your AI provider. Memory features also send excerpts of your conversations to an embedding model and a small memory model through [Synapse](/products/synapse) (Omni's, or your own when you self-host), to find and save memories. Image attachments are safety-screened by [See Less](/products/see-less) before they reach a model
+- **Where messages go**: Each message goes to your AI provider. Memory features also send excerpts of your conversations to an embedding model and a small memory model through [Synapse](/products/synapse) (Omni's, or your own when you self-host), to find and save memories. Voice audio goes to your speech-to-text and text-to-speech providers, and the gateway fetches the pages you link to show their previews
+- **Images**: Images attached in the web app are safety-screened by [See Less](/products/see-less) before they reach a model; images received through messaging channels are not
 
 ## Data Residency
 
@@ -115,7 +116,7 @@ See [omni.dev/pricing](https://omni.dev/pricing) for current pricing.
 **AI Credits:**
 - No API key management
 - Single bill for all models
-- Usage analytics
+- Usage and spending limits
 - Automatic failover between models
 
 You can connect both and choose which one is active in **Settings → AI Providers**.
