@@ -74,6 +74,19 @@ IncomingMessage
 
 Attachments support image, audio, video, and file types with optional inline data or URL references.
 
+## Image Screening
+
+Before an image or a video's keyframes from a messaging channel reach a model, the gateway checks each one with [See Less](/products/see-less), the same check images attached in the web app pass. Only an image See Less allows is described for the assistant. Anything else is left out, including an image See Less flags for review and one it could not check (for example, while See Less is unreachable). A video is left out whole if any of its keyframes is. When something is left out, the sender gets a short reply saying it could not be processed, and the assistant is told an attachment could not be processed, never why.
+
+Set the address of your See Less instance and the gateway's See Less key:
+
+```bash
+SEE_LESS_URL=https://see-less.example.com
+SEE_LESS_API_KEY=your-see-less-key
+```
+
+Without both set, a self-hosted gateway passes channel images to the model unscreened and logs `SEE_LESS_URL not set, channel image screening disabled` at startup. A gateway in cloud mode (`BEACON_CLOUD_MODE=true`) refuses every channel image until both are set.
+
 ## DM Security
 
 Beacon supports DM security policies to control who can interact with your assistant in direct messages:

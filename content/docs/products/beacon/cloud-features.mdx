@@ -88,7 +88,7 @@ Beacon is designed with privacy in mind:
 - **No analytics**: Neither the app nor the gateway sends usage analytics
 - **Where conversations live**: On your device and on your gateway. With the hosted app, the gateway runs on Omni's servers
 - **Where messages go**: Each message goes to your AI provider. Memory features also send excerpts of your conversations to an embedding model and a small memory model through [Synapse](/products/synapse) (Omni's, or your own when you self-host), to find and save memories. Voice audio goes to your speech-to-text provider, and spoken replies go to your text-to-speech provider. For messages from messaging channels, the gateway fetches the pages you link and adds their title and description to what your AI provider receives
-- **Images**: Images attached in the web app are safety-screened by [See Less](/products/see-less) before they reach a model; images received through messaging channels are not
+- **Images**: Images attached in the web app, and images and video keyframes received through messaging channels, are safety-screened by [See Less](/products/see-less) before they reach a model (see [Image Screening](/products/beacon/channels#image-screening))
 
 ## Data Residency
 
