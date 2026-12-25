@@ -614,12 +614,13 @@ follows the dispute:
 
 - **While the dispute is open**, the sale is held for review, so its
   commission cannot be approved or paid, and it cannot be counted by hand. A
-  commission already paid stays paid, but comes off what the partner is owed
-  until the dispute closes.
-- **Lost**: the sale earns nothing, like a full refund. If its commission was
-  already paid, the amount comes off the partner's next payment.
+  commission already paid is clawed back: it comes off the partner's next
+  payment, and that payment's statement lists it as charged back.
+- **Lost**: the sale earns nothing, like a full refund. A commission clawed
+  back while the dispute was open is not taken off again.
 - **Won**, or closed without a dispute: a sale held only for the dispute counts
-  again.
+  again. A commission clawed back while it was open is paid again, at the same
+  rate, with the partner's next payment.
 
 A sale held for another reason, such as a different currency, stays held for
 that reason after the dispute closes.
@@ -678,7 +679,7 @@ commission was already paid, the amount comes off the next payment.
 
 ### Clawbacks and write-offs
 
-When a paid commission is reversed later (a refund, a lost chargeback, or by
+When a paid commission is reversed later (a refund, a chargeback, or by
 hand), the amount is clawed back: it comes out of what the partner earned and off their next
 payment. Nobody is asked to pay it back. The partner's page and the
 **Clawbacks and write-offs** list on **Payouts** show the amount clawed back,
@@ -741,7 +742,8 @@ Mantle sends three emails through the workspace's Herald:
 - **Payment statement**, to the partner, each time a payment is recorded: the
   orders it covers (date, order number, sale, rate, and commission), or on a
   link site program the invoices it covers, and any paid commissions refunded
-  since their previous payment. It goes only to partners
+  or charged back since their previous payment, so its lines add up to the
+  amount sent. It goes only to partners
   whose agreement is signed and whose contact has an email.
 
 None of these emails includes buyer names, emails, or addresses.
