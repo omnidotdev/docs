@@ -24,10 +24,10 @@ Beacon is designed to work completely offline, but you can optionally connect yo
 | mDNS discovery | ✅ | - |
 | Messaging channels | ✅ | - |
 | Skills | ✅ | - |
-| Memory sync | - | ✅ |
-| Persona marketplace | - | ✅ |
+| Memory sync | - | ✅ (planned) |
+| Persona marketplace | - | ✅ (planned) |
 | AI Credits | - | ✅ |
-| Remote access | - | ✅ |
+| Remote access | - | ✅ (planned) |
 
 ## Memory Sync <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
@@ -43,8 +43,7 @@ Browse and install personas created by the community.
 - Rate and review personas
 - Share your own personas
 
-**Access:**
-Navigate to the Persona Marketplace in the Beacon app, or visit [personas.omni.dev](https://personas.omni.dev).
+This page will document how to use it once it ships.
 
 ## AI Credits
 
@@ -56,7 +55,7 @@ Use Omni-hosted AI models with pay-per-use [AI credits](/help/ai-credits), one b
 - Usage tracking and budgets
 - Access to premium models
 
-**Configure:** go to **Settings → Cloud → Connect Omni Account** (see [Getting Started](/products/beacon/getting-started#ai-credits)).
+**Configure:** sign in to the Beacon app with your Omni account, then go to **Settings → AI Providers** and choose **Use** on the AI credits card (see [Getting Started](/products/beacon/getting-started#ai-credits)).
 
 **BYOK (Bring Your Own Key):**
 If you prefer to use your own API keys, Beacon works without AI credits:
@@ -90,28 +89,12 @@ Remote access is planned and not yet available. The intended design lets you rea
 
 In that design, devices still authenticate with your gateway, the gateway accepts no inbound connections, and you choose which devices can connect remotely. This page will document how to turn it on once it ships.
 
-## Connecting Your Account
-
-### First Time Setup
-
-1. In the Beacon app, go to Settings → Cloud
-2. Click "Connect Omni Account"
-3. Sign in with your Omni account (or create one)
-4. Authorize Beacon to access your account
-5. Cloud features are now enabled
-
-### From Gateway
-
-<Callout type="info">
-  CLI-based cloud authentication is planned. For now, use the app UI to connect your account.
-</Callout>
-
 ## Privacy
 
 Beacon is designed with privacy in mind:
 
 - **Local by default**: Everything works without cloud
-- **No tracking**: Conversations are not tracked
+- **No analytics**: Neither the app nor the gateway sends usage analytics. Conversations are stored on your gateway, and each message goes only to the AI provider that answers it: Omni's AI service with AI credits, or your own provider with BYOK
 
 ## Data Residency
 
@@ -132,7 +115,6 @@ See [omni.dev/pricing](https://omni.dev/pricing) for current pricing.
 **Bring Your Own Keys (BYOK):**
 - Full control over API usage
 - Direct billing from providers
-- Works offline
 - No Omni account needed
 - Supports multiple providers simultaneously
 
@@ -142,7 +124,7 @@ See [omni.dev/pricing](https://omni.dev/pricing) for current pricing.
 - Usage analytics
 - Automatic failover between models
 
-You can use both: BYOK as primary with AI credits as fallback.
+You can connect both and choose which one is active in **Settings → AI Providers**.
 
 ## Supported Providers (BYOK)
 
