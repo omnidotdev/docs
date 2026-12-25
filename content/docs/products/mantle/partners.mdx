@@ -102,10 +102,20 @@ they are filled in.
 
 Each partner's copy is kept with the version they were sent. Once any partner
 has the current version, a change to what the agreement says (its text, the
-buyer discount, the hold, the minimum payment or the Etsy shop) must be saved
-as a new version: Mantle refuses the save, raises **Version** by one, and asks
-you to save again. Until then the current version can still be edited in
-place. A version never goes back once a partner was sent the agreement.
+buyer discount, the hold, the minimum payment, the currency, the Etsy shop, the
+Halo storefront, the link site or the months a link program pays for) must be
+saved as a new version: Mantle refuses the save, raises **Version** by
+one, and asks you to save again. Until then the current version can still be
+edited in place. A version never goes back once a partner was sent the
+agreement.
+
+Two other changes raise **Version** by one on their own, once a partner has
+the current version and the change alters what the agreement says:
+
+- a workspace setting the agreement states: the legal name, state of
+  formation, entity type, signer title or privacy policy
+- the program's default commission rate, on the day the new rate takes
+  effect. A rate you set for one partner never changes the program's version
 
 The partners list shows the version each partner was sent and flags **Older
 agreement** for anyone on an earlier one. Their partner page says so too. Give
@@ -132,8 +142,14 @@ prospects**. Mantle gets the invite ready in Herald and sends nothing:
 - a **Partner prospects** contact view, listing everyone with the tag
 - the Herald audience that reads that view
 - a **Partner invite** template in Herald, with your program's deal filled in
-  (the buyer discount, the commission, the payment minimum and hold) and each
-  contact's first name
+  (the commission, the payment minimum and hold, and the buyer discount for a
+  code program or the months a link program pays for) and each contact's
+  first name
+
+A program whose partners share a link (a link site and no Etsy shop) gets the
+link invite; any other program gets the code invite. Mantle does not prepare
+the invite while a detail it needs is missing, such as the commission rate,
+and names what to add.
 
 Write and send the campaign in Herald as you would any other: pick the
 **Partner invite** template, review it, and send it through Herald's approval.
