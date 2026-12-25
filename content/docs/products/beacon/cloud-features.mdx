@@ -1,11 +1,11 @@
 ---
 title: Cloud Features
-description: Optional cloud sync and remote access
+description: AI credits with your Omni account, and the cloud features planned for Beacon
 ---
 
 import { Pricing } from "@/components/docs";
 
-Beacon is designed to work completely offline, but you can optionally connect your Omni account to unlock additional features.
+Beacon works without an Omni account when you self-host the gateway and bring your own API keys. Signing in with an Omni account lets you use AI credits, with more cloud features planned.
 
 {/* catalog-snapshot: beacon features (omni-api planConfigs.ts) */}
 
@@ -24,55 +24,29 @@ Beacon is designed to work completely offline, but you can optionally connect yo
 | mDNS discovery | ✅ | - |
 | Messaging channels | ✅ | - |
 | Skills | ✅ | - |
-| Memory sync | - | ✅ |
-| Persona marketplace | - | ✅ |
+| Memory sync | - | Planned |
+| Persona marketplace in the app | - | Planned |
 | AI Credits | - | ✅ |
-| Remote access | - | ✅ |
+| Remote access | - | Planned |
 
 ## Memory Sync <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
-Sync your memories and preferences across all your devices.
-
-**How it works:**
-1. Memories are stored locally on your gateway
-2. With cloud sync enabled, memories are encrypted and synced to Omni
-3. Other gateways you own can pull synced memories
-4. End-to-end encryption ensures only you can read your memories
-
-**Enable:**
-```toml
-[cloud]
-memory_sync = true
-```
-
-<Callout type="info">
-  Memory sync requires an Omni account. Your memories are encrypted before leaving your device.
-</Callout>
+Memory sync is planned and not yet available. The intended design is to keep the memories on each of your gateways in step: memories stay stored locally on your gateway, a copy syncs to your Omni account, other gateways you own pull those changes, and a memory you delete on one gateway is deleted on the others, along with any copy of it another gateway learned. Deleting a conversation deletes only the memories learned in that conversation. Memory sync will require an Omni account. This page will document how to turn it on once it ships.
 
 ## Persona Marketplace <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
-Browse and install personas created by the community.
-
-**Features:**
-- Discover new personas with different personalities and capabilities
-- One-click installation to your gateway
-- Rate and review personas
-- Share your own personas
-
-**Access:**
-Navigate to the Persona Marketplace in the Beacon app, or visit [personas.omni.dev](https://personas.omni.dev).
+Browsing the persona marketplace in the app is planned and not yet available. A self-hosted gateway already exposes marketplace routes in its API (see [Personas](/products/beacon/personas)). The intended design lets you browse personas created by the community, with different personalities and capabilities, install one on your gateway, rate and review them, and share your own. This page will document how to use it once it ships.
 
 ## AI Credits
 
-Use Omni-hosted AI models with pay-per-use [AI credits](/help/ai-credits), one balance per workspace shared across Omni products, instead of bringing your own API keys.
+Use Omni-hosted AI models with pay-per-use [AI credits](/help/ai-credits) instead of bringing your own API keys. Beacon draws on the credit balance of your personal workspace, which your other Omni products share.
 
 **Benefits:**
 - No API key management
-- Automatic model selection
-- Usage tracking and budgets
+- Prepaid: spending stops when your credit balance runs out
 - Access to premium models
 
-**Configure:** go to **Settings → Cloud → Connect Omni Account** (see [Getting Started](/products/beacon/getting-started#ai-credits)).
+**Configure:** in the hosted app, sign in with your Omni account, then go to **Settings → AI Providers** and choose **Use** on the AI credits card (see [Getting Started](/products/beacon/getting-started#ai-credits)).
 
 **BYOK (Bring Your Own Key):**
 If you prefer to use your own API keys, Beacon works without AI credits:
@@ -84,13 +58,12 @@ OPENAI_API_KEY=your-key
 
 ## Remote Access <span style={{opacity: 0.6, fontSize: '0.8em'}}>(Planned)</span>
 
-Access your gateway from anywhere via Omni relay.
+Remote access is planned and not yet available. The intended design lets you reach your gateway from anywhere through an Omni relay:
 
-**How it works:**
-1. Your gateway establishes an outbound connection to Omni relay
-2. Remote clients connect to Omni relay
-3. Relay forwards traffic to your gateway
-4. Your gateway never exposes ports to the internet
+1. Your gateway opens an outbound connection to the relay
+2. Remote clients connect to the relay
+3. The relay forwards traffic to your gateway
+4. Your gateway exposes no ports to the internet
 
 ```
 ┌─────────────┐     outbound     ┌─────────────┐
@@ -105,52 +78,21 @@ Access your gateway from anywhere via Omni relay.
                                  └─────────────┘
 ```
 
-**Enable:**
-```toml
-[cloud]
-remote_access = true
-```
-
-**Security:**
-- All traffic is encrypted end-to-end
-- Device authentication still required
-- Gateway never accepts inbound connections
-- You control which devices can connect remotely
-
-## Connecting Your Account
-
-### First Time Setup
-
-1. In the Beacon app, go to Settings → Cloud
-2. Click "Connect Omni Account"
-3. Sign in with your Omni account (or create one)
-4. Authorize Beacon to access your account
-5. Cloud features are now enabled
-
-### From Gateway
-
-<Callout type="info">
-  CLI-based cloud authentication is planned. For now, use the app UI to connect your account.
-</Callout>
+In that design, devices still authenticate with your gateway, the gateway accepts no inbound connections, and you choose which devices can connect remotely. This page will document how to turn it on once it ships.
 
 ## Privacy
 
 Beacon is designed with privacy in mind:
 
-- **Local by default**: Everything works without cloud
-- **Opt-in sync**: You choose what to sync
-- **Encrypted data**: Cloud-synced data is encrypted
-- **No tracking**: Conversations are not tracked
-- **Data export**: Export all your cloud data anytime
-- **Delete anytime**: Remove all cloud data with one click
+- **No Omni account needed**: A self-hosted gateway with your own API keys works without one
+- **No analytics**: Neither the app nor the gateway sends usage analytics
+- **Where conversations live**: On your device and on your gateway. With the hosted app, the gateway runs on Omni's servers
+- **Where messages go**: Each message goes to your AI provider. Memory features also send excerpts of your conversations to an embedding model and a small memory model through [Synapse](/products/synapse) (Omni's, or your own when you self-host), to find and save memories. Voice audio goes to your speech-to-text provider, and spoken replies go to your text-to-speech provider. For messages from messaging channels, the gateway fetches the pages you link and adds their title and description to what your AI provider receives
+- **Images**: Images attached in the web app are safety-screened by [See Less](/products/see-less) before they reach a model; images received through messaging channels are not
 
 ## Data Residency
 
-Cloud data is stored in:
-- **US**: Default for most users
-- **EU**: Available for EU users (GDPR compliant)
-
-Configure in your Omni account settings.
+Cloud data is stored in the US.
 
 ## Pricing
 
@@ -167,17 +109,16 @@ See [omni.dev/pricing](https://omni.dev/pricing) for current pricing.
 **Bring Your Own Keys (BYOK):**
 - Full control over API usage
 - Direct billing from providers
-- Works offline
-- No Omni account needed
+- No Omni account needed, on a self-hosted gateway configured with environment variables
 - Supports multiple providers simultaneously
 
 **AI Credits:**
 - No API key management
 - Single bill for all models
-- Usage analytics
+- Prepaid: spending stops when your credit balance runs out
 - Automatic failover between models
 
-You can use both: BYOK as primary with AI credits as fallback.
+You can connect both and choose which one is active in **Settings → AI Providers**.
 
 ## Supported Providers (BYOK)
 

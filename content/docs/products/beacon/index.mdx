@@ -56,29 +56,29 @@ import { FaMicrophone, FaComments, FaServer, FaShieldAlt, FaWifi } from "react-i
     {
       title: "Local-First Architecture",
       description:
-        "Beacon runs on your machine. Your data stays local. Cloud features are optional",
+        "Self-hosted, Beacon runs on your machine and keeps your data on your gateway. Cloud features are optional",
     },
     {
       title: "Big Idea",
       description:
-        "A complete AI assistant platform — voice, 14+ messaging channels, agentic tools, semantic memory, and extensible skills — running locally with device-based identity",
+        "A complete AI assistant platform (voice, 14+ messaging channels, agentic tools, semantic memory, and extensible skills) running locally with device-based identity",
     },
   ]}
 />
 
-**Omni Beacon** is a local-first AI assistant gateway built in Rust. It ships as a single binary with an embedded AI router ([Synapse](/products/synapse)) — no separate server needed. It runs on your machine or home server, keeping all your data local while providing seamless multi-device access through device-based identity and mDNS discovery.
+**Omni Beacon** is a local-first AI assistant gateway built in Rust. It ships as a single binary with an embedded AI router ([Synapse](/products/synapse)), so no separate server is needed. It runs on your machine or home server, keeping your data on your gateway while providing multi-device access through device-based identity and mDNS discovery.
 
-Beacon goes beyond simple chat — it's a complete platform for running AI assistants across voice, 14+ messaging channels, and a WebSocket API, with agentic tool execution, semantic memory, rule-based routing, attachment processing, and extensible skills.
+Beacon goes beyond simple chat: it's a complete platform for running AI assistants across voice, 14+ messaging channels, and a WebSocket API, with agentic tool execution, semantic memory, rule-based routing, attachment processing, and extensible skills.
 
 ## Local-First Principles
 
 Beacon is designed around local-first principles:
 
-- **Gateway is the source of truth**: All data lives on your gateway
-- **No cloud account required**: Works completely offline
+- **Gateway is the source of truth**: Your memories, conversation history, and most settings live on your gateway; the app also keeps your conversations and attachments on your device
+- **No cloud account required**: A self-hosted gateway with your own API keys needs no Omni account
 - **Device identity, not user accounts**: Ed25519 keypairs per device
 - **mDNS auto-discovery**: Apps find your gateway automatically on LAN
-- **Optional cloud sync**: Connect to Omni for cross-device memory sync
+- **Optional cloud sync (planned)**: Connect to Omni for cross-device memory sync
 
 ## Chat
 
@@ -135,7 +135,7 @@ Semantic memory powered by vector embeddings (via OpenAI or compatible providers
 
 - **Post-turn extraction**: Automatically extracts and stores relevant memories after each conversation turn
 - **Vector search**: Retrieve contextually relevant memories using `sqlite-vec`
-- **Memory sync**: Optionally sync memories across devices via Omni cloud
+- **Memory sync (planned)**: Optionally sync memories across devices via Omni cloud
 
 ## Getting Started
 

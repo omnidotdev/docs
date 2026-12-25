@@ -3,15 +3,15 @@ title: Voice
 description: Hands-free voice interaction with Beacon
 ---
 
-Beacon supports hands-free voice interaction — say a wake word, ask a question, and hear the answer spoken back.
+Beacon supports hands-free voice interaction: say a wake word, ask a question, and hear the answer spoken back.
 
 ## How Voice Works
 
 Voice interaction follows three steps:
 
-1. **Wake word** — Beacon listens for a trigger phrase (e.g. "Hey Orin") using local detection
-2. **Speech-to-text** — Your spoken question is transcribed via [Synapse](/products/synapse)
-3. **Text-to-speech** — The assistant's response is spoken aloud via [Synapse](/products/synapse)
+1. **Wake word**: Beacon listens for a trigger phrase (e.g. "Hey Orin") using local detection
+2. **Speech-to-text**: Your spoken question is transcribed via [Synapse](/products/synapse)
+3. **Text-to-speech**: The assistant's response is spoken aloud via [Synapse](/products/synapse)
 
 Wake word detection always runs locally for instant response. Transcription and speech synthesis route through Synapse, which dispatches to the configured upstream provider.
 
