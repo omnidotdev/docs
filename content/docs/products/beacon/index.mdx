@@ -127,7 +127,7 @@ Beacon processes attachments inline during the message flow:
 - **Vision**: Image and video analysis via configurable vision providers
 - **PDF**: Text extraction from PDF attachments
 - **Video**: Keyframe extraction (configurable max frames)
-- **Media limits**: Configurable max image size (`[media] max_image_size_bytes`, default 10 MB), max size for a video, audio clip or file (`max_video_size_bytes`, default 50 MB), and video frame count. Anything larger is not downloaded and shows as a placeholder
+- **Media limits**: Configurable max image size (`[media] max_image_size_bytes`, default 10 MB), max size for a video, audio clip or file (`max_video_size_bytes`, default 50 MB), max total for all of a message's attachments (`max_message_size_bytes`, default 100 MB), longest MP3 transcribed (`max_audio_seconds`, default 10 minutes), and video frame count. Anything larger is skipped and shows as a placeholder
 - **Screening**: Images and video keyframes from messaging channels are checked by [See Less](/products/see-less) before any model sees them, on a self-hosted gateway only when See Less is configured (see [Image Screening](/products/beacon/channels#image-screening))
 
 ## Memory
