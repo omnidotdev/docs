@@ -55,6 +55,22 @@ export ANTHROPIC_API_KEY=...    # your own Anthropic key
 The `openai-compatible` provider also needs `--base-url`. Use `--model` to pick
 a model. Cost figures in the output are rough estimates.
 
+### Paying for models
+
+A rebuild makes many long model requests, and the provider you choose bills
+them:
+
+- **Your own provider key**: your provider bills you directly.
+- **[Synapse](/products/synapse)**: a Synapse key either routes the provider
+  keys you save in Synapse, or, with Synapse Pro or Team, draws from your
+  workspace's prepaid Synapse credits. Requests stop when the credits run out;
+  buy more on the workspace's billing page. Synapse Free caps request size below
+  what a rebuild needs, so use Pro or Team for Can Opener.
+  {/* catalog-snapshot: synapse max_input_tokens_per_request features (omni-api planConfigs.ts) */}
+- **A local model server** (`openai-compatible`): no per-request cost.
+
+`can status` shows a run's token use so far.
+
 ## 4. Accept the terms
 
 Every command except `terms` requires accepted terms. Read them and accept:
