@@ -19,6 +19,8 @@ Keys are stored per vendor (`openai`, `anthropic`, `google`, ...). Your `openai`
 
 Use Synapse-provided keys with pay-as-you-go pricing. Provider costs are passed through with a 15% margin. No need to manage individual provider accounts.
 
+On Pro and Team, a workspace admin creates a credit-billed key on the API keys page by choosing **Synapse credits**. Each request's cost is reserved from the workspace's prepaid credits before it runs and settled from the reported token usage afterwards. When the credits run out, requests are refused with `402` until you buy more from the workspace's billing page. Credit-billed keys count toward the plan's API key limit.
+
 ### Hybrid
 
 Combine BYOK and managed keys. Attach provider keys to specific Synapse API keys, and fall back to managed credits when no BYOK key is available.
@@ -39,7 +41,7 @@ Combine BYOK and managed keys. Attach provider keys to specific Synapse API keys
 | **Spending cap and usage alerts** | No | Yes | Yes |
 | **Request overage** | None (hard limit) | $0.20 per 1K requests | $0.10 per 1K requests |
 
-> Paid tiers are billed monthly. All tiers include BYOK. Managed credits are for paying workspaces: a paid tier, or a workspace that has bought credits. On Free with no purchased credits, managed requests are refused with `402` (`payment_required`). The Free tier is subject to a hard request limit with no overage.
+> Paid tiers are billed monthly. All tiers include BYOK. Managed credits are for paying workspaces: a paid tier, or a workspace that has bought credits. Credit-billed keys are created on Pro and Team. On Free with no purchased credits, managed requests are refused with `402` (`payment_required`). The Free tier is subject to a hard request limit with no overage.
 
 ## Workspaces
 
