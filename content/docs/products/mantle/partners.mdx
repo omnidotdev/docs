@@ -503,10 +503,16 @@ An order is held for review, and earns nothing until someone decides, when:
 - the buyer is the partner themselves (Etsy, from their buyer ids)
 - the order is in a different currency from the program
 - the partner was paused on the day of the sale (shown as **Partner paused**)
+- a Halo order or subscription invoice was partly refunded and its payment
+  also covered other items, shipping or tax (shown as **Refunded**)
 
 For each held order, owners and admins choose **Count** (optionally with a
 corrected amount, which an order in another currency needs) or **Exclude**,
-which asks for confirmation and reverses its commission.
+which asks for confirmation and reverses its commission. A partly refunded
+Halo order or subscription invoice needs the base left after the refund (the
+covered items or plan, without shipping or tax), up to the base it was first
+credited with. If its commission was already approved or paid, it is lowered to match,
+and the difference comes off the partner's next payment.
 
 ## Credit sales from Halo
 
@@ -536,7 +542,8 @@ must belong to the same workspace as the program.
   commission is reversed. If the commission was already paid, the amount comes
   off the partner's next payment (see [Clawbacks and
   write-offs](#clawbacks-and-write-offs)).
-- **Partial refund**: the order keeps counting on what is left (see
+- **Partial refund**: the order keeps counting on what is left, or is held
+  for review when the payment also covered other items, shipping or tax (see
   [Partial refunds](#partial-refunds)).
 - **Chargeback**: see [Chargebacks](#chargebacks).
 
@@ -585,8 +592,9 @@ its partners share their [Etsy](#credit-sales-from-etsy) coupon link or
 - **Full refund**: the invoice no longer counts, and its commission is
   reversed. If the commission was already paid, the amount comes off the
   partner's next payment (see [Clawbacks and write-offs](#clawbacks-and-write-offs)).
-- **Partial refund**: the invoice keeps counting on what is left (see
-  [Partial refunds](#partial-refunds)).
+- **Partial refund**: the invoice keeps counting on what is left, or is held
+  for review when the payment also covered other lines or tax (see [Partial
+  refunds](#partial-refunds)).
 - **Chargeback**: see [Chargebacks](#chargebacks).
 - **Deleted account**: when a referred customer deletes their Omni account,
   their referral is deleted if it never earned anything. A referral that
@@ -596,11 +604,18 @@ its partners share their [Etsy](#credit-sales-from-etsy) coupon link or
 
 ### Partial refunds
 
-A partly refunded invoice or Halo order keeps earning on what is left after
-the refund. Its amount shrinks in the same share as the payment: for example,
-a $10.00 refund on a $31.90 payment for a $29.00 plan leaves it earning on
-$19.91. Another refund later is worked out the same way from the original
-amount, and a refund of the whole payment works like a full refund.
+When a payment covered only what earns commission (no other items, shipping
+or tax), a partly refunded invoice or Halo order keeps earning on what is
+left: for example, a $10.00 refund on a $29.00 payment for a $29.00 plan
+leaves it earning on $19.00. A refund of the whole payment works like a full
+refund.
+
+When the payment also covered other items, shipping or tax, Mantle cannot tell
+what the refund was for, so the sale is held for review as **Refunded** and a
+commission not yet paid is reversed until someone decides. To count it, enter the base
+left after the refund (the covered items or plan, without shipping or tax), up
+to the base it was first credited with (see [Orders held for
+review](#orders-held-for-review)).
 
 If the commission was already approved or paid, only the difference is taken
 back. A paid difference comes off the partner's next payment and shows as a
@@ -829,7 +844,8 @@ marked off in Etsy, and again if orders use it after that.
   even if a later refund lowers their sales.
 - Refunded, cancelled, charged-back, and excluded orders never earn
   commission. A partly refunded invoice or Halo order earns on what is left
-  after the refund, and an Etsy order on its reduced item total when Mantle can
+  after the refund (entered on review when its payment covered more than the
+  sale), and an Etsy order on its reduced item total when Mantle can
   work it out. If a commission was already paid when its order is refunded or
   charged back, the amount (or, for a partial refund, the difference) comes
   off the partner's next payment.
