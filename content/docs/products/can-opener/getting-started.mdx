@@ -1,0 +1,97 @@
+---
+title: Getting Started
+description: Install Can Opener and run your first rebuild
+---
+
+This walkthrough installs the CLI, accepts the terms, and runs a first rebuild with `can open`.
+
+## 1. Install the CLI
+
+Install from crates.io. Every package installs the `can` command:
+
+```bash
+cargo install can-opener
+```
+
+Other channels:
+
+| Platform | Channel | Command |
+| --- | --- | --- |
+| All | [GitHub Releases](https://github.com/omnidotdev/can-opener/releases) | Download a binary from the releases page |
+| macOS / Linux | [Homebrew](https://github.com/omnidotdev/homebrew-tap) | `brew install omnidotdev/tap/can-opener` |
+| Arch Linux | [AUR](https://aur.archlinux.org/packages/omnidotdev-can-opener) | `paru -S omnidotdev-can-opener` (or `paru -S omnidotdev-can-opener-bin`) |
+
+To build from source, install Rust 1.88+ and a C compiler, then:
+
+```bash
+git clone https://github.com/omnidotdev/can-opener
+cd can-opener
+cargo build --release
+# binary is at target/release/can
+```
+
+## 2. Check the prerequisites
+
+- **Docker**, running. The build and verify stages run inside containers. Can Opener checks for Docker and prints install guidance when it is missing.
+- **Chromium or Google Chrome**, for web targets. Set the `CHROME` environment variable to its path when it is not found automatically.
+
+## 3. Set model credentials
+
+Can Opener reads model credentials from the environment only, never from a flag
+or file.
+
+```bash
+export SYNAPSE_API_KEY=...      # an Omni Synapse key (create one at https://synapse.omni.dev/dashboard/keys)
+# or
+export ANTHROPIC_API_KEY=...    # your own Anthropic key
+```
+
+| Provider (`--provider`) | Environment variable |
+| --- | --- |
+| `synapse` (default when `SYNAPSE_API_KEY` is set) | `SYNAPSE_API_KEY` |
+| `anthropic` (default otherwise) | `ANTHROPIC_API_KEY` |
+| `openai-compatible` | `OPENAI_API_KEY` |
+
+The `openai-compatible` provider also needs `--base-url`. Use `--model` to pick
+a model. Cost figures in the output are rough estimates.
+
+## 4. Accept the terms
+
+Every command except `terms` requires accepted terms. Read them and accept:
+
+```bash
+can terms
+can terms --accept
+```
+
+In a terminal, the first run also shows the terms and asks. The full terms are at
+[omni.dev/legal/can-opener](https://omni.dev/legal/can-opener). A new terms
+version must be accepted again.
+
+## 5. Open your first target
+
+```bash
+can open https://github.com/acme/widget --name gizmo
+```
+
+The `--name` flag is required, and the new name must differ from the original's
+names. Along the way, the run asks you to:
+
+1. Confirm the standard attestation by typing `yes` (see [Review and Attestations](/products/can-opener/review-and-attestations)).
+2. Pick a license, behavior toggles, and stack, unless you pass flags or `--yes`.
+3. Approve any items Filter left for review.
+4. Type your name to sign off the audit report.
+
+When the run completes, the rebuild is in the run folder under
+`.can-opener/runs/<run>/build/`. Check progress at any time with:
+
+```bash
+can status
+```
+
+Press Ctrl-C to stop. The run stays resumable with `can resume <run>`.
+
+## Next Steps
+
+- [How It Works](/products/can-opener/how-it-works) explains the clean-room wall and the run folder.
+- [Commands](/products/can-opener/commands) lists every command and flag.

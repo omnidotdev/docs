@@ -1,0 +1,93 @@
+---
+title: 🥫 Can Opener
+description: Own your tools with independent open-source reimplementations
+---
+
+import { ProductOverview } from "@/components/docs";
+import app from "@/lib/config/app.config";
+import { FaTerminal, FaShieldAlt } from "react-icons/fa";
+import { SiRust } from "react-icons/si";
+
+<ProductOverview
+  tags={[
+    {
+      label: "CLI",
+      icon: <FaTerminal />,
+      className: "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300",
+    },
+    {
+      label: "Clean Room",
+      icon: <FaShieldAlt />,
+      className: "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300",
+    },
+    {
+      label: "Rust",
+      icon: <SiRust />,
+      className: "bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
+    },
+  ]}
+  links={[
+    {
+      href: "https://canopener.omni.dev",
+      label: "Visit Website",
+      type: "website",
+    },
+    {
+      href: `${app.socials.github}/can-opener`,
+      label: "Visit Repository",
+      type: "repository",
+    },
+  ]}
+  alerts={[
+    {
+      title: "💡 Big Idea",
+      description:
+        "Own your tools. Rebuild a tool as an independent open-source reimplementation that you control.",
+    },
+    {
+      title: "🚩 Problem Solved",
+      description:
+        "A tool you depend on can change, move, or disappear. Can Opener produces a reimplementation built from a description of behavior, with a record of how it was made.",
+    },
+  ]}
+/>
+
+**Can Opener** is a command-line tool that rebuilds a tool as an independent
+open-source reimplementation. The target is either a source repository or a
+logged-out web app. The rebuild goes through a clean-room process: the part
+that studies the original never writes the code, and the part that writes the
+code never sees the original.
+
+Can Opener is not a license converter, and it does not copy code. It describes
+what the original does, removes anything copied from that description, and builds
+new software from what remains.
+
+## The six stages
+
+| Stage | What it does |
+| --- | --- |
+| **Scout** | Fetches the target, detects its license, and lists open alternatives that already exist |
+| **Study** | Reads the original and writes a raw description of its behavior in new words |
+| **Filter** | Rewrites that description into a clean spec and checks it for copied code, text, and names |
+| **Build** | Writes the rebuild from the clean spec alone, in a sandbox |
+| **Verify** | Plays behavior scenarios against the rebuild and, for web targets, the original |
+| **Audit** | Compares the rebuild with the study material and writes a provenance report for a person to sign |
+
+Every stage writes to a run folder and can be resumed. Humans stay in the loop:
+you confirm attestations before Study, approve any items Filter flags, and sign
+off the audit report.
+
+## Key Features
+
+- **Clean-room process**: The builder never sees the original, its pages, or its names
+- **Two target types**: A source repository (URL or local path) or a logged-out web app
+- **Your stack**: Mirror the original's stack, pick a curated profile, or describe your own
+- **Behavior checks**: Parity scenarios show how many checked behaviors match the original
+- **Provenance report**: A readable record of how the rebuild was made and checked
+- **Resumable runs**: Stop at any point and continue with `can resume`
+
+## Next Steps
+
+Head to [Getting Started](/products/can-opener/getting-started) to install
+the CLI and run your first rebuild, or read [Responsible Use](/products/can-opener/responsible-use)
+first.

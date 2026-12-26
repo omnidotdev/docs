@@ -1,0 +1,78 @@
+---
+title: Commands
+description: Reference for every Can Opener command, flag, and exit code
+---
+
+Run files go under the current directory in `.can-opener/`. Use the global
+`--out <DIR>` flag to put them elsewhere. Run ids default to the latest run when
+omitted.
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `open <TARGET> --name <NAME>` | Run every stage |
+| `resume [RUN_ID]` | Continue the latest or given run from its next stage |
+| `status [RUN_ID]` | Show stages done, stack, parity, audit result, sign-off, and token use |
+| `scout <TARGET>` | Look up license and open alternatives only |
+| `spec <TARGET> --name <NAME>` | Write the clean spec only (stops after Filter) |
+| `review [RUN_ID] [--name <NAME>]` | Show the items Filter left for review and approve them |
+| `audit [RUN_ID]` | Re-run the audit for a run |
+| `sign-off [RUN_ID] [--name <NAME>]` | Sign the provenance report |
+| `terms [--accept]` | Show the terms, or accept them |
+
+A standalone audit of two arbitrary trees is not supported. `audit` re-runs the
+audit for an existing run.
+
+## Setup flags (`open`, `spec`)
+
+| Flag | Description |
+| --- | --- |
+| `--name <NAME>` | Name of the rebuild. Required, and must differ from the original's names |
+| `--license <SPDX>` | License of the rebuild. Default `Apache-2.0` |
+| `--stack <STACK>` | `mirror`, `typescript`, `rust`, `python`, `go`, or a description. See [Stacks](/products/can-opener/stacks) |
+| `--toggle <LIST>` | Comma-separated behavior changes: `no-telemetry`, `offline`, `self-host`, or `none`. Default is all three, and `none` turns them all off |
+| `--sample-export <FILE>` | A sample data export from the original, used to build an importer |
+
+The toggles remove telemetry and analytics, make the rebuild work without network
+access, and make hosted dependencies self-hostable.
+
+## Run flags
+
+| Flag | Applies to | Description |
+| --- | --- | --- |
+| `--stop-after <STAGE>` | `open`, `resume` | Stop after `scout`, `study`, `filter`, `build`, or `verify` |
+| `--sign-off <NAME>` | `open`, `resume` | Sign off the report with this name once the audit passes |
+| `--yes` | `open`, `spec`, `resume` | Accept defaults for the pickers. Never skips terms, attestations, review, or sign-off |
+| `--yes-review` | `open`, `spec`, `resume` | Skip review for targets whose license was detected as closed. Refused at the review step for open source, unknown-license, and web targets |
+| `--attest` | `open`, `spec`, `resume` | Confirm the standard attestation without a prompt (the text is printed) |
+| `--attest-open-source` | `open`, `spec`, `resume` | Confirm the open source target attestation without a prompt |
+
+## Model flags (`open`, `spec`)
+
+| Flag | Description |
+| --- | --- |
+| `--provider <NAME>` | `synapse`, `anthropic`, or `openai-compatible`. Default: `synapse` when `SYNAPSE_API_KEY` is set, otherwise `anthropic` |
+| `--base-url <URL>` | API base URL. Defaults to the provider's own address; required for `openai-compatible`. No username, password, or query string |
+| `--model <ID>` | Model id. Default `claude-opus-5-5` |
+| `--no-fallbacks` | Turn off server-side fallbacks |
+
+Credentials come from `SYNAPSE_API_KEY`, `ANTHROPIC_API_KEY`, or
+`OPENAI_API_KEY`, never from a flag.
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Success |
+| `1` | Error |
+| `2` | Command line usage error |
+| `3` | Audit failed |
+| `4` | Paused for human input (review or sign-off) |
+| `130` | Stopped with Ctrl-C |
+
+## Interrupting
+
+Press Ctrl-C to stop. The run stays resumable with `can resume <run>`. The
+sandbox containers and network of the run are removed on a best-effort basis, and
+a second Ctrl-C exits at once.
