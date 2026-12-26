@@ -674,7 +674,9 @@ To pay a partner, open **Partners**, then **Payouts**:
 2. Pay the partner outside Mantle, then select **Record payment** and enter the
    date, method, and reference (for example a transaction ID). Leave the
    amount empty to pay their whole balance. A balance below the minimum can
-   still be paid by typing an amount.
+   still be paid by typing an amount. A typed amount must pay whole
+   commissions, oldest first: if it would pay only part of one, Mantle names
+   the whole amounts just below and above it to pay instead.
 
 Recording a payment needs three things:
 
@@ -765,7 +767,10 @@ Mantle sends three emails through the workspace's Herald:
   link site program the invoices it covers, and any paid commissions refunded,
   charged back or otherwise taken back (for example while an order is held
   for review) since their previous payment, so its lines add up to the
-  amount sent. It goes only to partners
+  amount sent. A statement keeps what was paid when the payment was
+  recorded: if an order on it is refunded or charged back later, sending it
+  again shows the same lines, and the refund is taken off the next payment
+  instead. It goes only to partners
   whose agreement is signed and whose contact has an email.
 
 None of these emails includes buyer names, emails, or addresses.
