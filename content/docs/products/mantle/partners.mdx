@@ -511,8 +511,12 @@ corrected amount, which an order in another currency needs) or **Exclude**,
 which asks for confirmation and reverses its commission. A partly refunded
 Halo order or subscription invoice needs the base left after the refund (the
 covered items or plan, without shipping or tax), up to the base it was first
-credited with. If its commission was already approved or paid, it is lowered to match,
-and the difference comes off the partner's next payment.
+credited with.
+
+A commission already paid when its order is held for review is clawed back:
+it comes off the partner's next payment, and that payment's statement lists
+it. If the order is counted, its commission is paid again on a later payment,
+at the rate it was paid at and on the amount it is counted on.
 
 ## Credit sales from Halo
 
@@ -611,14 +615,16 @@ leaves it earning on $19.00. A refund of the whole payment works like a full
 refund.
 
 When the payment also covered other items, shipping or tax, Mantle cannot tell
-what the refund was for, so the sale is held for review as **Refunded** and a
-commission not yet paid is reversed until someone decides. To count it, enter the base
+what the refund was for, so the sale is held for review as **Refunded** and its
+commission is reversed until someone decides (a paid one comes off the
+partner's next payment). To count it, enter the base
 left after the refund (the covered items or plan, without shipping or tax), up
 to the base it was first credited with (see [Orders held for
 review](#orders-held-for-review)).
 
-If the commission was already approved or paid, only the difference is taken
-back. A paid difference comes off the partner's next payment and shows as a
+When Mantle can work out what is left on its own, and the commission was
+already approved or paid, only the difference is taken back. A paid
+difference comes off the partner's next payment and shows as a
 clawback (see [Clawbacks and write-offs](#clawbacks-and-write-offs)). An Etsy
 order counted on its reduced item total is settled the same way.
 
@@ -694,8 +700,8 @@ commission was already paid, the amount comes off the next payment.
 
 ### Clawbacks and write-offs
 
-When a paid commission is reversed later (a refund, a chargeback, or by
-hand), the amount is clawed back: it comes out of what the partner earned and off their next
+When a paid commission is reversed later (a refund, a chargeback, an order
+held for review, or by hand), the amount is clawed back: it comes out of what the partner earned and off their next
 payment. Nobody is asked to pay it back. The partner's page and the
 **Clawbacks and write-offs** list on **Payouts** show the amount clawed back,
 and how much comes off the next payment when it is more than they have earned
@@ -756,8 +762,9 @@ Mantle sends three emails through the workspace's Herald:
   partner agreement promises). Sent once per pause; a new pause gets its own.
 - **Payment statement**, to the partner, each time a payment is recorded: the
   orders it covers (date, order number, sale, rate, and commission), or on a
-  link site program the invoices it covers, and any paid commissions refunded
-  or charged back since their previous payment, so its lines add up to the
+  link site program the invoices it covers, and any paid commissions refunded,
+  charged back or otherwise taken back (for example while an order is held
+  for review) since their previous payment, so its lines add up to the
   amount sent. It goes only to partners
   whose agreement is signed and whose contact has an email.
 
