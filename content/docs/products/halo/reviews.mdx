@@ -34,18 +34,19 @@ If you sell supplements, look closely at reviews that mention health. Halo flags
 Use **Import a review** to add one a customer posted somewhere else. An import needs:
 
 - The reviewer's permission, which you confirm when you import it.
-- Where it was first posted, which is shown with the review.
+- Where it was first posted, which your storefront can show.
 - The reviewer's own words, unchanged.
 
 If the reviewer is family, a friend, or got the product free or at a discount, say so under the disclosure field. It is shown with the review.
 
-Imported reviews are never marked as verified buyers and don't count toward the product's average rating.
+Imported reviews count toward the product's average rating once you publish them. They are never marked as verified buyers.
 
 ## Show reviews on your storefront
 
 Send each request with the `X-Storefront-Domain` header, as for the rest of the storefront API:
 
-- `Product.reviewSummary` returns `averageRating` and `reviewCount`, from verified buyers only. The average is null while there are none.
+- `Product.reviewSummary` returns `averageRating` and `reviewCount` for every published review, imported ones included. `verifiedAverageRating` and `verifiedReviewCount` cover verified buyers only. Each average is null while it has no reviews.
+- In structured data for search engines, use only the verified numbers. Search engines don't accept ratings copied from another site.
 - `Product.reviews` pages through the published reviews.
 - `submitReview` sends a new review. If the order number, email, and product don't match a paid order, the answer is the same `NOT_FOUND` whichever one was wrong.
 
