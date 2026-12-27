@@ -55,6 +55,26 @@ and enter each level's rate and the sales it starts at, for example 10%, then
 15% from $500 of sales. Levels start at $0 and go up. **Use one rate** switches
 back to a single rate.
 
+### The partner guide settings
+
+Each partner gets a one-page guide with their link, example page links, how
+they earn, and the posting rules. **Partner Guide** in the program's settings
+sets how it looks and what it adds:
+
+- **Your site** (Etsy programs only): your own website, when its pages pass
+  `?partner=CODE` on to your Etsy shop. Page links then point there. Leave it
+  empty to use Etsy links only.
+- **Color** and **Logo**: a color dark enough to read on white, and a PNG under
+  100 KB.
+- **Example pages**: one per line as `Label | /path`, for example
+  `All products | /products`. Each becomes a link with the partner's code.
+- **Notes**: anything else partners should know about links or their code.
+- **Posting rules**: one per line. Left empty, Mantle's own are used.
+
+The code, rate, discount, hold and minimum always come from the program and the
+partner, so they are not set here. Changing these settings needs no new
+agreement version.
+
 ### Change the rate
 
 A change to the commission rate or levels asks when it **Takes effect on**,
@@ -359,6 +379,49 @@ storefront that reads the code from the link puts it on the buyer's cart and
 fills it in at checkout. Without a storefront in the program settings, write
 the program's own welcome without `[LINK]`.
 **Use Mantle's default** clears your version.
+
+## Share the partner guide
+
+**Download guide** on a partner's page makes their guide as a PDF from their
+code, rate and the program's settings as they are at that moment. Nothing is
+stored, so a guide downloaded later shows later changes. Anyone in the
+workspace can download it.
+
+## Change a partner's code
+
+A partner can have more than one code, and each earns until it is switched off.
+To change a code, add the new one and leave the old one on: links and codes the
+partner already posted keep counting. The newest live code is the one their
+guide and welcome use. On an Etsy or Halo program, create the new code in the
+shop too.
+
+Partners with a [dashboard](#partner-dashboards) can ask for a different code
+there. The request shows under **Code Requests** on the Partners page and on
+their own page. An owner or admin selects **Approve**, which adds the code
+beside the current one, or **Decline**. Mantle emails nobody about it: the
+partner sees the answer on their dashboard.
+
+Switch an old code off only when there is a reason, such as a code that leaked
+to coupon sites, and tell the partner first so they can update their links.
+
+## Partner dashboards
+
+A partner dashboard lets partners look things up themselves. They sign in with
+the email on their contact and a 6-digit code sent to it (from the program's
+partner sender), then see:
+
+- their balance, what is on hold, and what has been paid
+- each sale and its status, and each payment with what it covered
+- their link, and a box that turns any page of your site into their link
+- their guide as a PDF, and their signed agreement
+- a form to ask for a different code
+
+They never see another partner or anything about buyers. A partner who was
+paused or removed can still sign in to see their sales and payments.
+
+Dashboards are served on the company's own address, such as
+`partners.example.com`, and are set up by Omni. They are not available to every
+workspace yet.
 
 ## Create the code on Etsy
 
@@ -738,7 +801,7 @@ it was free products or plan access.
 
 ## Emails
 
-Mantle sends three emails through the workspace's Herald:
+Mantle sends these emails through the workspace's Herald:
 
 - **Welcome**, to a partner when you [dispatch](#dispatch-a-partner) them:
   their code, their link, and how the program works. Sent once, only when you
@@ -758,6 +821,8 @@ Mantle sends three emails through the workspace's Herald:
   through 2025, $2,000 for payments from 2026), for their
   forms (see [Tax forms](#tax-forms)). A month with nothing to report sends
   nothing.
+- **Sign-in code**, to a partner who asks for one on their
+  [dashboard](#partner-dashboards). It works for 10 minutes.
 - **Pause reminder**, to the workspace email in Settings, when a partner has
   been paused for 25 days: why they were paused, how many of their orders are
   held for review, and the day to decide by (30 days after the pause, as the
@@ -776,8 +841,8 @@ Mantle sends three emails through the workspace's Herald:
 None of these emails includes buyer names, emails, or addresses.
 
 The digest and pause reminders come from the workspace email in
-[Settings](/products/mantle/workspace-settings#workspace-profile). The welcome
-and statements come from the program's **partner sender** (for example
+[Settings](/products/mantle/workspace-settings#workspace-profile). The welcome,
+statements and sign-in codes come from the program's **partner sender** (for example
 `partners@yourshop.com`, under **Partner emails** in the program's settings),
 or the workspace email when none is set, and replies go to that address. Every
 email needs Herald [connected](/products/mantle/workspace-settings#email) and
@@ -868,10 +933,11 @@ marked off in Etsy, and again if orders use it after that.
 ## Who can do what
 
 Every member of the workspace can see Partners, including applications,
-choose a partner's featured products, and export approved commissions. Only
+choose a partner's featured products, download a partner's guide, and export
+approved commissions. Only
 owners and admins can change the program,
 invite prospects, approve, decline or delete applications, dispatch partners,
-mark codes live in Etsy or Halo, create or revoke a site key, send onboarding,
+mark codes live in Etsy or Halo, review code requests, create or revoke a site key, send onboarding,
 record when a partner signed their agreement, import orders, decide held
 orders, approve commissions early, reverse commissions, and record or void
 payments.
