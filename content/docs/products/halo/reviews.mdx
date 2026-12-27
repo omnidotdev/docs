@@ -1,0 +1,52 @@
+---
+title: Product Reviews
+description: Take reviews from verified buyers, publish and reply to them, and import reviews posted elsewhere.
+---
+
+Buyers can review the products they bought from your store. Every review waits for you to publish it, and every plan includes reviews.
+
+Reviews are managed in the dashboard and shown through the [storefront API](#show-reviews-on-your-storefront). Halo's standard storefront and [Keystone](/products/keystone/store) sites don't show reviews yet, so showing them takes a storefront you build yourself.
+
+## Turn reviews on
+
+Reviews are off until an owner or admin turns them on. In **Settings → Store**, find **Product reviews**, check **Take and show product reviews**, and save.
+
+Turning reviews off hides the published ones from shoppers. They come back when you turn reviews on again.
+
+You can also set how many days after delivery buyers are asked for a review, 21 by default. Review request emails aren't sent yet, so this setting is saved for when they are.
+
+## Who can write a review
+
+A buyer writes a review with their order number and the email they ordered with. Halo checks both against a paid order that contains the product, then marks the review as a **verified buyer**. A buyer can review each product once per order. The order number and email are never shown.
+
+## Publish, hide, and reply
+
+New reviews appear on the **Reviews** page as pending. For each one you can:
+
+- **Publish** it, so shoppers can see it.
+- **Hide** it, with a reason: spam, abuse, private details, a health claim, or off topic. A low rating isn't a reason to hide a review, because showing only the good ones misleads shoppers.
+- **Reply** to it. Your reply shows under the review.
+
+If you sell supplements, look closely at reviews that mention health. Halo flags some of them by the words they use, but it can miss some, so read each one before you publish it.
+
+## Import reviews
+
+Use **Import a review** to add one a customer posted somewhere else. An import needs:
+
+- The reviewer's permission, which you confirm when you import it.
+- Where it was first posted, which is shown with the review.
+- The reviewer's own words, unchanged.
+
+If the reviewer is family, a friend, or got the product free or at a discount, say so under the disclosure field. It is shown with the review.
+
+Imported reviews are never marked as verified buyers and don't count toward the product's average rating.
+
+## Show reviews on your storefront
+
+Send each request with the `X-Storefront-Domain` header, as for the rest of the storefront API:
+
+- `Product.reviewSummary` returns `averageRating` and `reviewCount`, from verified buyers only. The average is null while there are none.
+- `Product.reviews` pages through the published reviews.
+- `submitReview` sends a new review. If the order number, email, and product don't match a paid order, the answer is the same `NOT_FOUND` whichever one was wrong.
+
+Review text is plain text, so escape it when you render it.
