@@ -452,7 +452,7 @@ skip_agent = true
 [[hooks.auto_reply]]
 pattern = "office hours"
 reply = "Office hours are Monday–Friday, 9am–5pm"
-channels = ["discord", "slack"]
+channels = ["discord", "telegram"]
 ```
 
 **Fields:**
@@ -559,7 +559,7 @@ args = ["run", "--cwd", "/path/to/heimdall-api", "mcp"]
 HEIMDALL_GRAPHQL_URL = "https://api.heimdall.omni.dev/graphql"
 ```
 
-In Discord, Slack, Telegram and the other chat channels, the channel's tool policy decides which tools the assistant sees, and it does not include MCP tools. To use MCP tools there, name the servers on the agent that answers (below). The web chat offers every server's tools, and a scheduled run offers those of the agent it runs as (every server when it names no agent).
+In Discord, Telegram and the other chat channels, the channel's tool policy decides which tools the assistant sees, and it does not include MCP tools. To use MCP tools there, name the servers on the agent that answers (below). The web chat offers every server's tools, and a scheduled run offers those of the agent it runs as (every server when it names no agent).
 
 ## Agents
 
