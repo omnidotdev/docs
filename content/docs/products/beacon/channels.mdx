@@ -74,6 +74,17 @@ IncomingMessage
 
 Attachments support image, audio, video, and file types with optional inline data or URL references.
 
+### Files People Send
+
+Files sent on Discord, Telegram, Signal, iMessage, Gmail, SMS/MMS, LINE, Feishu, Matrix, Google Chat, and Teams reach your assistant:
+
+- **Images and video** are described for it, after [image screening](#image-screening)
+- **PDFs** and **text, Markdown, or CSV files** (up to 200 KB each) are read as text
+- **Audio** is transcribed when it is MP3 or WAV
+- **Anything else** is named, but not opened
+
+The gateway downloads a file only after the sender passes your DM policy. From one email, it takes up to ten files and leaves out small inline images such as signature logos.
+
 ## Image Screening
 
 When [See Less](/products/see-less) is configured, the gateway checks each image and each video keyframe from a messaging channel before it reaches a model, the same check images attached in the web app pass. Only an image See Less allows is described for the assistant. Anything else is left out: an image See Less blocks or flags for review, anything not checked in time (a message's images and videos are downloaded, the videos' keyframes pulled, and all of it checked together within about 25 seconds in all, for example while See Less is unreachable; describing what passed comes afterwards and does not count toward that time), and any animated image, since See Less checks only an image's first frame. A video is left out whole if any of its keyframes is. Media that can't be downloaded, including anything over the [media limits](/products/beacon#attachments), shows as a placeholder naming the file instead, with no notice to the sender. When something is left out, the sender gets a short reply saying it could not be processed, and the assistant is told only that the sender already knows. A message whose attachments were all left out, and whose sender wrote no text or caption, gets no other reply.
