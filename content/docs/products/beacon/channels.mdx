@@ -3,7 +3,7 @@ title: Messaging Channels
 description: Multi-channel messaging integrations
 ---
 
-Connect Beacon to your favorite messaging apps. Your assistant works the same way whether someone messages it on Discord, Slack, Telegram, or any of the 14 supported platforms.
+Connect Beacon to your favorite messaging apps. Your assistant works the same way whether someone messages it on Discord, Telegram, Signal, or any of the 12 supported platforms.
 
 Beacon connects your AI assistant to messaging platforms through a unified channel interface. Each channel implements the same trait so personas behave consistently, and channels declare their own capabilities (reactions, streaming, media support, etc.).
 
@@ -12,12 +12,10 @@ Beacon connects your AI assistant to messaging platforms through a unified chann
 | Channel | Integration Type | Required Config |
 |---------|------------------|-----------------|
 | Discord | WebSocket (Serenity) | `DISCORD_TOKEN` |
-| Slack | WebSocket | `SLACK_BOT_TOKEN` |
 | Telegram | Long polling, or a webhook when `BEACON_PUBLIC_URL` is set | `TELEGRAM_BOT_TOKEN`, optional `TELEGRAM_WEBHOOK_SECRET` |
 | Teams | Microsoft Bot Framework (Webhook) | `TEAMS_TENANT_ID`, `TEAMS_CLIENT_ID`, `TEAMS_CLIENT_SECRET`, `TEAMS_BOT_ID` |
 | Signal | Signal CLI bridge | `SIGNAL_API_URL`, `SIGNAL_PHONE` |
 | iMessage | AppleScript bridge (macOS) | `IMESSAGE_ENABLED=true` |
-| WhatsApp | Cloud API (Webhook) | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` |
 | Matrix | Matrix client SDK | `MATRIX_HOMESERVER`, `MATRIX_ACCESS_TOKEN`, `MATRIX_USER_ID` |
 | Google Chat | Service account (Webhook) | `GOOGLE_CHAT_SERVICE_ACCOUNT`, `GOOGLE_CHAT_AUDIENCE` |
 | Gmail | OAuth2 polling | `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN` |
@@ -35,7 +33,7 @@ Channels may support optional capabilities beyond basic messaging:
 | Capability | Description | Channels |
 |------------|-------------|----------|
 | Streaming | Real-time token streaming | Telegram |
-| Reactions | Emoji reactions | Discord, Slack, Telegram, Matrix |
+| Reactions | Emoji reactions | Discord, Telegram, Matrix |
 | InlineKeyboards | Button attachments | Telegram |
 | MediaSend | Images, audio, video, files | Telegram |
 | MessageEdit | Edit previously sent messages | Telegram |
