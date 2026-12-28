@@ -171,6 +171,8 @@ Content-Type: application/json
 
 To attach files over REST, add an `attachments` array of `{ "filename", "content" }` objects, with base64 `content` and optional `contentType` and `contentId`. See [attach files](/products/herald/transactional-email#attach-files) for the limits and error codes.
 
+To send without Herald keeping the message's subject and content, add `"storeContent": false`. The message can't be read back or resent, and a scheduled send can't use it. See [message retention](/products/herald/transactional-email#message-retention).
+
 To send a one-off marketing email over REST, add `"marketing": true`; Herald then applies the one-click unsubscribe and CAN-SPAM footer, and refuses the send until the tenant's sender name and postal address are set. See [one-off marketing sends](/products/herald/marketing-email#one-off-marketing-sends).
 
 ## Public sign-up endpoint
