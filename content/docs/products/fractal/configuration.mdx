@@ -206,7 +206,7 @@ service and provisions TLS automatically.
 ## Databases
 
 A database is a service with `serviceType: database`. Fractal provisions a managed
-Postgres database with a connection pooler and stores the connection
+Postgres database with an optional connection pooler and stores the connection
 credentials in a secret named `<database>-app`. Reference that secret from
 another service (here for a database named `main-db`):
 
@@ -230,6 +230,32 @@ connection pooler, automatic backups, or high availability.
 Backups are enabled by default and managed from the **Backups** tab. See
 [Backups](/products/fractal/backups) for scheduled backups, on-demand backups, and
 restores.
+
+### Sleep when idle
+
+A Postgres database can stop while nothing is using it and start again on its
+own. Turn on **Sleep when idle** under **Connection** in the database's
+settings. It is off by default.
+
+- The database goes to sleep after 10 minutes with no connections. While it
+  sleeps, only its storage is billed.
+- The next connection wakes it. That connection waits, usually about 5 seconds
+  and sometimes up to a minute, and then works as normal. The database's address and
+  credentials stay the same.
+- An app that keeps a connection open, such as one with a connection pool that
+  never empties, keeps its database awake. Set the pool to close idle
+  connections, and set its connection timeout to at least 90 seconds so it
+  waits for a wake.
+- A database takes its first backup before it ever sleeps. After that, a
+  scheduled backup wakes it only when its data has changed since the last one.
+- A database with connection pooling, high availability, or point-in-time
+  recovery stays awake, and the setting says why.
+
+Turning sleep on or off restarts the database once, which drops its open
+connections.
+
+Leave sleep off for a database behind an app that needs every request to be
+fast.
 
 ## When Fractal can't add one right now
 
