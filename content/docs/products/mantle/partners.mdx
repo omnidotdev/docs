@@ -407,8 +407,7 @@ to coupon sites, and tell the partner first so they can update their links.
 ## Partner dashboards
 
 A partner dashboard lets partners look things up themselves. They sign in with
-the email on their contact and a 6-digit code sent to it (from the program's
-partner sender), then see:
+an Omni account that uses the email on their contact, then see:
 
 - their balance, what is on hold, and what has been paid
 - each sale and its status, and each payment with what it covered
@@ -418,6 +417,12 @@ partner sender), then see:
 
 They never see another partner or anything about buyers. A partner who was
 paused or removed can still sign in to see their sales and payments.
+
+A new partner can create the Omni account on the way in, with just a code
+emailed to them and no password. If a partner's Omni account uses a different
+email, the dashboard doesn't open: change the email on their contact, or have
+them sign in with the one you have. Links, codes, commissions, statements, and
+payments never depend on having an account.
 
 Dashboards are served on the company's own address, such as
 `partners.example.com`, and are set up by Omni. They are not available to every
@@ -828,8 +833,6 @@ Mantle sends these emails through the workspace's Herald:
   through 2025, $2,000 for payments from 2026), for their
   forms (see [Tax forms](#tax-forms)). A month with nothing to report sends
   nothing.
-- **Sign-in code**, to a partner who asks for one on their
-  [dashboard](#partner-dashboards). It works for 10 minutes.
 - **Pause reminder**, to the workspace email in Settings, when a partner has
   been paused for 25 days: why they were paused, how many of their orders are
   held for review, and the day to decide by (30 days after the pause, as the
@@ -848,8 +851,8 @@ Mantle sends these emails through the workspace's Herald:
 None of these emails includes buyer names, emails, or addresses.
 
 The digest and pause reminders come from the workspace email in
-[Settings](/products/mantle/workspace-settings#workspace-profile). The welcome,
-statements and sign-in codes come from the program's **partner sender** (for example
+[Settings](/products/mantle/workspace-settings#workspace-profile). The welcome
+and statements come from the program's **partner sender** (for example
 `partners@yourshop.com`, under **Partner emails** in the program's settings),
 or the workspace email when none is set, and replies go to that address. Every
 email needs Herald [connected](/products/mantle/workspace-settings#email) and
