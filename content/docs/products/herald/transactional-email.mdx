@@ -162,7 +162,7 @@ const detail = await herald.emails.get(messages.nodes[0].rowId);
 
 ### Message retention
 
-By default, Herald keeps each sent message's recipient, subject, and content until the workspace is deleted. To remove them sooner, set **Message retention (days)** in **Settings**, from 1 to 36,500. Herald then removes the recipient, subject, content, and event details of each message that many days after it was sent. Removal runs hourly in batches, so it can lag behind the period, longer when there are many messages to remove at once. A scheduled send that failed, was skipped, or stalled before it could be confirmed loses its recipient and content the same number of days after it was due. The message stays in the log without them, so usage, billing, and totals stay accurate, and its links keep working unless they contained the recipient's address.
+A workspace that starts using Herald keeps each sent message's recipient, subject, and content for 365 days. Change **Message retention (days)** in **Settings** to any number from 1 to 36,500, or clear it to keep them until the workspace is deleted. A workspace that already used Herald before December 28, 2026 keeps the setting it had, which is no limit unless you set one. With a limit set, Herald removes the recipient, subject, content, and event details of each message that many days after it was sent. Removal runs hourly in batches, so it can lag behind the period, longer when there are many messages to remove at once. A scheduled send that failed, was skipped, or stalled before it could be confirmed loses its recipient and content the same number of days after it was due. The message stays in the log without them, so usage, billing, and totals stay accurate, and its links keep working unless they contained the recipient's address.
 
 Some messages are kept longer:
 
@@ -187,7 +187,7 @@ curl https://api.herald.omni.dev/messages \
   }'
 ```
 
-The message stays in the log with its recipient and delivery events, and with "(content not stored)" as its subject. It can't be read back or resent. When click tracking is on, Herald still keeps the links in the message so they work, so also set `trackClicks` to `false` if a link could hold something private. A scheduled send can't use it, and fails with `unstored_not_schedulable` (HTTP 422).
+The message stays in the log with its recipient and delivery events, and with "(content not stored)" as its subject. Its content can't be read back or resent. When click tracking is on, Herald still keeps the links in the message so they work, so also set `trackClicks` to `false` if a link could hold something private. A scheduled send can't use it, and fails with `unstored_not_schedulable` (HTTP 422).
 
 ## React to delivery events
 
