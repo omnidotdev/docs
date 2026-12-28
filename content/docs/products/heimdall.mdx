@@ -1,0 +1,66 @@
+---
+title: 👁️ Heimdall
+description: Human review for content that moderation filters flag
+---
+
+import { ProductOverview } from "@/components/docs";
+import { PiShieldCheckFill, PiUsersThreeFill } from "react-icons/pi";
+
+<ProductOverview
+  tags={[
+    {
+      label: "Human Review",
+      icon: <PiUsersThreeFill />,
+      className: "bg-sky-100 text-sky-800 dark:bg-sky-900/20 dark:text-sky-300",
+    },
+    {
+      label: "Moderation Suite",
+      icon: <PiShieldCheckFill />,
+      className: "bg-stone-100 text-stone-800 dark:bg-stone-900/20 dark:text-stone-300",
+    },
+  ]}
+/>
+
+**Omni Heimdall** is where people review what a filter flagged. [Say Less](/products/say-less) and [See Less](/products/see-less) open a case for content they refuse or are unsure about, products send in what their users report, and a moderator makes the call. Every decision is recorded.
+
+Heimdall runs moderation for Omni's own products today and is not yet open to other companies.
+
+## Get access
+
+1. Join the [workspace](https://account.omni.dev/workspaces) whose content you moderate.
+2. Ask an owner of that workspace to give you a role on Heimdall's **Team** page.
+3. Sign in at [heimdall.omni.dev](https://heimdall.omni.dev) with your Omni account.
+
+Belonging to a workspace is not enough on its own: until an owner gives you a role, you see nothing. If you leave the workspace, your access ends with it.
+
+## Roles
+
+| Role | What it can do |
+| --- | --- |
+| Viewer | See how many cases and reports are waiting, and none of the content |
+| Moderator | Review and decide cases and user reports |
+| Owner | Everything a moderator can, plus child safety cases, the audit ledger, outbound reports, and the Team page |
+
+Owners of the workspace in Omni are owners in Heimdall.
+
+## Workspaces
+
+Each workspace has its own cases, user reports, approvals, and ledger. A moderator in one never sees anything from another. If you have a role in more than one, switch between them from the top of the sidebar.
+
+## Review a case
+
+1. Open **Watch** and choose a case.
+2. Read what was flagged. An image stays hidden until you choose to view it, and each view is recorded.
+3. Decide whether it breaks the rules. The decision is recorded for good, along with who made it.
+
+Leaving up an image that See Less refused approves that exact file for the product that sent it, and no other. An owner can take the approval back.
+
+What people report shows under **User reports**. Take the content down, or dismiss the report to leave it up.
+
+## Manage your team
+
+Owners can do this from **Team**:
+
+- **Give a role:** Choose Viewer or Moderator beside the person's name. Someone who is not listed has to join the workspace first.
+- **Take a role away:** Choose **No access**. They lose access right away and stay in the workspace.
+- **Daily summary:** Add the email addresses that should get one email a day with how much is waiting. It never says what was flagged, and nothing is sent on a day with nothing new.
