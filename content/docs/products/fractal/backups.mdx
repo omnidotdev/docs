@@ -23,6 +23,10 @@ setup. You can **customize the policy** from the **Backups** tab: click
 - **Retention**: how many backups to keep, and their maximum age in days.
   Older backups are pruned once either limit is exceeded.
 
+A database that [sleeps when idle](/products/fractal/configuration#sleep-when-idle)
+is woken for a scheduled backup only when its data has changed since the last
+one.
+
 The Backups tab shows the current schedule, retention, the last backup, and the
 full history.
 
