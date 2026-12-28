@@ -64,7 +64,7 @@ import { FaChartBar, FaBullhorn, FaRocket } from "react-icons/fa";
 
 | Platform | How it posts |
 | --- | --- |
-| X | Channel publishes for you on Pro and Team (see [Plans](#plans)) |
+| X | Automatic posting is coming soon to Pro and Team. For now, draft and review in Channel, post yourself, then mark it posted |
 | Threads | Channel publishes for you |
 | Instagram | Channel publishes for you (Business or Creator accounts linked to a Facebook Page) |
 | LinkedIn | Channel publishes to your personal profile |
@@ -131,7 +131,7 @@ The **Review** board moves each version through its lifecycle: **Draft**, **Pend
 
 A **Posted** card links to the live post with **View post**. To take a post down, select **Delete from** the platform on its card and confirm. Channel deletes the post from the platform as the account that posted it. This cannot be undone.
 
-- Deleting works for posts Channel published to X, Threads, Instagram, Facebook Pages, LinkedIn, and Bluesky. Deleting an X post does not give back one of the workspace's monthly X posts, and it does not use one either.
+- Deleting works for posts Channel published to Threads, Instagram, Facebook Pages, LinkedIn, and Bluesky.
 - The card stays in **Posted**, marked **Deleted from** the platform, without a live link. The post drops out of Analytics.
 - Posts marked posted by hand, and posts on platforms Channel does not publish to, are deleted on the platform itself; the card says where. A sent email cannot be recalled.
 - Threads, Instagram, and Bluesky accounts connected before deleting was available need to be reconnected once on **Connect** to allow it. Until then, deleting asks you to reconnect.
@@ -179,7 +179,7 @@ For posts Channel published to Threads, Instagram, and Facebook, Analytics also 
 3. Optionally pick one channel, or leave **Any channel**.
 4. Paste the URL to send to: a chat incoming webhook, or any HTTPS endpoint. The URL is kept secret and only shown masked afterward.
 
-A chat webhook gets a short message, such as "Posted to Threads" with a link to the live post, or "Failed to post to X" with the reason. Any other endpoint gets JSON with the message, the channel, the post, and the link or failure reason. JSON endpoints also get a signing secret, shown once: the `x-channel-signature` header on each request is the HMAC-SHA256 of the request body, in hex, so the endpoint can check that it came from Channel.
+A chat webhook gets a short message, such as "Posted to Threads" with a link to the live post, or "Failed to post to Instagram" with the reason. Any other endpoint gets JSON with the message, the channel, the post, and the link or failure reason. JSON endpoints also get a signing secret, shown once: the `x-channel-signature` header on each request is the HMAC-SHA256 of the request body, in hex, so the endpoint can check that it came from Channel.
 
 - **Test** sends a sample message through the automation, so you can check that it arrives. A new or changed automation takes effect within a minute.
 - The switch turns an automation off and back on without losing its setup.
@@ -195,10 +195,10 @@ Every plan includes Compose with images and video, the Review board, the Calenda
 | Plan | Price | Adds |
 | --- | --- | --- |
 | Free | $0 | Everything above |
-| Pro | $15/month or $150/year | Automatic posting to X, up to 50 posts a month, AI tailoring, and [contacts](#contacts) |
-| Team | $39/month or $390/year | Automatic posting to X, up to 150 posts a month, a larger AI tailoring allowance, [email newsletters](#email-newsletters), the [activity log](#activity), and up to 25 [automations](#automations) |
+| Pro | $15/month or $150/year | AI tailoring, [contacts](#contacts), and automatic posting to X, up to 50 posts a month (coming soon) |
+| Team | $39/month or $390/year | A larger AI tailoring allowance, [email newsletters](#email-newsletters), the [activity log](#activity), up to 25 [automations](#automations), and automatic posting to X, up to 150 posts a month (coming soon) |
 
-On Free, X posts can still be drafted, reviewed, and marked posted after you post them yourself. When a workspace reaches its monthly X posts, further X posts move to **Failed** with the reason, and **Retry** works once the next month starts or after upgrading. Compare plans on the [pricing page](https://channel.omni.dev/pricing).
+On every plan, X posts can be drafted, reviewed, and marked posted after you post them yourself. Compare plans on the [pricing page](https://channel.omni.dev/pricing).
 
 ## Limitations
 
