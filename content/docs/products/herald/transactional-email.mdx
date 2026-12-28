@@ -172,6 +172,23 @@ Some messages are kept longer:
 
 Removed content cannot be restored.
 
+To never keep one message's subject and content, set `storeContent` to `false` on [`POST /messages`](/products/herald/api-reference). Use it for an email that repeats something your app already stores and may delete, such as a form submission:
+
+```bash
+curl https://api.herald.omni.dev/messages \
+  -H "Authorization: Bearer $HERALD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "from": "you@yourdomain.com",
+    "to": "owner@example.com",
+    "subject": "New contact form submission",
+    "html": "<p>Ada wrote: hello</p>",
+    "storeContent": false
+  }'
+```
+
+The message stays in the log with its recipient and delivery events, and with "(content not stored)" as its subject. It can't be read back or resent. A scheduled send can't use it, and fails with `unstored_not_schedulable` (HTTP 422).
+
 ## React to delivery events
 
 Register a webhook to receive delivery events as they happen:
