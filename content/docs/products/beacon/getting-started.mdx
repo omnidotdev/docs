@@ -40,7 +40,7 @@ BEACON_API_HOST=0.0.0.0
 
 The gateway then listens on every interface with no key, so anyone who can reach it can use it, and it logs a warning at startup saying so. Only do this on a network you trust.
 
-Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but it locks every route to callers that send the key, except health checks, webhooks and the web UI's files (see [API Key](/products/beacon/authentication#api-key)). To reach a keyed gateway from the Beacon app, enter its address and key in the app's setup screen (see [Connect the Beacon app to a keyed gateway](/products/beacon/authentication#connect-the-beacon-app-to-a-keyed-gateway)). This is the safer way to use a gateway from other devices, as long as the key travels over `https://` or a network you trust, since plain `http://` sends it in the clear.
+Setting `BEACON_API_KEY` also makes the gateway listen on every interface, but it locks every route to callers that send the key, except health checks, webhooks and the web UI's files (see [API Key](/products/beacon/authentication#api-key)). To reach a keyed gateway from the Beacon app, enter its address and key in the app's setup screen, or [scan its QR code](#connect-a-phone-by-qr-code) from a phone (see [Connect the Beacon app to a keyed gateway](/products/beacon/authentication#connect-the-beacon-app-to-a-keyed-gateway)). This is the safer way to use a gateway from other devices, as long as the key travels over `https://` or a network you trust, since plain `http://` sends it in the clear.
 
 `BEACON_API_HOST` always wins when set. The Docker image sets it to `0.0.0.0`, since publishing the container's port is already a choice to expose it.
 
@@ -162,6 +162,16 @@ cargo build --release
 ```
 
 Clients can discover the gateway automatically via [mDNS](/products/beacon/discovery), or connect by entering the gateway's IP address manually.
+
+### Connect a Phone by QR Code
+
+A gateway on your own network can show a code that fills in its address and key:
+
+1. Set `BEACON_API_KEY` to a key of your own, so the gateway answers other devices and only with the key (see [Reach the Gateway from Other Devices](#reach-the-gateway-from-other-devices)), then restart it
+2. With the same settings, run `beacon connect` on the gateway's computer
+3. On a phone on the same network, open the Beacon app and tap **Scan QR code** in setup
+
+The code contains the key, so anyone who scans it can use your assistant. The phone's own camera app cannot open it: scan it from inside Beacon.
 
 ## Next Steps
 
