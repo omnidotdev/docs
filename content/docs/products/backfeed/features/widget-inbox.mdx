@@ -40,6 +40,16 @@ To open the form from your own button, call `Backfeed.open()`:
 If your site sets a content security policy, allow `https://backfeed.omni.dev`
 in `script-src` and `https://api.backfeed.omni.dev` in `connect-src`.
 
+### What visitors see
+
+When someone sends an idea or a problem that may already be on your public
+board, the form shows up to three matching posts to vote on, next to **Send
+anyway**. After sending, the form links to your board. Voting opens the post in
+Backfeed, where people sign in first.
+
+A private project's posts are never shown in the form, and the form does not link
+to its board.
+
 ## Review the inbox
 
 Workspace admins open the inbox with the **Inbox** button on the project's board.
@@ -51,6 +61,10 @@ For each piece of feedback:
   instead.
 - **Dismiss** takes it out of the inbox. Find it again under **Dismissed**, where
   **Put back** returns it.
+
+Messages that may be offensive are marked **May be offensive** and stay hidden
+until you select **Show message**. Posts are checked too, so abusive text can't be
+added to the board.
 
 ## Send feedback from your own form
 
@@ -70,12 +84,27 @@ curl https://api.backfeed.omni.dev/intake/feedback \
 | `pageUrl` | No | Where it was sent from. The query string is removed |
 | `externalId` | No | Your own id for the message, so sending it twice stores it once |
 
-A project accepts up to 300 pieces of feedback an hour.
+A project accepts up to 300 pieces of feedback an hour. The response includes
+`boardUrl`, the address of your public board, or `null` for a private project.
+
+To offer matching posts before sending, send the text as `draft`:
+
+```bash
+curl https://api.backfeed.omni.dev/intake/matches \
+  -H "content-type: application/json" \
+  -H "x-backfeed-key: YOUR_KEY" \
+  -d '{"draft": "Add a dark mode"}'
+```
+
+The response has up to three `matches`, each with a `title`, `status` and `url`.
+The list is empty for a private project.
 
 ## What is collected
 
 The widget sends the message, its type, and the address of the page without its
-query string. It sets no cookies, and does not ask for a name or an email
+query string. When someone selects **Send**, an idea or problem is first compared
+with the public board, and that comparison is not stored. Messages are checked for
+abusive language. The widget sets no cookies, and does not ask for a name or an email
 address.
 
 ## Replace the key or turn it off
