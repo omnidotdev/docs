@@ -1,0 +1,84 @@
+---
+title: Feedback Widget & Inbox
+description: Collect feedback on your own website or app, and choose what goes on the board
+---
+
+The feedback widget adds a button and a short form to your own website. What
+people send lands in a private inbox, and nothing reaches the board until a
+workspace admin adds it. People don't need an account to send feedback.
+
+## Add the widget to a website
+
+1. Open your project in Backfeed and go to **Project Settings**.
+2. Under **Feedback widget**, select **Turn on**.
+3. Select **Copy code** and paste it before the closing `</body>` tag of your
+   site:
+
+```html
+<script src="https://backfeed.omni.dev/widget.js" data-key="YOUR_KEY" async></script>
+```
+
+The key can only send feedback to your inbox, so it is safe to have in your
+page's source.
+
+### Options
+
+Add these attributes to the script tag:
+
+| Attribute | What it does |
+| --- | --- |
+| `data-label` | Text on the button. Defaults to `Feedback` |
+| `data-position` | `left` or `right` (the default) |
+| `data-button="hidden"` | Hides the button, so you can open the form from your own |
+
+To open the form from your own button, call `Backfeed.open()`:
+
+```html
+<button onclick="Backfeed.open()">Send feedback</button>
+```
+
+If your site sets a content security policy, allow `https://backfeed.omni.dev`
+in `script-src` and `https://api.backfeed.omni.dev` in `connect-src`.
+
+## Review the inbox
+
+Workspace admins open the inbox with the **Inbox** button on the project's board.
+For each piece of feedback:
+
+- **Add to board** creates a post. Edit the title and description first, and
+  remove anything private, since everyone who can see the board can read it. If
+  the same request is already on the board, the feedback is linked to that post
+  instead.
+- **Dismiss** takes it out of the inbox. Find it again under **Dismissed**, where
+  **Put back** returns it.
+
+## Send feedback from your own form
+
+Apps with their own feedback form can send to the same inbox:
+
+```bash
+curl https://api.backfeed.omni.dev/intake/feedback \
+  -H "content-type: application/json" \
+  -H "x-backfeed-key: YOUR_KEY" \
+  -d '{"message": "The export button does nothing", "type": "bug"}'
+```
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `message` | Yes | Up to 5,000 characters |
+| `type` | No | `feedback`, `bug`, `question`, `praise` or `review`. Backfeed picks one when it is missing |
+| `pageUrl` | No | Where it was sent from. The query string is removed |
+| `externalId` | No | Your own id for the message, so sending it twice stores it once |
+
+A project accepts up to 300 pieces of feedback an hour.
+
+## What is collected
+
+The widget sends the message, its type, and the address of the page without its
+query string. It sets no cookies, and does not ask for a name or an email
+address.
+
+## Replace the key or turn it off
+
+Both are under **Feedback widget** in **Project Settings**. The old key stops
+working right away. Feedback you already received stays in the inbox.
