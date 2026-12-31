@@ -8,25 +8,38 @@ up the `fractal` CLI for deploys and logs from a terminal or CI. The dashboard
 at [fractal.omni.dev](https://fractal.omni.dev) creates services; the CLI and
 the [MCP server](/products/fractal/mcp) operate them.
 
-## 1. Create a project
+## 1. Start a project
 
-Sign in at [fractal.omni.dev](https://fractal.omni.dev) and create a **project**.
-A project is an isolated environment (its own namespace, network policy, and
+Sign in at [fractal.omni.dev](https://fractal.omni.dev) and open your workspace.
+A new workspace offers the quickest ways to start: paste a repository link, pick
+a template, or ask the [assistant](/products/fractal/assistant). Otherwise,
+select **New Project**.
+
+A **project** is an isolated environment (its own namespace, network policy, and
 resource limits) that holds one or more services.
 
-## 2. Deploy a service
+## 2. Choose what to deploy
 
-From the project, choose **New Service** and pick a source:
+**New Project** asks what to deploy, then creates the project and its first
+service together:
 
-- **GitHub repository**: connect the Fractal GitHub App and select a repo.
-  Fractal builds the image in-cluster (automatic language detection, or your own
-  `Dockerfile`) and deploys it. Every push to the tracked branch redeploys
+- **Repository**: paste the link to a public repository, or connect the Fractal
+  GitHub App and pick one from a list, private ones included. The default branch
+  and the project name fill themselves in. Fractal builds the image in-cluster
+  (automatic language detection, or your own `Dockerfile`) and deploys it. With
+  the GitHub App connected, every push to the tracked branch redeploys
   automatically (push-to-deploy). For one app inside a monorepo, fill in
   **Root directory** and **Watch paths**; see [Monorepos](/products/fractal/monorepos).
-- **Docker image**: point at any image reference (for example `nginx:latest`
-  or a private registry image) to run it directly.
+- **Template**: a prebuilt app or a [game server](/products/fractal/game-servers).
+- **Existing App**: [import a repository](/products/fractal/importing) with its
+  databases.
 - **Database**: a managed Postgres database, or an image-based Valkey, Redis,
   MySQL, or MongoDB datastore (see [Databases](/products/fractal/configuration#databases)).
+- **Docker Image**: point at any image reference (for example `nginx:latest`
+  or a private registry image) to run it directly.
+- **Empty Project**: start blank and add services later.
+
+To add more to a project, open it and choose **New Service**.
 
 A repository or image service is either **Web** (accepts HTTP traffic) or
 **Worker** (background process, no port). To run a service on a cron schedule
