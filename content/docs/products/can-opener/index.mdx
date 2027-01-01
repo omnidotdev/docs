@@ -52,13 +52,15 @@ import { SiRust } from "react-icons/si";
   ]}
 />
 
-**Can Opener** is a command-line tool that rebuilds a tool as an independent
-open-source reimplementation. The target is either a source repository or a
-logged-out web app. The rebuild goes through a clean-room process: the part
+**Can Opener** is a command-line tool that turns closed-source software into
+open source. It studies what an app does, then rebuilds it from scratch with new
+code, under the license you choose. It also works on open-source projects, to
+get a version under a different license. The rebuild goes through a clean-room process: the part
 that studies the original never writes the code, and the part that writes the
 code never sees the original.
 
-Can Opener is not a license converter, and it does not copy code. It describes
+Can Opener does not change the license of existing code, and it does not copy
+code. It describes
 what the original does, removes anything copied from that description, and builds
 new software from what remains.
 
@@ -80,7 +82,7 @@ off the audit report.
 ## Key Features
 
 - **Clean-room process**: The builder never sees the original, its pages, or its names
-- **Two target types**: A source repository (URL or local path) or a logged-out web app
+- **Closed or open targets**: A source repository, a logged-out web app, or a folder of material about any other software
 - **Your stack**: Mirror the original's stack, pick a curated profile, or describe your own
 - **Behavior checks**: Parity scenarios show how many checked behaviors match the original
 - **Provenance report**: A readable record of how the rebuild was made and checked

@@ -12,7 +12,7 @@ study to build is a filtered spec.
 | Stage | Sees | Writes |
 | --- | --- | --- |
 | **Scout** | The target's location and license files | A report with the detected license and open alternatives (no model is used) |
-| **Study** | The original: source, or public pages of a web app | A raw behavior spec, in its own words |
+| **Study** | The original: source, public pages of a web app, or your folder of material | A raw behavior spec, in its own words |
 | **Filter** | Only the raw spec text, never the source, pages, or screenshots | The clean spec |
 | **Build** | Only the clean spec, the chosen stack, and your options | The rebuild, written in a sandbox |
 | **Verify** | The clean spec, the rebuild, and (for web targets) the original | Scenarios and a parity report |
@@ -30,6 +30,28 @@ study to build is a filtered spec.
 Web targets are studied logged out. Study stays on the target's domain, honors
 `robots.txt`, refuses login, payment, and account paths, and never types into
 password or card fields. Logged-in study is not supported in this version.
+
+## Folder targets
+
+For a desktop app, a mobile app, or other software with no repository and no
+public web version, collect material that shows how it works in one folder:
+
+- Screenshots, as PNG, JPEG, GIF, or WebP, up to 3 MB each
+- Help pages and release notes, saved as text
+- Notes on how each feature behaves, in your own words
+- Sample exports
+
+```sh
+can open ./acme-draw-material --original-name "Acme Draw" --name gizmo
+```
+
+`--original-name` is required and is kept out of the rebuild. PDFs and videos are
+not read. The rebuild can only be as complete as the material, and anything the
+material does not show becomes an open question for the builder.
+
+The automatic copy checks read text files, not the words inside images, so a run
+with images always stops for a person to review the spec. A folder that
+contains a `.git` directory is treated as a source repository instead.
 
 ## The run folder
 
