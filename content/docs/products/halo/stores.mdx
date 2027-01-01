@@ -26,7 +26,7 @@ Sites that show link previews keep a copy of each preview for a while. When you 
 
 Until you publish your first product, your storefront's home page is a coming-soon page instead of an empty catalog. It shows your logo (or your store name when you haven't added one), a short line saying the store opens soon, and a sign-up form for shoppers who want to hear when it does. Other pages show only your store name in the header, with no shop, cart, orders, or account links, until then.
 
-The form adds each address to your workspace's audience in [Herald](/products/herald/signup-forms), which emails the shopper a link to confirm before they are subscribed. Send the opening announcement from Herald when you're ready. The form is hidden while your workspace takes no sign-ups.
+The form adds each address to your store's own audience in [Herald](/products/herald/signup-forms), which emails the shopper a link to confirm before they are subscribed. Send the opening announcement from Herald when you're ready. The form is hidden while your store takes no sign-ups.
 
 The coming-soon page goes away on its own once a product is published, and your storefront shows your catalog from then on.
 
@@ -90,7 +90,9 @@ The `currentStore` query returns your [search and sharing](#search-and-sharing) 
 
 ### Newsletter signups
 
-Your store's newsletter list is your workspace's **Halo store signups** audience in [Herald](/products/herald), Omni's email service. Herald emails each new subscriber a link to confirm, and keeps unsubscribes, suppressions, and consent records. Manage the list and send newsletters from Herald. Every store in a workspace collects into the same audience.
+Each store has a newsletter list of its own: an audience named after the store in [Herald](/products/herald), Omni's email service. Herald emails each new subscriber a link to confirm, and keeps unsubscribes, suppressions, and consent records. Manage the list and send newsletters from Herald.
+
+The confirmation email carries your store's name. When your store's domain is verified in Herald, it comes from `noreply@` that domain; otherwise it comes from your workspace's usual sender.
 
 Read your store's sign-up form with the `newsletterSignupForm` query:
 
