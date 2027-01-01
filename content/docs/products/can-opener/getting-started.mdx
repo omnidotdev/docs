@@ -21,6 +21,9 @@ Other channels:
 | macOS / Linux | [Homebrew](https://github.com/omnidotdev/homebrew-tap) | `brew install omnidotdev/tap/can-opener` |
 | Arch Linux | [AUR](https://aur.archlinux.org/packages/omnidotdev-can-opener) | `paru -S omnidotdev-can-opener` (or `paru -S omnidotdev-can-opener-bin`) |
 
+On macOS, use Homebrew or Cargo. The binaries are not signed with Apple, so macOS
+blocks one downloaded from the releases page in a browser.
+
 To build from source, install Rust 1.88+ and a C compiler, then:
 
 ```bash
@@ -88,7 +91,10 @@ version must be accepted again.
 
 ```bash
 can open https://github.com/acme/widget --name gizmo
+can open app.example.com --name gizmo
 ```
+
+`https://` is optional.
 
 The `--name` flag is required, and the new name must differ from the original's
 names. Along the way, the run asks you to:
