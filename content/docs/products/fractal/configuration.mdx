@@ -124,7 +124,7 @@ the database exists (see [Databases](#databases)).
 #### Required environment variables
 
 List the env vars your service cannot run without in `requiredEnv`, from the
-**Required environment** field in the service's **Settings** tab (one name per
+**Required variables** field in the service's **Settings** tab (one name per
 line). When any are missing from `env`, the service surfaces a **`RequiredEnv`**
 condition naming the absent variables, so a deploy that would crash on missing
 config is flagged with the specific cause up front. The check is advisory: it
