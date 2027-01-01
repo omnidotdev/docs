@@ -3,7 +3,32 @@ title: Getting Started
 description: Install Can Opener and run your first rebuild
 ---
 
-This walkthrough installs the CLI, accepts the terms, and runs a first rebuild with `can open`.
+## Quick start
+
+With Docker running and a model key at hand:
+
+```bash
+cargo install can-opener                 # or: brew install omnidotdev/tap/can-opener
+can terms --accept                       # read them first with: can terms
+export ANTHROPIC_API_KEY=...             # or SYNAPSE_API_KEY
+can doctor                               # checks the setup
+can scout https://github.com/acme/widget # free: license and open alternatives
+can open https://github.com/acme/widget --name gizmo
+```
+
+`can open` sends many paid requests to the model provider. Every other command above
+is free. The rest of this page covers each step.
+
+### What to point it at
+
+| To rebuild | Run |
+| --- | --- |
+| A source repository | `can open https://github.com/acme/widget --name gizmo` |
+| A public web app | `can open app.example.com --name gizmo` |
+| A site that blocks automated tools | The same command. It makes a folder for [your screenshots and notes](/products/can-opener/how-it-works#sites-that-block-automated-tools) |
+| A desktop or mobile app, or an app behind a login | `can open ./material --original-name "Acme Draw" --name gizmo`, with [a folder of material](/products/can-opener/how-it-works#folder-targets) |
+
+To have a coding agent do the work, see [Use with an Agent](/products/can-opener/agents).
 
 ## 1. Install the CLI
 
@@ -37,6 +62,8 @@ cargo build --release
 
 - **Docker**, running. The build and verify stages run inside containers. Can Opener checks for Docker and prints install guidance when it is missing.
 - **Chromium or Google Chrome**, for web targets. Set the `CHROME` environment variable to its path when it is not found automatically.
+
+Run `can doctor` at any time to see what is ready and how to fix what is missing.
 
 ## 3. Set model credentials
 
@@ -76,7 +103,7 @@ them:
 
 ## 4. Accept the terms
 
-Every command except `terms` requires accepted terms. Read them and accept:
+Every command except `terms`, `doctor`, and `guide` requires accepted terms. Read them and accept:
 
 ```bash
 can terms
@@ -116,4 +143,5 @@ Press Ctrl-C to stop. The run stays resumable with `can resume <run>`.
 ## Next Steps
 
 - [How It Works](/products/can-opener/how-it-works) explains the clean-room wall and the run folder.
+- [Use with an Agent](/products/can-opener/agents) hands the commands to a coding agent.
 - [Commands](/products/can-opener/commands) lists every command and flag.

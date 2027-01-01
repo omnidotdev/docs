@@ -1,0 +1,73 @@
+---
+title: Use with an Agent
+description: Let a coding agent run Can Opener
+---
+
+Any coding agent that can run shell commands can run Can Opener. The CLI carries its
+own instructions, so there is no plugin or server to set up.
+
+## Add the instructions
+
+`can guide` prints them in the common skill format. Save the output where the agent
+looks for skills, from the root of a project:
+
+```bash
+mkdir -p .claude/skills/can-opener
+can guide > .claude/skills/can-opener/SKILL.md
+```
+
+For an agent that reads `AGENTS.md`:
+
+```bash
+can guide >> AGENTS.md
+```
+
+For any other agent, tell it to run `can guide` first. Save the output again after
+updating Can Opener.
+
+## Ask for a rebuild
+
+Describe the result in plain words:
+
+> Use Can Opener to make an open source version of app.example.com called gizmo, in
+> Rust, under MIT. Check for open alternatives first.
+
+The agent checks the setup, scouts the target, and asks before it starts the paid run.
+
+## What stays with you
+
+The instructions tell the agent to stop and ask for each of these:
+
+- **Spending**: `can open`, `can spec`, and `can resume` send paid model requests
+- **The terms and attestations**: a person states they have the right to study the target
+- **The review and the sign-off**: a person reads the spec and the report, and gives their name
+
+These are instructions, not a lock: an agent with shell access can pass the same flags
+a person can. Keep command approval on for `can` in the agent's settings, and use a
+model key with a spending limit.
+
+## Which model does the work
+
+The agent only runs the commands. The rebuild uses its own model requests, paid
+through the key in the environment, and not the agent's own plan. To use a different
+model, pass `--provider` and `--model` (see [Commands](/products/can-opener/commands)).
+
+Studying and building run in separate sessions on purpose. An agent that has seen the
+original must not write or edit the rebuild's code.
+
+## Scripts
+
+`can status --json` prints the run's progress:
+
+| Field | Meaning |
+| --- | --- |
+| `completed`, `next_stage` | Stages done, and the one that runs next |
+| `next_command` | The command that continues the run, or `null` when it is finished |
+| `build` | Path of the rebuild |
+| `parity` | Behaviors matched and checked, or `null` before Verify |
+| `audit` | Whether the audit passed, or `null` before Audit |
+| `signed_by` | Name on the report, or `null` |
+| `tokens` | Input, output, and cached tokens used so far |
+
+Exit code `4` means a person has to act. See
+[exit codes](/products/can-opener/commands#exit-codes).

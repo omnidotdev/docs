@@ -13,12 +13,14 @@ omitted.
 | --- | --- |
 | `open <TARGET> --name <NAME>` | Run every stage |
 | `resume [RUN_ID]` | Continue the latest or given run from its next stage |
-| `status [RUN_ID]` | Show stages done, stack, parity, audit result, sign-off, and token use |
+| `status [RUN_ID] [--json]` | Show stages done, stack, parity, audit result, sign-off, and token use |
 | `scout <TARGET>` | Look up license and open alternatives only |
 | `spec <TARGET> --name <NAME>` | Write the clean spec only (stops after Filter) |
 | `review [RUN_ID] [--name <NAME>]` | Show the items Filter left for review and approve them |
 | `audit [RUN_ID]` | Re-run the audit for a run |
 | `sign-off [RUN_ID] [--name <NAME>]` | Sign the provenance report |
+| `doctor` | Check the terms, model key, Docker, and browser, and say how to fix what is missing |
+| `guide` | Print instructions for a [coding agent](/products/can-opener/agents) |
 | `terms [--accept]` | Show the terms, or accept them |
 
 A standalone audit of two arbitrary trees is not supported. `audit` re-runs the
@@ -69,7 +71,7 @@ Credentials come from `SYNAPSE_API_KEY`, `ANTHROPIC_API_KEY`, or
 | `1` | Error |
 | `2` | Command line usage error |
 | `3` | Audit failed |
-| `4` | Paused for human input (review or sign-off) |
+| `4` | Paused for human input (review, sign-off, or material to collect) |
 | `130` | Stopped with Ctrl-C |
 
 ## Interrupting
