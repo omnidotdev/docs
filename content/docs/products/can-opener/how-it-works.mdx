@@ -31,6 +31,10 @@ Web targets are studied logged out. Study stays on the target's domain, honors
 `robots.txt`, refuses login, payment, and account paths, and never types into
 password or card fields. Logged-in study is not supported in this version.
 
+If `robots.txt` closes the site to automated tools, the run stops before any model
+request is made. Use a folder target for those sites, and for apps that are mostly
+behind a login.
+
 ## Folder targets
 
 For a desktop app, a mobile app, or other software with no repository and no
