@@ -38,7 +38,7 @@ The hidden `website` field is a honeypot. People never fill it in, automated sig
 
 Some Omni products set up a sign-up form for you. Adding an **Email signup** block to a [Blink](/products/blink) page creates a **Blink signups** audience in your workspace with a **Blink page** key, and visitors who subscribe on your page land in that audience. Confirmation, unsubscribes, and suppressions work as for any other form, and you email the audience from Herald.
 
-Newsletter sign-ups on your [Halo](/products/halo) storefronts land in a **Halo store signups** audience with a **Halo storefront** key, set up the first time one of your storefronts shows its form. Every store in the workspace shares that audience.
+Each of your [Halo](/products/halo) stores gets an audience and key of its own, named after the store and set up the first time its storefront shows the form. Stores in one workspace never share a list.
 
 ## Email confirmation (double opt-in)
 
@@ -46,7 +46,7 @@ With **Require email confirmation** on (the default), a new subscriber is added 
 
 - Contacts awaiting confirmation never receive broadcasts or sequence steps. When they confirm, they join any [sequence](/products/herald/sequences) attached to the audience, like any new contact.
 - Only contacts who confirmed this way can get broadcasts from a workspace's [shared address](/products/herald/broadcasts#send-from-the-shared-address). Keep confirmation on if you send from it.
-- The confirmation email comes from your workspace: your default from address when it is on a verified [sending domain](/products/herald/domains), otherwise `noreply@` on your first verified domain. A workspace with no verified domain sends it from Herald's own sender, named "*Your workspace* via Herald" (not the workspace's shared address, which is for broadcasts).
+- The confirmation email comes from your workspace: your default from address when it is on a verified [sending domain](/products/herald/domains), otherwise `noreply@` on your first verified domain. A workspace with no verified domain sends it from Herald's own sender, named "*Your workspace* via Herald" (not the workspace's shared address, which is for broadcasts). A Halo store's form confirms in the store's name, from `noreply@` the store's own domain when that domain is verified in your workspace.
 - At most one confirmation email goes to an address per day, however many times it is submitted.
 
 Turning confirmation off subscribes new addresses immediately. Keep it on unless you already verify addresses another way.
