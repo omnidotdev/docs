@@ -46,9 +46,10 @@ Anything you do not override falls back to the service's base configuration.
 
 There are two ways to ship to a specific environment:
 
-- **Branch mapping (push-to-deploy):** map git branches to environments on the
-  service's webhook, e.g. `main → production` and `develop → staging`. A push to
-  that branch deploys the matching environment automatically.
+- **Branch deploys:** on a service with branches mapped to environments, e.g.
+  `main → production` and `develop → staging`, a push to a branch deploys the
+  matching environment. The mapping is set by Fractal and shown on the service's
+  **Settings** tab.
 - **CLI:** rebuild one environment explicitly (without `--env`, every
   environment redeploys):
 
