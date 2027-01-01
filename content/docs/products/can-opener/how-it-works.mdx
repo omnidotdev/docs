@@ -31,9 +31,20 @@ Web targets are studied logged out. Study stays on the target's domain, honors
 `robots.txt`, refuses login, payment, and account paths, and never types into
 password or card fields. Logged-in study is not supported in this version.
 
-If `robots.txt` closes the site to automated tools, the run stops before any model
-request is made. Use a folder target for those sites, and for apps that are mostly
-behind a login.
+### Sites that block automated tools
+
+When `robots.txt` closes a site to automated tools, `can open` works from material
+you collect instead:
+
+```sh
+can open x.com --original-name "Twitter" --name gizmo
+```
+
+1. The first run creates an `x.com-material` folder and stops before any model request.
+2. Use the site yourself, and save screenshots and notes to that folder.
+3. Run the same command again. The rebuild starts from the folder, as described below.
+
+For apps that are mostly behind a login, pass a folder target directly.
 
 ## Folder targets
 
