@@ -153,7 +153,9 @@ reaches them until an owner or admin chooses to send it:
 1. **Prospects**: contacts you would like as partners, invited by a Herald
    campaign you send.
 2. **Applications**: people who ask to join through a form on your site.
-3. **Dispatch**: one click sends a new partner their welcome email (their code
+3. **Invites**: a link for one person, who signs in and fills in their own
+   details.
+4. **Dispatch**: one click sends a new partner their welcome email (their code
    and link) and their agreement and W-9 to sign.
 
 ### Invite prospects
@@ -179,8 +181,34 @@ Write and send the campaign in Herald as you would any other: pick the
 Herald's reply tracking shows who answered. If you edit the template in Herald,
 **Invite prospects** keeps your version.
 
-When a prospect says yes, add them as a partner (see [Add a partner](#add-a-partner))
-and [dispatch](#dispatch-a-partner) them.
+When a prospect says yes, [invite them](#invite-a-partner), or add them as a
+partner yourself (see [Add a partner](#add-a-partner)), then
+[dispatch](#dispatch-a-partner) them.
+
+### Invite a partner
+
+On a program with a [partner dashboard](#partner-dashboards), owners and admins
+can select **Invite partner**, enter the person's name, email, and how you will
+pay them, and get a link to send them. Mantle sends nothing.
+
+1. They open the link and sign in with an Omni account, or create one. This
+   proves their email.
+2. They enter their full legal name and the code they would like, and confirm
+   they are 18 or older, a US taxpayer, and can be paid the way you chose.
+3. They show up in **Applications** under **New**. Approving adds them as a
+   partner with the name, email, code, and payout method they confirmed. You
+   can change the code first.
+4. [Dispatch](#dispatch-a-partner) them when you are ready.
+
+A link works for 14 days and only opens the form: it gives no access without
+signing in. Find open invites in **Applications** under **Invited**, where you
+can copy a link again, renew one that expired (the same link starts working
+again), or cancel it. If someone signs in with a different email than the one
+you invited, the application shows both so you can check before approving.
+
+If you approve someone who is already a contact, the email they signed in with
+becomes the contact's first email. Their legal name replaces the contact's name
+unless the contact is already a partner in another program.
 
 ### Applications from your site
 
@@ -203,9 +231,18 @@ first, and the Partners page shows how many are waiting. Owners and admins can:
   code you enter. An existing contact with the same email is used, and tagged
   `partner`. **Approving sends nothing**: dispatch them from their partner page
   when you are ready.
+- **Invite**: turns the application into an [invite](#invite-a-partner) and
+  copies its link, so they prove their email and enter their own details. Shown
+  on programs with a partner dashboard.
 - **Decline**: closes the application. Nothing is sent, and they can apply
   again later.
 - **Delete**: removes a spam application, after confirming.
+
+When someone applies, or an invited person sends their details, Mantle emails
+your workspace's address within about an hour so you can review them. People who
+arrive close together share one email. It is sent through
+[Herald](/products/herald), so it needs the workspace's email to be on a domain
+verified there.
 
 Approving needs room on your plan for another contact and partner (see
 [Limits](#limits)).
@@ -959,7 +996,7 @@ Every member of the workspace can see Partners, including applications,
 choose a partner's featured products, download a partner's guide, and export
 approved commissions. Only
 owners and admins can change the program,
-invite prospects, approve, decline or delete applications, dispatch partners,
+invite prospects and partners, approve, decline or delete applications, dispatch partners,
 mark codes live in Etsy or Halo, review code requests, create or revoke a site key, send onboarding,
 record when a partner signed their agreement, import orders, decide held
 orders, approve commissions early, reverse commissions, and record or void
