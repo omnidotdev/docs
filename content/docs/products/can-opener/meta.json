@@ -3,6 +3,7 @@
   "pages": [
     "getting-started",
     "how-it-works",
+    "agents",
     "stacks",
     "review-and-attestations",
     "verify",
