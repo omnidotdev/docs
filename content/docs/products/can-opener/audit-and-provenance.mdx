@@ -7,6 +7,21 @@ The Audit stage is deterministic and uses no model. It compares the rebuild with
 the original study material, gathers what the earlier stages recorded, and writes
 the provenance report.
 
+## How do I know it isn't a copy?
+
+Three things back it up, and each one leaves a record you can read:
+
+1. **The builder never sees the original.** One agent studies the app and describes what it does. A different agent writes the code from the cleaned-up description alone, in a sandbox. See [How It Works](/products/can-opener/how-it-works).
+2. **The result is checked against everything that was studied.** The audit looks for shared code, text, images, and names. Renaming variables or changing the formatting is not enough to hide copied code. If a code file is more than 30% similar to an original file, or shares a run of 25 or more code tokens with one, the audit fails. Very small files and standard setup files are judged separately.
+3. **You can check the evidence.** The provenance report lists what each stage received and every check result, and a person signs it.
+
+This is strong evidence, not a guarantee. Two limits matter most:
+
+- **Closed apps can only be compared with what was studied.** The source code of a closed app is not available, so the audit compares the rebuild with the pages, screenshots, and notes from Study. It cannot compare it with code nobody outside the company can see. The builder has no access to that code either.
+- **The AI model may already know a public project.** Models are trained on public code, so a model could repeat code it remembers, even though the run never shows it the original. For a source repository, the audit compares the rebuild with the original's code to catch this. It can miss a close rewrite or a translation into another programming language, and it does not check other projects.
+
+If you plan to publish or sell a rebuild, read the report and the code first, and ask a lawyer if the stakes are high.
+
 ## What the audit checks
 
 - **Code clones**: Source is normalized and fingerprinted, and shared stretches between the original and the rebuild are compared token by token.
