@@ -183,6 +183,7 @@ padding-x = 5.0                # horizontal padding (px)
 [renderer]
 # backend = "..."             # rendering backend override
 # performance = "..."         # performance level
+filters = []                   # screen effects, see Filters below
 
 # =============================================================================
 # Developer
@@ -233,6 +234,30 @@ program = "/bin/bash"
 [platform.windows.shell]
 program = "powershell"
 ```
+
+## Filters
+
+Filters change how the whole window is drawn. Name one or more in the config, and the change applies on save:
+
+```toml
+[renderer]
+filters = ["newpixiecrt"]
+```
+
+| Filter | Effect |
+|--------|--------|
+| `newpixiecrt` | An old tube screen, with glow, scanlines and curved glass |
+| `stereo` | The screen twice, side by side, for headsets and 3D displays |
+| `vr` | Same as `stereo`, with lens and color correction for phone-style viewers |
+
+To use another effect, give the full path to a `.slangp` shader preset:
+
+```toml
+[renderer]
+filters = ["/home/you/shaders/bloom.slangp"]
+```
+
+Several filters apply in the order they are listed. A filter that can't be loaded is skipped and noted in the log. To turn filters off, set `filters = []`.
 
 ## Bindable Actions
 
